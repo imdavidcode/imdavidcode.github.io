@@ -1,0 +1,405 @@
+{
+  "schema": "rakion-potion-npc-damage-followthrough-native-evidence",
+  "schemaVersion": 1,
+  "sourceBuild": 1026,
+  "generator": "tools/verify_potion_npc_damage_followthrough_native.py",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "originalDllSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "decodedEntitiesDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+    "protectedImportTableSha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148"
+  },
+  "prerequisite": {
+    "generator": "tools/verify_potion_npc_steam_native.py",
+    "sha256": "1cf31739ac3d41207689afe89fef19f0b87202dea1c7d7e749debbc1e25b2ed3",
+    "claims": ["potion.npc-common-outgoing-lanes", "potion.npc-weapon-attack-virtual-closure", "potion.npc-common-damageinfo-handoffs", "potion.npc-receiver-class-inventory", "potion.npc-bounded-receiver-lane-arithmetic", "potion.npc-steam-scope-boundary"],
+    "nativePinCount": 235
+  },
+  "fearPrerequisite": {
+    "generator": "tools/verify_potion_fear_native.py",
+    "sha256": "bbb3b56b0177a5515edd39a5cbeab21a0f7426be138aebfa1ae2570c6b521b87",
+    "claims": ["potion.fear-owner-variant", "potion.fear-query-and-enemy", "potion.fear-native-range-bounds", "potion.fear-initial-kick", "potion.fear-ordinary-one-shot-damage", "potion.fear-player-receiver", "potion.fear-npc-receiver-order"],
+    "nativePinCount": 41
+  },
+  "summary": {
+    "total": 6,
+    "proven": 6,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion.npc-legacy-overload-closure",
+      "status": "proven",
+      "claim": "All 53 previously reproduced concrete NPC constructor vtables select only three legacy float receivers at virtual+130. CNpcBase ea530 constructs DamageInfo, converts its supplied float with the reproduced integer helper, stores the same low16 result in words+2/+4/+6/+8, and calls this virtual+12c with the original inflictor. GoldGolem fff30 and MasterGolem 1146b0 immediately return with 20-byte argument cleanup. These overloads add no Steam multiplier. Conversion is bounded to finite values in the integer helper range; this does not establish which attacks admit a legacy call."
+    },
+    {
+      "id": "potion.npc-ninja-maul-damageinfo-handoffs",
+      "status": "proven",
+      "claim": "The live NinjaExplode and CutDownWithMaul methods contain successful common-builder paths at 17c71b and 17cf69. Their same stack DamageInfo objects are passed to target virtual+12c at 17c743 and 17cfaf, with GetPlayer as inflictor and no intervening HP/AP word changes. The target collection getter and GetPlayer bodies are byte-checked. Together with the inherited blade, bomb, missile, range and spine handoffs, these paths deliver the common recipe without a post-builder Steam factor. Earlier spatial admission, configuration history and other effect callbacks remain separate."
+    },
+    {
+      "id": "potion.npc-moving-brush-legacy-classification",
+      "status": "proven",
+      "claim": "The alternate scalar branches in CutWithBlade, NinjaExplode and CutDownWithMaul are selected by the original exact class-name literal Moving Brush and the inherited named IsOfClass predicate. Their scalar calculation must not be relabeled as the ordinary NPC HP/AP path. The subsequent NPC/Player/common-builder paths remain distinct. This classification does not prove every moving-brush or legacy outcome."
+    },
+    {
+      "id": "potion.npc-master-golden-sword-accessor-closure",
+      "status": "proven",
+      "claim": "The inherited MasterGolem receiver full-lane gate reads source handle+2b98, which the live AquireGoldSword and RestoreGoldSword methods write to1 and0. It is distinct from Steam object+2c40/handle+2c44. Master constructor vtable+154/+158/+15c/+16c/+170 resolves to CNpcBase GetMaxHP/GetHP/SetHP/SetAP/GetAP. GetMaxHP reads target+7b0; HP/AP getters read target handles+26c/+278; SetHP applies the max-HP upper clamp then writes+26c, and SetAP writes+278. These resolved methods use no attacker argument or Steam factor. Other Master admission, team/network policy and runtime vtable replacement remain outside this bounded accessor closure."
+    },
+    {
+      "id": "potion.objective-fear-receiver-order",
+      "status": "proven",
+      "claim": "The existing complete GoldGolem and MasterGolem DamageInfo bodies call the reproduced IsValidReceiveDamage gate before their arithmetic. For an admitted local exact-CPlayer owner, Gold resolves byte+264 through its master-player branch and, for a recognized red/blue team, subtracts the original Fear 5/5 or0/0 lanes from that team HP/AP bucket; Master uses full lanes only with the Golden Sword flag, otherwise separate float32 lane multiplications by float32(.01). Negative AP overflow uses float32(1.2). NoAnimation_Switch suppresses an early event, but neither receiver applies the base frozen+38c8 gate to its later reaction selector or final KickEntity call. Fear has zero coefficients+c/+10/+14, so their final kick can replace the initial Fear velocity with zero for finite vectors, positive mass and the reproduced movable-physics gate. Subsequent effect Updates can kick again. This is not complete server bucket, objective victory or event-routing behavior."
+    },
+    {
+      "id": "potion.objective-fear-directional-selector",
+      "status": "proven",
+      "claim": "The original Gold/Master constructor vtables select ffb90/114340 at virtual+240. Their type125 path exceeds the explicit1..106 range and takes the default: IsInFront true chooses Struck_Right, false chooses Struck_Left, then stores the named GetAnimIDFromString result at+63c. Motion14 is not passed into this selector and this path does not write base state2. NoAnimation_Switch does not suppress this selector call; type50 would, whereas125 does not. This proves the selected name and ID store, not complete playback, recovery or current-state routing."
+    }
+  ],
+  "nativePins": [
+    {
+      "source": "code",
+      "rva": "0xea530",
+      "bytes": 292,
+      "sha256": "99082d00b7bf477639bf559342f4d2b8fda75925f30d4f2647f27e155e10ea9e",
+      "meaning": "Complete CNpcBase legacy float receiver through ret20"
+    },
+    {
+      "source": "code",
+      "rva": "0x11580",
+      "bytes": 106,
+      "sha256": "b45cb693dd25235b51c245e93e9a0b7accdcc8d4ae092882de3e549b7e81d9d7",
+      "meaning": "DamageInfo constructor zero initialization through return"
+    },
+    {
+      "source": "code",
+      "rva": "0xfff30",
+      "bytes": 3,
+      "sha256": "596494f50350462943d59d32bfc675a2c3e2e9a6aa0d0606422e3cbbffd86c6b",
+      "meaning": "GoldGolem legacy float receiver is ret20"
+    },
+    {
+      "source": "code",
+      "rva": "0x1146b0",
+      "bytes": 3,
+      "sha256": "596494f50350462943d59d32bfc675a2c3e2e9a6aa0d0606422e3cbbffd86c6b",
+      "meaning": "MasterGolem legacy float receiver is ret20"
+    },
+    {
+      "source": "code",
+      "rva": "0x17bdd0",
+      "bytes": 2616,
+      "sha256": "3022d33c53804385a0fb7c0a5f6890596bb1e75fe0000c63814ce002a19ed2dd",
+      "meaning": "Complete NinjaExplode frame, classifications and common DamageInfo handoff"
+    },
+    {
+      "source": "code",
+      "rva": "0x17c810",
+      "bytes": 2067,
+      "sha256": "6b4cc2ef1509fdd73698870727851d80ad77356505693df44dbbcca87d77d44f",
+      "meaning": "Complete CutDownWithMaul frame, classifications and common DamageInfo handoff"
+    },
+    {
+      "source": "code",
+      "rva": "0x17b480",
+      "bytes": 2379,
+      "sha256": "4b981fae7ac389d55438d46b4269fcdbad41cabcf855e733f7e05b6a6c77c372",
+      "meaning": "Complete CutWithBlade frame, Moving Brush legacy branch and common handoff"
+    },
+    {
+      "source": "code",
+      "rva": "0x69a0",
+      "bytes": 13,
+      "sha256": "da1c0b5074b32d4e80b5f5f042a075a73f60de8e9432201ad45100959599be93",
+      "meaning": "Collection subscript returns pointer array[index], ret4"
+    },
+    {
+      "source": "code",
+      "rva": "0x148dd0",
+      "bytes": 38,
+      "sha256": "34722a07e9cc0295cc9704b0ff12ee848a8b59b65cceff50747d6a73ef7f0bd7",
+      "meaning": "Live AquireGoldSword writes protected handle2b98 value1"
+    },
+    {
+      "source": "code",
+      "rva": "0x148e00",
+      "bytes": 38,
+      "sha256": "d2e955adad0db210d0332185c7e83ae4e81ebb2bd0f1a7a670ff246ee1880f7b",
+      "meaning": "Live RestoreGoldSword writes same handle value0"
+    },
+    {
+      "source": "code",
+      "rva": "0xdd950",
+      "bytes": 7,
+      "sha256": "6d167111a7aa1b92f028bc8bee0bec36d29a5097c4f9666213e35dd304b280c2",
+      "meaning": "GetMaxHP returns target field7b0"
+    },
+    {
+      "source": "code",
+      "rva": "0xecd00",
+      "bytes": 37,
+      "sha256": "3d57341a549c84c51bf2f06172f8daa5081a0b9b1f5f05dd494c86ba64c376c9",
+      "meaning": "GetHP reads target protected handle26c"
+    },
+    {
+      "source": "code",
+      "rva": "0xecd30",
+      "bytes": 77,
+      "sha256": "d1479417fb303a5415d2b5fb3bd122a2bcb450fa94ca42333320f0fc45221ab0",
+      "meaning": "SetHP clamps only to virtual GetMaxHP then writes target handle26c"
+    },
+    {
+      "source": "code",
+      "rva": "0xecd80",
+      "bytes": 37,
+      "sha256": "b77ce1044aa77d62b9e44e7bfb48c216e4ef8f9fa964cf63baf425659b7781af",
+      "meaning": "GetAP reads target protected handle278"
+    },
+    {
+      "source": "code",
+      "rva": "0xe96b0",
+      "bytes": 38,
+      "sha256": "c813d20328530718c8ea0675b80994e21d87453ab5384c960ddf9d10d57ea77c",
+      "meaning": "SetAP writes target protected handle278"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d6f5c",
+      "bytes": 32,
+      "sha256": "bdf1137ad6df901aea46b54486a39f4e5125d9d1be4fc12c5f17e6f27b5a4727",
+      "meaning": "MasterGolem actual five HP/AP/maxHP virtual bindings"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2ba620",
+      "bytes": 13,
+      "sha256": "affb704ed3e33d5a4a97c159f47ed01aab52788b86c2c2db95dd8265959d1de8",
+      "meaning": "Exact Moving Brush name constrains the alternate legacy route"
+    },
+    {
+      "source": "code",
+      "rva": "0xffb90",
+      "bytes": 226,
+      "sha256": "e29128979a2a58be87ba42cdd02f46e32d2ac86a1c0452b357d750a8e279d757",
+      "meaning": "GoldGolem type125 takes default directional animation selector and stores animID63c"
+    },
+    {
+      "source": "code",
+      "rva": "0x114340",
+      "bytes": 226,
+      "sha256": "bff6354de4a5efa3b266bfbcec92d33df4109a443b165b8a5b883fa4ea899993",
+      "meaning": "MasterGolem type125 takes default directional animation selector and stores animID63c"
+    },
+    {
+      "source": "code",
+      "rva": "0xe4150",
+      "bytes": 174,
+      "sha256": "b1a382464bb6c3e4be3735ed01fd6daf5df13e26f3637f8714c48dc57ac9eee2",
+      "meaning": "Named IsInFront complete relative-position predicate"
+    },
+    {
+      "source": "code",
+      "rva": "0xe17c0",
+      "bytes": 49,
+      "sha256": "8960d318e15f82c4daf26f38e9d56a0d6db6cb6df7cd6b5d8dd2b5be61130e0c",
+      "meaning": "IsHaveMasterPlayer exact Player branch copies byte264 and returns true"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d23cc",
+      "bytes": 28,
+      "sha256": "96a107a973501044a9471adfdaae7f3287ccbdc29a77106afc21e33121aaa213",
+      "meaning": "Original Struck_Right and Struck_Left names"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d35c0",
+      "bytes": 4,
+      "sha256": "3ac84e9fdbdc2d08dee05ff429508dd05aad115cc8f23b090fd47102e06e302d",
+      "meaning": "Gold concrete reaction virtual240"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d7048",
+      "bytes": 4,
+      "sha256": "62ca4cde7bff5d22550c27353806bd96cae124f01e75044cb0a41264520ae625",
+      "meaning": "Master concrete reaction virtual240"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d34bc",
+      "bytes": 4,
+      "sha256": "c5d351d8799519b3b12f0a26493ebbc6c9117f7f4ac50e2a8aa56ae66e772a05",
+      "meaning": "Gold concrete GetEntityInfo virtual13c"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d6f44",
+      "bytes": 4,
+      "sha256": "c5d351d8799519b3b12f0a26493ebbc6c9117f7f4ac50e2a8aa56ae66e772a05",
+      "meaning": "Master concrete GetEntityInfo virtual13c"
+    }
+  ],
+  "liveExports": [
+    {
+      "name": "?ReceiveDamage@CNpcBase@@UAEXPAVCEntity@@W4DamageType@@MABV?$Vector@M$02@@2@Z",
+      "rva": "0xea530"
+    },
+    {
+      "name": "?NinjaExplode@CPlayerWeapons@@QAEXJ@Z",
+      "rva": "0x17bdd0"
+    },
+    {
+      "name": "?CutDownWithMaul@CPlayerWeapons@@QAEXXZ",
+      "rva": "0x17c810"
+    },
+    {
+      "name": "?AquireGoldSword@CPlayer@@QAEXXZ",
+      "rva": "0x148dd0"
+    },
+    {
+      "name": "?RestoreGoldSword@CPlayer@@QAEXXZ",
+      "rva": "0x148e00"
+    },
+    {
+      "name": "?GetMaxHP@CNpcBase@@UAEMXZ",
+      "rva": "0xdd950"
+    },
+    {
+      "name": "?GetHP@CNpcBase@@UAEMXZ",
+      "rva": "0xecd00"
+    },
+    {
+      "name": "?SetHP@CNpcBase@@UAEXM@Z",
+      "rva": "0xecd30"
+    },
+    {
+      "name": "?GetAP@CNpcBase@@UAEMXZ",
+      "rva": "0xecd80"
+    },
+    {
+      "name": "?SetAP@CNpcBase@@UAEXM@Z",
+      "rva": "0xe96b0"
+    },
+    {
+      "name": "?IsInFront@CNpcBase@@QAEHPAVCEntity@@0@Z",
+      "rva": "0xe4150"
+    },
+    {
+      "name": "?IsHaveMasterPlayer@CNpcBase@@QAEHPAVCEntity@@AAE@Z",
+      "rva": "0xe17c0"
+    },
+    {
+      "name": "?GetAnimIDFromString@CNpcBase@@QAEJVCTString@@@Z",
+      "rva": "0xdd050"
+    }
+  ],
+  "masterAccessors": [
+    {
+      "method": "GetMaxHP",
+      "virtualOffset": "0x154",
+      "targetRva": "0xdd950"
+    },
+    {
+      "method": "GetHP",
+      "virtualOffset": "0x158",
+      "targetRva": "0xecd00"
+    },
+    {
+      "method": "SetHP",
+      "virtualOffset": "0x15c",
+      "targetRva": "0xecd30"
+    },
+    {
+      "method": "SetAP",
+      "virtualOffset": "0x16c",
+      "targetRva": "0xe96b0"
+    },
+    {
+      "method": "GetAP",
+      "virtualOffset": "0x170",
+      "targetRva": "0xecd80"
+    }
+  ],
+  "objectiveFearReactions": [
+    {
+      "class": "CNpcGoldGolem",
+      "vtableRva": "0x2d3380",
+      "selectorRva": "0xffb90",
+      "damageType": 125,
+      "motionIsSelectorArgument": false,
+      "isInFrontTrue": "Struck_Right",
+      "isInFrontFalse": "Struck_Left",
+      "storesAnimationIdAt": "0x63c",
+      "writesBaseState2": false,
+      "receiverFrozen38c8Gate": false,
+      "noAnimationSwitchGatesEarlyEventOnly": true,
+      "zeroImpulsePacketCanReplaceInitialKick": true
+    },
+    {
+      "class": "CNpcMasterGolem",
+      "vtableRva": "0x2d6e08",
+      "selectorRva": "0x114340",
+      "damageType": 125,
+      "motionIsSelectorArgument": false,
+      "isInFrontTrue": "Struck_Right",
+      "isInFrontFalse": "Struck_Left",
+      "storesAnimationIdAt": "0x63c",
+      "writesBaseState2": false,
+      "receiverFrozen38c8Gate": false,
+      "noAnimationSwitchGatesEarlyEventOnly": true,
+      "zeroImpulsePacketCanReplaceInitialKick": true
+    }
+  ],
+  "newHandoffs": [
+    {
+      "method": "NinjaExplode",
+      "builderCallRva": "0x17c71b",
+      "receiveCallRva": "0x17c743",
+      "damageInfoFrameOffset": "0x1328",
+      "targetVirtualOffset": "0x12c",
+      "inflictor": "CPlayerWeapons::GetPlayer",
+      "hpApWordsChangedAfterBuilder": false
+    },
+    {
+      "method": "CutDownWithMaul",
+      "builderCallRva": "0x17cf69",
+      "receiveCallRva": "0x17cfaf",
+      "damageInfoFrameOffset": "0x1380",
+      "targetVirtualOffset": "0x12c",
+      "inflictor": "CPlayerWeapons::GetPlayer",
+      "hpApWordsChangedAfterBuilder": false
+    }
+  ],
+  "legacyReceivers": [
+    {
+      "rva": "0xea530",
+      "behavior": "float-to-low16 four lanes, same inflictor to virtual+12c"
+    },
+    {
+      "rva": "0xfff30",
+      "behavior": "no-op ret20"
+    },
+    {
+      "rva": "0x1146b0",
+      "behavior": "no-op ret20"
+    }
+  ],
+  "scope": {
+    "universalNpcSteamMultiplierEstablished": false,
+    "universalNpcSteamAbsenceEstablished": false,
+    "originalServerRulesRecovered": false,
+    "additionalPostDamageSteamFactorInClosedPaths": false
+  },
+  "limitations": ["This closes named arithmetic dependencies, not whole-program noninterference or every attacker/target outcome.", "Original earlier listener scripts, alternate ownership/network branches, projectile initialization and collision admission are not completed here.", "Standard and Chaos are inputs to the inherited common recipe; this does not certify all Web action selection, HP/AP aggregation or damage values.", "Removing an unsupported Web-wide NPC multiplier is consistent with these closed paths; it is not a claim that every possible native path is Steam-independent.", "The separate exact-CPlayer Steam receiver remains valid. No original server behavior or online potion support is inferred.", "Protected storage uses the normal path; the inherited reader manager+34 exceptional state fills1.", "Finite in-range conversion only; no universal FPU control-word, overflow/NaN, or cross-platform bit-exact arithmetic claim."]
+}

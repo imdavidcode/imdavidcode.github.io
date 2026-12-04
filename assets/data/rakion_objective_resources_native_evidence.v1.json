@@ -1,0 +1,945 @@
+{
+  "schema": "rakion-objective-resources-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_objective_resources_native.py",
+  "sources": {
+    "originalSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "decodedDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+    "protectedImports": {
+      "ok": true,
+      "sourceBuild": 1026,
+      "executedOriginalCode": false,
+      "emulatedOriginalCode": false,
+      "programDataSha256": "e57e7a466fabf702600c267c069cf9be523ef54963c13497411a61a18bad75da",
+      "originalMetadataRva": "0x4cee0f",
+      "metadataBytes": 52903,
+      "metadataSha256": "bd4c44f8529ef80a4d88826455f64bd1558ed22612922e3d3bdef94b24765dfc",
+      "protectedTableBytes": 47459,
+      "protectedTableSha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148",
+      "imports": 1180,
+      "liveEngineExportMatches": 973,
+      "selectedIdentities": [
+        {
+          "iatRva": 2831796,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 53184
+        },
+        {
+          "iatRva": 2831824,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?FindFirstAnimationID@CModelInstance@@QAEJXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1411328
+        },
+        {
+          "iatRva": 2833716,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?GetKeyCmd@CKeyCommand@@QAEJXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610176
+        },
+        {
+          "iatRva": 2833720,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?SetKeyCmd@CKeyCommand@@QAEXJ@Z",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610144
+        },
+        {
+          "iatRva": 2833724,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?AddKeyCmd@CKeyCommand@@QAEXJ@Z",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610160
+        }
+      ],
+      "thirdSection": {
+        "rva": "0x37e000",
+        "nativeDecodedBytes": 86016,
+        "consumedBytes": 26671,
+        "huffmanRebuilds": 4,
+        "sha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4"
+      },
+      "productionGameplayAuthorityGranted": false
+    },
+    "originalCodeExecutedOrEmulated": false
+  },
+  "claims": [
+    {
+      "id": "objective.shared-original-ska-resource",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Live Gold/Master DLLClass descriptors own the full21-entry state tables and9/6 component arrays. State1 maps105aa0/117630; their InitAsSkaModel calls precede SetSkaModel4690a/4650a. The matching owned type5 component constructors both reference EFNM ModelsSV/NPC/Golem/Golem.smc with flags0. Engine component construction removes the EFNM prefix. This closes the selected body resource, not conditional AttachStone or halo presentation."
+    },
+    {
+      "id": "objective.native-component-smc-load",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "SetSkaModel resolves type5/id through the actual descriptor component array/count,24-byte stride and parent chain. Obtain type5 uses the component filename and model stock, retaining cache semantics. On the normal cache-miss path CSerial Load_t invokes the CModelInstanceSerial Read_t virtual. Its text mode constructs the .smc filename, invokes ParseSmcFile_t and stores the resulting model; SetSkaModel copies that model including stretch and color. Binary mode, exception behavior, live cache contents and full native grammar/render equivalence remain outside this claim."
+    },
+    {
+      "id": "objective.original-dependencies-existing-glb",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Fresh original ModelsSV extraction resolves Golem.smc plus its FIRE_Point00 HandAttack include, body mesh, both skeletons/animation sets and four authored texture dependencies. Native-format component parsers reach exact EOF. The existing unchanged Golem GLB declares those same component paths,LOD0 counts,attachment and bounds. All17 existing clips are retained; the source has a second body LOD and a separate LOD texture, so existing LOD0 rendering is not complete native LOD parity. This gate reads and hashes the GLB without rebuilding or certifying every converted vertex/pixel."
+    },
+    {
+      "id": "objective.model-stretch-scope",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "CModelInstance construction sets unit stretch; Copy preserves source stretch. Selected Golem and HandAttack SMC text contains no scale directive. Inherited NPC defaults disable random stretch, set both multipliers to1 and select StretchSingleModel. Concrete objective virtual1c8 is SizeModel: it multiplies current stretch by field5d8 and then5dc with float stores, optionally generates5dc from FRnd and5d4 once, and selects single/full model behavior from618. StretchSingleModel writes the vector and sets child stretch to its componentwise reciprocal. Original typed properties expose the stretch controls. Defaults and this callable body do not establish every spawn call, placed override, repeated application, downstream transform or final on-screen size."
+    },
+    {
+      "id": "objective.initial-status-model-color",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Concrete initializers select NPC11 Gold/NPC10 Master. Original Creatures.dat first-column loader stores99 u32 values at status-row+0 with160-byte level stride; GetNpcData/GetLevel select that row. Each state1 copies its word to CModelInstance+f0, identified by live GetModelColor. Both original objective rows contain FFFFFFFF at every level1..99. This establishes initial model-color words, not subsequent writers, shader/lighting output, health-bar palette, halo tint or final rendered pixels."
+    }
+  ],
+  "nativePins": [
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b0c8",
+      "bytes": 80,
+      "meaning": "Live Gold descriptor component array/count and state handler ownership",
+      "sha256": "3d15935d1be3b6aec5e7d9de03c799566c54629062e7b585cbb9193b24ba5fcd"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bf18",
+      "bytes": 80,
+      "meaning": "Live Master descriptor component array/count and state handler ownership",
+      "sha256": "0d96142f1185f0c7f46efa011a50ebbd5eb97752f510c72b07e7f163f1909c66"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38af78",
+      "bytes": 336,
+      "meaning": "Gold full21-state table: state1 owns105aa0",
+      "sha256": "2e3ecb038dad34e81698453a3a5304dc3112f99ae2b07e26ab16abbeee6a9612"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bdc8",
+      "bytes": 336,
+      "meaning": "Master full21-state table: state1 owns117630",
+      "sha256": "543772ecc0d2b7339cf9f6293e547c906ead2b63ff3379ed7ba78beec7ffc09e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29ac75",
+      "bytes": 30,
+      "meaning": "Gold component array member7: type5/id4690a/flags0/Golem.smc",
+      "sha256": "f9ea94ef20d2a199a11d80b66f42b3a80b14b89f63eb4bd67a293cec3a62f363"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29b9eb",
+      "bytes": 30,
+      "meaning": "Master component array member4: type5/id4650a/flags0/same Golem.smc",
+      "sha256": "a7728affc9646cfb5dad5b2e507c743628e7e94dbdc97730f084b72a21785756"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d372c",
+      "bytes": 33,
+      "meaning": "EFNM-prefixed original Golem.smc filename including terminator",
+      "sha256": "8827bc3e21259fd4ddb254ac7bf524a001771b3a4ef38bf165c4c8fb3fba8d16"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x105aa0",
+      "bytes": 207,
+      "meaning": "Gold state1 InitAsSkaModel then component4690a and selected status color",
+      "sha256": "54fc326708723ad39a8f73c294cdfa08eb00e4c7910dad8c727d8cf9c0de68f2"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x117630",
+      "bytes": 207,
+      "meaning": "Master state1 InitAsSkaModel then component4650a and selected status color",
+      "sha256": "6182db84b7c77e9e828cd00baa4df9960f84875514e66a038636632bf76d2245"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x71c0",
+      "bytes": 56,
+      "meaning": "Component constructor strips four-byte EFNM and writes type/id/flags/filename",
+      "sha256": "e1f34c001c8740d522de1008a9290fabe1c914a9165ef7f9ea84f64690d6c216"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x121cd0",
+      "bytes": 113,
+      "meaning": "InitAsSkaModel writes render type9",
+      "sha256": "923958f5d2bc969f061c342d4086e161973fd281f2d3b5c1e8780f47b2264ed2"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1282f0",
+      "bytes": 102,
+      "meaning": "SetSkaModel ID resolves type5, reads serial+14 model, copies then updates collision/spatial",
+      "sha256": "b0cb9972cbbe02d3a8e5b79b89759c4bb094441b3f9e523eda2d255e39c56211"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12b3a0",
+      "bytes": 8,
+      "meaning": "EntityClass forwards descriptor+20 for component lookup",
+      "sha256": "f7506f2395015309533ced8cedd29cf99ff3e5aadd8da026bc46bea09d20f07f"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12acc0",
+      "bytes": 94,
+      "meaning": "Full ID/type lookup walks24-byte records/count and parent descriptor then obtains",
+      "sha256": "f4cec4a1889eabb6221ccc36bd9b58448b80f9480b78791a1e24678609f4cb19"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12e210",
+      "bytes": 62,
+      "meaning": "Normal ObtainWithCheck invokes Obtain_t before successful return; exceptional behavior excluded",
+      "sha256": "88e23fa4438110e197c41b0c07d0fc010a56bb1b9f11c1df961b8857657e815f"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12e0c0",
+      "bytes": 328,
+      "meaning": "Component switch including type5 table target and filename-to-model-stock route",
+      "sha256": "2ae259de900e4b24aca7c977009423af918ac919c4ce8e0986f80ce87e9fa42f"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xe74d0",
+      "bytes": 229,
+      "meaning": "Model stock successful cache-hit/miss paths, serial allocation and Load_t",
+      "sha256": "8ec36708df543ac9249125c4eb837348f570c53b3385c8ce94bd7f541a18b4eb"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x157c40",
+      "bytes": 25,
+      "meaning": "ModelInstanceSerial constructor installs exact vtable and null model pointer",
+      "sha256": "21f30cfb686ebda4235f18331e3df24eae12da8a06f3f75084d9b2570d4e9473"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x21625c",
+      "bytes": 32,
+      "meaning": "ModelInstanceSerial vtable binds Read_t at+0c",
+      "sha256": "fb42a13192fad8b5fccfe95e8ddd8e0ec398b330602e38751c071c3e358bebab"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x337d0",
+      "bytes": 192,
+      "meaning": "Serial filename open and virtual+0c Read_t",
+      "sha256": "01585ec0bba833d2542339c7e7aee45683a8adeb2898797ea93492db419f8b2b"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15b0c0",
+      "bytes": 332,
+      "meaning": "Model serial read modes, text .smc filename reconstruction and ParseSmc result+14",
+      "sha256": "45017a1b95eb62f9f6c83d9c76a1fe71df1e0ad926926ff9f043e3675cbfc54f"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x22f3d0",
+      "bytes": 5,
+      "meaning": "SMC reader extension literal",
+      "sha256": "1175553fb0271c1314f6189f15f5bafdb5f9df8c3843ec3eed8a40f1d84222dc"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15b020",
+      "bytes": 116,
+      "meaning": "Pointer-returning ParseSmc constructs model and calls reference parser",
+      "sha256": "11da5f9b982ed93d4de5d4e8ec3a896f48c468481a1de779fd320bb1517f32e2"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15acb0",
+      "bytes": 199,
+      "meaning": "Reference ParseSmc loads original filename text and enters grammar parser",
+      "sha256": "60c9b0393cd39911654b7a7a845ed9ba7dbacc2e7b68ac9aca31d303d3748858"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15a6d0",
+      "bytes": 126,
+      "meaning": "CreateModelInstance normal constructor and name assignment",
+      "sha256": "150d60a0e89114d94c0fcd70431af75ae1fecc81c68b676756e118e6c642642b"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15ad80",
+      "bytes": 463,
+      "meaning": "Model Copy transfers native stretch, color, mesh/skeleton and children",
+      "sha256": "0de5c9eda6c1e65833a56846adbd932ceecf54dd0e1d1ef464bc3e54ffa3085c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15a320",
+      "bytes": 295,
+      "meaning": "Model constructor initializes model stretch+90 to unit vector and modelcolor+f0 white",
+      "sha256": "d27ce465cf04ed2fdad28164d589f314a170f509e6552b5b589d50b8f7b8af03"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe34d0",
+      "bytes": 630,
+      "meaning": "Base defaults prefix establishes zero random-enable and unit stretch multipliers",
+      "sha256": "5bf9c2e15e5fd09b16176a42d88abadd806d0e037db6a8ceeec92c094c322c68"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdd9b0",
+      "bytes": 37,
+      "meaning": "GetModelStretch chooses modelinstance+90 for SKA render types9/10",
+      "sha256": "92cfa4b9c48afd414d89931c15d1ef938546068f278c45959429415f29045263"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe5220",
+      "bytes": 244,
+      "meaning": "SizeModel multiplies current stretch by5d8 and5dc; optional random adjustment, single/full switch",
+      "sha256": "6ffb7e804dac1165ff82e4feed260305b23315849206c536327e8c596a245473"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdd9e0",
+      "bytes": 57,
+      "meaning": "SKA StretchModel forwards the computed vector to ModelInstance",
+      "sha256": "e88f3b8c34cc797d507517afa41378029be191b1c39fff91cd84368dd7def295"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdda20",
+      "bytes": 57,
+      "meaning": "SKA StretchSingleModel forwards the computed vector to ModelInstance",
+      "sha256": "37a04f134f0ce89636a15078c303036e5cc8cb99517598d084c378e9957a52ff"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1579b0",
+      "bytes": 29,
+      "meaning": "Model StretchModel copies three floats to+90",
+      "sha256": "277572e5739b37f2aee349c941b29717ac3f69199ff16f7a04363bae3652bd76"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x158230",
+      "bytes": 130,
+      "meaning": "StretchSingleModel stores model stretch then applies reciprocal stretch to child models",
+      "sha256": "495cf2d8d1486d79586dc4c449a3cb08095be6f6cacbfec48a62694ca996915b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3548",
+      "bytes": 4,
+      "meaning": "Gold concrete virtual1c8 is inherited SizeModel",
+      "sha256": "b85c9d87bc85e3f3ec1ce2619146ac98c492d6f5557bd352948a8fcc9c9df06c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6fd0",
+      "bytes": 4,
+      "meaning": "Master concrete virtual1c8 is inherited SizeModel",
+      "sha256": "b85c9d87bc85e3f3ec1ce2619146ac98c492d6f5557bd352948a8fcc9c9df06c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x2996ca",
+      "bytes": 153,
+      "meaning": "Base property initializers type/name/offsets for stretch controls",
+      "sha256": "48c28632691308184477d31de20c3d9227df3fbc61cc8b53f2778a58b5dcecc9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2c29fc",
+      "bytes": 65,
+      "meaning": "Three original property labels: Stretch multiplier, Random stretch factor, Apply random stretch",
+      "sha256": "a7faa050dd1e9a86b84cfb3e21935fcd03486e1829654081a7258e0b28526cc4"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x228d10",
+      "bytes": 1961,
+      "meaning": "Full Creatures.dat loader: first99 u32 values stored at row+0 with160-byte status stride",
+      "sha256": "6680627b4ca89597f17c1dd2f756f65d0c9a4e3212fdc380c4a033fa421cd0d5"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x22b380",
+      "bytes": 15,
+      "meaning": "Typed source reader requests exactly4 bytes",
+      "sha256": "56df126202aac7a36d60fa84dea80a7780b8ace3e6e3ead9e682a1aaebbdcd00"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x22b2f0",
+      "bytes": 72,
+      "meaning": "Serialized reader checks remaining bytes, copies requested span and advances cursor",
+      "sha256": "f5aaa1c4785245274aebec745032e72fa56ab9a31eaf47d3b3d989af7f96df16"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1dd710",
+      "bytes": 6,
+      "meaning": "GetNpcSetupData returns loader singleton",
+      "sha256": "c46c135dd4c0fda5d66ae530ba044918120cccf3d516947564028825fe268173"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1dd540",
+      "bytes": 11,
+      "meaning": "ReadNpc source loader uses same singleton",
+      "sha256": "aeb6bcf4837d741a812f506abaf357c7e94baa6129636cc9c634fb2a918c8db0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2ed1d8",
+      "bytes": 24,
+      "meaning": "Creatures.dat original filename",
+      "sha256": "cd1e3267a78140649caf6fc1d761f64fdc194879e8c16684142c68461b2f7dd9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x100060",
+      "bytes": 336,
+      "meaning": "Gold OnInitialize selects native NPC index11",
+      "sha256": "10a1e3dd45c836cea67b46ab0a556739f860298a9b82215e5941d1096abac9c7"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1146d0",
+      "bytes": 336,
+      "meaning": "Master OnInitialize selects native NPC index10",
+      "sha256": "1823f11380dd7eca84486133376ace27dec63614a3cb232361617790f35e036b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38a618",
+      "bytes": 80,
+      "meaning": "Base descriptor owns89 typed property records",
+      "sha256": "340781d39ece32bf4d837fb5a89cc14a7d6201371bacb7a9aa141a72821c84d6"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x7150",
+      "bytes": 60,
+      "meaning": "Property constructor preserves type ID destination offset and label",
+      "sha256": "bdef415a51b7d6785791a962085b6dbf99faf3d04510c3f3118f51ec40293d9b"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x2161cc",
+      "bytes": 4,
+      "meaning": "StretchSingleModel reciprocal numerator is float1",
+      "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdcc10",
+      "bytes": 40,
+      "meaning": "Selected level and NPC status record pointer helpers",
+      "sha256": "37f86bd9fb2c4eac5b006889d55701a78e207ac0ef77459722c38c22a4e17c9c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x157b50",
+      "bytes": 7,
+      "meaning": "Live GetModelColor returns modelinstance+f0",
+      "sha256": "0cfed9bd5dacd9397d968e3ec10546faeaa236d5b3c54ebc18ade09625c75817"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xffb40",
+      "bytes": 53,
+      "sha256": "41c1fbc026cef9817ef53726d03e4df79179851fce49b547d304691ce823000d",
+      "meaning": "Gold defaults tail-call base defaults"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x114290",
+      "bytes": 36,
+      "sha256": "8456c564ed102fd2cd771f8d662c4c3764776655fc843201a5a196ee1d49035b",
+      "meaning": "Master defaults tail-call base defaults"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x32aa0",
+      "bytes": 4,
+      "sha256": "916ae10aa3fd76a4d5b25b2fb66e9df0fd04957c7ab10930268d1ed7808be689",
+      "meaning": "Model child-array count getter"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x32ab0",
+      "bytes": 13,
+      "sha256": "da1c0b5074b32d4e80b5f5f042a075a73f60de8e9432201ad45100959599be93",
+      "meaning": "Model child-array indexed pointer getter"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x101660",
+      "bytes": 89,
+      "sha256": "504aad4dc307f1ffabb38bef8d672b9d6deadd18887a3a582dd360e75a3142aa",
+      "meaning": "Descriptor-owned Gold factory calls100d50"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x115350",
+      "bytes": 89,
+      "sha256": "cd4ef8bda0caa72e54c05d8ad35990926925c2be9f2238e6eea38da561af1224",
+      "meaning": "Descriptor-owned Master factory calls1142c0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x100d50",
+      "bytes": 104,
+      "sha256": "f50beef2041acabd16216ef4872e570d313e0ae64063c87fa04d2e3dba1eb921",
+      "meaning": "Gold constructor installs concrete2d3380 method table"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1142c0",
+      "bytes": 105,
+      "sha256": "09ff8297e34fcc1f26da8d58afbd0c35dc7d95f119c4585fdfcd4356b13e2bec",
+      "meaning": "Master constructor installs concrete2d6e08 method table"
+    }
+  ],
+  "liveExports": {
+    "entitiesmp": {
+      "?GetLevel@CNpcBase@@QAEJXZ": "0xdcc10",
+      "?GetModelStretch@CNpcBase@@QAEAAV?$Vector@M$02@@XZ": "0xdd9b0",
+      "?GetNpcData@CNpcBase@@QAEAAUNPCData@@XZ": "0xdcc20",
+      "?GetNpcSetupData@@YAAAVCConstNPCData@@XZ": "0x1dd710",
+      "?ReadNpcDataFromFile@@YAHXZ": "0x1dd540",
+      "?SetDefaultProperties@CNpcBase@@UAEXXZ": "0xe34d0",
+      "?SizeModel@CNpcBase@@UAEXXZ": "0xe5220",
+      "?StretchModel@CNpcBase@@QAEXV?$Vector@M$02@@@Z": "0xdd9e0",
+      "?StretchSingleModel@CNpcBase@@QAEXV?$Vector@M$02@@@Z": "0xdda20",
+      "CNpcBase_DLLClass": "0x38a618",
+      "CNpcGoldGolem_DLLClass": "0x38b0c8",
+      "CNpcMasterGolem_DLLClass": "0x38bf18",
+      "?SetDefaultProperties@CNpcGoldGolem@@UAEXXZ": "0xffb40",
+      "?SetDefaultProperties@CNpcMasterGolem@@UAEXXZ": "0x114290"
+    },
+    "engine": {
+      "??0CModelInstance@@QAE@XZ": "0x15a320",
+      "??0CModelInstanceSerial@@QAE@XZ": "0x157c40",
+      "?ComponentForTypeAndID@CDLLEntityClass@@QAEPAVCEntityComponent@@W4EntityComponentType@@J@Z": "0x12acc0",
+      "?ComponentForTypeAndID@CEntityClass@@QAEPAVCEntityComponent@@W4EntityComponentType@@J@Z": "0x12b3a0",
+      "?Copy@CModelInstance@@QAEXAAV1@@Z": "0x15ad80",
+      "?CreateModelInstance@@YAPAVCModelInstance@@VCTString@@@Z": "0x15a6d0",
+      "?GetModelColor@CModelInstance@@QAEKXZ": "0x157b50",
+      "?Load_t@CSerial@@QAEXVCTFileName@@@Z": "0x337d0",
+      "?ObtainWithCheck@CEntityComponent@@QAEXXZ": "0x12e210",
+      "?Obtain_t@CEntityComponent@@QAEXXZ": "0x12e0c0",
+      "?Obtain_t@CStock_CModelInstance@@QAEPAVCModelInstanceSerial@@ABVCTFileName@@@Z": "0xe74d0",
+      "?ParseSmcFile_t@@YAPAVCModelInstance@@ABVCTString@@@Z": "0x15b020",
+      "?ParseSmcFile_t@@YAXAAVCModelInstance@@ABVCTString@@@Z": "0x15acb0",
+      "?Read_t@CModelInstanceSerial@@UAEXPAVCTStream@@@Z": "0x15b0c0"
+    }
+  },
+  "bindings": {
+    "gold": {
+      "descriptorRva": "0x38b0c8",
+      "stateTableRva": "0x38af78",
+      "state1HandlerRva": "0x105aa0",
+      "componentArrayRva": "0x3a5db0",
+      "componentCount": 9,
+      "id": 289034,
+      "type": 5,
+      "classArrayIndex": 7,
+      "constructorRva": "0x29ac75",
+      "nameRva": "0x2d372c",
+      "originalFilename": "ModelsSV\\NPC\\Golem\\Golem.smc",
+      "canonicalSmc": "modelssv/npc/golem/golem.smc"
+    },
+    "master": {
+      "descriptorRva": "0x38bf18",
+      "stateTableRva": "0x38bdc8",
+      "state1HandlerRva": "0x117630",
+      "componentArrayRva": "0x3a6750",
+      "componentCount": 6,
+      "id": 288010,
+      "type": 5,
+      "classArrayIndex": 4,
+      "constructorRva": "0x29b9eb",
+      "nameRva": "0x2d372c",
+      "originalFilename": "ModelsSV\\NPC\\Golem\\Golem.smc",
+      "canonicalSmc": "modelssv/npc/golem/golem.smc"
+    }
+  },
+  "liveJoins": [
+    {
+      "iatRva": "0x2b335c",
+      "name": "??0CEntityComponent@@QAE@W4EntityComponentType@@KKPAD@Z",
+      "engineRva": "0x71c0"
+    },
+    {
+      "iatRva": "0x2b3400",
+      "name": "?InitAsSkaModel@CEntity@@QAEXXZ",
+      "engineRva": "0x121cd0"
+    },
+    {
+      "iatRva": "0x2b330c",
+      "name": "?SetSkaModel@CEntity@@QAEXJ@Z",
+      "engineRva": "0x1282f0"
+    },
+    {
+      "iatRva": "0x2b3034",
+      "name": "?GetModelInstance@CEntity@@QAEPAVCModelInstance@@XZ",
+      "engineRva": "0x5f20"
+    },
+    {
+      "iatRva": "0x2b32e4",
+      "name": "?StretchModel@CModelInstance@@QAEXAAV?$Vector@M$02@@@Z",
+      "engineRva": "0x1579b0"
+    },
+    {
+      "iatRva": "0x2b3868",
+      "name": "?StretchSingleModel@CModelInstance@@QAEXAAV?$Vector@M$02@@@Z",
+      "engineRva": "0x158230"
+    },
+    {
+      "iatRva": "0x2b3354",
+      "name": "??0CEntityProperty@@QAE@W4PropertyType@0@PAVCEntityPropertyEnumType@@KJPADDKK@Z",
+      "engineRva": "0x7150"
+    },
+    {
+      "iatRva": "0x2b32ec",
+      "name": "?ModelChangeNotify@CEntity@@QAEXXZ",
+      "engineRva": "0x128360"
+    },
+    {
+      "iatRva": "0x2b32d4",
+      "name": "?FRnd@CEntity@@QAEMXZ",
+      "engineRva": "0x121210"
+    }
+  ],
+  "scaleControls": {
+    "modelDefaultStretch": [1, 1, 1],
+    "npcDefaultStretchMultiplier": 1,
+    "npcDefaultSecondMultiplier": 1,
+    "npcDefaultRandomEnabled": false,
+    "npcDefaultRandomFactor": 0.10000000149011612,
+    "npcDefaultFullModelSelector": 0,
+    "sizeModelRva": "0xe5220",
+    "virtualSlot": "0x1c8",
+    "fields": {
+      "randomEnabled": "0x5d0",
+      "randomFactor": "0x5d4",
+      "multiplier": "0x5d8",
+      "secondMultiplier": "0x5dc",
+      "fullModelSelector": "0x618"
+    },
+    "defaultDoesNotProveEveryPlacedSize": true
+  },
+  "originalAssets": {
+    "archiveSha256": "1e7e9b494ece3c7f3daf9ea1d7d7cb80dc3294d50cdef9f2c051813fc0022578",
+    "archiveVersion": 257,
+    "entryCount": 6078,
+    "rootSmc": "modelssv/npc/golem/golem.smc",
+    "dependencies": [
+      {
+        "path": "modelssv/npc/golem/body.bm",
+        "bytes": 114895,
+        "sha256": "13ad05d1496fdd1d4e62136a216c8afbd4f9ae77bf9cd4e06982fb1e65d63654"
+      },
+      {
+        "path": "modelssv/npc/golem/golem.ba",
+        "bytes": 467563,
+        "sha256": "3de8eb8a47d63434b9525f13e7753cc67bbee2f5057033c4d1e73bddcdf1425c"
+      },
+      {
+        "path": "modelssv/npc/golem/golem.bs",
+        "bytes": 6621,
+        "sha256": "ed0dca73f16b345f6c73c5dbfbb73da5f4c982807519511aa8f10075401de7df"
+      },
+      {
+        "path": "modelssv/npc/golem/golem.smc",
+        "bytes": 679,
+        "sha256": "01c5f136c1bbed5bcca296d1422bce051be6a2a644c312e2f1b95b55b1a578c4"
+      },
+      {
+        "path": "modelssv/npc/golem/golem_body.tex",
+        "bytes": 196704,
+        "sha256": "8e8734fe2d0b28af67144379911af39fd362e51b8364b8f1760b86e0060af9a0"
+      },
+      {
+        "path": "modelssv/npc/golem/golem_head.tex",
+        "bytes": 49248,
+        "sha256": "514d8814b78e85f28c1d19cb0e914b3c523032e82bb1829ee0928efe8454dc66"
+      },
+      {
+        "path": "modelssv/npc/golem/golem_lod.tex",
+        "bytes": 12384,
+        "sha256": "458bbe76bf8c145e601ace612be0347a4303aa786466fc72f81f91bfb2b006b9"
+      },
+      {
+        "path": "modelssv/npc/golem/golem_weapon.tex",
+        "bytes": 49248,
+        "sha256": "2fe4dfda5ac46f02761741972bde3158f4b4826d003afa7cc5809cf0ddb3f52f"
+      },
+      {
+        "path": "modelssv/npc/golem/weapon/handattack.ba",
+        "bytes": 685,
+        "sha256": "2f4fcdcc7ea19bddae6d61616bf10b63ac921b5e989f932e74ef5eda41f603bc"
+      },
+      {
+        "path": "modelssv/npc/golem/weapon/handattack.bs",
+        "bytes": 510,
+        "sha256": "4226f9546b2802c62eb6738babfbf6669986596471eac305e9444444d32e057c"
+      },
+      {
+        "path": "modelssv/npc/golem/weapon/handattack.smc",
+        "bytes": 212,
+        "sha256": "3031891f8a3f88d9c39398dfae0f4c63c6fa2d157cdb7b8cf5833de0d6b451a6"
+      }
+    ],
+    "components": [
+      {
+        "name": "Golem",
+        "smc": "modelssv/npc/golem/golem.smc",
+        "attachBone": null,
+        "sourceCounts": {
+          "verts": 1156,
+          "sourceLods": [
+            {
+              "vertices": 1156,
+              "maxDistance": 150.0
+            },
+            {
+              "vertices": 731,
+              "maxDistance": 1005.0
+            }
+          ],
+          "bones": 61,
+          "sourceClips": 16,
+          "animations": [
+            {
+              "name": "Golem",
+              "frames": 2,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Recall",
+              "frames": 41,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Idle00",
+              "frames": 33,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Idle01",
+              "frames": 61,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Idle02",
+              "frames": 72,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Walk",
+              "frames": 35,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Attack_01",
+              "frames": 53,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Attack_02",
+              "frames": 95,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Struck_Left",
+              "frames": 20,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Struck_Right",
+              "frames": 20,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Struck_Front",
+              "frames": 21,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Struck_Back",
+              "frames": 21,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Struck_UpSlide",
+              "frames": 21,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Struck_DownSlide",
+              "frames": 21,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "Die",
+              "frames": 33,
+              "secondsPerFrame": 0.03333299979567528
+            },
+            {
+              "name": "ThrowStone",
+              "frames": 96,
+              "secondsPerFrame": 0.03333299979567528
+            }
+          ]
+        },
+        "parserEOF": true,
+        "scaleDirectivePresent": false
+      },
+      {
+        "name": "HandAttack",
+        "smc": "modelssv/npc/golem/weapon/handattack.smc",
+        "attachBone": "FIRE_Point00",
+        "sourceCounts": {
+          "verts": 0,
+          "bones": 4,
+          "sourceClips": 1,
+          "animations": [
+            {
+              "name": "HandAttack",
+              "frames": 2,
+              "secondsPerFrame": 0.03333299979567528
+            }
+          ]
+        },
+        "parserEOF": true,
+        "scaleDirectivePresent": false
+      }
+    ],
+    "bounds": [-3.0, 0.0, -5.0, 3.0, 6.0, 5.0],
+    "collisionBoxes": [
+      {
+        "name": "Stand",
+        "bounds": [-1.4, 0.0, -1.25, 1.4, 4.2, 1.25]
+      },
+      {
+        "name": "CollisionDie",
+        "bounds": [-0.05, 0.0, -0.05, 0.05, 0.1, 0.05]
+      }
+    ],
+    "existingGlb": {
+      "path": "public/assets/models/golem_current.glb",
+      "sha256": "54bdea6f44fb61715539c888fbf51db844de5f5e145ababb42dbb3e92307b0f5",
+      "bytes": 1392028,
+      "sourceClipCount": 16,
+      "clipCount": 17,
+      "animations": ["Golem", "Recall", "Idle00", "Idle01", "Idle02", "Walk", "Attack_01", "Attack_02", "Struck_Left", "Struck_Right", "Struck_Front", "Struck_Back", "Struck_UpSlide", "Struck_DownSlide", "Die", "ThrowStone", "HandAttack:HandAttack"],
+      "images": ["golem_body.tex", "golem_weapon.tex", "golem_head.tex"],
+      "rebuilt": false,
+      "comparisonScope": "Existing byte identity, declared original component paths/counts/bounds; not every vertex or final pixel"
+    }
+  },
+  "initialModelColor": {
+    "archiveSha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16",
+    "archiveVersion": 258,
+    "payloadSha256": "de97e9aa6fa47792fe9de38770d77b55bb6bc308db9444d8a314d6681d554e3f",
+    "consumedBytes": 387750,
+    "rows": {
+      "gold": {
+        "npcIndex": 11,
+        "levels": 99,
+        "modelColorWords": ["0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff"]
+      },
+      "master": {
+        "npcIndex": 10,
+        "levels": 99,
+        "modelColorWords": ["0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff", "0xffffffff"]
+      }
+    }
+  },
+  "limitations": ["Pure-static original bytes only; no original execution/emulation, native runtime capture or original server claim.", "Class component identity is bounded to the selected body model. Conditional AttachStone, halos, particles, sound and their lifecycles remain separate.", "Successful native component lookup and normal text-SMC load are source-pinned; binary-mode selection, live stock/cache state and exception/fallback behavior are not reconstructed.", "Native default scale and SizeModel behavior do not prove each placed property value, actual call count/order, all inherited transforms or final visual size.", "Existing GLB byte/declared-source identity plus fresh source parser counts is not a full geometry/skin/material/LOD/lighting or final-pixel equivalence proof. No existing asset is rewritten.", "Web statusTint is a separate health-bar UI input in the reviewed host; this native proof neither authorizes recoloring the body nor certifies that host implementation."]
+}

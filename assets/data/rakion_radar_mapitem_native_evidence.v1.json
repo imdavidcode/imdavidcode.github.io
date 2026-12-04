@@ -1,0 +1,3237 @@
+{
+  "schema": "rakion.radar-mapitem-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_radar_mapitem_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "entitiesmp.dll/engine.dll code and entitiesmp .data decoded in memory with tools/static_pe_unpack.py codecs; .rdata read in clear; game data parsed from the extracted archives; no original code executed or emulated",
+  "dlls": {
+    "entitiesmp": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "bytes": 1684480
+    },
+    "engine": {
+      "path": "app/Bin/engine.dll",
+      "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+      "bytes": 1404928
+    }
+  },
+  "sections": {
+    "entitiesCode": {
+      "rva": "0x1000",
+      "bytes": 2826240,
+      "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "method": "static_pe_unpack RC4 + Huffman/LZ + E8/E9 marker 0x4A"
+    },
+    "entitiesRdata": {
+      "rva": "0x2B3000",
+      "bytes": 831488,
+      "sha256": "8d3bd8ca9e04751b30187caf4d3391b2084941d754c7816635e8762659d5eeda",
+      "storedInClear": true
+    },
+    "entitiesData": {
+      "rva": "0x37E000",
+      "bytes": 86016,
+      "sha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+      "packedBytesConsumed": 26671,
+      "method": "third packed section, RC4 + Huffman/LZ, 0x15000 decoded bytes"
+    },
+    "engineCode": {
+      "rva": "0x1000",
+      "bytes": 2179072,
+      "sha256": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d",
+      "method": "static_pe_unpack RC4 + Huffman/LZ + E8/E9 marker 0x31"
+    }
+  },
+  "summary": {
+    "total": 70,
+    "proven": 70,
+    "notReproduced": 0,
+    "binaryClaims": 63,
+    "dataClaims": 7
+  },
+  "claims": [
+    {
+      "id": "radar-call-gate",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "CPlayer::RenderPlayerView draws the radar after RenderHUD only while the persistent shell variable plr_bShowRadar (VA 0x3538DA58) is non-zero",
+      "rva": "0x161775",
+      "constant": "RenderRadar 0x145810 called at 0x161775",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x161769",
+          "bytes": "a158da383585c07408578bcee89640feff",
+          "asm": "mov eax, dword ptr [0x3538da58]; test eax, eax; je 0x3516177a; push edi; mov ecx, esi; call 0x35145810",
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "58da3835",
+          "expectedRvas": ["0x140847", "0x16176A"],
+          "foundRvas": ["0x140847", "0x16176A"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-shell-symbols",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "CPlayer::HeartInit declares 'persistent user INDEX plr_bShowRadar;' on VA 0x3538DA58 and 'user INDEX ctl_bChangeRadarZoom;' on VA 0x353A7A08",
+      "rva": "0x1402BE",
+      "constant": "shell symbols bound to 0x3538DA58 / 0x353A7A08",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1402A7",
+          "bytes": "6810ce2d358d4c240cff1530302b358b0d9c342b358b0968087a3a35",
+          "asm": "push 0x352dce10; lea ecx, [esp + 0xc]; call dword ptr [0x352b3030]; mov ecx, dword ptr [0x352b349c]; mov ecx, dword ptr [ecx]; push 0x353a7a08",
+          "ok": true
+        },
+        {
+          "rva": "0x140830",
+          "bytes": "68b0ca2d358d4c240cff1530302b35a19c342b358b086858da3835",
+          "asm": "push 0x352dcab0; lea ecx, [esp + 0xc]; call dword ptr [0x352b3030]; mov eax, dword ptr [0x352b349c]; mov ecx, dword ptr [eax]; push 0x3538da58",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DCAB0",
+          "type": "str",
+          "expected": "persistent user INDEX plr_bShowRadar;",
+          "found": "persistent user INDEX plr_bShowRadar;",
+          "ok": true
+        },
+        {
+          "va": "0x352DCE10",
+          "type": "str",
+          "expected": "user INDEX ctl_bChangeRadarZoom;",
+          "found": "user INDEX ctl_bChangeRadarZoom;",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-zoom-action-bit",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "ctl_ComposeActionPacket sets action button bit 0x80000 while ctl_bChangeRadarZoom is held",
+      "rva": "0x139832",
+      "constant": "bit 0x80000",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "Controls.ctl binds 'TTRS Change Radar Zoom' to key F (data claim controls-radar-zoom-key)",
+      "checks": [
+        {
+          "rva": "0x139829",
+          "bytes": "a1087a3a3585c07407814b1000000800",
+          "asm": "mov eax, dword ptr [0x353a7a08]; test eax, eax; je 0x35139839; or dword ptr [ebx + 0x10], 0x80000",
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "087a3a35",
+          "expectedRvas": ["0x13982A", "0x1402BF"],
+          "foundRvas": ["0x13982A", "0x1402BF"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-zoom-toggle",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "CPlayer::ButtonsActions toggles the radar zoom flag (VA 0x353A7A44) on every new press of bit 0x80000",
+      "rva": "0x14911C",
+      "constant": "zoom = !zoom",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "the flag is only read by RenderRadar 0x1458AD (icon scale); it never changes the minimap window",
+      "checks": [
+        {
+          "rva": "0x149104",
+          "bytes": "f78608260000000008007412a1447a3a3533c985c00f94c1890d447a3a35",
+          "asm": "test dword ptr [esi + 0x2608], 0x80000; je 0x35149122; mov eax, dword ptr [0x353a7a44]; xor ecx, ecx; test eax, eax; sete cl; mov dword ptr [0x353a7a44], ecx",
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "447a3a35",
+          "expectedRvas": ["0x1458AD", "0x149111", "0x14911E"],
+          "foundRvas": ["0x1458AD", "0x149111", "0x14911E"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "minimap-load",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "CPlayer::InitTextures loads the current level's _s_stage+0x18 file (script key 'minimap') into CPlayer+0xCD0, applies SetMinimapScale(_s_stage+0x134) and sets the 'minimap loaded' flag (VA 0x353A7A58) to 1",
+      "rva": "0x13603F",
+      "constant": "minimap texture +0xCD0; scale +0xB5C",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "the failure path (0x136081) clears the flag; RenderRadar then uses UL (0,0) / BR (100,100)",
+      "checks": [
+        {
+          "rva": "0x136003",
+          "bytes": "8bcee846acffff8bce8bd8e83dacffff0fb690a301000033c98a8ba20100005152e857580f008bd883c4088d4318508d4de8ff150c372b358d4de8518d8ed00c0000c645fc2effd78d4de8c645fc2dff1550332b358b9334010000528bcee84aacffffc705587a3a3501000000",
+          "asm": "mov ecx, esi; call 0x35130c50; mov ecx, esi; mov ebx, eax; call 0x35130c50; movzx edx, byte ptr [eax + 0x1a3]; xor ecx, ecx; mov cl, byte ptr [ebx + 0x1a2]; push ecx; push edx; call 0x3522b880; mov ebx, eax; add esp, 8; lea eax, [ebx + 0x18]; push eax; lea ecx, [ebp - 0x18]; call dword ptr [0x352b370c]; lea ecx, [ebp - 0x18]; push ecx; lea ecx, [esi + 0xcd0]; mov byte ptr [ebp - 4], 0x2e; call edi; lea ecx, [ebp - 0x18]; mov byte ptr [ebp - 4], 0x2d; call dword ptr [0x352b3350]; mov edx, dword ptr [ebx + 0x134]; push edx; mov ecx, esi; call 0x35130cb0; mov dword ptr [0x353a7a58], 1",
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "587a3a35",
+          "expectedRvas": ["0x136068", "0x13608E", "0x1360B1", "0x14592C"],
+          "foundRvas": ["0x136068", "0x13608E", "0x1360B1", "0x14592C"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "minimap-scale-rule",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "SetMinimapScale(f): f <= 0 stores 0.1; 0 < f <= 1 stores f; f > 1 stores f * 0.01 (percent) in CPlayer+0xB5C",
+      "rva": "0x130CE3",
+      "constant": "0.1 / raw / x0.01",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x130CB0",
+          "bytes": "d9442404d81d78442b35dfe0f6c4417a0dc7815c0b0000cdcccc3dc20400d9442404d81d74442b35dfe0f6c4417513d9442404d80d68442b35d9995c0b0000c204008b44240489815c0b0000c20400",
+          "asm": "fld dword ptr [esp + 4]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 0x41; jp 0x35130cce; mov dword ptr [ecx + 0xb5c], 0x3dcccccd; ret 4; fld dword ptr [esp + 4]; fcomp dword ptr [0x352b4474]; fnstsw ax; test ah, 0x41; jne 0x35130cf2; fld dword ptr [esp + 4]; fmul dword ptr [0x352b4468]; fstp dword ptr [ecx + 0xb5c]; ret 4; mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0xb5c], eax; ret 4",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4478",
+          "type": "f32",
+          "expectedBits": "0x00000000",
+          "foundBits": "0x00000000",
+          "found": 0.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B4474",
+          "type": "f32",
+          "expectedBits": "0x3F800000",
+          "foundBits": "0x3F800000",
+          "found": 1.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B4468",
+          "type": "f32",
+          "expectedBits": "0x3C23D70A",
+          "foundBits": "0x3C23D70A",
+          "found": 0.01,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "stage-ctor-minimap-defaults",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "The _s_stage constructor (0x234530, called on CLevelScriptor+0x12C) zeroes minimapcoordUL/BR (+0x124..+0x130) and defaults minimapscale (+0x134) to 30.0, i.e. 0.3 after SetMinimapScale",
+      "rva": "0x234703",
+      "constant": "minimapscale default 30.0 (0x41F00000)",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x23098C",
+          "bytes": "8d8e2c010000897c241ce8953b0000",
+          "asm": "lea ecx, [esi + 0x12c]; mov dword ptr [esp + 0x1c], edi; call 0x35234530",
+          "ok": true
+        },
+        {
+          "rva": "0x2346BC",
+          "bytes": "899e20010000898e24010000897c2410897c24145f898e300100008b4c2414899e50010000899e38010000c7060800000066c74604ffff899628010000c786d403000001000000c786340100000000f041",
+          "asm": "mov dword ptr [esi + 0x120], ebx; mov dword ptr [esi + 0x124], ecx; mov dword ptr [esp + 0x10], edi; mov dword ptr [esp + 0x14], edi; pop edi; mov dword ptr [esi + 0x130], ecx; mov ecx, dword ptr [esp + 0x14]; mov dword ptr [esi + 0x150], ebx; mov dword ptr [esi + 0x138], ebx; mov dword ptr [esi], 8; mov word ptr [esi + 4], 0xffff; mov dword ptr [esi + 0x128], edx; mov dword ptr [esi + 0x3d4], 1; mov dword ptr [esi + 0x134], 0x41f00000",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "level-script-keyword-lookup",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "CLevelScriptor::Interpreteword lower-cases/trims the word and returns its index in the 0x47-entry keyword table at CLevelScriptor+0x0C (tag = (offset - 0x0C) / 4), or 0x41C1",
+      "rva": "0x22C13A",
+      "constant": "keyword table base +0x0C",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x22C110",
+          "bytes": "538b5c24085556578bf98bcbff1570362b358bcbff1540362b358bcbff153c362b358b2d6c362b3533f683c70c8d4900538bcfffd585c075154683c70483fe477cee5f5e5db8c14100005bc204005f8bc65e5d5bc20400",
+          "asm": "push ebx; mov ebx, dword ptr [esp + 8]; push ebp; push esi; push edi; mov edi, ecx; mov ecx, ebx; call dword ptr [0x352b3670]; mov ecx, ebx; call dword ptr [0x352b3640]; mov ecx, ebx; call dword ptr [0x352b363c]; mov ebp, dword ptr [0x352b366c]; xor esi, esi; add edi, 0xc; lea ecx, [ecx]; push ebx; mov ecx, edi; call ebp; test eax, eax; jne 0x3522c15e; inc esi; add edi, 4; cmp esi, 0x47; jl 0x3522c140; pop edi; pop esi; pop ebp; mov eax, 0x41c1; pop ebx; ret 4; pop edi; mov eax, esi; pop esi; pop ebp; pop ebx; ret 4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "level-script-minimap-keywords",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "The keyword table stores 'minimap' at +0x50, 'minimapcoordul' at +0x54, 'minimapcoordbr' at +0x58 and 'minimapscale' at +0x5C, i.e. tags 17, 18, 19 and 20",
+      "rva": "0x230B03",
+      "constant": "tags 17..20",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x230AFE",
+          "bytes": "6854d72e358d4e50ff1560332b356844d72e358d4e54ff1560332b356834d72e358d4e58ff1560332b356824d72e358d4e5cff1560332b35",
+          "asm": "push 0x352ed754; lea ecx, [esi + 0x50]; call dword ptr [0x352b3360]; push 0x352ed744; lea ecx, [esi + 0x54]; call dword ptr [0x352b3360]; push 0x352ed734; lea ecx, [esi + 0x58]; call dword ptr [0x352b3360]; push 0x352ed724; lea ecx, [esi + 0x5c]; call dword ptr [0x352b3360]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352ED754",
+          "type": "str",
+          "expected": "minimap",
+          "found": "minimap",
+          "ok": true
+        },
+        {
+          "va": "0x352ED744",
+          "type": "str",
+          "expected": "minimapcoordul",
+          "found": "minimapcoordul",
+          "ok": true
+        },
+        {
+          "va": "0x352ED734",
+          "type": "str",
+          "expected": "minimapcoordbr",
+          "found": "minimapcoordbr",
+          "ok": true
+        },
+        {
+          "va": "0x352ED724",
+          "type": "str",
+          "expected": "minimapscale",
+          "found": "minimapscale",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "level-script-minimap-fields",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "setdatapointer maps tag-10 through the jump table at 0x22DD64: tag 17 -> CLevelScriptor+0x144 (_s_stage+0x18, string), 18 -> +0x250 (_s_stage+0x124, two floats), 19 -> +0x258 (_s_stage+0x12C, two floats), 20 -> +0x260 (_s_stage+0x134, float)",
+      "rva": "0x22D44C",
+      "constant": "minimap/UL/BR/scale field offsets",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "the jump-table entries themselves are checked by claim level-script-jump-table",
+      "checks": [
+        {
+          "rva": "0x22D331",
+          "bytes": "8b44240483c0f683f8190f87bc090000ff248564dd2235",
+          "asm": "mov eax, dword ptr [esp + 4]; add eax, -0xa; cmp eax, 0x19; ja 0x3522dcfd; jmp dword ptr [eax*4 + 0x3522dd64]",
+          "ok": true
+        },
+        {
+          "rva": "0x22D44A",
+          "bytes": "6a018d914401000052e858edffffb801000000c2040068000100008d815002000050e83fedffffb801000000c2040068000100008d915802000052e826edffffb801000000c204006a028d816002000050e810edffffb801000000c2040068000200008d916402000052e8f7ecffffb801000000c20400",
+          "asm": "push 1; lea edx, [ecx + 0x144]; push edx; call 0x3522c1b0; mov eax, 1; ret 4; push 0x100; lea eax, [ecx + 0x250]; push eax; call 0x3522c1b0; mov eax, 1; ret 4; push 0x100; lea edx, [ecx + 0x258]; push edx; call 0x3522c1b0; mov eax, 1; ret 4; push 2; lea eax, [ecx + 0x260]; push eax; call 0x3522c1b0; mov eax, 1; ret 4; push 0x200; lea edx, [ecx + 0x264]; push edx; call 0x3522c1b0; mov eax, 1; ret 4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "get-map-coordinates",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "CPlayer::GetMapCoordinates(&ulX, &ulZ, &brX, &brZ) returns _s_stage+0x124, +0x128, +0x12C, +0x130 of GetLevelInfo(FieldInfo+0x1A3 game type, FieldInfo+0x1A2 level index)",
+      "rva": "0x136777",
+      "constant": "minimapcoordUL = (+0x124, +0x128), minimapcoordBR = (+0x12C, +0x130)",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x136750",
+          "bytes": "83ec10568bf1e8f5a4ffff0fb680a2010000508bcee8e6a4ffff0fb688a301000051e809510f008b90240100008b88280100008954240c8b902c010000d944240c8b8030010000894c24108b4c2420895424148b542424d919d94424108b4c242cd91a89442418d94424148b44242883c408d9185ed944240cd91983c410c21000",
+          "asm": "sub esp, 0x10; push esi; mov esi, ecx; call 0x35130c50; movzx eax, byte ptr [eax + 0x1a2]; push eax; mov ecx, esi; call 0x35130c50; movzx ecx, byte ptr [eax + 0x1a3]; push ecx; call 0x3522b880; mov edx, dword ptr [eax + 0x124]; mov ecx, dword ptr [eax + 0x128]; mov dword ptr [esp + 0xc], edx; mov edx, dword ptr [eax + 0x12c]; fld dword ptr [esp + 0xc]; mov eax, dword ptr [eax + 0x130]; mov dword ptr [esp + 0x10], ecx; mov ecx, dword ptr [esp + 0x20]; mov dword ptr [esp + 0x14], edx; mov edx, dword ptr [esp + 0x24]; fstp dword ptr [ecx]; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esp + 0x2c]; fstp dword ptr [edx]; mov dword ptr [esp + 0x18], eax; fld dword ptr [esp + 0x14]; mov eax, dword ptr [esp + 0x28]; add esp, 8; fstp dword ptr [eax]; pop esi; fld dword ptr [esp + 0xc]; fstp dword ptr [ecx]; add esp, 0x10; ret 0x10",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-icon-scale-and-origin",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "RenderRadar: icon factor A = (zoom ? 1.0 : 0.5) + 1) * 0.5 (1.0 or 0.75) and B = A * 0.4 (0.4 or 0.3); the radar's left edge is CDrawPort::GetWidth() - 180",
+      "rva": "0x145919",
+      "constant": "B = 0.3 (normal) / 0.4 (zoom); x0 = W - 180",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1458AC",
+          "bytes": "a1447a3a3585c0c744242c0000803f7508c744242c0000003f8b85e40c000085c00f84100a00008db5d00c0000538bceff15a8352b3589442410db4424108bced88d5c0b0000d95c2444ff15a4352b35d94424308bbc2424010000d80574442b358bcfd80dd0492b35d9542430d80ddc642b35d95c242cff1578372b358bd8a1587a3a3581ebb400000085c0895c2434",
+          "asm": "mov eax, dword ptr [0x353a7a44]; test eax, eax; mov dword ptr [esp + 0x2c], 0x3f800000; jne 0x351458c5; mov dword ptr [esp + 0x2c], 0x3f000000; mov eax, dword ptr [ebp + 0xce4]; test eax, eax; je 0x351462e3; lea esi, [ebp + 0xcd0]; push ebx; mov ecx, esi; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x10], eax; fild dword ptr [esp + 0x10]; mov ecx, esi; fmul dword ptr [ebp + 0xb5c]; fstp dword ptr [esp + 0x44]; call dword ptr [0x352b35a4]; fld dword ptr [esp + 0x30]; mov edi, dword ptr [esp + 0x124]; fadd dword ptr [0x352b4474]; mov ecx, edi; fmul dword ptr [0x352b49d0]; fst dword ptr [esp + 0x30]; fmul dword ptr [0x352b64dc]; fstp dword ptr [esp + 0x2c]; call dword ptr [0x352b3778]; mov ebx, eax; mov eax, dword ptr [0x353a7a58]; sub ebx, 0xb4; test eax, eax; mov dword ptr [esp + 0x34], ebx",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4474",
+          "type": "f32",
+          "expectedBits": "0x3F800000",
+          "foundBits": "0x3F800000",
+          "found": 1.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B49D0",
+          "type": "f32",
+          "expectedBits": "0x3F000000",
+          "foundBits": "0x3F000000",
+          "found": 0.5,
+          "ok": true
+        },
+        {
+          "va": "0x352B64DC",
+          "type": "f32",
+          "expectedBits": "0x3ECCCCCD",
+          "foundBits": "0x3ECCCCCD",
+          "found": 0.4,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-view-position",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "The radar centre is the local player's GetPosition(); while dead and spectating (PlayerView+0x35C != +0x360) it is the viewed entity's GetPosition()",
+      "rva": "0x145967",
+      "constant": "vtable +0x68 = CEntity::GetPosition",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x14595D",
+          "bytes": "8b55008d442460508bcdff52688bcde82fb2feff85c074478bcde864fdfeff8b905c030000e859fdfeff3b9060030000742d8bcde84afdfeff8b80600300008b108d4c2450518bc8ff52688b10895424608b4804894c24648b5008895424688b4c24688b442460894c2440",
+          "asm": "mov edx, dword ptr [ebp]; lea eax, [esp + 0x60]; push eax; mov ecx, ebp; call dword ptr [edx + 0x68]; mov ecx, ebp; call 0x35130ba0; test eax, eax; je 0x351459bc; mov ecx, ebp; call 0x351356e0; mov edx, dword ptr [eax + 0x35c]; call 0x351356e0; cmp edx, dword ptr [eax + 0x360]; je 0x351459bc; mov ecx, ebp; call 0x351356e0; mov eax, dword ptr [eax + 0x360]; mov edx, dword ptr [eax]; lea ecx, [esp + 0x50]; push ecx; mov ecx, eax; call dword ptr [edx + 0x68]; mov edx, dword ptr [eax]; mov dword ptr [esp + 0x60], edx; mov ecx, dword ptr [eax + 4]; mov dword ptr [esp + 0x64], ecx; mov edx, dword ptr [eax + 8]; mov dword ptr [esp + 0x68], edx; mov ecx, dword ptr [esp + 0x68]; mov eax, dword ptr [esp + 0x60]; mov dword ptr [esp + 0x40], ecx",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-minimap-window",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "u = (ulX - x) / (ulX - brX), v = (ulZ - z) / (ulZ - brZ); half window = 0.5 * minimapPixW * scale / pixW (u) and / pixH (v); u0 = u - hu, u1 = u + hu, v0 = v - hv, v1 = v + hv",
+      "rva": "0x1459FC",
+      "constant": "window spans 'scale' of the texture around the player",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1459E0",
+          "bytes": "d9442438d864241089442414d944243868cb000000d86424506a0056def98bcfd9442448d864244cd9442448d8642434def9d9442450d80dd0492b35db442428d8f9d9c3d8e1d95c2454db442420d8fad95c2420d9c2d8642420d95c2428d8c3d95c2450ddd8d9442420d8c1d95c244cddd8ddd8",
+          "asm": "fld dword ptr [esp + 0x38]; fsub dword ptr [esp + 0x10]; mov dword ptr [esp + 0x14], eax; fld dword ptr [esp + 0x38]; push 0xcb; fsub dword ptr [esp + 0x50]; push 0; push esi; fdivp st(1); mov ecx, edi; fld dword ptr [esp + 0x48]; fsub dword ptr [esp + 0x4c]; fld dword ptr [esp + 0x48]; fsub dword ptr [esp + 0x34]; fdivp st(1); fld dword ptr [esp + 0x50]; fmul dword ptr [0x352b49d0]; fild dword ptr [esp + 0x28]; fdivr st(1); fld st(3); fsub st(1); fstp dword ptr [esp + 0x54]; fild dword ptr [esp + 0x20]; fdivr st(2); fstp dword ptr [esp + 0x20]; fld st(2); fsub dword ptr [esp + 0x20]; fstp dword ptr [esp + 0x28]; fadd st(3); fstp dword ptr [esp + 0x50]; fstp st(0); fld dword ptr [esp + 0x20]; fadd st(1); fstp dword ptr [esp + 0x4c]; fstp st(0); fstp st(0)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B49D0",
+          "type": "f32",
+          "expectedBits": "0x3F000000",
+          "foundBits": "0x3F000000",
+          "found": 0.5,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-minimap-draw",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "The minimap is drawn with InitTexture(minimap, bClamp=FALSE, blend 0xCB) and AddTexture(x0, 60, x0 + 160, 220, u0, v0, u1, v1, 0xFFFFFFFF): a 160x160 drawport-pixel window",
+      "rva": "0x145A96",
+      "constant": "rect (W-180, 60)-(W-20, 220)",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "engine claims: bClamp FALSE selects GFX_REPEAT (0x51) and blend 0xCB is SRC_ALPHA/INV_SRC_ALPHA",
+      "checks": [
+        {
+          "rva": "0x145A54",
+          "bytes": "ff153c3c2b358b5424408b4424448b4c241c6aff528b5424505051526800005c4381c3a000000051895c242cdb44242cd91c246800007042db442454518bcfd91c24ff15383c2b358bcfff15343c2b35eb30",
+          "asm": "call dword ptr [0x352b3c3c]; mov edx, dword ptr [esp + 0x40]; mov eax, dword ptr [esp + 0x44]; mov ecx, dword ptr [esp + 0x1c]; push -1; push edx; mov edx, dword ptr [esp + 0x50]; push eax; push ecx; push edx; push 0x435c0000; add ebx, 0xa0; push ecx; mov dword ptr [esp + 0x2c], ebx; fild dword ptr [esp + 0x2c]; fstp dword ptr [esp]; push 0x42700000; fild dword ptr [esp + 0x54]; push ecx; mov ecx, edi; fstp dword ptr [esp]; call dword ptr [0x352b3c38]; mov ecx, edi; call dword ptr [0x352b3c34]; jmp 0x35145ad6",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-minimap-missing-fallback",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "Without a loaded minimap the projection uses UL (0, 0), BR (100, 100) and a zero window origin",
+      "rva": "0x145AB6",
+      "constant": "UL (0,0) / BR (100,100)",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x145AA6",
+          "bytes": "c744243800000000c744243c00000000c744244c0000c842c74424280000c842c744244800000000c744241c00000000",
+          "asm": "mov dword ptr [esp + 0x38], 0; mov dword ptr [esp + 0x3c], 0; mov dword ptr [esp + 0x4c], 0x42c80000; mov dword ptr [esp + 0x28], 0x42c80000; mov dword ptr [esp + 0x48], 0; mov dword ptr [esp + 0x1c], 0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-entity-filter",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "RenderRadar walks every world entity and keeps only IsOfClass(CPlayer) or IsDerivedFromClass(CNpcBase) entities that are not IsDead()",
+      "rva": "0x145B14",
+      "constant": "players and NPC-derived entities only",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "CMapItem/CBoxItem pickups are never drawn on the radar",
+      "checks": [
+        {
+          "rva": "0x145AD6",
+          "bytes": "8bcdff1548332b358bd881c35c01000033f6895c2424897424208bcb89b4241c010000e85211ecff85c00f8eb10500006898da3835568bcbe88d0eecff50ff15d0322b3583c40885c0751f6818a63835568bcbe8720eecff50ff1544332b3583c40885c00f8463050000568bcbe8580eecff8bc8ff15743a2b3585c00f854b050000568bcb",
+          "asm": "mov ecx, ebp; call dword ptr [0x352b3348]; mov ebx, eax; add ebx, 0x15c; xor esi, esi; mov dword ptr [esp + 0x24], ebx; mov dword ptr [esp + 0x20], esi; mov ecx, ebx; mov dword ptr [esp + 0x11c], esi; call 0x35006c50; test eax, eax; jle 0x351460b7; push 0x3538da98; push esi; mov ecx, ebx; call 0x350069a0; push eax; call dword ptr [0x352b32d0]; add esp, 8; test eax, eax; jne 0x35145b40; push 0x3538a618; push esi; mov ecx, ebx; call 0x350069a0; push eax; call dword ptr [0x352b3344]; add esp, 8; test eax, eax; je 0x351460a3; push esi; mov ecx, ebx; call 0x350069a0; mov ecx, eax; call dword ptr [0x352b3a74]; test eax, eax; jne 0x351460a3; push esi; mov ecx, ebx",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-entity-projection",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "Each kept entity is projected with sx = (int)(x0 + 160 * (u_e - u0) / (u1 - u0)) and sy = (int)(60 + 160 * (v_e - v0) / (v1 - v0)) and skipped unless x0 <= sx <= x0 + 160 and 60 <= sy <= 220",
+      "rva": "0x145BB6",
+      "constant": "truncating _ftol; inclusive cull",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x145B58",
+          "bytes": "568bcbe8400eecff8b108d4c2450518bc8ff5268d9442438d8642450d9442438d864244cdef9d944243cd8642458d944243cd8642428def9d9c9d8642448d9442444d8642448def9d95c2410d864241cd9442440d864241cdef9d9442410d80d9cf62b35da442434e87fb51000d80d9cf62b358bf0d805c8672b35e86cb510008bf88b4424343bf00f8cb90400008bd081c2a00000003bf20f8fa904000083ff3c0f8ca004000081ffdc0000000f8f94040000",
+          "asm": "push esi; mov ecx, ebx; call 0x350069a0; mov edx, dword ptr [eax]; lea ecx, [esp + 0x50]; push ecx; mov ecx, eax; call dword ptr [edx + 0x68]; fld dword ptr [esp + 0x38]; fsub dword ptr [esp + 0x50]; fld dword ptr [esp + 0x38]; fsub dword ptr [esp + 0x4c]; fdivp st(1); fld dword ptr [esp + 0x3c]; fsub dword ptr [esp + 0x58]; fld dword ptr [esp + 0x3c]; fsub dword ptr [esp + 0x28]; fdivp st(1); fxch st(1); fsub dword ptr [esp + 0x48]; fld dword ptr [esp + 0x44]; fsub dword ptr [esp + 0x48]; fdivp st(1); fstp dword ptr [esp + 0x10]; fsub dword ptr [esp + 0x1c]; fld dword ptr [esp + 0x40]; fsub dword ptr [esp + 0x1c]; fdivp st(1); fld dword ptr [esp + 0x10]; fmul dword ptr [0x352bf69c]; fiadd dword ptr [esp + 0x34]; call 0x35251144; fmul dword ptr [0x352bf69c]; mov esi, eax; fadd dword ptr [0x352b67c8]; call 0x35251144; mov edi, eax; mov eax, dword ptr [esp + 0x34]; cmp esi, eax; jl 0x3514609f; mov edx, eax; add edx, 0xa0; cmp esi, edx; jg 0x3514609f; cmp edi, 0x3c; jl 0x3514609f; cmp edi, 0xdc; jg 0x3514609f",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352BF69C",
+          "type": "f32",
+          "expectedBits": "0x43200000",
+          "foundBits": "0x43200000",
+          "found": 160.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B67C8",
+          "type": "f32",
+          "expectedBits": "0x42700000",
+          "foundBits": "0x42700000",
+          "found": 60.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-master-golem-icon",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "A CNpcMasterGolem is drawn with Red_MasterGolem (CPlayer+0xD48) when IsRedTeam, else Blue_MasterGolem (+0xCE8), half size (int)(pixW * B), no rotation, colour 0xFFFFFFFF",
+      "rva": "0x145C66",
+      "constant": "master golem always drawn",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x145C0B",
+          "bytes": "8b4424206818a63835508bcbe8840decff50ff1544332b3583c40885c00f84490200008b4c24206818bf3835518bcbc7442418ffffffffe8590decff50ff15d0322b358b54242883c40885c08bcb0f849b00000052e83b0decff50e8c580090083c40485c0740c8d85480d000089442414eb0a8d8de80c0000894c24148b4c2414ff15a8352b3589442410db442410d84c242ce8a1b41000",
+          "asm": "mov eax, dword ptr [esp + 0x20]; push 0x3538a618; push eax; mov ecx, ebx; call 0x350069a0; push eax; call dword ptr [0x352b3344]; add esp, 8; test eax, eax; je 0x35145e77; mov ecx, dword ptr [esp + 0x20]; push 0x3538bf18; push ecx; mov ecx, ebx; mov dword ptr [esp + 0x18], 0xffffffff; call 0x350069a0; push eax; call dword ptr [0x352b32d0]; mov edx, dword ptr [esp + 0x28]; add esp, 8; test eax, eax; mov ecx, ebx; je 0x35145cfa; push edx; call 0x350069a0; push eax; call 0x351ddd30; add esp, 4; test eax, eax; je 0x35145c7e; lea eax, [ebp + 0xd48]; mov dword ptr [esp + 0x14], eax; jmp 0x35145c88; lea ecx, [ebp + 0xce8]; mov dword ptr [esp + 0x14], ecx; mov ecx, dword ptr [esp + 0x14]; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x10], eax; fild dword ptr [esp + 0x10]; fmul dword ptr [esp + 0x2c]; call 0x35251144",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-gold-golem-icon",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "A CNpcGoldGolem is drawn with GoldGolem.tex (CPlayer+0xDA8), half size (int)(pixW * B), colour 0xFFFFFFFF",
+      "rva": "0x145D13",
+      "constant": "gold golem always drawn",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x145CFA",
+          "bytes": "68c8b0383552e89b0cecff50ff15d0322b3583c40885c074758d8da80d0000ff15a8352b3589442410db442410d84c242c",
+          "asm": "push 0x3538b0c8; push edx; call 0x350069a0; push eax; call dword ptr [0x352b32d0]; add esp, 8; test eax, eax; je 0x35145d88; lea ecx, [ebp + 0xda8]; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x10], eax; fild dword ptr [esp + 0x10]; fmul dword ptr [esp + 0x2c]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-npc-ally-tint",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "Any other NPC uses Red_NPC (+0xD90) when IsRedTeam else Blue_NPC (+0xD30); an NPC that IsEnemy of the local player is skipped unless the reveal flag (VA 0x353A7A48) is set; an NPC whose master (CNpcBase+0x620) is not the local player is tinted 0xB4B4B4FF",
+      "rva": "0x145DCE",
+      "constant": "enemy NPCs hidden; foreign allies dimmed",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "Gray_NPC.tex is loaded but never referenced by RenderRadar (absent check)",
+      "checks": [
+        {
+          "rva": "0x145D88",
+          "bytes": "8b542420528bcbe80c0cecff50e8967f090083c40485c0740c8d85900d000089442414eb0a8d8d300d0000894c2414a1487a3a3585c0751e8b54242055528bcbe8d30becff50e8fd7f090083c40885c00f85990000008b442420508bcbe8b60becff39a8200600007408c7442410ffb4b4b48b4c2414ff15a8352b3589442418db442418d84c242c",
+          "asm": "mov edx, dword ptr [esp + 0x20]; push edx; mov ecx, ebx; call 0x350069a0; push eax; call 0x351ddd30; add esp, 4; test eax, eax; je 0x35145dad; lea eax, [ebp + 0xd90]; mov dword ptr [esp + 0x14], eax; jmp 0x35145db7; lea ecx, [ebp + 0xd30]; mov dword ptr [esp + 0x14], ecx; mov eax, dword ptr [0x353a7a48]; test eax, eax; jne 0x35145dde; mov edx, dword ptr [esp + 0x20]; push ebp; push edx; mov ecx, ebx; call 0x350069a0; push eax; call 0x351dddd0; add esp, 8; test eax, eax; jne 0x35145e77; mov eax, dword ptr [esp + 0x20]; push eax; mov ecx, ebx; call 0x350069a0; cmp dword ptr [eax + 0x620], ebp; je 0x35145dfa; mov dword ptr [esp + 0x10], 0xb4b4b4ff; mov ecx, dword ptr [esp + 0x14]; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x18], eax; fild dword ptr [esp + 0x18]; fmul dword ptr [esp + 0x2c]",
+          "ok": true
+        }
+      ],
+      "absent": [
+        {
+          "pattern": "c00d0000",
+          "range": ["0x145810", "0x1462FB"],
+          "meaning": "CPlayer+0xDC0 Gray_NPC",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-icon-draw-call",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "Every radar icon is drawn with PutTextureRotate(icon, box(sx - h, sy - h, sx + h, sy + h), (sx, sy), angle, colour)",
+      "rva": "0x145E71",
+      "constant": "box side 2 * h",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x145E10",
+          "bytes": "e82fb310008d0c308d1438898c249c000000899424a00000008bce2bc88bd72bd08b442410506a0057898c24a0000000568d8c24ac000000899424a8000000518d9424a8000000528d8c240c010000e8dc8af6ff508b442428508b8c243c010000ff15303c2b35",
+          "asm": "call 0x35251144; lea ecx, [eax + esi]; lea edx, [eax + edi]; mov dword ptr [esp + 0x9c], ecx; mov dword ptr [esp + 0xa0], edx; mov ecx, esi; sub ecx, eax; mov edx, edi; sub edx, eax; mov eax, dword ptr [esp + 0x10]; push eax; push 0; push edi; mov dword ptr [esp + 0xa0], ecx; push esi; lea ecx, [esp + 0xac]; mov dword ptr [esp + 0xa8], edx; push ecx; lea edx, [esp + 0xa8]; push edx; lea ecx, [esp + 0x10c]; call 0x350ae940; push eax; mov eax, dword ptr [esp + 0x28]; push eax; mov ecx, dword ptr [esp + 0x13c]; call dword ptr [0x352b3c30]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-player-visibility",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "Another CPlayer is skipped when it is the local entity; an enemy (IsEnemy) is drawn only when the reveal flag is set or it holds the Golden Sword (player+0x2B94 query 0x350C7D30); the icon is Red_Player (+0xD78) when IsRedTeam else Blue_Player (+0xD18), unrotated",
+      "rva": "0x145ECD",
+      "constant": "allies always; enemies only when revealed or sword holder",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x145E77",
+          "bytes": "8b4c24206898da3835518bcbe8180becff50ff15d0322b3583c40885c00f84050200008b542420528bcbe8fa0aecff8bc8ff15b4352b3585c00f85e9010000a1487a3a3585c075488b44242055508bcbe8d40aecff50e8fe7e090083c40885c0742ea1487a3a3585c00f85b90100008b4c2420518bcbe8ae0aecff8bc881c1942b0000e8311ef8ff85c00f84980100008b542420528bcbe88d0aecff50e8177e090083c40485c0740c8d85780d000089442414eb0a8d8d180d0000894c24148b4c2414ff15a8352b3589442418db442418d84c242ce8f3b11000",
+          "asm": "mov ecx, dword ptr [esp + 0x20]; push 0x3538da98; push ecx; mov ecx, ebx; call 0x350069a0; push eax; call dword ptr [0x352b32d0]; add esp, 8; test eax, eax; je 0x3514609f; mov edx, dword ptr [esp + 0x20]; push edx; mov ecx, ebx; call 0x350069a0; mov ecx, eax; call dword ptr [0x352b35b4]; test eax, eax; jne 0x3514609f; mov eax, dword ptr [0x353a7a48]; test eax, eax; jne 0x35145f07; mov eax, dword ptr [esp + 0x20]; push ebp; push eax; mov ecx, ebx; call 0x350069a0; push eax; call 0x351dddd0; add esp, 8; test eax, eax; je 0x35145f07; mov eax, dword ptr [0x353a7a48]; test eax, eax; jne 0x3514609f; mov ecx, dword ptr [esp + 0x20]; push ecx; mov ecx, ebx; call 0x350069a0; mov ecx, eax; add ecx, 0x2b94; call 0x350c7d30; test eax, eax; je 0x3514609f; mov edx, dword ptr [esp + 0x20]; push edx; mov ecx, ebx; call 0x350069a0; push eax; call 0x351ddd30; add esp, 4; test eax, eax; je 0x35145f2c; lea eax, [ebp + 0xd78]; mov dword ptr [esp + 0x14], eax; jmp 0x35145f36; lea ecx, [ebp + 0xd18]; mov dword ptr [esp + 0x14], ecx; mov ecx, dword ptr [esp + 0x14]; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x18], eax; fild dword ptr [esp + 0x18]; fmul dword ptr [esp + 0x2c]; call 0x35251144",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-boss-icon",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "In game type 4 a player flagged as boss (player+0x297C query) uses Boss.tex with half size (int)(pixW * A * 0.8)",
+      "rva": "0x145FA8",
+      "constant": "0.8 (f64)",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x145F51",
+          "bytes": "8bcd8bd8e8a6aafeff83f80475568b4424208b4c24248d5424185250c744242001000000e8260aecff057c29000050e8cbd0faff83c40884c074298d8df00d0000894c2414ff15a8352b3589442418db442418d84c2430dc0d18d42d35e891b110008bd8",
+          "asm": "mov ecx, ebp; mov ebx, eax; call 0x35130a00; cmp eax, 4; jne 0x35145fb5; mov eax, dword ptr [esp + 0x20]; mov ecx, dword ptr [esp + 0x24]; lea edx, [esp + 0x18]; push edx; push eax; mov dword ptr [esp + 0x20], 1; call 0x350069a0; add eax, 0x297c; push eax; call 0x350f3050; add esp, 8; test al, al; je 0x35145fb5; lea ecx, [ebp + 0xdf0]; mov dword ptr [esp + 0x14], ecx; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x18], eax; fild dword ptr [esp + 0x18]; fmul dword ptr [esp + 0x30]; fmul qword ptr [0x352dd418]; call 0x35251144; mov ebx, eax",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DD418",
+          "type": "f64",
+          "expectedBits": "0x3FE999999999999A",
+          "foundBits": "0x3FE999999999999A",
+          "found": 0.8,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-player-gold-sword",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "A player holding the Golden Sword also gets GoldSword.tex (+0xDD8) at the same point, half size (int)(pixW * B), angle 0; 'holding' is the protected cell CPlayer+0x2B94/+0x2B98 read by 0xC7D30, which CPlayer::AquireGoldSword / RestoreGoldSword set to 1 / 0",
+      "rva": "0x146033",
+      "constant": "sword overlay",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x146014",
+          "bytes": "8b5424208b4c242452e87e09ecff8bc881c1942b0000e8011df8ff85c074688d9dd80d00008bcbff15a8352b3589442418db442418d84c242c",
+          "asm": "mov edx, dword ptr [esp + 0x20]; mov ecx, dword ptr [esp + 0x24]; push edx; call 0x350069a0; mov ecx, eax; add ecx, 0x2b94; call 0x350c7d30; test eax, eax; je 0x3514609b; lea ebx, [ebp + 0xdd8]; mov ecx, ebx; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x18], eax; fild dword ptr [esp + 0x18]; fmul dword ptr [esp + 0x2c]",
+          "ok": true
+        },
+        {
+          "rva": "0x0C7D30",
+          "bytes": "8b490483ec106a018d4424045051ff15d8322b358bc8e87509f4ff8b042483c410c3",
+          "asm": "mov ecx, dword ptr [ecx + 4]; sub esp, 0x10; push 1; lea eax, [esp + 4]; push eax; push ecx; call dword ptr [0x352b32d8]; mov ecx, eax; call 0x350086c0; mov eax, dword ptr [esp]; add esp, 0x10; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x148DD0",
+          "bytes": "518b89982b00006a018d4424045051c744240c01000000ff15d8322b358bc8e87c05edff59c3",
+          "asm": "push ecx; mov ecx, dword ptr [ecx + 0x2b98]; push 1; lea eax, [esp + 4]; push eax; push ecx; mov dword ptr [esp + 0xc], 1; call dword ptr [0x352b32d8]; mov ecx, eax; call 0x35019370; pop ecx; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x148E00",
+          "bytes": "518b89982b00006a018d4424045051c744240c00000000ff15d8322b358bc8e84c05edff59c3",
+          "asm": "push ecx; mov ecx, dword ptr [ecx + 0x2b98]; push 1; lea eax, [esp + 4]; push eax; push ecx; mov dword ptr [esp + 0xc], 0; call dword ptr [0x352b32d8]; mov ecx, eax; call 0x35019370; pop ecx; ret",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-local-icon",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "The local player is drawn last at the radar centre (x0 + 80, 140) with Red_Player_Local (+0xD60) when IsRedTeam else Blue_Player_Local (+0xD00), half size (int)(pixW * B) (boss: pixW * A * 0.8), rotated by minus the heading of GetLerpedPlacement() (of the spectated entity while dead)",
+      "rva": "0x1460DF",
+      "constant": "fchs heading; centre (W-100, 140)",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1460B7",
+          "bytes": "8b7c24348b55008d8424bc000000508bcdc7842420010000ffffffff83c750ff5264d9400c83c00cd9e08bcdd95c2428e8b4aafeff85c074448bcde8e9f5feff8bd0e8e2f5feff8b805c0300003b826003000074288bcde8cdf5feff8b80600300008b108d8c24bc000000518bc8ff5264d9400c83c00cd9e0d95c242855e8f67b090083c40485c0740c8d95600d00008954241ceb0a8d85000d00008944241c8b4c241c8b1da8352b35ffd389442418db442418d84c242ce8d0af10008bcd8bf0e883a8feff",
+          "asm": "mov edi, dword ptr [esp + 0x34]; mov edx, dword ptr [ebp]; lea eax, [esp + 0xbc]; push eax; mov ecx, ebp; mov dword ptr [esp + 0x120], 0xffffffff; add edi, 0x50; call dword ptr [edx + 0x64]; fld dword ptr [eax + 0xc]; add eax, 0xc; fchs; mov ecx, ebp; fstp dword ptr [esp + 0x28]; call 0x35130ba0; test eax, eax; je 0x35146134; mov ecx, ebp; call 0x351356e0; mov edx, eax; call 0x351356e0; mov eax, dword ptr [eax + 0x35c]; cmp eax, dword ptr [edx + 0x360]; je 0x35146134; mov ecx, ebp; call 0x351356e0; mov eax, dword ptr [eax + 0x360]; mov edx, dword ptr [eax]; lea ecx, [esp + 0xbc]; push ecx; mov ecx, eax; call dword ptr [edx + 0x64]; fld dword ptr [eax + 0xc]; add eax, 0xc; fchs; fstp dword ptr [esp + 0x28]; push ebp; call 0x351ddd30; add esp, 4; test eax, eax; je 0x3514614d; lea edx, [ebp + 0xd60]; mov dword ptr [esp + 0x1c], edx; jmp 0x35146157; lea eax, [ebp + 0xd00]; mov dword ptr [esp + 0x1c], eax; mov ecx, dword ptr [esp + 0x1c]; mov ebx, dword ptr [0x352b35a8]; call ebx; mov dword ptr [esp + 0x18], eax; fild dword ptr [esp + 0x18]; fmul dword ptr [esp + 0x2c]; call 0x35251144; mov ecx, ebp; mov esi, eax; call 0x35130a00",
+          "ok": true
+        },
+        {
+          "rva": "0x1461C9",
+          "bytes": "8bc78d143e2bc6b98c0000002bce3bc28d9e8c0000008bf27f028bf03bc2897424507d028bc23bcb894424588bc37f028bc13bcb894424547d028bcb8b4424288b54241c6aff50b88c00000050894c2468578d4c2460518b8c243801000052",
+          "asm": "mov eax, edi; lea edx, [esi + edi]; sub eax, esi; mov ecx, 0x8c; sub ecx, esi; cmp eax, edx; lea ebx, [esi + 0x8c]; mov esi, edx; jg 0x351461e5; mov esi, eax; cmp eax, edx; mov dword ptr [esp + 0x50], esi; jge 0x351461ef; mov eax, edx; cmp ecx, ebx; mov dword ptr [esp + 0x58], eax; mov eax, ebx; jg 0x351461fb; mov eax, ecx; cmp ecx, ebx; mov dword ptr [esp + 0x54], eax; jge 0x35146205; mov ecx, ebx; mov eax, dword ptr [esp + 0x28]; mov edx, dword ptr [esp + 0x1c]; push -1; push eax; mov eax, 0x8c; push eax; mov dword ptr [esp + 0x68], ecx; push edi; lea ecx, [esp + 0x60]; push ecx; mov ecx, dword ptr [esp + 0x138]; push edx",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-local-gold-sword",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "When the local player holds the Golden Sword (decrypted CPlayer+0x2B98) GoldSword.tex is drawn over the local icon with the same rotation",
+      "rva": "0x146255",
+      "constant": "rotated sword overlay",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x14622E",
+          "bytes": "8b8d982b00006a018d4424545051ff15d8322b358bc8e87724ecff8b44245085c00f848000000081c5d80d00008bcdff15a8352b3589442418db442418d84c242c",
+          "asm": "mov ecx, dword ptr [ebp + 0x2b98]; push 1; lea eax, [esp + 0x54]; push eax; push ecx; call dword ptr [0x352b32d8]; mov ecx, eax; call 0x350086c0; mov eax, dword ptr [esp + 0x50]; test eax, eax; je 0x351462d5; add ebp, 0xdd8; mov ecx, ebp; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x18], eax; fild dword ptr [esp + 0x18]; fmul dword ptr [esp + 0x2c]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-reveal-flag",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "The reveal flag VA 0x353A7A48 is set (never cleared) when the player's CharacterInfoInField+8 byte is 1 (and CPlayer+0x3E8 != 0, otherwise the radar is not drawn at all), when CPlayer+0x2968 is non-zero, or when the local player's byte is 0x34",
+      "rva": "0x145878",
+      "constant": "sticky reveal",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "the meaning of the CharacterInfoInField+8 values 1 / 0x34 is not recovered",
+      "checks": [
+        {
+          "rva": "0x145830",
+          "bytes": "e82bb4feff8b50088b35d8322b35bf01000000578d4c24105152ffd68bc8e86d2eecff807c240c0175148b85e803000085c00f847b0a0000893d487a3a358b856829000085c07406893d487a3a358bcde80bb4feff8bc8e8d4b3feff8b5008578d4c24105152ffd68bc8e8212eecff807c240c347506893d487a3a35",
+          "asm": "call 0x35130c60; mov edx, dword ptr [eax + 8]; mov esi, dword ptr [0x352b32d8]; mov edi, 1; push edi; lea ecx, [esp + 0x10]; push ecx; push edx; call esi; mov ecx, eax; call 0x350086c0; cmp byte ptr [esp + 0xc], 1; jne 0x3514586e; mov eax, dword ptr [ebp + 0x3e8]; test eax, eax; je 0x351462e3; mov dword ptr [0x353a7a48], edi; mov eax, dword ptr [ebp + 0x2968]; test eax, eax; je 0x3514587e; mov dword ptr [0x353a7a48], edi; mov ecx, ebp; call 0x35130c90; mov ecx, eax; call 0x35130c60; mov edx, dword ptr [eax + 8]; push edi; lea ecx, [esp + 0x10]; push ecx; push edx; call esi; mov ecx, eax; call 0x350086c0; cmp byte ptr [esp + 0xc], 0x34; jne 0x351458ac; mov dword ptr [0x353a7a48], edi",
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "487a3a35",
+          "expectedRvas": ["0x14586A", "0x14587A", "0x1458A8", "0x145DB8", "0x145EB7", "0x145EDA"],
+          "foundRvas": ["0x14586A", "0x14587A", "0x1458A8", "0x145DB8", "0x145EB7", "0x145EDA"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-flag-equipment",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "CPlayer::Main sets CPlayer+0x2968 to 1 when any of the 19 equipped items has Items.dat byteTail[4] == 1 (skipped when FieldInfo+0x1AB == 1)",
+      "rva": "0x16323C",
+      "constant": "+0x2968 = radar item",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "Items.dat items 7022 (super radar) and 7023 (All in One) carry byteTail[4] = 1",
+      "checks": [
+        {
+          "rva": "0x16316A",
+          "bytes": "e8e1dafcff80b8ab010000010f84e20000008b0d34362b358b098b11ff520c05bc00000089442414c7442420130000008d9b00000000",
+          "asm": "call 0x35130c50; cmp byte ptr [eax + 0x1ab], 1; je 0x3516325e; mov ecx, dword ptr [0x352b3634]; mov ecx, dword ptr [ecx]; mov edx, dword ptr [ecx]; call dword ptr [edx + 0xc]; add eax, 0xbc; mov dword ptr [esp + 0x14], eax; mov dword ptr [esp + 0x20], 0x13; lea ebx, [ebx]",
+          "ok": true
+        },
+        {
+          "rva": "0x163226",
+          "bytes": "8a5424388b4c241c80fa010f94c03bcb750c3ac37408c744241c01000000",
+          "asm": "mov dl, byte ptr [esp + 0x38]; mov ecx, dword ptr [esp + 0x1c]; cmp dl, 1; sete al; cmp ecx, ebx; jne 0x35163244; cmp al, bl; je 0x35163244; mov dword ptr [esp + 0x1c], 1",
+          "ok": true
+        },
+        {
+          "rva": "0x1632FD",
+          "bytes": "8b44241c898668290000",
+          "asm": "mov eax, dword ptr [esp + 0x1c]; mov dword ptr [esi + 0x2968], eax",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "radar-textures",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "CPlayer::InitTextures loads the twelve TexturesSV\\UI\\Radar textures into CPlayer+0xCE8..+0xDF0",
+      "rva": "0x135AB0",
+      "constant": "12 radar textures",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x135AAE",
+          "bytes": "6a046838c32d358d4ddcff15c4322b35508d8ee80c0000c645fc0effd78d4ddcc645fc00ff1550332b356a046808c32d358d4ddcff15c4322b35508d8e000d0000c645fc0fffd78d4ddcc645fc00ff1550332b356a0468e0c22d358d4ddcff15c4322b35508d8e180d0000c645fc10ffd78d4ddcc645fc00ff1550332b356a0468b8c22d358d4ddcff15c4322b35508d8e300d0000c645fc11ffd78d4ddcc645fc00ff1550332b356a04688cc22d358d4ddcff15c4322b35508d8e480d0000c645fc12ffd78d4ddcc645fc00ff1550332b356a04685cc22d358d4ddcff15c4322b35508d8e600d0000c645fc13ffd78d4ddcc645fc00ff1550332b356a046834c22d358d4ddcff15c4322b35508d8e780d0000c645fc14ffd78d4ddcc645fc00ff1550332b356a046810c22d358d4ddcff15c4322b35508d8e900d0000c645fc15ffd78d4ddcc645fc00ff1550332b356a0468e8c12d358d4ddcff15c4322b35508d8ec00d0000c645fc16ffd78d4ddcc645fc00ff1550332b356a0468c0c12d358d4ddcff15c4322b35508d8ea80d0000c645fc17ffd78d4ddcc645fc00ff1550332b356a046898c12d358d4ddcff15c4322b35508d8ed80d0000c645fc18ffd78d4ddcc645fc00ff1550332b356a046874c12d358d4ddcff15c4322b35508d8ef00d0000c645fc19ffd78d4ddc",
+          "asm": "push 4; push 0x352dc338; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xce8]; mov byte ptr [ebp - 4], 0xe; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc308; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xd00]; mov byte ptr [ebp - 4], 0xf; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc2e0; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xd18]; mov byte ptr [ebp - 4], 0x10; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc2b8; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xd30]; mov byte ptr [ebp - 4], 0x11; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc28c; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xd48]; mov byte ptr [ebp - 4], 0x12; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc25c; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xd60]; mov byte ptr [ebp - 4], 0x13; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc234; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xd78]; mov byte ptr [ebp - 4], 0x14; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc210; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xd90]; mov byte ptr [ebp - 4], 0x15; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc1e8; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xdc0]; mov byte ptr [ebp - 4], 0x16; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc1c0; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xda8]; mov byte ptr [ebp - 4], 0x17; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc198; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xdd8]; mov byte ptr [ebp - 4], 0x18; call edi; lea ecx, [ebp - 0x24]; mov byte ptr [ebp - 4], 0; call dword ptr [0x352b3350]; push 4; push 0x352dc174; lea ecx, [ebp - 0x24]; call dword ptr [0x352b32c4]; push eax; lea ecx, [esi + 0xdf0]; mov byte ptr [ebp - 4], 0x19; call edi; lea ecx, [ebp - 0x24]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DC338",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Blue_MasterGolem.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Blue_MasterGolem.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC308",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Blue_Player_Local.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Blue_Player_Local.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC2E0",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Blue_Player.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Blue_Player.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC2B8",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Blue_NPC.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Blue_NPC.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC28C",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Red_MasterGolem.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Red_MasterGolem.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC25C",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Red_Player_Local.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Red_Player_Local.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC234",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Red_Player.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Red_Player.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC210",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Red_NPC.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Red_NPC.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC1E8",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Gray_NPC.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Gray_NPC.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC1C0",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\GoldGolem.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\GoldGolem.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC198",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\GoldSword.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\GoldSword.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DC174",
+          "type": "str",
+          "expected": "EFNMTexturesSV\\UI\\Radar\\Boss.tex",
+          "found": "EFNMTexturesSV\\UI\\Radar\\Boss.tex",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "team-predicates",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "IsRedTeam: team byte (+0x264) <= 9; IsBlueTeam: 10..19; IsEnemy(a, b): equal bytes never; game type 2 (FieldInfo+0x1A3) any difference; two gray (>= 20) never; one gray always; otherwise different colours",
+      "rva": "0x1DDE4A",
+      "constant": "team byte +0x264",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1DDD30",
+          "bytes": "8b4c24048a916402000033c0b0093ac21bc040c3",
+          "asm": "mov ecx, dword ptr [esp + 4]; mov dl, byte ptr [ecx + 0x264]; xor eax, eax; mov al, 9; cmp al, dl; sbb eax, eax; inc eax; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x1DDD60",
+          "bytes": "8b4424048a80640200003c0a720a3c137706b801000000c333c0c3",
+          "asm": "mov eax, dword ptr [esp + 4]; mov al, byte ptr [eax + 0x264]; cmp al, 0xa; jb 0x351ddd78; cmp al, 0x13; ja 0x351ddd78; mov eax, 1; ret; xor eax, eax; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x1DDDD0",
+          "bytes": "568b7424088a8664020000578b7c24103a876402000074308b0d34362b358b098b11ff520880b8a301000002745656e89cffffff83c40485c0741257e88fffffff83c40485c074055f33c05ec356e87dffffff83c40485c0752a57e870ffffff83c40485c0751d56e8f3feffff578bf0e8ebfeffff83c40833c93bf00f95c15f5e8bc1c35fb8010000005ec3",
+          "asm": "push esi; mov esi, dword ptr [esp + 8]; mov al, byte ptr [esi + 0x264]; push edi; mov edi, dword ptr [esp + 0x10]; cmp al, byte ptr [edi + 0x264]; je 0x351dde18; mov ecx, dword ptr [0x352b3634]; mov ecx, dword ptr [ecx]; mov edx, dword ptr [ecx]; call dword ptr [edx + 8]; cmp byte ptr [eax + 0x1a3], 2; je 0x351dde54; push esi; call 0x351ddda0; add esp, 4; test eax, eax; je 0x351dde1d; push edi; call 0x351ddda0; add esp, 4; test eax, eax; je 0x351dde1d; pop edi; xor eax, eax; pop esi; ret; push esi; call 0x351ddda0; add esp, 4; test eax, eax; jne 0x351dde54; push edi; call 0x351ddda0; add esp, 4; test eax, eax; jne 0x351dde54; push esi; call 0x351ddd30; push edi; mov esi, eax; call 0x351ddd30; add esp, 8; xor ecx, ecx; cmp esi, eax; setne cl; pop edi; pop esi; mov eax, ecx; ret; pop edi; mov eax, 1; pop esi; ret",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-master-field",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "CNpcBase::IsValidForEnemy compares the candidate with CNpcBase+0x620 (the creature's master)",
+      "rva": "0x0E24E8",
+      "constant": "+0x620 = master",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0E24E8",
+          "bytes": "3bb720060000743c5756e8d9b80f0083c40885c0",
+          "asm": "cmp esi, dword ptr [edi + 0x620]; je 0x350e252c; push edi; push esi; call 0x351dddd0; add esp, 8; test eax, eax",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "hp-cp-clamps",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "AddHP(f) = SetHP(GetHP() + f) and SetHP clamps to [0, GetMaxHP()]; AddCP(f) = SetCP(GetCP() + f) and SetCP clamps to [0, GetMaxCP()]",
+      "rva": "0x130936",
+      "constant": "clamped",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x130920",
+          "bytes": "568bf1578b3eff9758010000d844240c518bced91c24ff975c0100005f5ec20400",
+          "asm": "push esi; mov esi, ecx; push edi; mov edi, dword ptr [esi]; call dword ptr [edi + 0x158]; fadd dword ptr [esp + 0xc]; push ecx; mov ecx, esi; fstp dword ptr [esp]; call dword ptr [edi + 0x15c]; pop edi; pop esi; ret 4",
+          "ok": true
+        },
+        {
+          "rva": "0x1357D0",
+          "bytes": "e88bb3ffffd844240451d91c24e87effffffc20400",
+          "asm": "call 0x35130b60; fadd dword ptr [esp + 4]; push ecx; fstp dword ptr [esp]; call 0x35135760; ret 4",
+          "ok": true
+        },
+        {
+          "rva": "0x140EED",
+          "bytes": "d9442408d81d78442b35dfe0f6c4017515d9442408d8d9dfe0f6c4417a10ddd8d9442408eb08ddd8d90578442b35",
+          "asm": "fld dword ptr [esp + 8]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 1; jne 0x35140f13; fld dword ptr [esp + 8]; fcomp st(1); fnstsw ax; test ah, 0x41; jp 0x35140f1b; fstp st(0); fld dword ptr [esp + 8]; jmp 0x35140f1b; fstp st(0); fld dword ptr [0x352b4478]",
+          "ok": true
+        },
+        {
+          "rva": "0x135760",
+          "bytes": "8b442404898114270000e881b3ffffd9442404d81d78442b35dfe0f6c4017515d9442404d8d9dfe0f6c4417a10ddd8d9442404eb08ddd8d90578442b35d99114270000e848b3ffffd9c9ded9dfe0f6c401750be838b3ffffd99914270000c20400",
+          "asm": "mov eax, dword ptr [esp + 4]; mov dword ptr [ecx + 0x2714], eax; call 0x35130af0; fld dword ptr [esp + 4]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 1; jne 0x35135795; fld dword ptr [esp + 4]; fcomp st(1); fnstsw ax; test ah, 0x41; jp 0x3513579d; fstp st(0); fld dword ptr [esp + 4]; jmp 0x3513579d; fstp st(0); fld dword ptr [0x352b4478]; fst dword ptr [ecx + 0x2714]; call 0x35130af0; fxch st(1); fcompp; fnstsw ax; test ah, 1; jne 0x351357be; call 0x35130af0; fstp dword ptr [ecx + 0x2714]; ret 4",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4478",
+          "type": "f32",
+          "expectedBits": "0x00000000",
+          "foundBits": "0x00000000",
+          "found": 0.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-properties",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "CMapItem properties: 1 'Item Type' enum +0x364; 2 'item ID' index +0x368; 10 float +0x36C; 11 'Respawn Time' float +0x370; 12 'Stat amount' float +0x374; 13 bool +0x378 (active); 14 bool +0x37C (pending); 20 index +0x380; 22 float +0x384 (activation time); 31 FLOAT3D +0x388 (stretch); 41 bool +0x394; 50 sound object +0x398",
+      "rva": "0x293F74",
+      "constant": "class id 0x52B1",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x293F50",
+          "bytes": "6a0068ff00007f6a006858bb2b3568640300006801b1520068488938356a01b9500c3a35ff1554332b356a0068ff00007f6a006850bb2b3568680300006802b152006a006a09b9700c3a35ff1554332b356a006a006a0068d5422b35686c030000680ab152006a006a03b9900c3a35ff1554332b356a0068ff00007f6a006840bb2b356870030000680bb152006a006a03b9b00c3a35ff1554332b356a0068ff00007f6a006834bb2b356874030000680cb152006a006a03b9d00c3a35ff1554332b356a006a006a0068d5422b356878030000680db152006a006a02b9f00c3a35ff1554332b356a006a006a0068d5422b35687c030000680eb152006a006a02b9100d3a35ff1554332b356a006a006a0068d5422b3568800300006814b152006a006a09b9300d3a35ff1554332b356a006a006a0068d5422b3568840300006816b152006a006a03b9500d3a35ff1554332b356a006a006a0068d5422b356888030000681fb152006a006a0eb9700d3a35ff1554332b356a006a006a0068d5422b3568940300006829b152006a006a02b9900d3a35ff1554332b356a006a006a0068d5422b3568980300006832b152006a006a15b9b00d3a35ff1554332b35c3",
+          "asm": "push 0; push 0x7f0000ff; push 0; push 0x352bbb58; push 0x364; push 0x52b101; push 0x35388948; push 1; mov ecx, 0x353a0c50; call dword ptr [0x352b3354]; push 0; push 0x7f0000ff; push 0; push 0x352bbb50; push 0x368; push 0x52b102; push 0; push 9; mov ecx, 0x353a0c70; call dword ptr [0x352b3354]; push 0; push 0; push 0; push 0x352b42d5; push 0x36c; push 0x52b10a; push 0; push 3; mov ecx, 0x353a0c90; call dword ptr [0x352b3354]; push 0; push 0x7f0000ff; push 0; push 0x352bbb40; push 0x370; push 0x52b10b; push 0; push 3; mov ecx, 0x353a0cb0; call dword ptr [0x352b3354]; push 0; push 0x7f0000ff; push 0; push 0x352bbb34; push 0x374; push 0x52b10c; push 0; push 3; mov ecx, 0x353a0cd0; call dword ptr [0x352b3354]; push 0; push 0; push 0; push 0x352b42d5; push 0x378; push 0x52b10d; push 0; push 2; mov ecx, 0x353a0cf0; call dword ptr [0x352b3354]; push 0; push 0; push 0; push 0x352b42d5; push 0x37c; push 0x52b10e; push 0; push 2; mov ecx, 0x353a0d10; call dword ptr [0x352b3354]; push 0; push 0; push 0; push 0x352b42d5; push 0x380; push 0x52b114; push 0; push 9; mov ecx, 0x353a0d30; call dword ptr [0x352b3354]; push 0; push 0; push 0; push 0x352b42d5; push 0x384; push 0x52b116; push 0; push 3; mov ecx, 0x353a0d50; call dword ptr [0x352b3354]; push 0; push 0; push 0; push 0x352b42d5; push 0x388; push 0x52b11f; push 0; push 0xe; mov ecx, 0x353a0d70; call dword ptr [0x352b3354]; push 0; push 0; push 0; push 0x352b42d5; push 0x394; push 0x52b129; push 0; push 2; mov ecx, 0x353a0d90; call dword ptr [0x352b3354]; push 0; push 0; push 0; push 0x352b42d5; push 0x398; push 0x52b132; push 0; push 0x15; mov ecx, 0x353a0db0; call dword ptr [0x352b3354]; ret",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352BBB58",
+          "type": "str",
+          "expected": "Item Type",
+          "found": "Item Type",
+          "ok": true
+        },
+        {
+          "va": "0x352BBB50",
+          "type": "str",
+          "expected": "item ID",
+          "found": "item ID",
+          "ok": true
+        },
+        {
+          "va": "0x352BBB40",
+          "type": "str",
+          "expected": "Respawn Time",
+          "found": "Respawn Time",
+          "ok": true
+        },
+        {
+          "va": "0x352BBB34",
+          "type": "str",
+          "expected": "Stat amount",
+          "found": "Stat amount",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-components",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "CMapItem components: 0x52B164 Hp_item.SMC, 0x52B165 Cp_item.SMC (SKA models) and 0x52B166 boomsmoke.tex",
+      "rva": "0x294133",
+      "constant": "SKA components",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x294125",
+          "bytes": "68f4cc2c356a006864b152006a05b9d00d3a35ff155c332b3568c0cc2c356a006865b152006a05b9e80d3a35c744241800000000ff155c332b3568fca62b356a006866b152006a01b9000e3a35c644241801ff155c332b35",
+          "asm": "push 0x352cccf4; push 0; push 0x52b164; push 5; mov ecx, 0x353a0dd0; call dword ptr [0x352b335c]; push 0x352cccc0; push 0; push 0x52b165; push 5; mov ecx, 0x353a0de8; mov dword ptr [esp + 0x18], 0; call dword ptr [0x352b335c]; push 0x352ba6fc; push 0; push 0x52b166; push 1; mov ecx, 0x353a0e00; mov byte ptr [esp + 0x18], 1; call dword ptr [0x352b335c]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CCCF4",
+          "type": "str",
+          "expected": "EFNMModelsSV\\Effects\\CPHP_ITEM\\HP_item\\Hp_item.SMC",
+          "found": "EFNMModelsSV\\Effects\\CPHP_ITEM\\HP_item\\Hp_item.SMC",
+          "ok": true
+        },
+        {
+          "va": "0x352CCCC0",
+          "type": "str",
+          "expected": "EFNMModelsSV\\Effects\\CPHP_ITEM\\CP_item\\Cp_item.SMC",
+          "found": "EFNMModelsSV\\Effects\\CPHP_ITEM\\CP_item\\Cp_item.SMC",
+          "ok": true
+        },
+        {
+          "va": "0x352BA6FC",
+          "type": "str",
+          "expected": "EFNMModelsSV\\Effects\\Health\\debris\\boomsmoke.tex",
+          "found": "EFNMModelsSV\\Effects\\Health\\debris\\boomsmoke.tex",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-defaults",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "CMapItem::SetDefaultProperties: type 0, item ID -1, Respawn Time 60.0, Stat amount 100.0, inactive, stretch (1, 1, 1)",
+      "rva": "0x0C167B",
+      "constant": "60.0 s / 100.0",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "every placed MapItem overrides the respawn time and amount (data claim mapitem-world-table)",
+      "checks": [
+        {
+          "rva": "0x0C1620",
+          "bytes": "83ec0c53568bf1c74424080000803f8b4c24088d8688030000890833dbc744240c0000803f8b54240c57c74424140000803f8b4c24148950048948088dbe98030000568bcf899e64030000c78668030000ffffffff899e6c030000c7867003000000007042c786740300000000c842899e78030000899e7c030000899e80030000899e84030000c7869403000001000000ff15e0322b35538bcfff15dc322b355f8bce5e5b83c40cff2518342b35",
+          "asm": "sub esp, 0xc; push ebx; push esi; mov esi, ecx; mov dword ptr [esp + 8], 0x3f800000; mov ecx, dword ptr [esp + 8]; lea eax, [esi + 0x388]; mov dword ptr [eax], ecx; xor ebx, ebx; mov dword ptr [esp + 0xc], 0x3f800000; mov edx, dword ptr [esp + 0xc]; push edi; mov dword ptr [esp + 0x14], 0x3f800000; mov ecx, dword ptr [esp + 0x14]; mov dword ptr [eax + 4], edx; mov dword ptr [eax + 8], ecx; lea edi, [esi + 0x398]; push esi; mov ecx, edi; mov dword ptr [esi + 0x364], ebx; mov dword ptr [esi + 0x368], 0xffffffff; mov dword ptr [esi + 0x36c], ebx; mov dword ptr [esi + 0x370], 0x42700000; mov dword ptr [esi + 0x374], 0x42c80000; mov dword ptr [esi + 0x378], ebx; mov dword ptr [esi + 0x37c], ebx; mov dword ptr [esi + 0x380], ebx; mov dword ptr [esi + 0x384], ebx; mov dword ptr [esi + 0x394], 1; call dword ptr [0x352b32e0]; push ebx; mov ecx, edi; call dword ptr [0x352b32dc]; pop edi; mov ecx, esi; pop esi; pop ebx; add esp, 0xc; jmp dword ptr [0x352b3418]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-events",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "EMapItemTouch (0x52B10000) and EMapItemReceive (0x52B10001) carry one byte at +8 (the player's +0x264); EMapItemRespawn (0x52B10002) has no field",
+      "rva": "0x0C0B01",
+      "constant": "event codes",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C0AF0",
+          "bytes": "b80c000000c3cccccccccccccccccccc56680000b1528bf1ff1524302b35c706c8ca2c35c64608008bc65ec3",
+          "asm": "mov eax, 0xc; ret; int3; int3; int3; int3; int3; int3; int3; int3; int3; int3; push esi; push 0x52b10000; mov esi, ecx; call dword ptr [0x352b3024]; mov dword ptr [esi], 0x352ccac8; mov byte ptr [esi + 8], 0; mov eax, esi; pop esi; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x0C0B30",
+          "bytes": "b80c000000c3cccccccccccccccccccc56680100b1528bf1ff1524302b35c706d8ca2c35c64608008bc65ec3",
+          "asm": "mov eax, 0xc; ret; int3; int3; int3; int3; int3; int3; int3; int3; int3; int3; push esi; push 0x52b10001; mov esi, ecx; call dword ptr [0x352b3024]; mov dword ptr [esi], 0x352ccad8; mov byte ptr [esi + 8], 0; mov eax, esi; pop esi; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x0C0B70",
+          "bytes": "b808000000c3cccccccccccccccccccc56680200b1528bf1ff1524302b35c706e8ca2c358bc65ec3",
+          "asm": "mov eax, 8; ret; int3; int3; int3; int3; int3; int3; int3; int3; int3; int3; push esi; push 0x52b10002; mov esi, ecx; call dword ptr [0x352b3024]; mov dword ptr [esi], 0x352ccae8; mov eax, esi; pop esi; ret",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-main",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "Main: SKA model by type (0 Hp_item, 1 Cp_item, else Axis.smc), stretch, ENF_ALIVE, physics 0x20000205, collision 0x200C10, then wait() in state 0x52B10009",
+      "rva": "0x0C1240",
+      "constant": "collision 0x200C10",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C1190",
+          "bytes": "64a1000000006aff6843332635506489250000000083ec10568bf1ff1550362b358bceff1500342b358b866403000083e80074404874366a0468acd52b358d4c240cff15c4322b35508bcec744242000000000ff15fc332b358d4c2404c744241cffffffffff1550332b35eb146865b15200eb056864b152008bceff150c332b358bcee8d8faffff8bceff1514332b3583c808508bceff1510332b3568050200208bceff15ac302b3568100c20008bceff15b0302b3568000080bf8bceff159c302b358d4c240cff1574302b35506a00680900b1526a018bcec744242c01000000ff1568302b358d4c240cc744241cffffffffff1570302b358b4c2414b8010000005e64890d0000000083c41cc20400",
+          "asm": "mov eax, dword ptr fs:[0]; push -1; push 0x35263343; push eax; mov dword ptr fs:[0], esp; sub esp, 0x10; push esi; mov esi, ecx; call dword ptr [0x352b3650]; mov ecx, esi; call dword ptr [0x352b3400]; mov eax, dword ptr [esi + 0x364]; sub eax, 0; je 0x350c1204; dec eax; je 0x350c11fd; push 4; push 0x352bd5ac; lea ecx, [esp + 0xc]; call dword ptr [0x352b32c4]; push eax; mov ecx, esi; mov dword ptr [esp + 0x20], 0; call dword ptr [0x352b33fc]; lea ecx, [esp + 4]; mov dword ptr [esp + 0x1c], 0xffffffff; call dword ptr [0x352b3350]; jmp 0x350c1211; push 0x52b165; jmp 0x350c1209; push 0x52b164; mov ecx, esi; call dword ptr [0x352b330c]; mov ecx, esi; call 0x350c0cf0; mov ecx, esi; call dword ptr [0x352b3314]; or eax, 8; push eax; mov ecx, esi; call dword ptr [0x352b3310]; push 0x20000205; mov ecx, esi; call dword ptr [0x352b30ac]; push 0x200c10; mov ecx, esi; call dword ptr [0x352b30b0]; push 0xbf800000; mov ecx, esi; call dword ptr [0x352b309c]; lea ecx, [esp + 0xc]; call dword ptr [0x352b3074]; push eax; push 0; push 0x52b10009; push 1; mov ecx, esi; mov dword ptr [esp + 0x2c], 1; call dword ptr [0x352b3068]; lea ecx, [esp + 0xc]; mov dword ptr [esp + 0x1c], 0xffffffff; call dword ptr [0x352b3070]; mov ecx, dword ptr [esp + 0x14]; mov eax, 1; pop esi; mov dword ptr fs:[0], ecx; add esp, 0x1c; ret 4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-can-pick",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "A touch is accepted only when the stat is not full: CP item MaxCP > CP, health item MaxHP > HP",
+      "rva": "0x0C0CA5",
+      "constant": "not full",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C0C80",
+          "bytes": "568b74240833c085f674538b89640300002bc8741b4975468bcee8c1fe0600d95c24088bcee846fe0600d85c2408eb1c8b068bceff9058010000d95c24088b168bceff9254010000d85c2408dfe0f6c4417509b8010000005ec2040033c05ec20400",
+          "asm": "push esi; mov esi, dword ptr [esp + 8]; xor eax, eax; test esi, esi; je 0x350c0cde; mov ecx, dword ptr [ecx + 0x364]; sub ecx, eax; je 0x350c0cb0; dec ecx; jne 0x350c0cde; mov ecx, esi; call 0x35130b60; fstp dword ptr [esp + 8]; mov ecx, esi; call 0x35130af0; fcomp dword ptr [esp + 8]; jmp 0x350c0ccc; mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x158]; fstp dword ptr [esp + 8]; mov edx, dword ptr [esi]; mov ecx, esi; call dword ptr [edx + 0x154]; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 0x41; jne 0x350c0cdc; mov eax, 1; pop esi; ret 4; xor eax, eax; pop esi; ret 4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-apply",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "Receiving: CP item AddCP(Stat amount); health item AddHP(Stat amount) followed by Send_HP_AP",
+      "rva": "0x0C0E70",
+      "constant": "AddCP / AddHP",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "extends claim cp-mapitem-pickup of rakion_cell_native_evidence.v1.json with the HP lane",
+      "checks": [
+        {
+          "rva": "0x0C0E50",
+          "bytes": "568b74240885f674388b816403000083e800741548752a8b8174030000508bcee85b4907005ec204008b81740300008b16508bceff92600100008bcee89ffe07005ec20400",
+          "asm": "push esi; mov esi, dword ptr [esp + 8]; test esi, esi; je 0x350c0e91; mov eax, dword ptr [ecx + 0x364]; sub eax, 0; je 0x350c0e79; dec eax; jne 0x350c0e91; mov eax, dword ptr [ecx + 0x374]; push eax; mov ecx, esi; call 0x351357d0; pop esi; ret 4; mov eax, dword ptr [ecx + 0x374]; mov edx, dword ptr [esi]; push eax; mov ecx, esi; call dword ptr [edx + 0x160]; mov ecx, esi; call 0x35140d30; pop esi; ret 4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-pass-touch",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "On EPass from an active, non-pending item: if the passer IsOfClass 'Player', IsLocalEntity and passes CanPick, the item marks itself pending and sends EMapItemTouch(player+0x264) over the network; a full stat clears pending",
+      "rva": "0x0C155D",
+      "constant": "local passer only",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C1AC0",
+          "bytes": "8b867803000085c00f84ca020000518b4f088bc4896424108908ff15e8302b358bcee8a9f9ffffe9ac020000",
+          "asm": "mov eax, dword ptr [esi + 0x378]; test eax, eax; je 0x350c1d98; push ecx; mov ecx, dword ptr [edi + 8]; mov eax, esp; mov dword ptr [esp + 0x10], esp; mov dword ptr [eax], ecx; call dword ptr [0x352b30e8]; mov ecx, esi; call 0x350c1490; jmp 0x350c1d98",
+          "ok": true
+        },
+        {
+          "rva": "0x0C1490",
+          "bytes": "6aff68af33263564a100000000506489250000000083ec0c578bf98b877803000085c0c7442418000000000f84d90000008b877c03000085c00f85cb000000568b74242485f67525c744241cffffffff33c9ff15e4302b355e33c05f8b4c240c64890d0000000083c418c204006830a62b3556ff1590342b3583c40885c08bce750ac744241cffffffffebc6ff15b4352b3585c0744c568bcfe852f7ffff85c0744f8d4c2408c7877c03000001000000e8bbf5ffff8a86640200006a018d4c240c518bcfc64424240188442418ff15a0302b358d4c2408c644241c00ff150c302b35c744241cffffffff8bcee961ffffffc7877c03000000000000c744241cffffffff8bcee948ffffff8b4c2420c7442418ffffffffff15e4302b358b4c241033c05f64890d0000000083c418c20400",
+          "asm": "push -1; push 0x352633af; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp; sub esp, 0xc; push edi; mov edi, ecx; mov eax, dword ptr [edi + 0x378]; test eax, eax; mov dword ptr [esp + 0x18], 0; je 0x350c159a; mov eax, dword ptr [edi + 0x37c]; test eax, eax; jne 0x350c159a; push esi; mov esi, dword ptr [esp + 0x24]; test esi, esi; jne 0x350c14fd; mov dword ptr [esp + 0x1c], 0xffffffff; xor ecx, ecx; call dword ptr [0x352b30e4]; pop esi; xor eax, eax; pop edi; mov ecx, dword ptr [esp + 0xc]; mov dword ptr fs:[0], ecx; add esp, 0x18; ret 4; push 0x352ba630; push esi; call dword ptr [0x352b3490]; add esp, 8; test eax, eax; mov ecx, esi; jne 0x350c151c; mov dword ptr [esp + 0x1c], 0xffffffff; jmp 0x350c14e2; call dword ptr [0x352b35b4]; test eax, eax; je 0x350c1572; push esi; mov ecx, edi; call 0x350c0c80; test eax, eax; je 0x350c1581; lea ecx, [esp + 8]; mov dword ptr [edi + 0x37c], 1; call 0x350c0b00; mov al, byte ptr [esi + 0x264]; push 1; lea ecx, [esp + 0xc]; push ecx; mov ecx, edi; mov byte ptr [esp + 0x24], 1; mov byte ptr [esp + 0x18], al; call dword ptr [0x352b30a0]; lea ecx, [esp + 8]; mov byte ptr [esp + 0x1c], 0; call dword ptr [0x352b300c]; mov dword ptr [esp + 0x1c], 0xffffffff; mov ecx, esi; jmp 0x350c14e2; mov dword ptr [edi + 0x37c], 0; mov dword ptr [esp + 0x1c], 0xffffffff; mov ecx, esi; jmp 0x350c14e2; mov ecx, dword ptr [esp + 0x20]; mov dword ptr [esp + 0x18], 0xffffffff; call dword ptr [0x352b30e4]; mov ecx, dword ptr [esp + 0x10]; xor eax, eax; pop edi; mov dword ptr fs:[0], ecx; add esp, 0x18; ret 4",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352BA630",
+          "type": "str",
+          "expected": "Player",
+          "found": "Player",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-master-touch",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "EMapItemTouch is handled only by the master client (0xC0C50) while the item is active: it resolves the player, deactivates the item (pending) and broadcasts EMapItemReceive",
+      "rva": "0x0C1B8A",
+      "constant": "master arbitrates",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C1AEC",
+          "bytes": "3d0100b1520f8f6c0200000f845d0100003d000091010f84910000003d0000b1520f85850200008bcee836f1ffff85c00f847602000083be78030000010f85690200008a57088b0d2c302b358854240c8b44240c8b118b4a2433db53506a01ff1574362b353bc30f843f0200008d4c245c899e78030000c7867c03000001000000e8ceefffff8a47086a018d4c2460518bcec744247c020000008844246cff15a0302b358d4c245ce9f1010000",
+          "asm": "cmp eax, 0x52b10001; jg 0x350c1d63; je 0x350c1c5a; cmp eax, 0x1910000; je 0x350c1b99; cmp eax, 0x52b10000; jne 0x350c1d98; mov ecx, esi; call 0x350c0c50; test eax, eax; je 0x350c1d98; cmp dword ptr [esi + 0x378], 1; jne 0x350c1d98; mov dl, byte ptr [edi + 8]; mov ecx, dword ptr [0x352b302c]; mov byte ptr [esp + 0xc], dl; mov eax, dword ptr [esp + 0xc]; mov edx, dword ptr [ecx]; mov ecx, dword ptr [edx + 0x24]; xor ebx, ebx; push ebx; push eax; push 1; call dword ptr [0x352b3674]; cmp eax, ebx; je 0x350c1d98; lea ecx, [esp + 0x5c]; mov dword ptr [esi + 0x378], ebx; mov dword ptr [esi + 0x37c], 1; call 0x350c0b40; mov al, byte ptr [edi + 8]; push 1; lea ecx, [esp + 0x60]; push ecx; mov ecx, esi; mov dword ptr [esp + 0x7c], 2; mov byte ptr [esp + 0x6c], al; call dword ptr [0x352b30a0]; lea ecx, [esp + 0x5c]; jmp 0x350c1d8a",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-receive",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "EMapItemReceive: the receiving local player gets the stat; every client plays SoundsSV\\effects\\ItemGet.wav (Set3DParameters falloff 30, hot spot 5, volume 1, pitch 1, flags 6), deactivates the item and calls the respawn wait (state 0x52B10003); an unknown player re-activates the item",
+      "rva": "0x0C1D02",
+      "constant": "ItemGet.wav 3D",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C1C5A",
+          "bytes": "8a4f08a12c302b35884c240c8b54240c8b088b492433db53526a01ff1574362b358bf83bfb7525b801000000898678030000899e7c0300008b4c246c64890d000000005f5e5b8be55dc204008bcfff15b4352b3585c07408578bcee896f1ffff6a01680000803f680000803f680000a0408dbe98030000680000f0418bcfff155c302b356894cc2c358d4c241cff15bc342b356a068d54241c52578bcec784248000000003000000ff15e8342b3583cfff8d4c2418897c2474ff1550332b358d4c2440899e78030000c7867c03000001000000ff1594302b35506a01680300b152680900b1528bcec784248400000004000000ff1598302b358d4c2440897c2474ff1590302b35eb35",
+          "asm": "mov cl, byte ptr [edi + 8]; mov eax, dword ptr [0x352b302c]; mov byte ptr [esp + 0xc], cl; mov edx, dword ptr [esp + 0xc]; mov ecx, dword ptr [eax]; mov ecx, dword ptr [ecx + 0x24]; xor ebx, ebx; push ebx; push edx; push 1; call dword ptr [0x352b3674]; mov edi, eax; cmp edi, ebx; jne 0x350c1ca6; mov eax, 1; mov dword ptr [esi + 0x378], eax; mov dword ptr [esi + 0x37c], ebx; mov ecx, dword ptr [esp + 0x6c]; mov dword ptr fs:[0], ecx; pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp; ret 4; mov ecx, edi; call dword ptr [0x352b35b4]; test eax, eax; je 0x350c1cba; push edi; mov ecx, esi; call 0x350c0e50; push 1; push 0x3f800000; push 0x3f800000; push 0x40a00000; lea edi, [esi + 0x398]; push 0x41f00000; mov ecx, edi; call dword ptr [0x352b305c]; push 0x352ccc94; lea ecx, [esp + 0x1c]; call dword ptr [0x352b34bc]; push 6; lea edx, [esp + 0x1c]; push edx; push edi; mov ecx, esi; mov dword ptr [esp + 0x80], 3; call dword ptr [0x352b34e8]; or edi, 0xffffffff; lea ecx, [esp + 0x18]; mov dword ptr [esp + 0x74], edi; call dword ptr [0x352b3350]; lea ecx, [esp + 0x40]; mov dword ptr [esi + 0x378], ebx; mov dword ptr [esi + 0x37c], 1; call dword ptr [0x352b3094]; push eax; push 1; push 0x52b10003; push 0x52b10009; mov ecx, esi; mov dword ptr [esp + 0x84], 4; call dword ptr [0x352b3098]; lea ecx, [esp + 0x40]; mov dword ptr [esp + 0x74], edi; call dword ptr [0x352b3090]; jmp 0x350c1d98",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CCC94",
+          "type": "str",
+          "expected": "SoundsSV\\effects\\ItemGet.wav",
+          "found": "SoundsSV\\effects\\ItemGet.wav",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-respawn-wait",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "The respawn wait stamps +0x36C = now + TickQuantum, swaps in boomsmoke.tex, draws the model at alpha 5 and stretch 0.1, SetTimerAfter(Respawn Time) and returns to the main loop on ETimer",
+      "rva": "0x0C187D",
+      "constant": "timer = Respawn Time",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C17B0",
+          "bytes": "6aff68f233263564a100000000506489250000000083ec14568bf1c7867803000000000000a180302b358b08d9410c8b15e8322b35d802576838a62b358d4c240cd99e6c030000ff15bc342b358d4424088dbe38040000508bcfc744242800000000ff15f4342b358d4c2408c7442424ffffffffff1550332b358bcfff1530392b356805ffffff8bceff1534302b358bc8ff15e8332b358d4c2408518bcec744240ccdcccc3dc7442410cdcccc3dc7442414cdcccc3dff1534302b358bc8ff15e4322b358b9670030000528bceff1578302b358d4c2414ff1574302b35506a00680400b152680300b1528bcec744243401000000ff1568302b358d4c2414c7442424ffffffffff1570302b358b4c241c5fb8010000005e64890d0000000083c420c20400",
+          "asm": "push -1; push 0x352633f2; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp; sub esp, 0x14; push esi; mov esi, ecx; mov dword ptr [esi + 0x378], 0; mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; fld dword ptr [ecx + 0xc]; mov edx, dword ptr [0x352b32e8]; fadd dword ptr [edx]; push edi; push 0x352ba638; lea ecx, [esp + 0xc]; fstp dword ptr [esi + 0x36c]; call dword ptr [0x352b34bc]; lea eax, [esp + 8]; lea edi, [esi + 0x438]; push eax; mov ecx, edi; mov dword ptr [esp + 0x28], 0; call dword ptr [0x352b34f4]; lea ecx, [esp + 8]; mov dword ptr [esp + 0x24], 0xffffffff; call dword ptr [0x352b3350]; mov ecx, edi; call dword ptr [0x352b3930]; push 0xffffff05; mov ecx, esi; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b33e8]; lea ecx, [esp + 8]; push ecx; mov ecx, esi; mov dword ptr [esp + 0xc], 0x3dcccccd; mov dword ptr [esp + 0x10], 0x3dcccccd; mov dword ptr [esp + 0x14], 0x3dcccccd; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b32e4]; mov edx, dword ptr [esi + 0x370]; push edx; mov ecx, esi; call dword ptr [0x352b3078]; lea ecx, [esp + 0x14]; call dword ptr [0x352b3074]; push eax; push 0; push 0x52b10004; push 0x52b10003; mov ecx, esi; mov dword ptr [esp + 0x34], 1; call dword ptr [0x352b3068]; lea ecx, [esp + 0x14]; mov dword ptr [esp + 0x24], 0xffffffff; call dword ptr [0x352b3070]; mov ecx, dword ptr [esp + 0x1c]; pop edi; mov eax, 1; pop esi; mov dword ptr fs:[0], ecx; add esp, 0x20; ret 4",
+          "ok": true
+        },
+        {
+          "rva": "0x0C0FF0",
+          "bytes": "64a1000000006aff6801332635508b442410648925000000008b400483ec082d03000500568bf1745048741433c05e8b4c240864890d0000000083c414c204008d4c2404ff156c302b35506a00680500b152680400b1528bcec744242400000000ff1568302b358d4c2404c7442414ffffffffff1564302b358b4c240cb8010000005e64890d0000000083c414c20400",
+          "asm": "mov eax, dword ptr fs:[0]; push -1; push 0x35263301; push eax; mov eax, dword ptr [esp + 0x10]; mov dword ptr fs:[0], esp; mov eax, dword ptr [eax + 4]; sub esp, 8; sub eax, 0x50003; push esi; mov esi, ecx; je 0x350c1069; dec eax; je 0x350c1030; xor eax, eax; pop esi; mov ecx, dword ptr [esp + 8]; mov dword ptr fs:[0], ecx; add esp, 0x14; ret 4; lea ecx, [esp + 4]; call dword ptr [0x352b306c]; push eax; push 0; push 0x52b10005; push 0x52b10004; mov ecx, esi; mov dword ptr [esp + 0x24], 0; call dword ptr [0x352b3068]; lea ecx, [esp + 4]; mov dword ptr [esp + 0x14], 0xffffffff; call dword ptr [0x352b3064]; mov ecx, dword ptr [esp + 0xc]; mov eax, 1; pop esi; mov dword ptr fs:[0], ecx; add esp, 0x14; ret 4",
+          "ok": true
+        },
+        {
+          "rva": "0x0C1080",
+          "bytes": "6aff681433263564a100000000506489250000000083ec08568bf18d4c2404ff158c302b3550680500b1528bcec744241c00000000ff1588302b358d4c2404c7442414ffffffffff1584302b358b4c240cb8010000005e64890d0000000083c414c20400",
+          "asm": "push -1; push 0x35263314; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp; sub esp, 8; push esi; mov esi, ecx; lea ecx, [esp + 4]; call dword ptr [0x352b308c]; push eax; push 0x52b10005; mov ecx, esi; mov dword ptr [esp + 0x1c], 0; call dword ptr [0x352b3088]; lea ecx, [esp + 4]; mov dword ptr [esp + 0x14], 0xffffffff; call dword ptr [0x352b3084]; mov ecx, dword ptr [esp + 0xc]; mov eax, 1; pop esi; mov dword ptr fs:[0], ecx; add esp, 0x14; ret 4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-respawn-broadcast",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "Back in the main loop the master sends EMapItemRespawn; every client turns it into EActivate, which sets active, clears pending and stores the activation time +0x384",
+      "rva": "0x0C1AB1",
+      "constant": "master-driven respawn",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C1A5D",
+          "bytes": "2d020005007424480f852d0300008a96680300008a8680030000889664020000888665020000e9100300008bcee8c1f1ffff85c00f84010300008d4c2410e8e0f0ffff6a018d4c2414518bcec744247c08000000ff15a0302b358d4c2410",
+          "asm": "sub eax, 0x50002; je 0x350c1a88; dec eax; jne 0x350c1d98; mov dl, byte ptr [esi + 0x368]; mov al, byte ptr [esi + 0x380]; mov byte ptr [esi + 0x264], dl; mov byte ptr [esi + 0x265], al; jmp 0x350c1d98; mov ecx, esi; call 0x350c0c50; test eax, eax; je 0x350c1d98; lea ecx, [esp + 0x10]; call 0x350c0b80; push 1; lea ecx, [esp + 0x14]; push ecx; mov ecx, esi; mov dword ptr [esp + 0x7c], 8; call dword ptr [0x352b30a0]; lea ecx, [esp + 0x10]",
+          "ok": true
+        },
+        {
+          "rva": "0x0C1D63",
+          "bytes": "3d0200b152752e8d4c2448e83de1fdff6a00508bcec744247c07000000ff15a0302b358d4c2448",
+          "asm": "cmp eax, 0x52b10002; jne 0x350c1d98; lea ecx, [esp + 0x48]; call 0x3509feb0; push 0; push eax; mov ecx, esi; mov dword ptr [esp + 0x7c], 7; call dword ptr [0x352b30a0]; lea ecx, [esp + 0x48]",
+          "ok": true
+        },
+        {
+          "rva": "0x0C19DA",
+          "bytes": "b801000000898678030000c7867c030000000000008b0d80302b358b118b4a0c898e840300008b4c246c64890d000000005f5e5b8be55d",
+          "asm": "mov eax, 1; mov dword ptr [esi + 0x378], eax; mov dword ptr [esi + 0x37c], 0; mov ecx, dword ptr [0x352b3080]; mov edx, dword ptr [ecx]; mov ecx, dword ptr [edx + 0xc]; mov dword ptr [esi + 0x384], ecx; mov ecx, dword ptr [esp + 0x6c]; mov dword ptr fs:[0], ecx; pop edi; pop esi; pop ebx; mov esp, ebp; pop ebp",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-master-client",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "0xC0C50 returns FieldInfo::GetLocalPlayer()->IsMasterClient()",
+      "rva": "0x0C0C6B",
+      "constant": "room master",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C0C50",
+          "bytes": "a134362b358b088b11ff52088bc8ff1530362b3585c07501c38bc8e9e01a0700",
+          "asm": "mov eax, dword ptr [0x352b3634]; mov ecx, dword ptr [eax]; mov edx, dword ptr [ecx]; call dword ptr [edx + 8]; mov ecx, eax; call dword ptr [0x352b3630]; test eax, eax; jne 0x350c0c69; ret; mov ecx, eax; jmp 0x35132750",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-pop-in",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "AdjustShadingParameters: inactive -> colour 0xFFFFFF05 and stretch 0.1; active for t = now - activation <= 1 s -> alpha (int)(t * 240 + 5) and stretch * t + 0.1; afterwards opaque and the property stretch",
+      "rva": "0x0C1E51",
+      "constant": "1 s pop-in",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C1DC0",
+          "bytes": "a1f0322b3583ec24578bf983380074306aff8bcfff1534302b358bc8ff15e8332b358b4c24348b5424308b44242c5152508bcfff1560302b355f83c424c20c008b0d80302b358b11d9420c568db7880300008bc68b088b50048b4008894424288b877803000085c0894c2420895424240f84f7000000d8a784030000d9c0d9e1d81574442b35dfe0f6c4410f8aa9000000d80db8b82b35d805584c2b35e8e2f218008b0e8b5604894c2408d94424088b4e08d8c98954240c894c2410d95c24088b542408d944240c89542414d8c90fb6c00d00ffffffd95c240c8b4c240cd9442410894c2418d8c9d95c24108b5424108954241cddd8d9442414d805cc492b35d95c24148b4c2414d9442418894c2420d805cc492b35d95c24188b542418d944241c89542424d805cc492b35d95c241c8b4c241c894c2428eb1b8b16ddd88b4e04ddd8895424208b560883c8ff894c242489542428508bcfff1534302b358bc8ff15e8332b358d44242050eb346805ffffffddd88bcfff1534302b358bc8ff15e8332b358d4c2414c7442414cdcccc3dc7442418cdcccc3dc744241ccdcccc3d518bcfff1534302b358bc8ff15e4322b358b5424388b4424348b4c24305250518bcfff1560302b355e5f83c424c20c00",
+          "asm": "mov eax, dword ptr [0x352b32f0]; sub esp, 0x24; push edi; mov edi, ecx; cmp dword ptr [eax], 0; je 0x350c1e00; push -1; mov ecx, edi; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b33e8]; mov ecx, dword ptr [esp + 0x34]; mov edx, dword ptr [esp + 0x30]; mov eax, dword ptr [esp + 0x2c]; push ecx; push edx; push eax; mov ecx, edi; call dword ptr [0x352b3060]; pop edi; add esp, 0x24; ret 0xc; mov ecx, dword ptr [0x352b3080]; mov edx, dword ptr [ecx]; fld dword ptr [edx + 0xc]; push esi; lea esi, [edi + 0x388]; mov eax, esi; mov ecx, dword ptr [eax]; mov edx, dword ptr [eax + 4]; mov eax, dword ptr [eax + 8]; mov dword ptr [esp + 0x28], eax; mov eax, dword ptr [edi + 0x378]; test eax, eax; mov dword ptr [esp + 0x20], ecx; mov dword ptr [esp + 0x24], edx; je 0x350c1f2d; fsub dword ptr [edi + 0x384]; fld st(0); fabs; fcom dword ptr [0x352b4474]; fnstsw ax; test ah, 0x41; jp 0x350c1efa; fmul dword ptr [0x352bb8b8]; fadd dword ptr [0x352b4c58]; call 0x35251144; mov ecx, dword ptr [esi]; mov edx, dword ptr [esi + 4]; mov dword ptr [esp + 8], ecx; fld dword ptr [esp + 8]; mov ecx, dword ptr [esi + 8]; fmul st(1); mov dword ptr [esp + 0xc], edx; mov dword ptr [esp + 0x10], ecx; fstp dword ptr [esp + 8]; mov edx, dword ptr [esp + 8]; fld dword ptr [esp + 0xc]; mov dword ptr [esp + 0x14], edx; fmul st(1); movzx eax, al; or eax, 0xffffff00; fstp dword ptr [esp + 0xc]; mov ecx, dword ptr [esp + 0xc]; fld dword ptr [esp + 0x10]; mov dword ptr [esp + 0x18], ecx; fmul st(1); fstp dword ptr [esp + 0x10]; mov edx, dword ptr [esp + 0x10]; mov dword ptr [esp + 0x1c], edx; fstp st(0); fld dword ptr [esp + 0x14]; fadd dword ptr [0x352b49cc]; fstp dword ptr [esp + 0x14]; mov ecx, dword ptr [esp + 0x14]; fld dword ptr [esp + 0x18]; mov dword ptr [esp + 0x20], ecx; fadd dword ptr [0x352b49cc]; fstp dword ptr [esp + 0x18]; mov edx, dword ptr [esp + 0x18]; fld dword ptr [esp + 0x1c]; mov dword ptr [esp + 0x24], edx; fadd dword ptr [0x352b49cc]; fstp dword ptr [esp + 0x1c]; mov ecx, dword ptr [esp + 0x1c]; mov dword ptr [esp + 0x28], ecx; jmp 0x350c1f15; mov edx, dword ptr [esi]; fstp st(0); mov ecx, dword ptr [esi + 4]; fstp st(0); mov dword ptr [esp + 0x20], edx; mov edx, dword ptr [esi + 8]; or eax, 0xffffffff; mov dword ptr [esp + 0x24], ecx; mov dword ptr [esp + 0x28], edx; push eax; mov ecx, edi; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b33e8]; lea eax, [esp + 0x20]; push eax; jmp 0x350c1f61; push 0xffffff05; fstp st(0); mov ecx, edi; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b33e8]; lea ecx, [esp + 0x14]; mov dword ptr [esp + 0x14], 0x3dcccccd; mov dword ptr [esp + 0x18], 0x3dcccccd; mov dword ptr [esp + 0x1c], 0x3dcccccd; push ecx; mov ecx, edi; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b32e4]; mov edx, dword ptr [esp + 0x38]; mov eax, dword ptr [esp + 0x34]; mov ecx, dword ptr [esp + 0x30]; push edx; push eax; push ecx; mov ecx, edi; call dword ptr [0x352b3060]; pop esi; pop edi; add esp, 0x24; ret 0xc",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4474",
+          "type": "f32",
+          "expectedBits": "0x3F800000",
+          "foundBits": "0x3F800000",
+          "found": 1.0,
+          "ok": true
+        },
+        {
+          "va": "0x352BB8B8",
+          "type": "f32",
+          "expectedBits": "0x43700000",
+          "foundBits": "0x43700000",
+          "found": 240.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B4C58",
+          "type": "f32",
+          "expectedBits": "0x40A00000",
+          "foundBits": "0x40A00000",
+          "found": 5.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B49CC",
+          "type": "f32",
+          "expectedBits": "0x3DCCCCCD",
+          "foundBits": "0x3DCCCCCD",
+          "found": 0.1,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-start-round",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "EStartRound: the master sends EMapItemRespawn, items without a network state activate locally, and the looping 'Rotation' animation starts (AddAnimation flags 3, strength 1, speed 1)",
+      "rva": "0x0C1C4F",
+      "constant": "Rotation loop",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C1B99",
+          "bytes": "8a96680300008a86800300008bce889664020000888665020000e898f0ffff33db83cfff85c074268d4c2430e8b6efffff6a01508bce895c247cff15a0302b358d4c2430897c2474ff150c302b35399e5004000075298d4c2438e8b8e2fdff53508bcec744247c01000000ff15a0302b358d4c2438897c2474ff150c302b35518bcc8964241068b4cc2c35899e50040000ff1530302b358bcee869f2ffff680000803f57680000803f6a03508bceff1534302b358bc8ff15cc352b35e93e010000",
+          "asm": "mov dl, byte ptr [esi + 0x368]; mov al, byte ptr [esi + 0x380]; mov ecx, esi; mov byte ptr [esi + 0x264], dl; mov byte ptr [esi + 0x265], al; call 0x350c0c50; xor ebx, ebx; or edi, 0xffffffff; test eax, eax; je 0x350c1be7; lea ecx, [esp + 0x30]; call 0x350c0b80; push 1; push eax; mov ecx, esi; mov dword ptr [esp + 0x7c], ebx; call dword ptr [0x352b30a0]; lea ecx, [esp + 0x30]; mov dword ptr [esp + 0x74], edi; call dword ptr [0x352b300c]; cmp dword ptr [esi + 0x450], ebx; jne 0x350c1c18; lea ecx, [esp + 0x38]; call 0x3509feb0; push ebx; push eax; mov ecx, esi; mov dword ptr [esp + 0x7c], 1; call dword ptr [0x352b30a0]; lea ecx, [esp + 0x38]; mov dword ptr [esp + 0x74], edi; call dword ptr [0x352b300c]; push ecx; mov ecx, esp; mov dword ptr [esp + 0x10], esp; push 0x352cccb4; mov dword ptr [esi + 0x450], ebx; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350c0ea0; push 0x3f800000; push edi; push 0x3f800000; push 3; push eax; mov ecx, esi; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b35cc]; jmp 0x350c1d98",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CCCB4",
+          "type": "str",
+          "expected": "Rotation",
+          "found": "Rotation",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-deactivate-end",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "EDeactivate hides the item permanently (alpha 5, stretch 0.1, no physics/collision, dead wait state); EEnd destroys it",
+      "rva": "0x0C1948",
+      "constant": "level-script control",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C1939",
+          "bytes": "33db53899e78030000899e7c030000ff15ac302b35538bceff15b0302b356805ffffff8bceff1534302b358bc8ff15e8332b358d442450508bcec7442454cdcccc3dc7442458cdcccc3dc744245ccdcccc3dff1534302b358bc8ff15e4322b358d4c2420ff1594302b35506a01680600b152680900b1528bcec784248400000006000000ff1568302b358d4c2420c7442474ffffffffff1590302b35e9be030000",
+          "asm": "xor ebx, ebx; push ebx; mov dword ptr [esi + 0x378], ebx; mov dword ptr [esi + 0x37c], ebx; call dword ptr [0x352b30ac]; push ebx; mov ecx, esi; call dword ptr [0x352b30b0]; push 0xffffff05; mov ecx, esi; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b33e8]; lea eax, [esp + 0x50]; push eax; mov ecx, esi; mov dword ptr [esp + 0x54], 0x3dcccccd; mov dword ptr [esp + 0x58], 0x3dcccccd; mov dword ptr [esp + 0x5c], 0x3dcccccd; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b32e4]; lea ecx, [esp + 0x20]; call dword ptr [0x352b3094]; push eax; push 1; push 0x52b10006; push 0x52b10009; mov ecx, esi; mov dword ptr [esp + 0x84], 6; call dword ptr [0x352b3068]; lea ecx, [esp + 0x20]; mov dword ptr [esp + 0x74], 0xffffffff; call dword ptr [0x352b3090]; jmp 0x350c1d98",
+          "ok": true
+        },
+        {
+          "rva": "0x0C1A14",
+          "bytes": "8bceff15a4302b358d4c2428ff156c302b35506a00680a00b152680900b1528bcec784248400000005000000ff1568302b358d4c2428c7442474ffffffffff1564302b35",
+          "asm": "mov ecx, esi; call dword ptr [0x352b30a4]; lea ecx, [esp + 0x28]; call dword ptr [0x352b306c]; push eax; push 0; push 0x52b1000a; push 0x52b10009; mov ecx, esi; mov dword ptr [esp + 0x84], 5; call dword ptr [0x352b3068]; lea ecx, [esp + 0x28]; mov dword ptr [esp + 0x74], 0xffffffff; call dword ptr [0x352b3064]",
+          "ok": true
+        },
+        {
+          "rva": "0x0C12A0",
+          "bytes": "6aff685633263564a100000000506489250000000083ec08568bf18b066a00ff5058",
+          "asm": "push -1; push 0x35263356; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp; sub esp, 8; push esi; mov esi, ecx; mov eax, dword ptr [esi]; push 0; call dword ptr [eax + 0x58]",
+          "ok": true
+        },
+        {
+          "rva": "0x0C10F0",
+          "bytes": "6aff682733263564a100000000506489250000000083ec085668000080bf8bf1ff159c302b358d4c2404ff1574302b35506a00680700b152680600b1528bcec744242400000000ff1568302b35",
+          "asm": "push -1; push 0x35263327; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp; sub esp, 8; push esi; push 0xbf800000; mov esi, ecx; call dword ptr [0x352b309c]; lea ecx, [esp + 4]; call dword ptr [0x352b3074]; push eax; push 0; push 0x52b10007; push 0x52b10006; mov ecx, esi; mov dword ptr [esp + 0x24], 0; call dword ptr [0x352b3068]",
+          "ok": true
+        },
+        {
+          "rva": "0x0C1170",
+          "bytes": "b801000000c20400",
+          "asm": "mov eax, 1; ret 4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-boomsmoke-flash",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "RenderParticles draws one additive (blend 0xCE) boomsmoke square of size 0.8 at the item while 0 < +0x36C - now <= 1, i.e. for the first tick after a pickup",
+      "rva": "0x0C0E16",
+      "constant": "one-tick flash",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C0D20",
+          "bytes": "64a1000000006aff68c9322635506489250000000083ec14578bf98b877803000085c00f85ef000000a180302b358b08d9410cd8af6c030000d81574442b35dfe0f6c4410f8acc000000d81d78442b35dfe0f6c4410f85bd000000566838a62b358d4c240cff15bc342b358d5424088db738040000528bcec744242800000000ff15f4342b358d4c2408c7442424ffffffffff1550332b358bcfff1508332b358b08894c24108b5004895424148b400868ce0000005689442420ff158c352b3583c4088bceff15a8352b358bce8bf8ff15a4352b3548504f576a006a00ff1580352b35680000803f6aff6a008d4c242c68cdcc4c3f51ff15a0352b3583c424ff1578352b35",
+          "asm": "mov eax, dword ptr fs:[0]; push -1; push 0x352632c9; push eax; mov dword ptr fs:[0], esp; sub esp, 0x14; push edi; mov edi, ecx; mov eax, dword ptr [edi + 0x378]; test eax, eax; jne 0x350c0e38; mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; fld dword ptr [ecx + 0xc]; fsubr dword ptr [edi + 0x36c]; fcom dword ptr [0x352b4474]; fnstsw ax; test ah, 0x41; jp 0x350c0e36; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 0x41; jne 0x350c0e38; push esi; push 0x352ba638; lea ecx, [esp + 0xc]; call dword ptr [0x352b34bc]; lea edx, [esp + 8]; lea esi, [edi + 0x438]; push edx; mov ecx, esi; mov dword ptr [esp + 0x28], 0; call dword ptr [0x352b34f4]; lea ecx, [esp + 8]; mov dword ptr [esp + 0x24], 0xffffffff; call dword ptr [0x352b3350]; mov ecx, edi; call dword ptr [0x352b3308]; mov ecx, dword ptr [eax]; mov dword ptr [esp + 0x10], ecx; mov edx, dword ptr [eax + 4]; mov dword ptr [esp + 0x14], edx; mov eax, dword ptr [eax + 8]; push 0xce; push esi; mov dword ptr [esp + 0x20], eax; call dword ptr [0x352b358c]; add esp, 8; mov ecx, esi; call dword ptr [0x352b35a8]; mov ecx, esi; mov edi, eax; call dword ptr [0x352b35a4]; dec eax; push eax; dec edi; push edi; push 0; push 0; call dword ptr [0x352b3580]; push 0x3f800000; push -1; push 0; lea ecx, [esp + 0x2c]; push 0x3f4ccccd; push ecx; call dword ptr [0x352b35a0]; add esp, 0x24; call dword ptr [0x352b3578]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352BA638",
+          "type": "str",
+          "expected": "ModelsSV\\Effects\\Health\\debris\\boomsmoke.tex",
+          "found": "ModelsSV\\Effects\\Health\\debris\\boomsmoke.tex",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-net-state",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "Network glue: initialisation copies item ID/+0x380 to +0x264/+0x265, the state message writes (item ID, active) and the state receiver activates or hides a matching item and marks +0x450",
+      "rva": "0x0C16EF",
+      "constant": "item ID keyed sync",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C0BC0",
+          "bytes": "56578b3d50302b356864b152008bf1ffd76865b152008bceffd76866b152008bceff1588342b358a86680300008a8e800300005f888664020000888e65020000c78650040000000000005ec3",
+          "asm": "push esi; push edi; mov edi, dword ptr [0x352b3050]; push 0x52b164; mov esi, ecx; call edi; push 0x52b165; mov ecx, esi; call edi; push 0x52b166; mov ecx, esi; call dword ptr [0x352b3488]; mov al, byte ptr [esi + 0x368]; mov cl, byte ptr [esi + 0x380]; pop edi; mov byte ptr [esi + 0x264], al; mov byte ptr [esi + 0x265], cl; mov dword ptr [esi + 0x450], 0; pop esi; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x0C0C10",
+          "bytes": "518a8168030000884424028b817803000085c0568b74240c0f95c18d542406884c2407528bceff152c362b358d442407508bceff152c362b355e59c20400",
+          "asm": "push ecx; mov al, byte ptr [ecx + 0x368]; mov byte ptr [esp + 2], al; mov eax, dword ptr [ecx + 0x378]; test eax, eax; push esi; mov esi, dword ptr [esp + 0xc]; setne cl; lea edx, [esp + 6]; mov byte ptr [esp + 7], cl; push edx; mov ecx, esi; call dword ptr [0x352b362c]; lea eax, [esp + 7]; push eax; mov ecx, esi; call dword ptr [0x352b362c]; pop esi; pop ecx; ret 4",
+          "ok": true
+        },
+        {
+          "rva": "0x0C16D0",
+          "bytes": "64a1000000006aff68d6332635508a4424106489250000000083ec14568bf13a86680300000f859e0000008b44242c85c0c786500400000100000074408d4c2404e89ae7fdff6a00508bcec744242800000000ff15a0302b358d4c2404c7442420ffffffffff150c302b355e8b4c241464890d0000000083c420c208006805ffffff8bceff1534302b358bc8ff15e8332b358d4c240c518bcec7442410cdcccc3dc7442414cdcccc3dc7442418cdcccc3dff1534302b358bc8ff15e4322b35c78678030000000000008b4c24185e64890d0000000083c420",
+          "asm": "mov eax, dword ptr fs:[0]; push -1; push 0x352633d6; push eax; mov al, byte ptr [esp + 0x10]; mov dword ptr fs:[0], esp; sub esp, 0x14; push esi; mov esi, ecx; cmp al, byte ptr [esi + 0x368]; jne 0x350c1799; mov eax, dword ptr [esp + 0x2c]; test eax, eax; mov dword ptr [esi + 0x450], 1; je 0x350c174d; lea ecx, [esp + 4]; call 0x3509feb0; push 0; push eax; mov ecx, esi; mov dword ptr [esp + 0x28], 0; call dword ptr [0x352b30a0]; lea ecx, [esp + 4]; mov dword ptr [esp + 0x20], 0xffffffff; call dword ptr [0x352b300c]; pop esi; mov ecx, dword ptr [esp + 0x14]; mov dword ptr fs:[0], ecx; add esp, 0x20; ret 8; push 0xffffff05; mov ecx, esi; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b33e8]; lea ecx, [esp + 0xc]; push ecx; mov ecx, esi; mov dword ptr [esp + 0x10], 0x3dcccccd; mov dword ptr [esp + 0x14], 0x3dcccccd; mov dword ptr [esp + 0x18], 0x3dcccccd; call dword ptr [0x352b3034]; mov ecx, eax; call dword ptr [0x352b32e4]; mov dword ptr [esi + 0x378], 0; mov ecx, dword ptr [esp + 0x18]; pop esi; mov dword ptr fs:[0], ecx; add esp, 0x20",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-wait-dispatch",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "The main wait() of state 0x52B10009 dispatches EDeactivate, EActivate, EEnd, EReturn, EBegin, EPass, EStartRound and the three EMapItem events",
+      "rva": "0x0C1907",
+      "constant": "event switch",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C18E0",
+          "bytes": "558bec83e4f86aff684834263564a100000000506489250000000083ec605356578b7d088b47043d060005008bf10f8fd80100000f84a601000083f8060f8f3a0100000f84eb00000083e8020f84a8000000480f855f040000",
+          "asm": "push ebp; mov ebp, esp; and esp, 0xfffffff8; push -1; push 0x35263448; mov eax, dword ptr fs:[0]; push eax; mov dword ptr fs:[0], esp; sub esp, 0x60; push ebx; push esi; push edi; mov edi, dword ptr [ebp + 8]; mov eax, dword ptr [edi + 4]; cmp eax, 0x50006; mov esi, ecx; jg 0x350c1aec; je 0x350c1ac0; cmp eax, 6; jg 0x350c1a5d; je 0x350c1a14; sub eax, 2; je 0x350c19da; dec eax; jne 0x350c1d98",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "base-event-codes",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "EActivate = 2, EDeactivate = 3, EEnd = 6 and EStartRound = 0x1910000",
+      "rva": "0x09FEB1",
+      "constant": "event codes",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x09FEB0",
+          "bytes": "566a028bf1ff1524302b35c7066c802c358bc65ec3",
+          "asm": "push esi; push 2; mov esi, ecx; call dword ptr [0x352b3024]; mov dword ptr [esi], 0x352c806c; mov eax, esi; pop esi; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x09FEF0",
+          "bytes": "566a038bf1ff1524302b35c7067c802c358bc65ec3",
+          "asm": "push esi; push 3; mov esi, ecx; call dword ptr [0x352b3024]; mov dword ptr [esi], 0x352c807c; mov eax, esi; pop esi; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x09FFB0",
+          "bytes": "566a068bf1ff1524302b35c706ac802c358bc65ec3",
+          "asm": "push esi; push 6; mov esi, ecx; call dword ptr [0x352b3024]; mov dword ptr [esi], 0x352c80ac; mov eax, esi; pop esi; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x12FED0",
+          "bytes": "5668000091018bf1ff1524302b35",
+          "asm": "push esi; push 0x1910000; mov esi, ecx; call dword ptr [0x352b3024]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "item-sound-users",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "ItemGet.wav is played by CMapItem (0xC1CDE) and CPlayer::ReceiveItem (0x14790F); Boxopen.wav belongs to CBoxItem (0x2AB55), not to map items",
+      "rva": "0x0C1CDE",
+      "constant": "sound ownership",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C1CDE",
+          "bytes": "6894cc2c358d4c241cff15bc342b35",
+          "asm": "push 0x352ccc94; lea ecx, [esp + 0x1c]; call dword ptr [0x352b34bc]",
+          "ok": true
+        },
+        {
+          "rva": "0x14790F",
+          "bytes": "6894cc2c35",
+          "asm": "push 0x352ccc94",
+          "ok": true
+        },
+        {
+          "rva": "0x02AB55",
+          "bytes": "6888b82b35",
+          "asm": "push 0x352bb888",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CCC94",
+          "type": "str",
+          "expected": "SoundsSV\\effects\\ItemGet.wav",
+          "found": "SoundsSV\\effects\\ItemGet.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352BB888",
+          "type": "str",
+          "expected": "SoundsSV\\Effects\\Boxopen.wav",
+          "found": "SoundsSV\\Effects\\Boxopen.wav",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "engine-event-codes",
+      "group": "engine",
+      "binary": "engine.dll",
+      "claim": "engine.dll: EInternal 0x50000, EVoid 0x50001, EReturn 0x50002, EBegin 0x50003, ETimer 0x50004",
+      "rva": "0x19CFF2",
+      "constant": "base event codes",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x19CF00",
+          "bytes": "8bc1c7400400000500c700bc602136c3",
+          "asm": "mov eax, ecx; mov dword ptr [eax + 4], 0x50000; mov dword ptr [eax], 0x362160bc; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x19CF50",
+          "bytes": "8bc1c7400401000500c700cc602136c3",
+          "asm": "mov eax, ecx; mov dword ptr [eax + 4], 0x50001; mov dword ptr [eax], 0x362160cc; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x19CFA0",
+          "bytes": "8bc1c7400402000500c700dc602136c3",
+          "asm": "mov eax, ecx; mov dword ptr [eax + 4], 0x50002; mov dword ptr [eax], 0x362160dc; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x19CFF0",
+          "bytes": "8bc1c7400403000500c700ec602136c3",
+          "asm": "mov eax, ecx; mov dword ptr [eax + 4], 0x50003; mov dword ptr [eax], 0x362160ec; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x19D040",
+          "bytes": "8bc1c7400404000500c700fc602136c3",
+          "asm": "mov eax, ecx; mov dword ptr [eax + 4], 0x50004; mov dword ptr [eax], 0x362160fc; ret",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "engine-touch-pass-codes",
+      "group": "engine",
+      "binary": "engine.dll",
+      "claim": "engine.dll: ETouch = 0x50005 and EPass = 0x50006",
+      "rva": "0x19D6DE",
+      "constant": "EPass 0x50006",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x19DAEB",
+          "bytes": "5789742408c7460405000500",
+          "asm": "push edi; mov dword ptr [esp + 8], esi; mov dword ptr [esi + 4], 0x50005",
+          "ok": true
+        },
+        {
+          "rva": "0x19D6DA",
+          "bytes": "89742408c7460406000500",
+          "asm": "mov dword ptr [esp + 8], esi; mov dword ptr [esi + 4], 0x50006",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "engine-init-texture",
+      "group": "engine",
+      "binary": "engine.dll",
+      "claim": "CDrawPort::InitTexture(pto, bClamp, blend): wrap GFX_REPEAT (0x51) unless bClamp (GFX_CLAMP 0x52), then gfxSetBlendType(blend)",
+      "rva": "0x0616B4",
+      "constant": "repeat when bClamp is FALSE",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0616A0",
+          "bytes": "53568b74240c33db3bf37432395c2410578b7e14b8510000007405b8520000005050ff1570212b3683c408538bcee8adbbfbff508bcfe865ea02005feb06ff1524212b36ff1514212b368b44241450e8fc49010083c404",
+          "asm": "push ebx; push esi; mov esi, dword ptr [esp + 0xc]; xor ebx, ebx; cmp esi, ebx; je 0x360616de; cmp dword ptr [esp + 0x10], ebx; push edi; mov edi, dword ptr [esi + 0x14]; mov eax, 0x51; je 0x360616c0; mov eax, 0x52; push eax; push eax; call dword ptr [0x362b2170]; add esp, 8; push ebx; mov ecx, esi; call 0x3601d280; push eax; mov ecx, edi; call 0x36090140; pop edi; jmp 0x360616e4; call dword ptr [0x362b2124]; call dword ptr [0x362b2114]; mov eax, dword ptr [esp + 0x14]; push eax; call 0x360760f0; add esp, 4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "engine-blend-types",
+      "group": "engine",
+      "binary": "engine.dll",
+      "claim": "gfxSetBlendType index = type - 0xC9; 0xCB -> blend(SRC_ALPHA, INV_SRC_ALPHA), 0xCE -> blend(SRC_ALPHA, ONE)",
+      "rva": "0x0760F4",
+      "constant": "0xCB alpha blend / 0xCE additive",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0760F0",
+          "bytes": "8b4424040537ffffff83f8070f87ea000000ff2485f0610736",
+          "asm": "mov eax, dword ptr [esp + 4]; add eax, 0xffffff37; cmp eax, 7; ja 0x360761ec; jmp dword ptr [eax*4 + 0x360761f0]",
+          "ok": true
+        },
+        {
+          "rva": "0x07612D",
+          "bytes": "ff150c212b36ff1518212b36ff15f0202b366a1c6a1bff1538212b3683c408c3",
+          "asm": "call dword ptr [0x362b210c]; call dword ptr [0x362b2118]; call dword ptr [0x362b20f0]; push 0x1c; push 0x1b; call dword ptr [0x362b2138]; add esp, 8; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x07618D",
+          "bytes": "ff150c212b36ff1518212b36ff15f0202b366a156a1bff1538212b3683c408c3",
+          "asm": "call dword ptr [0x362b210c]; call dword ptr [0x362b2118]; call dword ptr [0x362b20f0]; push 0x15; push 0x1b; call dword ptr [0x362b2138]; add esp, 8; ret",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "engine-put-texture-rotate",
+      "group": "engine",
+      "binary": "engine.dll",
+      "claim": "PutTextureRotate(box, centre, angle, colour) forwards to the 4-colour version, which builds the quad with MakeRotationMatrixFast(ANGLE3D(angle, 0, 0)) around the centre",
+      "rva": "0x0641F1",
+      "constant": "angle is an ANGLE (degrees)",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0641D0",
+          "bytes": "8b4424188b542410505050508b442424508b442420528b542420508b4424205250e89afeffffc21800",
+          "asm": "mov eax, dword ptr [esp + 0x18]; mov edx, dword ptr [esp + 0x10]; push eax; push eax; push eax; push eax; mov eax, dword ptr [esp + 0x24]; push eax; mov eax, dword ptr [esp + 0x20]; push edx; mov edx, dword ptr [esp + 0x20]; push eax; mov eax, dword ptr [esp + 0x20]; push edx; push eax; call 0x36064090; ret 0x18",
+          "ok": true
+        },
+        {
+          "rva": "0x063AFE",
+          "bytes": "d95c2420db842498000000d99c2490000000d944241cd8a42490000000d95c241cd9442418d8a42490000000d95c2418e87d08feff",
+          "asm": "fstp dword ptr [esp + 0x20]; fild dword ptr [esp + 0x98]; fstp dword ptr [esp + 0x90]; fld dword ptr [esp + 0x1c]; fsub dword ptr [esp + 0x90]; fstp dword ptr [esp + 0x1c]; fld dword ptr [esp + 0x18]; fsub dword ptr [esp + 0x90]; fstp dword ptr [esp + 0x18]; call 0x360443b0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "level-script-jump-table",
+      "group": "radar",
+      "binary": "entitiesmp.dll",
+      "claim": "setdatapointer jump-table entries for tags 17..20 point to 0x22D44A, 0x22D460, 0x22D479 and 0x22D492",
+      "rva": "0x22DD80",
+      "constant": "table at 0x22DD64 + 4 * (tag - 10)",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x22DD80",
+          "bytes": "4ad4223560d4223579d4223592d42235",
+          "asm": "raw bytes",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-type-enum",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "EMapItemType values: 0 'health item', 1 'cp item' (VA 0x35388938, 2 entries)",
+      "rva": "0x388938",
+      "constant": "0 = HP, 1 = CP",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x388938",
+          "bytes": "00000000bcca2c3501000000b4ca2c353889383502000000",
+          "asm": "raw bytes",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CCABC",
+          "type": "str",
+          "expected": "health item",
+          "found": "health item",
+          "ok": true
+        },
+        {
+          "va": "0x352CCAB4",
+          "type": "str",
+          "expected": "cp item",
+          "found": "cp item",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "mapitem-class-tables",
+      "group": "mapitem",
+      "binary": "entitiesmp.dll",
+      "claim": "CMapItem DLL class (VA 0x35388A08): 3 events, 12 properties at 0x353A0C50, 9 handlers (Main = state 1 -> 0xC1190, wait = 0x52B10009 -> 0xC18E0, respawn wait 0x52B10003 -> 0xC17B0), 3 components, name 'MapItem', class id 0x52B1",
+      "rva": "0x388A08",
+      "constant": "handler table",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x388950",
+          "bytes": "0000b15210130c350100b15270130c350200b152d0130c35608938355889383550893835000000000300b152ffffffffb0170c35d5422b350400b152fffffffff00f0c35d5422b350500b152ffffffff80100c35d5422b350600b152fffffffff0100c35d5422b350700b152ffffffff70110c35d5422b350800b152ffffffff80110c35d5422b3501000000ffffffff90110c35d5422b350900b152ffffffffe0180c35d5422b350a00b152ffffffffa0120c35d5422b356889383503000000500c3a350c0000007889383509000000d00d3a3503000000acca2c3524b62b35b1520000",
+          "asm": "raw bytes",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CCAAC",
+          "type": "str",
+          "expected": "MapItem",
+          "found": "MapItem",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "engine-blend-jump-table",
+      "group": "engine",
+      "binary": "engine.dll",
+      "claim": "gfxSetBlendType jump table (engine VA 0x360761F0): 0xC9 -> 0x76109 ... 0xCB -> 0x7612D, 0xCE -> 0x7618D",
+      "rva": "0x0761F0",
+      "constant": "8 entries",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0761F0",
+          "bytes": "096107361b6107362d6107364d6107366d6107368d610736ad610736cd610736",
+          "asm": "raw bytes",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "level-scripts-minimap",
+      "group": "radar",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Every battle/stage script's minimap, minimapcoordUL/BR and minimapscale (default 30 -> 0.3); the world registry's radarBounds equal each script's UL/BR",
+      "note": "value parsing ('[a, b]') is a reconstructed reading of the text; the keyword-to-field mapping is claims level-script-*",
+      "scripts": {
+        "battle_200_icefield.txt": {
+          "script": "battle_200_icefield.txt",
+          "sha256": "b011583d1cb2cb13c7d3e54aaae1be808a5c91b69d02576dce82ceb7f1adbeca",
+          "mapId": 200,
+          "minimap": "LevelsSV\\Icefield\\Icefield_Minimap.tex",
+          "minimapCoordUL": [-144.0, -144.0],
+          "minimapCoordBR": [144.0, 144.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_201_tomb.txt": {
+          "script": "battle_201_tomb.txt",
+          "sha256": "9b893f4373c1bb60c336f4bc64e2d84e757ad5342ff306dde76001207c31b3f8",
+          "mapId": 201,
+          "minimap": "LevelsSV\\Tomb\\Tomb_Minimap.tex",
+          "minimapCoordUL": [-40.0, -122.0],
+          "minimapCoordBR": [120.0, 38.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_202_draco.txt": {
+          "script": "battle_202_draco.txt",
+          "sha256": "3380ec577d52c1b7254a4fb0ff40f4b9e06c4ea2170906bed45d4b19b6fd434b",
+          "mapId": 202,
+          "minimap": "LevelsSV\\Draco\\Draco_Minimap.tex",
+          "minimapCoordUL": [-310.0, -304.0],
+          "minimapCoordBR": [190.0, 196.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_203_snake.txt": {
+          "script": "battle_203_snake.txt",
+          "sha256": "64d8271b9485e982ba14389810b95bb59c2900c15c43e1457b7b00590f7afa92",
+          "mapId": 203,
+          "minimap": "LevelsSV\\Snake\\Snake_Minimap.tex",
+          "minimapCoordUL": [-60.0, -60.0],
+          "minimapCoordBR": [60.0, 60.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_204_altar.txt": {
+          "script": "battle_204_altar.txt",
+          "sha256": "56c01a480dad5f2d71aef1b198a3d137aa90b272a6a5dd39b46e89e62a2b03c8",
+          "mapId": 204,
+          "minimap": "LevelsSV\\Altar\\Altar_Minimap.tex",
+          "minimapCoordUL": [-100.0, -180.0],
+          "minimapCoordBR": [100.0, 20.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_205_covolt.txt": {
+          "script": "battle_205_covolt.txt",
+          "sha256": "4933d982c09937048889ffec80fef4dacdd3d80ab1c6de30317da8a3037757e3",
+          "mapId": 205,
+          "minimap": "LevelsSV\\Covolt\\Covolt_Minimap.tex",
+          "minimapCoordUL": [-150.0, -150.0],
+          "minimapCoordBR": [150.0, 150.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_206_castle.txt": {
+          "script": "battle_206_castle.txt",
+          "sha256": "1872713c5987fa0607c75c2664b598e94407234e3a9578faa92321428f85b5d8",
+          "mapId": 206,
+          "minimap": "LevelsSV\\Castle\\Castle_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_207_lava.txt": {
+          "script": "battle_207_lava.txt",
+          "sha256": "75ee6ecb899968b9a150ea4d5914605fdce08d74c8578fc927cdb9e2c34d2f00",
+          "mapId": 207,
+          "minimap": "LevelsSV\\lava\\lava_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_208_lava2.txt": {
+          "script": "battle_208_lava2.txt",
+          "sha256": "34d508e22e40fe2f95a6201fb350d51c7d3940203776b62db8870143e475f09d",
+          "mapId": 208,
+          "minimap": "LevelsSV\\Lava2\\Lava2_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_209_cage.txt": {
+          "script": "battle_209_cage.txt",
+          "sha256": "d7f98f4103b00575716d7510e42ec157dd2eec422b23c43c2b89d827fb8719d7",
+          "mapId": 209,
+          "minimap": "LevelsSV\\Cage\\Cage_Minimap.tex",
+          "minimapCoordUL": [-40.0, -48.0],
+          "minimapCoordBR": [50.0, 42.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_210_gravity.txt": {
+          "script": "battle_210_gravity.txt",
+          "sha256": "55e8c513634df5c84acdc6735eabb500c8abc4a6a2b75e29f029ff6465a0676b",
+          "mapId": 210,
+          "minimap": "LevelsSV\\Gravity\\Gravity_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_211_mammoth.txt": {
+          "script": "battle_211_mammoth.txt",
+          "sha256": "5422e36d64e14192b6da2ea90788ac035fa389ff2d1213b50593bf45a71953d2",
+          "mapId": 211,
+          "minimap": "LevelsSV\\mammoth\\mammoth_Minimap.tex",
+          "minimapCoordUL": [-64.0, -64.0],
+          "minimapCoordBR": [64.0, 64.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "battle_212_underground.txt": {
+          "script": "battle_212_underground.txt",
+          "sha256": "352e878e368e0727ab11c7ee2ab5bb865c8ef366d135269d84092f222d7c063f",
+          "mapId": 212,
+          "minimap": "LevelsSV\\underground\\underground_minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 40.0,
+          "minimapScaleEffective": 0.39999998
+        },
+        "battle_213_eightarenas.txt": {
+          "script": "battle_213_eightarenas.txt",
+          "sha256": "04b41ce3cb042ae6cf4852a011411134552b6c097e04a0afec83260fa209f436",
+          "mapId": 213,
+          "minimap": "LevelsSV\\eightarenas\\eightarenas_Minimap.tex",
+          "minimapCoordUL": [-32.7, -32.7],
+          "minimapCoordBR": [32.7, 32.7],
+          "minimapScaleScript": 40.0,
+          "minimapScaleEffective": 0.39999998
+        },
+        "stage_001.txt": {
+          "script": "stage_001.txt",
+          "sha256": "173d8bd8b38c65f31169ac00b58b85d0807f376ef18b0ac477b657e58d0886ee",
+          "mapId": 1,
+          "minimap": "LevelsSV\\StageI\\StageI_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 25.0,
+          "minimapScaleEffective": 0.25
+        },
+        "stage_002.txt": {
+          "script": "stage_002.txt",
+          "sha256": "0d57ed8b9a8ec5fb6bcea92b875b094836b5db398eb2280624567b14248b92eb",
+          "mapId": 2,
+          "minimap": "LevelsSV\\StageA\\StageA_Minimap.tex",
+          "minimapCoordUL": [-152.0, -176.0],
+          "minimapCoordBR": [248.0, 224.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_003.txt": {
+          "script": "stage_003.txt",
+          "sha256": "21543e3f326082c521399982455258ba9390c235f7d0df8d4f65d438ea8a8b35",
+          "mapId": 3,
+          "minimap": "LevelsSV\\StageB\\StageB_Minimap.tex",
+          "minimapCoordUL": [-224.0, -224.0],
+          "minimapCoordBR": [0.0, 0.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_004.txt": {
+          "script": "stage_004.txt",
+          "sha256": "9263030d5931345a55d4f7f2cfb3054fb79da796048cf31e6e5213f37c07393a",
+          "mapId": 4,
+          "minimap": "LevelsSV\\StageD\\StageD_Minimap.tex",
+          "minimapCoordUL": [-48.0, -48.0],
+          "minimapCoordBR": [48.0, 48.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_005.txt": {
+          "script": "stage_005.txt",
+          "sha256": "086d53187f3578e51dda921cdaf5db0bfc3030e0e04340ada88b60e6a4c79e77",
+          "mapId": 5,
+          "minimap": "LevelsSV\\stagec\\stagec_Minimap.tex",
+          "minimapCoordUL": [-128.0, -128.0],
+          "minimapCoordBR": [128.0, 128.0],
+          "minimapScaleScript": 42.0,
+          "minimapScaleEffective": 0.42
+        },
+        "stage_006.txt": {
+          "script": "stage_006.txt",
+          "sha256": "fa999638209b4072953509a016e1901c1a78cae4830fb735a7f7ecba91c58c85",
+          "mapId": 6,
+          "minimap": "LevelsSV\\StageA\\StageA_Minimap.tex",
+          "minimapCoordUL": [-152.0, -176.0],
+          "minimapCoordBR": [248.0, 224.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_007.txt": {
+          "script": "stage_007.txt",
+          "sha256": "c328f03379e6e89b586e926d38dc89fc04d303bdd7c7306137d20d26a9882ab6",
+          "mapId": 7,
+          "minimap": "LevelsSV\\StageB\\StageB_Minimap.tex",
+          "minimapCoordUL": [-224.0, -224.0],
+          "minimapCoordBR": [0.0, 0.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_008.txt": {
+          "script": "stage_008.txt",
+          "sha256": "0356620d99bbf591c7afe506c20bd3b58b0e8d95405cb0528f80530bb481366f",
+          "mapId": 8,
+          "minimap": "LevelsSV\\StageG\\StageG_Minimap.tex",
+          "minimapCoordUL": [-136.0, -112.0],
+          "minimapCoordBR": [144.0, 168.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_009.txt": {
+          "script": "stage_009.txt",
+          "sha256": "d769485ef528c5beb150fbc82a3b0a2d79a1bb0cd976d25bffc769feff28398d",
+          "mapId": 9,
+          "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+          "minimapCoordUL": [-68.0, -100.0],
+          "minimapCoordBR": [132.0, 100.0],
+          "minimapScaleScript": 32.0,
+          "minimapScaleEffective": 0.32
+        },
+        "stage_010.txt": {
+          "script": "stage_010.txt",
+          "sha256": "2c65776876ac6a558e15429f1471b4e324d96b61fe6b8c4f87881e94b37c19fc",
+          "mapId": 10,
+          "minimap": "LevelsSV\\StageA\\StageA_Minimap.tex",
+          "minimapCoordUL": [-152.0, -176.0],
+          "minimapCoordBR": [248.0, 224.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_011.txt": {
+          "script": "stage_011.txt",
+          "sha256": "c40d11099c27d71b8ebca81585366a0f45453fb448019e64c92b12e6798ba22f",
+          "mapId": 11,
+          "minimap": "LevelsSV\\StageD\\StageD_Minimap.tex",
+          "minimapCoordUL": [-48.0, -48.0],
+          "minimapCoordBR": [48.0, 48.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_012.txt": {
+          "script": "stage_012.txt",
+          "sha256": "aa71c91d6bd4227ebdcde77e23aaf32dd761d7d9aaa83d334b6f8e3044a80f77",
+          "mapId": 12,
+          "minimap": "LevelsSV\\StageC\\StageC_Minimap.tex",
+          "minimapCoordUL": [-128.0, -128.0],
+          "minimapCoordBR": [128.0, 128.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_013.txt": {
+          "script": "stage_013.txt",
+          "sha256": "0de82ea393b229b875852cad472b77fcb12f27eddce3775eaf955bd04a496049",
+          "mapId": 13,
+          "minimap": "LevelsSV\\StageB\\StageB_Minimap.tex",
+          "minimapCoordUL": [-224.0, -224.0],
+          "minimapCoordBR": [0.0, 0.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_014.txt": {
+          "script": "stage_014.txt",
+          "sha256": "ed4f09eb9fa7525f00edb257c92d0106798522ec7985abd01e0a1210739c21f8",
+          "mapId": 14,
+          "minimap": "LevelsSV\\StageC\\StageC_Minimap.tex",
+          "minimapCoordUL": [-128.0, -128.0],
+          "minimapCoordBR": [128.0, 128.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_015.txt": {
+          "script": "stage_015.txt",
+          "sha256": "e2de584c6a623de546065c600204d711442b4bd1c1be45f5c711125cb0cc32a9",
+          "mapId": 15,
+          "minimap": "LevelsSV\\StageI\\StageI_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 25.0,
+          "minimapScaleEffective": 0.25
+        },
+        "stage_016.txt": {
+          "script": "stage_016.txt",
+          "sha256": "fa0170cbbbdded145d5246b1538d55929deccbbaf22ac85369d6c3671f58348e",
+          "mapId": 16,
+          "minimap": "LevelsSV\\StageC\\StageC_Minimap.tex",
+          "minimapCoordUL": [-128.0, -128.0],
+          "minimapCoordBR": [128.0, 128.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_017.txt": {
+          "script": "stage_017.txt",
+          "sha256": "757c9bca3d90d4b6be0ae1edd1b9149a4b631020601a2990c231dc3a8fdca289",
+          "mapId": 17,
+          "minimap": "LevelsSV\\StageG\\StageG_Minimap.tex",
+          "minimapCoordUL": [-136.0, -112.0],
+          "minimapCoordBR": [144.0, 168.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_018.txt": {
+          "script": "stage_018.txt",
+          "sha256": "b9404f2825a7abcf0a7768a52dd2e524e0824598d2e24a0f9c9a6bcb15004897",
+          "mapId": 18,
+          "minimap": "LevelsSV\\StageD\\StageD_Minimap.tex",
+          "minimapCoordUL": [-48.0, -48.0],
+          "minimapCoordBR": [48.0, 48.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_019.txt": {
+          "script": "stage_019.txt",
+          "sha256": "9f5a093fdcee4dfbd2fc2e44d631fc5127336e522f75e4eea786cc6ce1db179a",
+          "mapId": 19,
+          "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+          "minimapCoordUL": [-68.0, -100.0],
+          "minimapCoordBR": [132.0, 100.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_020.txt": {
+          "script": "stage_020.txt",
+          "sha256": "9fce16943e592ea52225740c1e822ba015bb48b8fe783d86fa6c0afee3427166",
+          "mapId": 20,
+          "minimap": "LevelsSV\\StageG\\StageG_Minimap.tex",
+          "minimapCoordUL": [-136.0, -112.0],
+          "minimapCoordBR": [144.0, 168.0],
+          "minimapScaleScript": null,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_021.txt": {
+          "script": "stage_021.txt",
+          "sha256": "2fee7d9df3f8a1e424c0e1008d15fc5ae41401b30b8f9079f7fa15919048e6ab",
+          "mapId": 21,
+          "minimap": "LevelsSV\\StageF\\StageF_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_022.txt": {
+          "script": "stage_022.txt",
+          "sha256": "d272997e67c71a330ee8181151ee99dab1d7585538803753691ec1d39be173db",
+          "mapId": 22,
+          "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+          "minimapCoordUL": [-68.0, -100.0],
+          "minimapCoordBR": [132.0, 100.0],
+          "minimapScaleScript": 32.0,
+          "minimapScaleEffective": 0.32
+        },
+        "stage_023.txt": {
+          "script": "stage_023.txt",
+          "sha256": "f74d16053d9e20cff7eb4290a1ccb28e6852b78a43a6161ccfe9efb865f31aa9",
+          "mapId": 23,
+          "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+          "minimapCoordUL": [-68.0, -100.0],
+          "minimapCoordBR": [132.0, 100.0],
+          "minimapScaleScript": 32.0,
+          "minimapScaleEffective": 0.32
+        },
+        "stage_024.txt": {
+          "script": "stage_024.txt",
+          "sha256": "9f3995f26f8b93fd31796d245d1857778835ad39aad869a83d6b900408d05b71",
+          "mapId": 24,
+          "minimap": "LevelsSV\\StageF\\StageF_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_025.txt": {
+          "script": "stage_025.txt",
+          "sha256": "305920f850414db9a87a7c29fb498c57699100463f84837cbb74e0f4f0c7e734",
+          "mapId": 25,
+          "minimap": "LevelsSV\\StageF\\StageF_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_026.txt": {
+          "script": "stage_026.txt",
+          "sha256": "f12a322f2d5fa1f5cabe85a8fc1e8cb73507ae1f2a6914c93c92f1d0c15cd0fc",
+          "mapId": 26,
+          "minimap": "LevelsSV\\StageG\\StageG_Minimap.tex",
+          "minimapCoordUL": [-136.0, -112.0],
+          "minimapCoordBR": [144.0, 168.0],
+          "minimapScaleScript": 25.0,
+          "minimapScaleEffective": 0.25
+        },
+        "stage_027.txt": {
+          "script": "stage_027.txt",
+          "sha256": "cf7d7084697c2b992e82528d08035f50207bb069f5a07146a4dbb5ea22391187",
+          "mapId": 27,
+          "minimap": "LevelsSV\\StageB\\StageB_Minimap.tex",
+          "minimapCoordUL": [-224.0, -224.0],
+          "minimapCoordBR": [0.0, 0.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_028.txt": {
+          "script": "stage_028.txt",
+          "sha256": "13e205e89431d15280f10ab01515c77af8be3cbd0c670222c889292f2182a406",
+          "mapId": 28,
+          "minimap": "LevelsSV\\StageA\\StageA_Minimap.tex",
+          "minimapCoordUL": [-152.0, -176.0],
+          "minimapCoordBR": [248.0, 224.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_029.txt": {
+          "script": "stage_029.txt",
+          "sha256": "ac6a79301fe19f43e2d698bca99c772330214f5c908b9b97645e9f17610a462c",
+          "mapId": 29,
+          "minimap": "LevelsSV\\StageC\\StageC_Minimap.tex",
+          "minimapCoordUL": [-128.0, -128.0],
+          "minimapCoordBR": [128.0, 128.0],
+          "minimapScaleScript": 42.0,
+          "minimapScaleEffective": 0.42
+        },
+        "stage_030.txt": {
+          "script": "stage_030.txt",
+          "sha256": "b7d02b3b586d0af5df6e75618f2b3d353be4d4d259555292892c6f7e866386d9",
+          "mapId": 30,
+          "minimap": "LevelsSV\\StageA\\StageA_Minimap.tex",
+          "minimapCoordUL": [-152.0, -176.0],
+          "minimapCoordBR": [248.0, 224.0],
+          "minimapScaleScript": 28.0,
+          "minimapScaleEffective": 0.28
+        },
+        "stage_031.txt": {
+          "script": "stage_031.txt",
+          "sha256": "e6071c251fa337aed0c31edfe341b7cb14fde6eb8b8de3982b76c4819282a818",
+          "mapId": 31,
+          "minimap": "LevelsSV\\StageE\\StageE_Minimap.tex",
+          "minimapCoordUL": [-32.0, -32.0],
+          "minimapCoordBR": [96.0, 96.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_032.txt": {
+          "script": "stage_032.txt",
+          "sha256": "cd17f71a2d98425ae3b8a1d2eef077d64575a3c0a58ac4527225f30a900f01e7",
+          "mapId": 32,
+          "minimap": "LevelsSV\\StageD\\StageD_Minimap.tex",
+          "minimapCoordUL": [-48.0, -48.0],
+          "minimapCoordBR": [48.0, 48.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_033.txt": {
+          "script": "stage_033.txt",
+          "sha256": "5cb79757de0f97e86fd9c490cc75f54f63443b57a872f2e3cf7740b72e5fe777",
+          "mapId": 33,
+          "minimap": "LevelsSV\\StageG\\StageG_Minimap.tex",
+          "minimapCoordUL": [-136.0, -112.0],
+          "minimapCoordBR": [144.0, 168.0],
+          "minimapScaleScript": 25.0,
+          "minimapScaleEffective": 0.25
+        },
+        "stage_034.txt": {
+          "script": "stage_034.txt",
+          "sha256": "a2e7017e94438a4adb78eceeb89d27069c8d04046d6e2d888c288cce0c547980",
+          "mapId": 34,
+          "minimap": "LevelsSV\\StageA\\StageA_Minimap.tex",
+          "minimapCoordUL": [-152.0, -176.0],
+          "minimapCoordBR": [248.0, 224.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_035.txt": {
+          "script": "stage_035.txt",
+          "sha256": "bd3d7f1b4098f06442084db8423688b5c21b9b870e0ff10e89dc0ac1ec99edc6",
+          "mapId": 35,
+          "minimap": "LevelsSV\\StageF\\StageF_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_036.txt": {
+          "script": "stage_036.txt",
+          "sha256": "d65eb3b815932f19640fe1dd2677c278d94fec1f1196ef73644911e90deb74d0",
+          "mapId": 36,
+          "minimap": "LevelsSV\\StageG\\StageG_Minimap.tex",
+          "minimapCoordUL": [-136.0, -112.0],
+          "minimapCoordBR": [144.0, 168.0],
+          "minimapScaleScript": 25.0,
+          "minimapScaleEffective": 0.25
+        },
+        "stage_037.txt": {
+          "script": "stage_037.txt",
+          "sha256": "89c63d317eeed9f144d1c02391411d8d7bd7a1ea938accd15b57a8817b5bf29a",
+          "mapId": 37,
+          "minimap": "LevelsSV\\StageE\\StageE_Minimap.tex",
+          "minimapCoordUL": [-32.0, -32.0],
+          "minimapCoordBR": [96.0, 96.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_038.txt": {
+          "script": "stage_038.txt",
+          "sha256": "7a11a324165cf91e720e1d1c8d7a47892f4804458f73242f629502b93bb1a834",
+          "mapId": 38,
+          "minimap": "LevelsSV\\StageA\\StageA_Minimap.tex",
+          "minimapCoordUL": [-152.0, -176.0],
+          "minimapCoordBR": [248.0, 224.0],
+          "minimapScaleScript": 28.0,
+          "minimapScaleEffective": 0.28
+        },
+        "stage_039.txt": {
+          "script": "stage_039.txt",
+          "sha256": "be79a75094cdce8fd12c15a0d4c1d231184b60e0cd51bb19fa2c1e08856dbcba",
+          "mapId": 39,
+          "minimap": "LevelsSV\\StageE\\StageE_Minimap.tex",
+          "minimapCoordUL": [-32.0, -32.0],
+          "minimapCoordBR": [96.0, 96.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_040.txt": {
+          "script": "stage_040.txt",
+          "sha256": "a057957dfc18f7420d7250f90597729641308fee2130bf5c51dd866e9fe87941",
+          "mapId": 40,
+          "minimap": "LevelsSV\\StageF\\StageF_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_041.txt": {
+          "script": "stage_041.txt",
+          "sha256": "e66fcf58821c3790c45812ad7d63e122865596048b54183fed5c50a59a7e0acf",
+          "mapId": 41,
+          "minimap": "LevelsSV\\StageG\\StageG_Minimap.tex",
+          "minimapCoordUL": [-136.0, -112.0],
+          "minimapCoordBR": [144.0, 168.0],
+          "minimapScaleScript": 25.0,
+          "minimapScaleEffective": 0.25
+        },
+        "stage_042.txt": {
+          "script": "stage_042.txt",
+          "sha256": "02bd5b8d260925c269ac072abd9ff224308e4e60e4330e83e0ff0dae9f4ec42c",
+          "mapId": 42,
+          "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+          "minimapCoordUL": [-68.0, -100.0],
+          "minimapCoordBR": [132.0, 100.0],
+          "minimapScaleScript": 32.0,
+          "minimapScaleEffective": 0.32
+        },
+        "stage_043.txt": {
+          "script": "stage_043.txt",
+          "sha256": "9351e5fd156568022f93d73698ebe80db3ba1a1d70bb3ac090c144a2fe4ac6e0",
+          "mapId": 43,
+          "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+          "minimapCoordUL": [-68.0, -100.0],
+          "minimapCoordBR": [132.0, 100.0],
+          "minimapScaleScript": 32.0,
+          "minimapScaleEffective": 0.32
+        },
+        "stage_044.txt": {
+          "script": "stage_044.txt",
+          "sha256": "0456faaa33a0e4a239c434155b92ec795a5f3852f821b6aceaf80e0cda161c02",
+          "mapId": 44,
+          "minimap": "LevelsSV\\StageI\\StageI_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 25.0,
+          "minimapScaleEffective": 0.25
+        },
+        "stage_045.txt": {
+          "script": "stage_045.txt",
+          "sha256": "366ec2347c04fafaa39d21449c3004144341c897e03b15ac82fecc1f297edc5f",
+          "mapId": 45,
+          "minimap": "LevelsSV\\StageI\\StageI_Minimap.tex",
+          "minimapCoordUL": [-100.0, -100.0],
+          "minimapCoordBR": [100.0, 100.0],
+          "minimapScaleScript": 25.0,
+          "minimapScaleEffective": 0.25
+        },
+        "stage_046.txt": {
+          "script": "stage_046.txt",
+          "sha256": "3f98d8f9bbadbbe4df7e914b220f7b4dacffe5ecb1b1d381ac724e88cdea63a7",
+          "mapId": 46,
+          "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+          "minimapCoordUL": [-68.0, -100.0],
+          "minimapCoordBR": [132.0, 100.0],
+          "minimapScaleScript": 32.0,
+          "minimapScaleEffective": 0.32
+        },
+        "stage_047.txt": {
+          "script": "stage_047.txt",
+          "sha256": "197b859ba98865ad3bc4310a9b72ab50f0d36eb3b8b1e74201123108af702a99",
+          "mapId": 47,
+          "minimap": "LevelsSV\\StageB\\StageB_Minimap.tex",
+          "minimapCoordUL": [-224.0, -224.0],
+          "minimapCoordBR": [0.0, 0.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        },
+        "stage_048.txt": {
+          "script": "stage_048.txt",
+          "sha256": "8b6a84f076312e0c5dc77586c9c8c47479af78c3794f38515546cd00e3324212",
+          "mapId": 48,
+          "minimap": "LevelsSV\\StageE\\StageE_Minimap.tex",
+          "minimapCoordUL": [-32.0, -32.0],
+          "minimapCoordBR": [96.0, 96.0],
+          "minimapScaleScript": 30.0,
+          "minimapScaleEffective": 0.29999998
+        }
+      },
+      "worlds": {
+        "altar": {
+          "script": "battle_204_altar.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "cage": {
+          "script": "battle_209_cage.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "castle": {
+          "script": "battle_206_castle.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "covolt": {
+          "script": "battle_205_covolt.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "draco": {
+          "script": "battle_202_draco.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "eightarenas": {
+          "script": "battle_213_eightarenas.txt",
+          "minimapScaleEffective": 0.39999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "gravity": {
+          "script": "battle_210_gravity.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "icefield": {
+          "script": "battle_200_icefield.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "lava": {
+          "script": "battle_207_lava.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "lava2": {
+          "script": "battle_208_lava2.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "mammoth": {
+          "script": "battle_211_mammoth.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "snake": {
+          "script": "battle_203_snake.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "stagea": {
+          "script": "stage_002.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "stageb": {
+          "script": "stage_003.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "stagec": {
+          "script": "stage_005.txt",
+          "minimapScaleEffective": 0.42,
+          "registryRadarBoundsMatchScript": true
+        },
+        "staged": {
+          "script": "stage_004.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "stagee": {
+          "script": "stage_031.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "stagef": {
+          "script": "stage_021.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "stageg": {
+          "script": "stage_008.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "stageh": {
+          "script": "stage_009.txt",
+          "minimapScaleEffective": 0.32,
+          "registryRadarBoundsMatchScript": true
+        },
+        "stagei": {
+          "script": "stage_001.txt",
+          "minimapScaleEffective": 0.25,
+          "registryRadarBoundsMatchScript": true
+        },
+        "tomb": {
+          "script": "battle_201_tomb.txt",
+          "minimapScaleEffective": 0.29999998,
+          "registryRadarBoundsMatchScript": true
+        },
+        "underground": {
+          "script": "battle_212_underground.txt",
+          "minimapScaleEffective": 0.39999998,
+          "registryRadarBoundsMatchScript": true
+        }
+      }
+    },
+    {
+      "id": "mapitem-world-table",
+      "group": "mapitem",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Every placed Classes/MapItem.ecl entity's typed PRPS properties (strict header order of claim mapitem-properties) per world",
+      "counts": {
+        "altar": 5,
+        "cage": 11,
+        "castle": 9,
+        "covolt": 3,
+        "draco": 3,
+        "eightarenas": 0,
+        "gravity": 7,
+        "icefield": 5,
+        "lava": 5,
+        "lava2": 5,
+        "mammoth": 5,
+        "snake": 4,
+        "stagea": 0,
+        "stageb": 0,
+        "stagec": 0,
+        "staged": 0,
+        "stagee": 0,
+        "stagef": 0,
+        "stageg": 0,
+        "stageh": 1,
+        "stagei": 0,
+        "tomb": 4,
+        "underground": 0
+      },
+      "expectedCounts": {
+        "altar": 5,
+        "cage": 11,
+        "castle": 9,
+        "covolt": 3,
+        "draco": 3,
+        "eightarenas": 0,
+        "gravity": 7,
+        "icefield": 5,
+        "lava": 5,
+        "lava2": 5,
+        "mammoth": 5,
+        "snake": 4,
+        "stagea": 0,
+        "stageb": 0,
+        "stagec": 0,
+        "staged": 0,
+        "stagee": 0,
+        "stagef": 0,
+        "stageg": 0,
+        "stageh": 1,
+        "stagei": 0,
+        "tomb": 4,
+        "underground": 0
+      },
+      "note": "full rows are in public/assets/data/rakion_map_items.v1.json"
+    },
+    {
+      "id": "mapitem-smc-collision",
+      "group": "mapitem",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Cp_item.smc and Hp_item.smc author the collision box 'Default' {-0.5,0,-0.5, 0.5,1,0.5}",
+      "boxes": {
+        "cp_item": {
+          "file": "work/extracted/modelssv/modelssv/effects/cphp_item/cp_item/cp_item.smc",
+          "sha256": "fe3ea69130dd0cd0b25c305f85336faee70afbf466e7ae9c4baefaa66a52cd03",
+          "min": [-0.5, 0.0, -0.5],
+          "max": [0.5, 1.0, 0.5]
+        },
+        "hp_item": {
+          "file": "work/extracted/modelssv/modelssv/effects/cphp_item/hp_item/hp_item.smc",
+          "sha256": "887a6b1014e0d39395632c904e96eee2567f570fbeb0bb08dabf68670b2f0d25",
+          "min": [-0.5, 0.0, -0.5],
+          "max": [0.5, 1.0, 0.5]
+        }
+      }
+    },
+    {
+      "id": "mapitem-rotation-animation",
+      "group": "mapitem",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Cp_item.ba / Hp_item.ba 'Rotation': 20 frames x 0.2 s; Bone01 turns +18 degrees about +Y per frame (90 degrees/s, 4 s loop)",
+      "animations": {
+        "cp_item": {
+          "file": "work/extracted/modelssv/modelssv/effects/cphp_item/cp_item/cp_item.ba",
+          "sha256": "656b2e2139e56f8b2404060064bcd36e393c71fca94c66d7ff65002750f2c260",
+          "secondsPerFrame": 0.2,
+          "frames": 20,
+          "bone": "Bone01",
+          "keys": [
+            {
+              "frame": 0,
+              "degreesAboutPlusY": 0.0
+            },
+            {
+              "frame": 1,
+              "degreesAboutPlusY": 18.0
+            },
+            {
+              "frame": 2,
+              "degreesAboutPlusY": 36.0
+            },
+            {
+              "frame": 6,
+              "degreesAboutPlusY": 108.0
+            },
+            {
+              "frame": 10,
+              "degreesAboutPlusY": 180.0
+            },
+            {
+              "frame": 11,
+              "degreesAboutPlusY": 198.0
+            },
+            {
+              "frame": 12,
+              "degreesAboutPlusY": 216.0
+            },
+            {
+              "frame": 15,
+              "degreesAboutPlusY": 270.0
+            },
+            {
+              "frame": 16,
+              "degreesAboutPlusY": 288.0
+            },
+            {
+              "frame": 17,
+              "degreesAboutPlusY": 305.887
+            },
+            {
+              "frame": 18,
+              "degreesAboutPlusY": 324.0
+            },
+            {
+              "frame": 19,
+              "degreesAboutPlusY": 341.887
+            }
+          ],
+          "loopSeconds": 4.0,
+          "maxDeviationFrom18DegreesPerFrame": 0.113,
+          "degreesPerSecondAboutPlusY": 90.0
+        },
+        "hp_item": {
+          "file": "work/extracted/modelssv/modelssv/effects/cphp_item/hp_item/hp_item.ba",
+          "sha256": "fcfc50aa32ebc476a6364a3ce91f19ef4ca362b4d77e31417b41244da246e4e6",
+          "secondsPerFrame": 0.2,
+          "frames": 20,
+          "bone": "Bone01",
+          "keys": [
+            {
+              "frame": 0,
+              "degreesAboutPlusY": 0.0
+            },
+            {
+              "frame": 1,
+              "degreesAboutPlusY": 18.0
+            },
+            {
+              "frame": 2,
+              "degreesAboutPlusY": 36.0
+            },
+            {
+              "frame": 6,
+              "degreesAboutPlusY": 108.0
+            },
+            {
+              "frame": 10,
+              "degreesAboutPlusY": 180.0
+            },
+            {
+              "frame": 11,
+              "degreesAboutPlusY": 198.0
+            },
+            {
+              "frame": 12,
+              "degreesAboutPlusY": 216.0
+            },
+            {
+              "frame": 15,
+              "degreesAboutPlusY": 270.0
+            },
+            {
+              "frame": 16,
+              "degreesAboutPlusY": 288.0
+            },
+            {
+              "frame": 17,
+              "degreesAboutPlusY": 305.887
+            },
+            {
+              "frame": 18,
+              "degreesAboutPlusY": 324.0
+            },
+            {
+              "frame": 19,
+              "degreesAboutPlusY": 341.887
+            }
+          ],
+          "loopSeconds": 4.0,
+          "maxDeviationFrom18DegreesPerFrame": 0.113,
+          "degreesPerSecondAboutPlusY": 90.0
+        }
+      }
+    },
+    {
+      "id": "controls-radar-zoom-key",
+      "group": "radar",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Controls.ctl binds 'TTRS Change Radar Zoom' (ctl_bChangeRadarZoom) to keyboard F",
+      "control": {
+        "file": "app/ControlsSV/Controls.ctl",
+        "sha256": "819980736e32cd02a74189eff3e3c5231edda6c7535b2a5f8485c184093a580a",
+        "name": "TTRS Change Radar Zoom",
+        "key": "F",
+        "device": "Keyboard",
+        "pressed": "ctl_bChangeRadarZoom = 1;",
+        "released": "ctl_bChangeRadarZoom = 0;"
+      }
+    },
+    {
+      "id": "radar-icon-textures",
+      "group": "radar",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Radar icon pixel widths (GetPixWidth) and the shipped PNGs decode to the exact TEX pixels",
+      "icons": {
+        "blue_mastergolem": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/blue_mastergolem.tex",
+          "texSha256": "a34f5925efb8c91085016459b9e36a307cfc6093ac6d1ba61b23bae53c01f74f",
+          "pixWidth": 32,
+          "pixHeight": 32,
+          "png": "/assets/ui/radar/blue_mastergolem.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 9,
+          "halfSizeZoom": 12
+        },
+        "blue_player_local": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/blue_player_local.tex",
+          "texSha256": "6f6ab88c915043eeddbf4a4fcf7a2826e7088d10d20a6472a81d087b75c6e9f5",
+          "pixWidth": 64,
+          "pixHeight": 64,
+          "png": "/assets/ui/radar/blue_player_local.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 19,
+          "halfSizeZoom": 25
+        },
+        "blue_player": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/blue_player.tex",
+          "texSha256": "6afe8e3d2ee572a071a4c8e89bc03fe652d73d84c378de0b4a1ea29dff7e0fd8",
+          "pixWidth": 16,
+          "pixHeight": 16,
+          "png": "/assets/ui/radar/blue_player.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 4,
+          "halfSizeZoom": 6
+        },
+        "blue_npc": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/blue_npc.tex",
+          "texSha256": "f286741abe18926aab738e647c722af9ba104d40f47584d56b301759bd8f455d",
+          "pixWidth": 16,
+          "pixHeight": 16,
+          "png": "/assets/ui/radar/blue_npc.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 4,
+          "halfSizeZoom": 6
+        },
+        "red_mastergolem": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/red_mastergolem.tex",
+          "texSha256": "02669bafbd28bfb7238c5d60c2af41072341d2c0dfd0e328668938854b02c24b",
+          "pixWidth": 32,
+          "pixHeight": 32,
+          "png": "/assets/ui/radar/red_mastergolem.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 9,
+          "halfSizeZoom": 12
+        },
+        "red_player_local": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/red_player_local.tex",
+          "texSha256": "bb4cff4d3ded07b4cfa05a7790b126b0ab3d84dde4b2a17f43aa5415840ca7f2",
+          "pixWidth": 64,
+          "pixHeight": 64,
+          "png": "/assets/ui/radar/red_player_local.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 19,
+          "halfSizeZoom": 25
+        },
+        "red_player": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/red_player.tex",
+          "texSha256": "6fbbb97aecc2c9cb423dc7350ff138a2335e7dd6245c48d2dac7906b6bc0e679",
+          "pixWidth": 16,
+          "pixHeight": 16,
+          "png": "/assets/ui/radar/red_player.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 4,
+          "halfSizeZoom": 6
+        },
+        "red_npc": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/red_npc.tex",
+          "texSha256": "d24d4dbb9b1706731dbe02b14829902b8bdf3caad3aeb9dff860218c1c47d420",
+          "pixWidth": 16,
+          "pixHeight": 16,
+          "png": "/assets/ui/radar/red_npc.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 4,
+          "halfSizeZoom": 6
+        },
+        "goldgolem": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/goldgolem.tex",
+          "texSha256": "5a00b3193117c11977e7bc81650831ddf6fac16433e3e32e43993bebf6b179ad",
+          "pixWidth": 32,
+          "pixHeight": 32,
+          "png": "/assets/ui/radar/goldgolem.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 9,
+          "halfSizeZoom": 12
+        },
+        "gray_npc": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/gray_npc.tex",
+          "texSha256": "eeb54537c316fa14e99d7aa10512d889f1018a827de1c2a2de86c7ecd6400e58",
+          "pixWidth": 16,
+          "pixHeight": 16,
+          "png": "/assets/ui/radar/gray_npc.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 4,
+          "halfSizeZoom": 6
+        },
+        "goldsword": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/goldsword.tex",
+          "texSha256": "bbf1969e557e41e2dd2a18e40b108885661ed32f25022804d26bc1824aa83fdc",
+          "pixWidth": 32,
+          "pixHeight": 32,
+          "png": "/assets/ui/radar/goldsword.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 9,
+          "halfSizeZoom": 12
+        },
+        "boss": {
+          "tex": "work/extracted/texturessv/texturessv/ui/radar/boss.tex",
+          "texSha256": "1ce3825323475509bc4c60556497e190d81ecf18c12bdb0084cc427476f0eee4",
+          "pixWidth": 16,
+          "pixHeight": 16,
+          "png": "/assets/ui/radar/boss.png",
+          "pngPixelsMatchTex": true,
+          "halfSizeNormal": 4,
+          "halfSizeZoom": 6
+        }
+      }
+    },
+    {
+      "id": "radar-minimap-assets",
+      "group": "radar",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The radar shows each world's level-script minimap texture: the registry image already is it for every world except Stage A, whose registry image is the 512x512 lobby art TexturesSV/ui/radar/map_stagea.tex; the web radar overrides Stage A with StageA_Minimap.tex",
+      "overrides": {
+        "stagea": "/assets/ui/radar/stagea_minimap.png"
+      },
+      "worlds": {
+        "altar": {
+          "script": "battle_204_altar.txt",
+          "minimap": "LevelsSV\\Altar\\Altar_Minimap.tex",
+          "texSha256": "18d3c940c39f4f1596ca002aa7fe06b5abc68deb1600d782c45bd56baf6cd3d2",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_altar.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "cage": {
+          "script": "battle_209_cage.txt",
+          "minimap": "LevelsSV\\Cage\\Cage_Minimap.tex",
+          "texSha256": "88f54bfd6617cb003e2966ebcda77f32d5019f9514eaa862ba043408280c5685",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_cage.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "castle": {
+          "script": "battle_206_castle.txt",
+          "minimap": "LevelsSV\\Castle\\Castle_Minimap.tex",
+          "texSha256": "1105343ddb759b0fc2aa750a8ac4de6844e0d65560e4de4a63503521e15d271b",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_castle.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "covolt": {
+          "script": "battle_205_covolt.txt",
+          "minimap": "LevelsSV\\Covolt\\Covolt_Minimap.tex",
+          "texSha256": "8fb8138adb5cb838540130799991490b285bd8ab4f7f3d1e4ccfb8d9b549960a",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_covolt.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "draco": {
+          "script": "battle_202_draco.txt",
+          "minimap": "LevelsSV\\Draco\\Draco_Minimap.tex",
+          "texSha256": "7ed8644400fc79cadd813aaa964242ea3bcd3049caef122e50aae19c2b14282e",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_draco.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "eightarenas": {
+          "script": "battle_213_eightarenas.txt",
+          "minimap": "LevelsSV\\eightarenas\\eightarenas_Minimap.tex",
+          "texSha256": "a2b19d33b7f053071a3d1f3a5f24ec82d1124f746d69c74a21d129d8c3269b76",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_eightarenas.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "gravity": {
+          "script": "battle_210_gravity.txt",
+          "minimap": "LevelsSV\\Gravity\\Gravity_Minimap.tex",
+          "texSha256": "701ae33460e3c236e70b5e4d7743b1b0200bfa3f43d3fd7e8a34934907f43b8d",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_gravity.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "icefield": {
+          "script": "battle_200_icefield.txt",
+          "minimap": "LevelsSV\\Icefield\\Icefield_Minimap.tex",
+          "texSha256": "abb69ac8b8475f1085b0624c6c3ee173c52d4b06bbd08af6502210b2221afd0d",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_icefield.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "lava": {
+          "script": "battle_207_lava.txt",
+          "minimap": "LevelsSV\\lava\\lava_Minimap.tex",
+          "texSha256": "bc4dd962561227c20574b2ee66533581d50f98eb98ded64201651b650b5dbde1",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_lava.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "lava2": {
+          "script": "battle_208_lava2.txt",
+          "minimap": "LevelsSV\\Lava2\\Lava2_Minimap.tex",
+          "texSha256": "97749080ad8827ad7dad35a5feedc113d6eebffbb7c2dde89a9cc62d9834e2a1",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_lava2.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "mammoth": {
+          "script": "battle_211_mammoth.txt",
+          "minimap": "LevelsSV\\mammoth\\mammoth_Minimap.tex",
+          "texSha256": "7894d86a83749e021a48e73613547fd6ae94c8717185481f71312ee45e04d2a2",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_mammoth.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "snake": {
+          "script": "battle_203_snake.txt",
+          "minimap": "LevelsSV\\Snake\\Snake_Minimap.tex",
+          "texSha256": "a5d043029b1af039c88aee0a0cc60176e668cb1d3918794de48e53aa35981153",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_snake.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "stagea": {
+          "script": "stage_002.txt",
+          "minimap": "LevelsSV\\StageA\\StageA_Minimap.tex",
+          "texSha256": "fcbb63d5aeb661dfb80c6902c21448479737f2bf7fc8f302f0edd2dcd992a555",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_stagea.png",
+          "registryRadarIsScriptMinimap": false,
+          "override": "/assets/ui/radar/stagea_minimap.png",
+          "overrideIsScriptMinimap": true
+        },
+        "stageb": {
+          "script": "stage_003.txt",
+          "minimap": "LevelsSV\\StageB\\StageB_Minimap.tex",
+          "texSha256": "7af1bcad38dfecbeed1364ab7afe10486e6fa7cc7c5c53e8ad2ef3a5e8de0039",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_stageb.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "stagec": {
+          "script": "stage_005.txt",
+          "minimap": "LevelsSV\\stagec\\stagec_Minimap.tex",
+          "texSha256": "0c6103fdac5e2397ce43809989d4f9b572e82755fce62a157a58d67cc9769945",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_stagec.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "staged": {
+          "script": "stage_004.txt",
+          "minimap": "LevelsSV\\StageD\\StageD_Minimap.tex",
+          "texSha256": "b3dd56affd2b6f30c7cc1bed6968fbb97615de52a1ee789854cf6825d31cb1ab",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_staged.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "stagee": {
+          "script": "stage_031.txt",
+          "minimap": "LevelsSV\\StageE\\StageE_Minimap.tex",
+          "texSha256": "d1a6ee75206b269a7d2b4b65646430c102a3d8dcaaf16883f532ffefe4e2b59c",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_stagee.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "stagef": {
+          "script": "stage_021.txt",
+          "minimap": "LevelsSV\\StageF\\StageF_Minimap.tex",
+          "texSha256": "1dfa2a0364feb8a80b1d8fecf5e9948a12e67413c68d6dd22014e98d07087fb3",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_stagef.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "stageg": {
+          "script": "stage_008.txt",
+          "minimap": "LevelsSV\\StageG\\StageG_Minimap.tex",
+          "texSha256": "27bc050b66189bffe5dbd4a4c0bf8c8f9a3ecd95933d777f2bfce75a9484b227",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_stageg.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "stageh": {
+          "script": "stage_009.txt",
+          "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+          "texSha256": "e181bda1b599907526fc9c077fd366293eedf756270fd78af18e033da6646f52",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_stageh.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "stagei": {
+          "script": "stage_001.txt",
+          "minimap": "LevelsSV\\StageI\\StageI_Minimap.tex",
+          "texSha256": "25e65632e42de6562224683c9344c2cc686c76f35d01e6366bb48ae65abff634",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_stagei.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "tomb": {
+          "script": "battle_201_tomb.txt",
+          "minimap": "LevelsSV\\Tomb\\Tomb_Minimap.tex",
+          "texSha256": "a36a357ed8d53dbfca5261ddf10d33eac80d4cb86c698babac97c8992cb5ca3e",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_tomb.png",
+          "registryRadarIsScriptMinimap": true
+        },
+        "underground": {
+          "script": "battle_212_underground.txt",
+          "minimap": "LevelsSV\\underground\\underground_minimap.tex",
+          "texSha256": "703b96c6a35b0770bf726186b474191d53448a617a57f91a48ace2fe51772709",
+          "texSize": [128, 128],
+          "registryRadar": "/assets/ui/radar/map_underground.png",
+          "registryRadarIsScriptMinimap": true
+        }
+      }
+    }
+  ]
+}

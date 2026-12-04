@@ -1,0 +1,650 @@
+{
+  "stageb_current.glb": {
+    "provenance": "Static build-1026 WLD decode with all WSTA/ENs2/ENT4 brush placements; first-mip LSHM/SHAL mixed from exact LIGH bindings; no game executable was run.",
+    "pipeline": "tools/rakion_wld_entities.py + tools/wld_parse.py --apply-entity-placements + tools/shal_mixer.py + tools/shal_atlas.py + tools/wld_build_glb.py --shal-world/--shal-lights",
+    "sha256": "a6dff012989e35c1784b4d5e87e5e710d0def42e30f9d70a526b84ab12f920e9",
+    "sourceWorld": {
+      "path": "LevelsSV.xfs::levelssv\\stageb\\stageb.wld",
+      "sha256": "42ed92bef353ac3d41b1c14af1df333d7d01349f18f6f8ca6b891f3902d2e1ea"
+    },
+    "sourceArchives": {
+      "LevelsSV.xfs": "866ec55ca664f5598a76bcc3351b946d14e8d0382091324b67d4a7c08db4aef1",
+      "TexturesSV.xfs": "b7c5902f6381db082c7bc8884aafbcc47d870d5eb85b311ba6f99940879f1d2b"
+    },
+    "decoded": {
+      "sectors": 199,
+      "brushPolygons": 1603,
+      "rawTriangles": 6848,
+      "renderedTriangles": 6848,
+      "texturesResolved": 36,
+      "textureFallbacks": 0,
+      "lights": 166,
+      "sourceShadowLayers": 4830,
+      "sourceShadowLayerReferences": 4830,
+      "bakedVisiblePolygons": 1603,
+      "bakedVisibleTriangles": 6848,
+      "bakedVisibleLayers": 4830,
+      "visibleSourcePolygonIdentities": 1603,
+      "playerMarkers": 20
+    },
+    "renderPolicy": {
+      "placementsApplied": true,
+      "hiddenCullMode": "none"
+    },
+    "sidecars": {
+      "lights": {
+        "path": "../lights/stageb_lights.json",
+        "sha256": "59472b4da0c55ca0b902b1eff78937ac4e2b604eaa6fae0f4762593bb2bd654f"
+      },
+      "markers": {
+        "path": "../stages/stageb_player_markers.json",
+        "sha256": "0774e45d46eddd97e22e2a38478981595f1a977fb4f5f3dafc4d5ec840a73493"
+      },
+      "radar": {
+        "path": "../ui/radar/map_stageb.png",
+        "sha256": "03b574454b1ee2ddf1519177b83677b581a4e078544e1e9507e339ca1371b56b"
+      }
+    },
+    "bakedLighting": {
+      "schema": "RAKION_WLD_SHAL_BAKE_V1",
+      "worldKey": "stageb",
+      "sourceShadowLayers": 4830,
+      "sourceShadowLayerReferences": 4830,
+      "sourceJoin": {
+        "matched": 4830,
+        "unmatchedLayers": 0,
+        "unmatchedReferences": 0,
+        "indexBases": {
+          "brush": 0,
+          "mip": 1,
+          "sector": 0,
+          "polygon": 0,
+          "layer": 0
+        }
+      },
+      "bakedVisiblePolygons": 1603,
+      "bakedVisibleTriangles": 6848,
+      "bakedVisibleLayers": 4830,
+      "renderScope": "polygons surviving none",
+      "atlas": {
+        "schema": "RAKION_SHAL_ATLAS_V1",
+        "width": 4096,
+        "height": 2068,
+        "maxDimension": 4096,
+        "paddingPixels": 2,
+        "gutter": "full-padding edge extrusion",
+        "tiles": 1603,
+        "channels": "RGB8",
+        "encoding": "linear SHAL after byte-exact bpo_colShadow MulColors; no blend scale",
+        "firstMipOnly": true,
+        "mipmapsGenerated": false,
+        "minFilter": "LINEAR",
+        "magFilter": "LINEAR",
+        "rawRgbSha256": "0a6c3d8501bebd4da95fdd658b7f573c165b9e13f7cfeb0c44c605fb196ce58d",
+        "pngSha256": "0687e7f17886d369f33449ed2663956a804039793644cb4dd7fc867b2acb540f",
+        "orientation": {
+          "sourceUvOrigin": "Serious top-left",
+          "pngRowOrigin": "top-left",
+          "gltfTextureFlipY": false,
+          "vTransform": "unchanged"
+        },
+        "imageIndex": 36,
+        "textureIndex": 36,
+        "texCoord": 1
+      },
+      "blend": {
+        "schema": "RAKION_SHAL_BLEND_SET_V1",
+        "adjustedSample": "SHAL.rgb after bpo_colShadow MulColors",
+        "primitiveMaterialSplit": true,
+        "modes": [
+          {
+            "serializedValue": 1,
+            "native": "BPT_BLEND_SHADE",
+            "bakedVisiblePolygons": 1549,
+            "bakedVisibleTriangles": 6740,
+            "linearEquation": "base.rgb * adjustedSHAL.rgb * 2.0",
+            "atlasScaleApplied": 1.0,
+            "runtimeMaterial": "MeshBasicMaterial.lightMap",
+            "receivesStaticWorldLights": false,
+            "toneMapped": true,
+            "threeLightMapIntensity": 6.283185307179586,
+            "threeReciprocalPiCancellation": true
+          },
+          {
+            "serializedValue": 3,
+            "native": "BPT_BLEND_ADD",
+            "bakedVisiblePolygons": 54,
+            "bakedVisibleTriangles": 108,
+            "linearEquation": "base.rgb + adjustedSHAL.rgb",
+            "atlasScaleApplied": 1.0,
+            "runtimeMaterial": "MeshBasicMaterial custom additive SHAL equation",
+            "receivesStaticWorldLights": false,
+            "toneMapped": true,
+            "sourcePath": "RSRenderSHD",
+            "sourceBlendFactors": [
+              "GFX_ONE",
+              "GFX_ONE"
+            ],
+            "sourcePassModel": "sequential",
+            "runtimePassModel": "single-pass-equivalent"
+          }
+        ],
+        "exactFinalPresentation": false,
+        "presentationApproximation": "existing ACES exposure/color-management after runtime single-pass-equivalent equations"
+      },
+      "sourcePolygonIdentity": {
+        "attribute": "_RAKION_SHAL_ID",
+        "components": [
+          "brush",
+          "mip",
+          "sector",
+          "polygon"
+        ],
+        "componentType": "UNSIGNED_SHORT",
+        "normalized": false,
+        "indexBases": {
+          "brush": 0,
+          "mip": 1,
+          "sector": 0,
+          "polygon": 0
+        },
+        "visibleUniqueCount": 1603,
+        "triangleVerticesAgree": true,
+        "raycastVertex": "face.a",
+        "groundedSpawnProbePositionNative": [
+          -182.5,
+          0.009999999776482582,
+          -173.5
+        ],
+        "groundedSpawnSentinel": [
+          0,
+          1,
+          3,
+          1
+        ],
+        "layerExcluded": true
+      },
+      "polygonColorModulation": {
+        "field": "bpo_colShadow",
+        "renderedValueCounts": {
+          "0xffffffff": 1603
+        },
+        "allRenderedWhite": true,
+        "nonWhitePolygons": 0,
+        "adapterApplied": true,
+        "byteExact": true,
+        "algorithm": "MulColors RGB: ((sample*257)*(color*257)) >> 24",
+        "application": "pre-applied to each atlas tile before blend scaling"
+      },
+      "oracles": [
+        {
+          "reasons": [
+            "first-non-shade"
+          ],
+          "address": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "shadowBlend": 3,
+          "colShadow": "0xffffffff",
+          "width": 64,
+          "height": 64,
+          "sourceRgbSha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+          "adjustedRgbSha256": "f3cc103136423a57975750907ebc1d367e2985ac6338976d4d5a439f50323f4a",
+          "sourceLocalUvFloat64Sha256": "301306207fa3378fd75126f2543a06afe90cf07abb709747561fc9911719a03b",
+          "atlasUvFloat32Sha256": "7b198152765e844dc7f5a8579fe60ac028eda7dcc85a05b7bef6d671d7b73d95",
+          "atlasContentRect": {
+            "x": 1442,
+            "y": 798,
+            "width": 64,
+            "height": 64
+          }
+        },
+        {
+          "reasons": [
+            "grounded-spawn"
+          ],
+          "address": [
+            0,
+            1,
+            3,
+            1
+          ],
+          "shadowBlend": 1,
+          "colShadow": "0xffffffff",
+          "width": 256,
+          "height": 256,
+          "sourceRgbSha256": "106e87311e037568e56b7ac2d5c70560cc86b7767030f987d787923271a40547",
+          "adjustedRgbSha256": "106e87311e037568e56b7ac2d5c70560cc86b7767030f987d787923271a40547",
+          "sourceLocalUvFloat64Sha256": "74be3c15bf09ec2ff20d7f5352a4d03124839f2e9f3c7583359a3dcd4202630d",
+          "atlasUvFloat32Sha256": "5862ae415dd9c3cadf4e71bff406749e5f9151a128662ac768a262dc37e6a25a",
+          "atlasContentRect": {
+            "x": 782,
+            "y": 134,
+            "width": 256,
+            "height": 256
+          }
+        }
+      ],
+      "pendingNativeSteps": [
+        "native shadow filtering",
+        "native dithering",
+        "gradient-layer mixing",
+        "animated light-color sampling"
+      ],
+      "gradientLayersPresentInRenderedPolygons": false,
+      "mixerApproximation": "direct per-texel squared distance replaces the native float32 finite-difference traversal"
+    },
+    "shalDeterminism": {
+      "rebuilds": 2,
+      "byteIdentical": true,
+      "worldSha256": "a6dff012989e35c1784b4d5e87e5e710d0def42e30f9d70a526b84ab12f920e9"
+    }
+  },
+  "blacksmith_current.glb": {
+    "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "sha256": "6f0b423466542e1efac88344d374d0db6d4d37fa6159c2429e383cd900820560",
+    "sourceArchives": {
+      "ModelsSV.xfs": "1e7e9b494ece3c7f3daf9ea1d7d7cb80dc3294d50cdef9f2c051813fc0022578"
+    },
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\blacksmith\\standard\\01_body\\body_00\\blacksmith.smc",
+      "helmet": "ModelsSV.xfs::modelssv\\players\\blacksmith\\standard\\02_helmet\\helmet_00\\helmet.smc",
+      "shoulders": "ModelsSV.xfs::modelssv\\players\\blacksmith\\standard\\03_shoulder\\shoulder_00\\{l,r}_shoulder.smc",
+      "forearms": "ModelsSV.xfs::modelssv\\players\\blacksmith\\standard\\04_forearm\\forearm_00\\{l,r}_forearm.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\blacksmith\\standard\\05_item\\weapon_primary\\primary_00\\maul.smc",
+      "secondary": "ModelsSV.xfs::modelssv\\players\\blacksmith\\standard\\05_item\\weapon_secondary\\secondary_00\\axe_case.smc"
+    },
+    "decoded": {
+      "vertices": 2145,
+      "components": 9,
+      "bones": 100,
+      "textures": 7,
+      "clips": 150
+    }
+  },
+  "blacksmith_anim.glb": {
+    "sha256": "27f0e1e905344ba73ee9fd7514e5fae4b600994bad0b79ab7f5686a5a4307c8d",
+    "provenance": "DEPRECATED legacy Bevy import \u2014 superseded by blacksmith_current.glb",
+    "animations": 13
+  },
+  "mage_current.glb": {
+    "sha256": "70bab656b7c3c200006d6b0a48841baf5aba8e4d3abc953c892825dfcd5baa67",
+    "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\mage\\standard\\01_body\\body_00\\mage.smc",
+      "helmet": "ModelsSV.xfs::modelssv\\players\\mage\\standard\\02_helmet\\helmet_00\\helmet.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\mage\\standard\\05_item\\weapon_primary\\primary_00\\wand.smc",
+      "stowedWeapon": "ModelsSV.xfs::modelssv\\players\\mage\\standard\\weapon_secondary\\secondary_00\\mace.smc"
+    },
+    "decoded": {
+      "vertices": 1593,
+      "surfaces": 9,
+      "components": 7,
+      "bones": 139,
+      "textures": 5,
+      "clips": 137,
+      "mappedRoles": 13
+    }
+  },
+  "nak_current.glb": {
+    "sha256": "1aa9ae80c2164d81ca9b535c36a0c1258ba1345a163bc9ed750b1564010394c8",
+    "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026).",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\npc\\nak\\nak.smc"
+    },
+    "decoded": {
+      "vertices": 337,
+      "surfaces": 1,
+      "bones": 43,
+      "textures": 1,
+      "clips": 20
+    }
+  },
+  "nak_arrow_current.glb": {
+    "sha256": "28935485594a98c47cbf795acd664befb256734ee2962e09a6456b4acb8e92d9",
+    "provenance": "Native build-1026 generic Crossbow Arrow mapped by entitiesmp.dll InitArrowPoisonProjectile evidence; not relabeled as a Nak-only asset.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\npc\\crossbow\\weapon\\arrow.smc"
+    },
+    "decoded": {
+      "vertices": 48,
+      "surfaces": 1,
+      "bones": 2,
+      "textures": 1,
+      "clips": 1
+    }
+  },
+  "archer_current.glb": {
+    "sha256": "60822fae90317a0e46ac5271aef44eb85a27c58514fca51bc3a784afae5b46e6",
+    "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\battlebow\\standard\\01_body\\body_00\\battlebow.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\battlebow\\standard\\05_item\\weapon_primary\\primary_00\\dirk.smc",
+      "bow": "ModelsSV.xfs::modelssv\\players\\battlebow\\standard\\05_item\\weapon_secondary\\secondary_00\\bow.smc",
+      "arrowCase": "ModelsSV.xfs::modelssv\\players\\battlebow\\standard\\05_item\\weapon_secondary\\secondary_00\\arrow_case.smc",
+      "helmet": "ModelsSV.xfs::modelssv\\players\\battlebow\\standard\\02_helmet\\helmet_00\\helmet.smc",
+      "shoulders": "ModelsSV.xfs::modelssv\\players\\battlebow\\standard\\03_shoulder\\shoulder_00\\{l,r}_shoulder.smc"
+    },
+    "decoded": {
+      "vertices": 2137,
+      "components": 9,
+      "bones": 121,
+      "textures": 6,
+      "clips": 146,
+      "mappedRoles": 11
+    }
+  },
+  "archer_arrow.glb": {
+    "sha256": "cce00843f81846f95263e6b1f69dc5b9c87bf96ab7d23b87f7134bd07eed88ae",
+    "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026).",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\battlebow\\standard\\05_item\\weapon_secondary\\secondary_00\\pr_arrow.smc"
+    },
+    "decoded": {
+      "vertices": 50,
+      "bones": 4,
+      "clips": 1
+    }
+  },
+  "swordman_current.glb": {
+    "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "sha256": "f79d77a95f8255c3520eb4a98c04141a98505f566ce1ae8112e0b4ac5303669a",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\swordman\\standard\\01_body\\body_00\\swordman.smc",
+      "helmet": "ModelsSV.xfs::modelssv\\players\\swordman\\standard\\02_helmet\\helmet_00\\helmet.smc",
+      "shoulders": "ModelsSV.xfs::modelssv\\players\\swordman\\standard\\03_shoulder\\shoulder_00\\{l,r}_shoulder.smc",
+      "forearms": "ModelsSV.xfs::modelssv\\players\\swordman\\standard\\04_forearm\\forearm_00\\{l,r}_forearm.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\swordman\\standard\\05_item\\weapon_primary\\primary_00\\sword.smc",
+      "secondary": "ModelsSV.xfs::modelssv\\players\\swordman\\standard\\05_item\\weapon_secondary\\secondary_00\\dagger_case.smc"
+    },
+    "decoded": {
+      "vertices": 2023,
+      "components": 8,
+      "bones": 88,
+      "textures": 7,
+      "clips": 105
+    }
+  },
+  "ninja_current.glb": {
+    "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "sha256": "4342bd30175ec2a94e510290f02fce0b4ee8bccf7d6e7f9a7c6bfb60908588aa",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\ninja\\standard\\01_body\\body_00\\ninja.smc",
+      "helmet": "ModelsSV.xfs::modelssv\\players\\ninja\\standard\\02_helmet\\helmet_00\\helmet.smc",
+      "shoulders": "ModelsSV.xfs::modelssv\\players\\ninja\\standard\\03_shoulder\\shoulder_00\\{l,r}_shoulder.smc",
+      "forearms": "ModelsSV.xfs::modelssv\\players\\ninja\\standard\\04_forearm\\forearm_00\\{l,r}_forearm.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\ninja\\standard\\05_item\\weapon_primary\\primary_00\\katana.smc",
+      "secondary": "ModelsSV.xfs::modelssv\\players\\ninja\\standard\\05_item\\weapon_secondary\\secondary_00\\shuriken_case.smc"
+    },
+    "decoded": {
+      "vertices": 2692,
+      "components": 10,
+      "bones": 133,
+      "textures": 7,
+      "clips": 111
+    }
+  },
+  "mage_chaos.glb": {
+    "sha256": "6186491be9fcca0eb1b43f18db74416441cc4ca4a3b9e6bc7c1d5609c6eac428",
+    "provenance": "Native Chaos composition from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\mage\\chaos\\mage.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\mage\\chaos\\weapon\\wand.smc",
+      "weaponBone": "Weapon01_ON"
+    },
+    "decoded": {
+      "vertices": 1473,
+      "components": 2,
+      "bones": 171,
+      "textures": 2,
+      "clips": 39,
+      "sourceClips": 37
+    }
+  },
+  "blacksmith_chaos.glb": {
+    "sha256": "44d054bad842fe39bc85107875f3ab2fcf249cf58a1cc042d0db26179c7c1671",
+    "provenance": "Native Chaos composition from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\blacksmith\\chaos\\blacksmith.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\blacksmith\\chaos\\weapon\\maul.smc",
+      "weaponBone": "Weapon01_ON_R"
+    },
+    "decoded": {
+      "vertices": 2090,
+      "components": 2,
+      "bones": 82,
+      "textures": 1,
+      "clips": 45,
+      "sourceClips": 39
+    }
+  },
+  "swordman_chaos.glb": {
+    "sha256": "42e3b80813f90daf42fd59e551fcc361325933aeeccf6d807bb0940cd98e0b47",
+    "provenance": "Native Chaos composition from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\swordman\\chaos\\swordman.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\swordman\\chaos\\weapon\\sword.smc",
+      "weaponBone": "Weapon01_ON"
+    },
+    "decoded": {
+      "vertices": 2079,
+      "components": 2,
+      "bones": 61,
+      "textures": 1,
+      "clips": 41,
+      "sourceClips": 39
+    }
+  },
+  "ninja_chaos.glb": {
+    "sha256": "f376a567ba2f847d9540b587b32fda41cd5855c9f767ae7d8e7a4e013ce4be41",
+    "provenance": "Native Chaos composition from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\ninja\\chaos\\ninja.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\ninja\\chaos\\weapon\\katana.smc",
+      "weaponBone": "Weapon01_ON"
+    },
+    "decoded": {
+      "vertices": 2086,
+      "components": 3,
+      "bones": 88,
+      "textures": 1,
+      "clips": 42,
+      "sourceClips": 39
+    }
+  },
+  "archer_chaos.glb": {
+    "sha256": "ecff4cf7aa1de7cab4580f49b17550c79e84a504e51f41c2e4bfe1c679d8e54e",
+    "provenance": "Native BattleBow Chaos composition from app/ModelsSV.xfs (build 1026). No Bevy import.",
+    "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+    "source": {
+      "smc": "ModelsSV.xfs::modelssv\\players\\battlebow\\chaos\\battlebow.smc",
+      "weapon": "ModelsSV.xfs::modelssv\\players\\battlebow\\chaos\\weapon\\bow.smc",
+      "weaponBone": "Weapon02_ON"
+    },
+    "decoded": {
+      "vertices": 2611,
+      "components": 3,
+      "bones": 101,
+      "textures": 1,
+      "clips": 48,
+      "sourceClips": 39
+    }
+  },
+  "stagea_current.glb": {
+    "provenance": "Static build-1026 WLD decode with WSTA/ENs2/ENT4 brush placements; first-mip LSHM/SHAL mixed from exact LIGH bindings; no game executable was run.",
+    "pipeline": "tools/wld_parse.py --apply-entity-placements + tools/shal_mixer.py + tools/shal_atlas.py + tools/wld_build_glb.py --cull-hidden --shal-world/--shal-lights",
+    "sha256": "3c02d3cf01299bee954df1055ef3294fc710bf6970992d7c2d808a7f2cd523b5",
+    "sourceWorld": {
+      "path": "LevelsSV.xfs::levelssv\\stagea\\stagea.wld",
+      "sha256": "94724f8a0ec1e705f3cf7ddab6fafccf68be187f40a32dd2ad7eee1bbbf619d7"
+    },
+    "sourceArchives": {
+      "LevelsSV.xfs": "866ec55ca664f5598a76bcc3351b946d14e8d0382091324b67d4a7c08db4aef1",
+      "TexturesSV.xfs": "b7c5902f6381db082c7bc8884aafbcc47d870d5eb85b311ba6f99940879f1d2b"
+    },
+    "decoded": {
+      "sectors": 84,
+      "brushPolygons": 1618,
+      "rawTriangles": 2004,
+      "renderedTriangles": 808,
+      "physicalTriangles": 1944,
+      "excludedNonPhysicalTriangles": 60,
+      "staticCollisionTriangles": 1842,
+      "movingDoorTriangles": 102,
+      "movingDoors": 12,
+      "texturesResolved": 18,
+      "textureFallbacks": 0,
+      "sourceShadowLayers": 4179,
+      "sourceShadowLayerReferences": 4179,
+      "bakedVisiblePolygons": 547,
+      "bakedVisibleTriangles": 808,
+      "bakedVisibleLayers": 2427,
+      "visibleSourcePolygonIdentities": 547
+    },
+    "renderPolicy": {
+      "placementsApplied": true,
+      "hiddenCullMode": "engine-flags-and-texture-heuristic"
+    },
+    "collisionAsset": {
+      "path": "stagea_collision.glb",
+      "sha256": "743d8308845898b20fe64ab66b878b11154ec826c743ff67945ff233c1d9eba7"
+    },
+    "bakedLighting": {
+      "schema": "RAKION_STAGEA_SHAL_BAKE_V1",
+      "sourceShadowLayers": 4179,
+      "sourceShadowLayerReferences": 4179,
+      "sourceJoin": {
+        "matched": 4179,
+        "unmatchedLayers": 0,
+        "unmatchedReferences": 0,
+        "indexBases": {
+          "brush": 0,
+          "mip": 1,
+          "sector": 0,
+          "polygon": 0,
+          "layer": 0
+        }
+      },
+      "bakedVisiblePolygons": 547,
+      "bakedVisibleTriangles": 808,
+      "bakedVisibleLayers": 2427,
+      "renderScope": "only polygons surviving the current Stage A cull",
+      "atlas": {
+        "schema": "RAKION_SHAL_ATLAS_V1",
+        "width": 4096,
+        "height": 4085,
+        "maxDimension": 4096,
+        "paddingPixels": 2,
+        "gutter": "full-padding edge extrusion",
+        "tiles": 547,
+        "channels": "RGB8",
+        "encoding": "linear raw SHAL; no pre-applied x2",
+        "firstMipOnly": true,
+        "mipmapsGenerated": false,
+        "minFilter": "LINEAR",
+        "magFilter": "LINEAR",
+        "rawRgbSha256": "88ee6a817d6c161175a384e8173047ef34fbbc1b4d3f43cfe18dd4a37709f773",
+        "pngSha256": "56e4943fdf8b0e4e634250a08e8c063060d3ed39734ccbb5fcd22d31379e4e7c",
+        "orientation": {
+          "sourceUvOrigin": "Serious top-left",
+          "pngRowOrigin": "top-left",
+          "gltfTextureFlipY": false,
+          "vTransform": "unchanged"
+        },
+        "imageIndex": 18,
+        "textureIndex": 18,
+        "texCoord": 1
+      },
+      "blend": {
+        "native": "BPT_BLEND_SHADE",
+        "serializedValue": 1,
+        "linearEquation": "base.rgb * SHAL.rgb * 2.0",
+        "atlasScaleApplied": 1.0,
+        "threeMaterial": "MeshBasicMaterial",
+        "threeLightMapIntensity": 6.283185307179586,
+        "threeReciprocalPiCancellation": true,
+        "receivesStaticWorldLights": false,
+        "toneMapped": true,
+        "toneMappingPolicy": "existing renderer ACES/exposure applies after linear shade blend",
+        "exactFinalPresentation": false,
+        "presentationApproximation": "existing ACES exposure/color-management after native Shade blend"
+      },
+      "sourcePolygonIdentity": {
+        "attribute": "_RAKION_SHAL_ID",
+        "components": [
+          "brush",
+          "mip",
+          "sector",
+          "polygon"
+        ],
+        "componentType": "UNSIGNED_SHORT",
+        "normalized": false,
+        "indexBases": {
+          "brush": 0,
+          "mip": 1,
+          "sector": 0,
+          "polygon": 0
+        },
+        "visibleUniqueCount": 547,
+        "triangleVerticesAgree": true,
+        "raycastVertex": "face.a",
+        "groundedSpawnSentinel": [
+          3,
+          1,
+          0,
+          6
+        ],
+        "layerExcluded": true
+      },
+      "polygonColorModulation": {
+        "field": "bpo_colShadow",
+        "renderedValue": "0xffffffff",
+        "allRenderedWhite": true,
+        "adapterApplied": false
+      },
+      "pendingNativeSteps": [
+        "native shadow filtering",
+        "native dithering",
+        "gradient-layer mixing",
+        "animated light-color sampling"
+      ],
+      "gradientLayersPresentInRenderedPolygons": false,
+      "mixerApproximation": "direct per-texel squared distance replaces the native float32 finite-difference traversal"
+    }
+  },
+  "stagea_collision.glb": {
+    "provenance": "Static build-1026 Stage A brush collision; native non-physical bit 11 is the only triangle filter.",
+    "pipeline": "tools/rakion_build_stagea_collision.py",
+    "sha256": "743d8308845898b20fe64ab66b878b11154ec826c743ff67945ff233c1d9eba7",
+    "sourceWorld": {
+      "path": "LevelsSV.xfs::levelssv\\stagea\\stagea.wld",
+      "sha256": "94724f8a0ec1e705f3cf7ddab6fafccf68be187f40a32dd2ad7eee1bbbf619d7"
+    },
+    "sourceArchives": {
+      "LevelsSV.xfs": "866ec55ca664f5598a76bcc3351b946d14e8d0382091324b67d4a7c08db4aef1"
+    },
+    "decoded": {
+      "rawTriangles": 2004,
+      "physicalTriangles": 1944,
+      "excludedNonPhysicalTriangles": 60,
+      "staticTriangles": 1842,
+      "movingDoorTriangles": 102,
+      "movingDoors": 12
+    }
+  }
+}

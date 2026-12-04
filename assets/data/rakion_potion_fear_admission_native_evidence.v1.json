@@ -1,0 +1,777 @@
+{
+  "schema": "rakion-potion-fear-admission-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_potion_fear_admission_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Fresh pure-static DLL/data/import decoding, live exports and strict original XFS SKEL6/ANIM14 parsing; bounded source control-flow review.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sourceSha256": {
+    "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+  },
+  "decodedCodeSha256": {
+    "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "nativePins": [
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x134f0",
+      "bytes": 156,
+      "meaning": "ESpawnEffect constructor initializes vector+18 through named ClearToDefault",
+      "sha256": "46d3c0ce8c838268c4a79de7dc0cbdf0c84746153f6ffc21f8b79c0b9ec94b1c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x11d20",
+      "bytes": 53,
+      "meaning": "Vector3 default writes exactly zero, one, zero",
+      "sha256": "2ebb92f5927ac1f59f5b6ac3db52a72613d04142860995eea9dea0f218ccf7eb"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x164791",
+      "bytes": 1213,
+      "meaning": "Bounded CPlayer potion event construction and Fear variant1/2 overrides leave direction+18 intact",
+      "sha256": "404e137ca32051e5f0018c28bb0bed65aba68d4410e21ec4edb9d68795851f78"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x177a0",
+      "bytes": 142,
+      "meaning": "BasicEffect setup copies event vector+18 into effect+158",
+      "sha256": "c0a38ea3c34f9195ad4e130f6d913611be26a608bc015990818e5ec1666b9da1"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe2750",
+      "bytes": 163,
+      "meaning": "IsBoneFlagOn compares returned start Y strictly greater than zero, ignoring helper return",
+      "sha256": "dc62cda03045d60f6ecbaff3ec2d796e1bd6f11f0c9b9021919536874ee12e4d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdd890",
+      "bytes": 159,
+      "meaning": "GetBoneID uses model skeleton LOD0 and returns minus-one for absent name",
+      "sha256": "827c9b2003c7505836d13191805f50722ae00b304409c8274eb65c0f336b3d13"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120a60",
+      "bytes": 25,
+      "meaning": "Model-adjust callbacks dispatch entity slots30 and34",
+      "sha256": "c0b61b9a061634b1c3c1519b01d2131a9c4e994a5b78913606d591e839a658f0"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120aa0",
+      "bytes": 56,
+      "meaning": "Entity GetBoneRelPosition registers callbacks and forwards model",
+      "sha256": "e1f7c0bc70540bbdebd98fa9eee065a205258144ed309e616b7e6c4242142dd8"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x168ef0",
+      "bytes": 649,
+      "meaning": "Relative bone lookup, prepared matrices, transformed endpoints and missing-bone return",
+      "sha256": "24f1264cb226ded367d4e89b9b003c5fd8833545e99def58e11e6e39bf230cdb"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x16c1a0",
+      "bytes": 60,
+      "meaning": "Skeleton FindBoneInLOD lookup",
+      "sha256": "eefa638cb40f6a065b226c2977eaa58d7364bf7fb1c187c545dd63c0968fc935"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe5610",
+      "bytes": 6,
+      "meaning": "NPC bone adjustment override is GetModelInstance thunk",
+      "sha256": "1957e3a9ddd24be15c166a5f1aedda4f782bb908c64bd6bb96a4b1c57dd8c6f6"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d98c",
+      "bytes": 6,
+      "meaning": "Absolute bone adjustment thunk",
+      "sha256": "e2525ad226cd7c2251b32eaaf36a9cf6ad0e2094b33264f1ec07e5f7d62a2dd9"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120b70",
+      "bytes": 1,
+      "meaning": "Default absolute bone adjustment returns without mutation",
+      "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x5f20",
+      "bytes": 4,
+      "meaning": "GetModelInstance reads entity+7c",
+      "sha256": "087a4a4a1d3591c4f4697b2aeda95e2b286c2de3930f398f72f4d12404d5c677"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe34d0",
+      "bytes": 1184,
+      "meaning": "Base defaults including selectors and admission fields",
+      "sha256": "10c533f9849391472e17ffa62ecca847d67729373825079f6d2dc982ba43c082"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe2950",
+      "bytes": 260,
+      "meaning": "SetExtraStyle complete switch and five-entry target table",
+      "sha256": "f2a92036d6833a7c8cbac05ef0013512300d8018bf4d912ad5b024415389e35f"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x299d84",
+      "bytes": 72,
+      "meaning": "Native bool property registration IDs44d8e/44d8f with offsets7e8/7ec",
+      "sha256": "a797f6e53830b71a3dc93dbb730fa82f5f9a72492f0047c6bc23928b366a5e9e"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x7150",
+      "bytes": 60,
+      "meaning": "EntityProperty constructor maps typed registration parameters",
+      "sha256": "bdef415a51b7d6785791a962085b6dbf99faf3d04510c3f3118f51ec40293d9b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe5130",
+      "bytes": 159,
+      "meaning": "Typed DamageInfo admission: alive, fields5ac/5b8, self, enemy, NoDamage switch",
+      "sha256": "abf77f997bc480f50a75df65e6b5d828989669b2e949629f3d324601b588c1af"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdd3c0",
+      "bytes": 96,
+      "meaning": "Distinct legacy scalar admission includes positive-damage check",
+      "sha256": "0a294400ecc33bdb5db081263012585b9a9bc51e06c521522969760b9f98950b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdcda0",
+      "bytes": 9,
+      "meaning": "IsAlive tests entity flag8",
+      "sha256": "c32bd39c28e495ea25a3c1724af552161270478e13e01545ba14ffa804d7304a"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x5e60",
+      "bytes": 10,
+      "meaning": "IsFlagOn bitwise entity flag query",
+      "sha256": "7d07f4b25f53692446d277eb1f359e3fd4be31cd966a271c9ab2d38be733d458"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xcfc0",
+      "bytes": 12,
+      "meaning": "IsLocalEntity is complement of entity flag10000000",
+      "sha256": "db5b4800364f351a6fc9f0437cffc3af2e43593e3aa5f5af14c902ccd311b82b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdcab0",
+      "bytes": 60,
+      "meaning": "SetOpacity_Creature explicitly clears5b8 and5ac",
+      "sha256": "1837a78201f2a7825c2cbd7d5395800df56319dadc641be4aef764f2803fc83f"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdcc40",
+      "bytes": 7,
+      "meaning": "IsSummoning returns raw5b8",
+      "sha256": "44c5c2fe76d3eeeb88158a620a79e8afece3a9df5846071cb899e8d23f948cac"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xef790",
+      "bytes": 802,
+      "meaning": "Recall state full bounded dispatcher sets5b8, animation timer and state79",
+      "sha256": "2f754816f66896d7f3a6b2eb9f3df1b407ce605b74b9ffeb1720ffdbd2968d07"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdfaf0",
+      "bytes": 396,
+      "meaning": "Recall state79 dispatcher calls opacity clear on selected event codes",
+      "sha256": "e82475834e2d44335cc1383791d665b36d3d95b8da72884c0078a6e7ff451344"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b4478",
+      "bytes": 4,
+      "meaning": "Strict switch predicate zero",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0a74",
+      "bytes": 16,
+      "meaning": "NoDamage_Switch string",
+      "sha256": "3ebec9b65dcec4c1add87b7ba44b1a44244dcb8d7e5b186877aa2c8c1a37b95a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0a84",
+      "bytes": 17,
+      "meaning": "Exceptional NpcChocolateCake class name",
+      "sha256": "56d6843e08251342d83565cd8496885cd61deece705aae74fb98b3dbe6ee54fe"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0c08",
+      "bytes": 7,
+      "meaning": "Recall animation name",
+      "sha256": "0b3412ce094d0f83ee35db03cb3b7a6467490a903d542e7c9e3c7d9bd6f97491"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d73c0",
+      "bytes": 8,
+      "meaning": "CNpcNak1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8048",
+      "bytes": 8,
+      "meaning": "CNpcPanzer1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1940",
+      "bytes": 8,
+      "meaning": "CNpcCrossBow1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6120",
+      "bytes": 8,
+      "meaning": "CNpcBlazer1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3a00",
+      "bytes": 8,
+      "meaning": "CNpcGolem1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8fb0",
+      "bytes": 8,
+      "meaning": "CNpcSoulCannon1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d5650",
+      "bytes": 8,
+      "meaning": "CNpcLongBow1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9d38",
+      "bytes": 8,
+      "meaning": "CNpcTaurus1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d46d8",
+      "bytes": 8,
+      "meaning": "CNpcIceWind1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d27e8",
+      "bytes": 8,
+      "meaning": "CNpcDragon1 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d7870",
+      "bytes": 8,
+      "meaning": "CNpcNak3 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d82c8",
+      "bytes": 8,
+      "meaning": "CNpcPanzer2 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8550",
+      "bytes": 8,
+      "meaning": "CNpcPanzer3 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1bc8",
+      "bytes": 8,
+      "meaning": "CNpcCrossBow2 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d63a0",
+      "bytes": 8,
+      "meaning": "CNpcBlazer2 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6628",
+      "bytes": 8,
+      "meaning": "CNpcBlazer3 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3ec0",
+      "bytes": 8,
+      "meaning": "CNpcGolem3 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9fc8",
+      "bytes": 8,
+      "meaning": "CNpcTaurus2 exact model-adjust callback slots",
+      "sha256": "2e2bbe0daa57ef22364f5baba6cf6aa0edbccf283ae1596e0c33939ed783684d"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b3034",
+      "name": "?GetModelInstance@CEntity@@QAEPAVCModelInstance@@XZ",
+      "liveExportRva": "0x5f20"
+    },
+    {
+      "iatRva": "0x2b31fc",
+      "name": "?AdjustBonesAbs@CEntity@@UAEXXZ",
+      "liveExportRva": "0x120b70"
+    },
+    {
+      "iatRva": "0x2b333c",
+      "name": "?GetBoneRelPosition@CEntity@@QAEHJAAV?$Vector@M$02@@0@Z",
+      "liveExportRva": "0x120aa0"
+    },
+    {
+      "iatRva": "0x2b3344",
+      "name": "?IsDerivedFromClass@@YAHPAVCEntity@@PAVCDLLEntityClass@@@Z",
+      "liveExportRva": "0x11f970"
+    },
+    {
+      "iatRva": "0x2b3354",
+      "name": "??0CEntityProperty@@QAE@W4PropertyType@0@PAVCEntityPropertyEnumType@@KJPADDKK@Z",
+      "liveExportRva": "0x7150"
+    },
+    {
+      "iatRva": "0x2b346c",
+      "name": "?ClearToDefault@@YAXAAV?$Vector@M$02@@@Z",
+      "liveExportRva": "0x11d20"
+    },
+    {
+      "iatRva": "0x2b3490",
+      "name": "?IsOfClass@@YAHPAVCEntity@@PBD@Z",
+      "liveExportRva": "0x11f850"
+    },
+    {
+      "iatRva": "0x2b3598",
+      "name": "?FindBoneInLOD@CSkeleton@@QBEJJJ@Z",
+      "liveExportRva": "0x16c1a0"
+    },
+    {
+      "iatRva": "0x2b35b0",
+      "name": "?IsFlagOn@CEntity@@QAEKK@Z",
+      "liveExportRva": "0x5e60"
+    },
+    {
+      "iatRva": "0x2b35b4",
+      "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+      "liveExportRva": "0xcfc0"
+    }
+  ],
+  "liveExports": [
+    {
+      "module": "engine",
+      "name": "?FindBoneInLOD@CSkeleton@@QBEJJJ@Z",
+      "rva": "0x16c1a0"
+    },
+    {
+      "module": "engine",
+      "name": "?GetBoneRelPosition@CEntity@@QAEHJAAV?$Vector@M$02@@0@Z",
+      "rva": "0x120aa0"
+    },
+    {
+      "module": "engine",
+      "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+      "rva": "0xcfc0"
+    },
+    {
+      "module": "engine",
+      "name": "?RM_GetBoneRelPosition@@YAHAAVCModelInstance@@JAAV?$Vector@M$02@@1@Z",
+      "rva": "0x168ef0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "??0ESpawnEffect@@QAE@XZ",
+      "rva": "0x134f0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?GetBoneID@CNpcBase@@QAEJVCTString@@@Z",
+      "rva": "0xdd890"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?IsAlive@CNpcBase@@QAEHXZ",
+      "rva": "0xdcda0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?IsBoneFlagOn@CNpcBase@@QAEHVCTString@@@Z",
+      "rva": "0xe2750"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?IsSummoning@CNpcBase@@QAEHXZ",
+      "rva": "0xdcc40"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?IsValidReceiveDamage@CNpcBase@@QAEHPAVCEntity@@@Z",
+      "rva": "0xe5130"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?SetDefaultProperties@CNpcBase@@UAEXXZ",
+      "rva": "0xe34d0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?SetExtraStyle@CNpcBase@@QAEXVENpcExtraSet@@@Z",
+      "rva": "0xe2950"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?SetOpacity_Creature@CNpcBase@@QAEXXZ",
+      "rva": "0xdcab0"
+    }
+  ],
+  "dependencies": {
+    "state": {
+      "sha256": "85e9067724926781e0ea74a85b9f85e589241896d746c3ba11f58bb1684badcf",
+      "claims": 8
+    },
+    "action": {
+      "sha256": "bbb3b56b0177a5515edd39a5cbeab21a0f7426be138aebfa1ae2570c6b521b87",
+      "claims": 7
+    },
+    "switchData": {
+      "sha256": "e8e89fb4420c952545c6d1edb776dc4cafa9fdf7b6a868c55517ef0a93b1e8a0",
+      "classes": 18,
+      "families": 10
+    }
+  },
+  "concreteClasses": [
+    {
+      "class": "CNpcNak1",
+      "webKey": "nak",
+      "vtable": "0x2d7390",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "nak"
+    },
+    {
+      "class": "CNpcPanzer1",
+      "webKey": "panzer",
+      "vtable": "0x2d8018",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "panzer"
+    },
+    {
+      "class": "CNpcCrossBow1",
+      "webKey": "crossbow",
+      "vtable": "0x2d1910",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "crossbow"
+    },
+    {
+      "class": "CNpcBlazer1",
+      "webKey": "blazer",
+      "vtable": "0x2d60f0",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "blazer"
+    },
+    {
+      "class": "CNpcGolem1",
+      "webKey": "golem",
+      "vtable": "0x2d39d0",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "golem"
+    },
+    {
+      "class": "CNpcSoulCannon1",
+      "webKey": "soulcannon",
+      "vtable": "0x2d8f80",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "soulcannon"
+    },
+    {
+      "class": "CNpcLongBow1",
+      "webKey": "longbow",
+      "vtable": "0x2d5620",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "longbow"
+    },
+    {
+      "class": "CNpcTaurus1",
+      "webKey": "taurus",
+      "vtable": "0x2d9d08",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "taurus"
+    },
+    {
+      "class": "CNpcIceWind1",
+      "webKey": "icewind",
+      "vtable": "0x2d46a8",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "icewind"
+    },
+    {
+      "class": "CNpcDragon1",
+      "webKey": "dragon",
+      "vtable": "0x2d27b8",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "dragon"
+    },
+    {
+      "class": "CNpcNak3",
+      "webKey": "bloodnak",
+      "vtable": "0x2d7840",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "nak"
+    },
+    {
+      "class": "CNpcPanzer2",
+      "webKey": "blackpenzer",
+      "vtable": "0x2d8298",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "panzer"
+    },
+    {
+      "class": "CNpcPanzer3",
+      "webKey": "assaultpanzer",
+      "vtable": "0x2d8520",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "panzer"
+    },
+    {
+      "class": "CNpcCrossBow2",
+      "webKey": "blackcrossbow",
+      "vtable": "0x2d1b98",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "crossbow"
+    },
+    {
+      "class": "CNpcBlazer2",
+      "webKey": "blackblazer",
+      "vtable": "0x2d6370",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "blazer"
+    },
+    {
+      "class": "CNpcBlazer3",
+      "webKey": "skyblazer",
+      "vtable": "0x2d65f8",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "blazer"
+    },
+    {
+      "class": "CNpcGolem3",
+      "webKey": "irongolem",
+      "vtable": "0x2d3e90",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "golem"
+    },
+    {
+      "class": "CNpcTaurus2",
+      "webKey": "blacktaurus",
+      "vtable": "0x2d9f98",
+      "adjustBonesRva": "0xe5610",
+      "adjustBonesAbsRva": "0x24d98c",
+      "sourceFamily": "taurus"
+    }
+  ],
+  "effectDirectionNative": [
+    0,
+    1,
+    0
+  ],
+  "packetDirectionNative": [
+    0,
+    -1,
+    0
+  ],
+  "baseDefaults": {
+    "field5ac": 0,
+    "field5b8": 0,
+    "field7e8": 0,
+    "field7ec": 0,
+    "selector63c": -1
+  },
+  "stage2SourceSurvey": {
+    "path": "DataSetup/leveldata/stage_002.txt",
+    "sha256": "0d57ed8b9a8ec5fb6bcea92b875b094836b5db398eb2280624567b14248b92eb",
+    "npcSpawnBlocks": 8,
+    "namedInstances": 19,
+    "classes": [
+      "blazer",
+      "golem",
+      "nak"
+    ],
+    "extraStyleTokenPresent": false,
+    "nativePostSpawnDefaultsProven": false
+  },
+  "summary": {
+    "total": 6,
+    "proven": 6,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion.fear-source-direction-initializer",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The live ESpawnEffect constructor134f0 calls protected import2b346c for event vector+18. That import resolves the live Engine Vector3 ClearToDefault11d20, which explicitly writes [0,1,0]. The complete bounded CPlayer potion-use branch constructs this event, sets Fear resource84/variant1 or2 and placement/owner, and leaves vector+18 intact. BasicEffect initial handler copies it to+158. The inherited complete Fear action branch normalizes that vector and negates it for DamageInfo direction; the earlier initial kick separately uses target placement minus effect placement. The normal event path therefore supplies upward effect direction [0,1,0] and downward packet direction [0,-1,0], not a radial vector or zero."
+    },
+    {
+      "id": "potion.fear-model-switch-query",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "CNpcBase IsBoneFlagOn resolves a named bone in model skeleton LOD0, asks live CEntity GetBoneRelPosition for start/end, and tests returned start Y strictly greater than0. RM_GetBoneRelPosition searches prepared model bone records, transforms zero start through the selected prepared matrix, and returns1; absent bones return0 without initializing outputs, a return ignored by IsBoneFlagOn. All eighteen concrete Cell vtables have the same model-adjust callbacks: GetModelInstance without bone mutation and default AdjustBonesAbs returning immediately. Both switch bones are independent roots in all ten original skeleton families. The separately regenerated data preserves every original position key and rest transform; it does not certify the Web blend clock/cache as native."
+    },
+    {
+      "id": "potion.fear-default-fields-and-explicit-overrides",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Named CNpcBase SetDefaultProperties assigns0 to fields5ac/5b8/7e8/7ec and minus-one to reaction selector63c. SetExtraStyle byte cases1 and2 explicitly write supplied integers to7e8 and7ec; native property registrations use type2 and IDs44d8e/44d8f for these offsets. These are defaults and override paths, not a proof that every live spawned instance still has0. Inherited full receiver bytes show frozen38c8 suppresses the base selector update without undoing earlier HP/AP handling, so the previous63c, including default minus-one, remains. NoAnimation differs from frozen and gates the base earlier event or Taurus direct reaction as documented by the inherited reaction/state proof."
+    },
+    {
+      "id": "potion.fear-typed-admission-and-zero-lanes",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The typed NPC DamageInfo path calls IsValidReceiveDamage(owner): require entity alive flag8, clear5ac and5b8, owner distinct from receiver, and IsEnemy when owner derives from CPlayer or CNpcBase. Except for the literal NpcChocolateCake class, a positive NoDamage_Switch rejects. This helper has no damage-lane positivity test. The separate legacy scalar overloaddd3c0 does test positive damage; that condition cannot be transferred to the typed Fear path. The inherited complete base/Taurus receiver and type125 proofs establish zero-lane reaction admission subject to these gates."
+    },
+    {
+      "id": "potion.fear-local-ownership-bit",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Live CNpcBase IsAlive uses named IsFlagOn(8), which returns entity flags+10 bit8; it is not itself a float HP comparison. Live CEntity IsLocalEntity returns the complement of bit0x10000000 at entity+10. The inherited full typed receiver uses that predicate around direct HP/AP handling. This identifies the original ownership predicate but does not infer a network authority bit from a browser actor name or team."
+    },
+    {
+      "id": "potion.fear-recall-admission-field",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The bounded base Recall handler selects literal Recall, stores1 to5b8, schedules its animation timer and enters state44d0079. IsSummoning returns raw5b8 and typed admission rejects any nonzero value. State79 calls named SetOpacity_Creature on specific event branches; that helper clears5b8 and5ac before restoring model opacity. This proves these writes and admission use, not complete Recall ownership/scheduling, every exit or an exact Web lifecycle mapping."
+    }
+  ],
+  "completeFearRuntimeParity": false,
+  "webNativeBonePoseEquivalence": false,
+  "allSpawnedFlagsProven": false,
+  "limitations": [
+    "The source Stage2 script survey does not close native LevelScriptor post-spawn or summon creation/override chains. Zero host flags are an explicit default adapter until those paths are joined.",
+    "All eighteen assets contain both root bones. Missing-bone behavior is unsupported; this proof does not authorize treating missing bones as false.",
+    "Prepared native matrices, FK cache lifetime, animation mixing and update scheduling are not fully reproduced by a single Web local bone transform or authored-track clock.",
+    "Recall field writes and selected cleanup branches are bounded. Browser recall/fade/removal ownership remains a host lifecycle adapter.",
+    "No original process, browser output or universal runtime parity is certified. Sector membership, ownership assignment, team bytes, current state and native event cadence remain explicit host boundaries."
+  ]
+}

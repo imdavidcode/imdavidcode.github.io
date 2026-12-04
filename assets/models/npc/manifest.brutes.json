@@ -1,0 +1,374 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/build_brute_assets.py",
+  "build": 1026,
+  "note": "AssaultPanzer (8016) reuses panzer_current.glb and IronGolem (8025) reuses ../golem_current.glb; both differ by Items.dat colour only (catalog item.color).",
+  "models": {
+    "panzer_current.glb": {
+      "sha256": "9c33307a64d365456d934913f9264bb750bea77f2e7d170f3b679f0097cf0e25",
+      "bytes": 2612944,
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+      "creatureIndex": 1,
+      "itemId": 8001,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\panzer\\panzer.smc",
+        "smcSha256": "499917baaeb01b004395556f88f05e81f1753d9d61a4ddc7d9f2687a60c8c83a"
+      },
+      "decoded": {
+        "vertices": 2011,
+        "components": 2,
+        "bones": 56,
+        "materials": 2,
+        "textures": 1,
+        "clips": 39,
+        "sourceClips": 38,
+        "parserEOF": true,
+        "collisionBoxes": [
+          {
+            "name": "Stand",
+            "bounds": [
+              -0.5,
+              0.0,
+              -0.5,
+              0.5,
+              1.8,
+              0.5
+            ]
+          }
+        ],
+        "facing": "-Z"
+      },
+      "builderLog": [
+        "character=panzer components=2 meshes=2 verts=2011 bones=56 textures=1 clips=39",
+        "[root] Panzer -> <scene> verts=1811 bones=54 EOF(mesh/skel/anim)=True/True/True",
+        "[include] Spear -> R_Weapon verts=200 bones=2 EOF(mesh/skel/anim)=True/True/True"
+      ],
+      "patches": [
+        {
+          "fidelity": "reconstructed",
+          "what": "Spear surface texture key 'Panzer_LOD' mapped to Spear.smc's own Panzer.tex",
+          "why": "spear UV u 0..0.277 covers panzer.tex's blade/shaft strip; no key 'Panzer_LOD' exists in any smc"
+        }
+      ]
+    },
+    "blackpenzer_current.glb": {
+      "sha256": "147bfec7868d2b7de2b5e7677fce377a2133c9925489108e6deeca13cc8d955f",
+      "bytes": 2757024,
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+      "creatureIndex": 15,
+      "itemId": 8015,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\blackpanzer\\panzer.smc",
+        "smcSha256": "c30cd6037d6ec1b1cc8a9585d0bb60d9935a2a01be790fdf3b900a52ba87f31b"
+      },
+      "decoded": {
+        "vertices": 2011,
+        "components": 2,
+        "bones": 56,
+        "materials": 2,
+        "textures": 2,
+        "clips": 39,
+        "sourceClips": 38,
+        "parserEOF": true,
+        "collisionBoxes": [
+          {
+            "name": "Stand",
+            "bounds": [
+              -0.5,
+              0.0,
+              -0.5,
+              0.5,
+              1.8,
+              0.5
+            ]
+          }
+        ],
+        "facing": "-Z"
+      },
+      "builderLog": [
+        "character=blackpenzer components=2 meshes=2 verts=2011 bones=56 textures=2 clips=39",
+        "[root] Panzer -> <scene> verts=1811 bones=54 EOF(mesh/skel/anim)=True/True/True",
+        "[include] Spear -> R_Weapon verts=200 bones=2 EOF(mesh/skel/anim)=True/True/True"
+      ],
+      "patches": [
+        {
+          "fidelity": "reconstructed",
+          "what": "Spear surface texture key 'Panzer_LOD' mapped to Spear.smc's own Panzer.tex",
+          "why": "spear UV u 0..0.277 covers panzer.tex's blade/shaft strip; no key 'Panzer_LOD' exists in any smc"
+        }
+      ]
+    },
+    "taurus_current.glb": {
+      "sha256": "bfc6f7f5b576dfe00e2a7bf71d055e731329582e61e39e414e0f5a170468e529",
+      "bytes": 1432504,
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+      "creatureIndex": 7,
+      "itemId": 8007,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\taurus\\taurus.smc",
+        "smcSha256": "fb07197be839a5a9eaf60199d554f8f2e5695002794bfe1d122c110be0f75a50"
+      },
+      "decoded": {
+        "vertices": 1363,
+        "components": 1,
+        "bones": 68,
+        "materials": 3,
+        "textures": 2,
+        "clips": 17,
+        "sourceClips": 17,
+        "parserEOF": true,
+        "collisionBoxes": [
+          {
+            "name": "Stand",
+            "bounds": [
+              -1.0,
+              0.0,
+              -1.0,
+              1.0,
+              3.0,
+              1.0
+            ]
+          }
+        ],
+        "facing": "-Z"
+      },
+      "builderLog": [
+        "character=taurus components=1 meshes=1 verts=1363 bones=68 textures=2 clips=17",
+        "[root] Taurus -> <scene> verts=1363 bones=68 EOF(mesh/skel/anim)=True/True/True"
+      ]
+    },
+    "blacktaurus_current.glb": {
+      "sha256": "3c7dc0d8d613cecfd8da6c9e97085c338fefdfb51c47a70034475cd8faa5676d",
+      "bytes": 1835868,
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+      "creatureIndex": 33,
+      "itemId": 8033,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\blacktaurus\\taurus.smc",
+        "smcSha256": "ad62ed8d152527992ce07f58b2d8659441f2cdfad101e3cb37fb1ac8e26e2bd6"
+      },
+      "decoded": {
+        "vertices": 1363,
+        "components": 1,
+        "bones": 68,
+        "materials": 3,
+        "textures": 2,
+        "clips": 17,
+        "sourceClips": 17,
+        "parserEOF": true,
+        "collisionBoxes": [
+          {
+            "name": "Stand",
+            "bounds": [
+              -1.0,
+              0.0,
+              -1.0,
+              1.0,
+              3.0,
+              1.0
+            ]
+          }
+        ],
+        "facing": "-Z"
+      },
+      "builderLog": [
+        "character=blacktaurus components=1 meshes=1 verts=1363 bones=68 textures=2 clips=17",
+        "[root] Taurus -> <scene> verts=1363 bones=68 EOF(mesh/skel/anim)=True/True/True"
+      ]
+    },
+    "golem_throwstone_current.glb": {
+      "sha256": "e1708529a0ba4e5c1c41d51108507fe1ed71e727b39b29330d11a99e7531c5c2",
+      "bytes": 54416,
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+      "creatureIndex": null,
+      "itemId": null,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\golem\\weapon\\stone\\throwstone.smc",
+        "smcSha256": "853ee8c4f05a0d1538bde9672fe1095a5f4779fe07aa2cb1f946d5dd9aa1afce"
+      },
+      "decoded": {
+        "vertices": 63,
+        "components": 1,
+        "bones": 2,
+        "materials": 1,
+        "textures": 1,
+        "clips": 1,
+        "sourceClips": 1,
+        "parserEOF": true,
+        "collisionBoxes": [
+          {
+            "name": "Collision",
+            "bounds": [
+              -1.5,
+              -1.0,
+              -1.0,
+              1.5,
+              1.0,
+              1.0
+            ]
+          }
+        ],
+        "facing": "-Z"
+      },
+      "builderLog": [
+        "character=golem_throwstone components=1 meshes=1 verts=63 bones=2 textures=1 clips=1",
+        "[root] ThrowStone -> <scene> verts=63 bones=2 EOF(mesh/skel/anim)=True/True/True"
+      ]
+    },
+    "golem_attachstone_current.glb": {
+      "sha256": "dab78ef45446a72fd65d4fb0f0e2ba8f401528793234c2c1ec5e15f27d13faa3",
+      "bytes": 54436,
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+      "creatureIndex": null,
+      "itemId": null,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\golem\\weapon\\stone\\attachstone.smc",
+        "smcSha256": "6cdf389649a137ced0c8ecbdad1274c705156b02e698122535bc8a5f5474bbf4"
+      },
+      "decoded": {
+        "vertices": 63,
+        "components": 1,
+        "bones": 2,
+        "materials": 1,
+        "textures": 1,
+        "clips": 1,
+        "sourceClips": 1,
+        "parserEOF": true,
+        "collisionBoxes": [
+          {
+            "name": "Collision",
+            "bounds": [
+              -0.5,
+              -0.85,
+              -2.65,
+              1.5,
+              1.15,
+              0.35
+            ]
+          }
+        ],
+        "facing": "-Z"
+      },
+      "builderLog": [
+        "character=golem_attachstone components=1 meshes=1 verts=63 bones=2 textures=1 clips=1",
+        "[root] AttachStone -> <scene> verts=63 bones=2 EOF(mesh/skel/anim)=True/True/True"
+      ]
+    }
+  },
+  "hudIcons": [
+    {
+      "file": "public/assets/ui/cells/charged_1.png",
+      "source": "texturessv/ui/cells/charged_1.tex",
+      "sourceSha256": "80ddd1e8cf8bd23548e67d2fd0b48dc7a5dd0dc608bf2036a1da13b6269527cc",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/uncharged_1.png",
+      "source": "texturessv/ui/cells/uncharged_1.tex",
+      "sourceSha256": "b6ca6022b1dc8f3374cfa484f8e6aea25f395203a5eb81520b902c0316d8045f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/charged_7.png",
+      "source": "texturessv/ui/cells/charged_7.tex",
+      "sourceSha256": "7de1f625c9b90c245f852301cf688f948adc4b7a6cc551589033920b2ca13d3a",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/uncharged_7.png",
+      "source": "texturessv/ui/cells/uncharged_7.tex",
+      "sourceSha256": "6fabc907fcc1c045f8afbc9d080a4cba6ab7a1fcaa71a4333d445ed470a3e211",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/charged_15.png",
+      "source": "texturessv/ui/cells/charged_15.tex",
+      "sourceSha256": "e19a4d583a61d38e85e58710d52a0f335fa9d15277de11aec312bf050d09f073",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/uncharged_15.png",
+      "source": "texturessv/ui/cells/uncharged_15.tex",
+      "sourceSha256": "f2b216eed592963d7ff392b8b42c452ac9006d5af77e1b28acc9796e5efc2efa",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/charged_16.png",
+      "source": "texturessv/ui/cells/charged_16.tex",
+      "sourceSha256": "40d3ab95c595a0c2d3dae2c16a460fc1d6664b1e7e6e7d2749f70beacd1fb9be",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/uncharged_16.png",
+      "source": "texturessv/ui/cells/uncharged_16.tex",
+      "sourceSha256": "b6ca6022b1dc8f3374cfa484f8e6aea25f395203a5eb81520b902c0316d8045f",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/charged_25.png",
+      "source": "texturessv/ui/cells/charged_25.tex",
+      "sourceSha256": "35abc16a49842dd282487b7186bc530bd1aef8c9a2daf82928c1149ac0590007",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/uncharged_25.png",
+      "source": "texturessv/ui/cells/uncharged_25.tex",
+      "sourceSha256": "4bfd7d318c91d9182ce329109b86ea3882dbe9c4b23958395939cd5faeede012",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/charged_33.png",
+      "source": "texturessv/ui/cells/charged_33.tex",
+      "sourceSha256": "ec47c4d564907360ccf9e2d10d1c22ed9612f4a4d0b63a127b28644181df92b4",
+      "size": [
+        64,
+        64
+      ]
+    },
+    {
+      "file": "public/assets/ui/cells/uncharged_33.png",
+      "source": "texturessv/ui/cells/uncharged_33.tex",
+      "sourceSha256": "7161e9c1eb5ff8ed9c81fa76d6a4d6f24036087a840470f4448f498957d6e73d",
+      "size": [
+        64,
+        64
+      ]
+    }
+  ]
+}

@@ -1,0 +1,2536 @@
+{
+  "schema": "rakion-potion-npc-steam-native-evidence",
+  "schemaVersion": 1,
+  "sourceBuild": 1026,
+  "generator": "tools/verify_potion_npc_steam_native.py",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "originalDllSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "decodedEntitiesDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+    "protectedImportTableSha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148"
+  },
+  "summary": {
+    "total": 6,
+    "proven": 6,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion.npc-common-outgoing-lanes",
+      "claim": "The complete live CPlayerWeapons::SetupDamageInfo builds four u16 lanes from the selected CharaData action row, GetHitPower and (1 + Attack()*double0.01), multiplying each row word by that common value and float32(0.01), then converting to integer and storing the low16 bits. For target classification other than1, it applies (1 + low16(decoded player+2b64)*float32(0.01)) to the already stored HP/AP words+2/+4 and converts/stores them again. GetHitPower reads stats+2b34/+2b40/+2b4c/+2b58 and protected form+2ad4; form1 sums the first three u32 stats. GetCharaData selects the global class record via protected class+2ac8 and copies its action block verbatim. These bounded lane dependencies contain no Steam+2c40 read or Steam1.3 factor; this is conditional on unchanged action rows, stats, equipment configuration and RNG inputs.",
+      "status": "proven"
+    },
+    {
+      "id": "potion.npc-weapon-attack-virtual-closure",
+      "claim": "CreateElemental fills13 collection positions through a kit factory which creates Trail for index0, Emitter for index3, and null for the other indices. Original class files, descriptors, concrete constructors and vtable+1a8 join both concrete classes to1cba30. Attack sums those virtual float results with float32 stores. The virtual getter reads only effect+3e0/+3e4 and calls the min/max helper: equal finite endpoints return0; otherwise it uses imported rand, a signed remainder over integer((max-min)*1000), double0.001 and min. Those helpers have no player/Steam dependency. Lua/configuration history, malformed ranges, RNG scheduling and objects inserted by other mechanisms remain outside this closure.",
+      "status": "proven"
+    },
+    {
+      "id": "potion.npc-common-damageinfo-handoffs",
+      "claim": "The pinned CutWithBlade common path passes the same DamageInfo HP/AP words and GetPlayer inflictor to target virtual+12c after SetupDamageInfo. Five selected ranged-region handoffs also call the common builder and deliver its unchanged words: bomb uses the same stored source+36c for GetPlayerWeapons and ReceiveDamage, missile/range/spine use source+368. Bomb fixes action18 and missile19. This is a dataflow proof of these handoffs, not full projectile classification, collision, lifetime, or every earlier/later branch.",
+      "status": "proven"
+    },
+    {
+      "id": "potion.npc-receiver-class-inventory",
+      "claim": "The original live-export descriptor ancestry contains53 concrete CNpcBase descendants. Their reviewed successful constructor paths install45 base f1180 DamageInfo receivers, ChocolateCake f5430, GoldGolem1021d0, MasterGolem116390, and five Taurus-family12a340 receivers. The inventory separately records the legacy float overload at virtual+130. Class names alone would miss these overrides; this proves the selected original descriptor and constructor ownership, not arbitrary runtime replacement or server classes.",
+      "status": "proven"
+    },
+    {
+      "id": "potion.npc-bounded-receiver-lane-arithmetic",
+      "claim": "On the base receiver admitted local ordinary branch (target+7e8/+7ec not1), HP/AP consume DamageInfo u16 words+2/+4 directly; negative AP contributes float32(1.2) times the deficit to HP and AP is cleared. The pinned Cake and Gold receiver arithmetic similarly subtracts the two words from team-selected plain HP/AP fields; Taurus has the ordinary protected HP/AP path. Master prepares full lanes only when the source is named Player and decoded source handle+2b98 is nonzero; otherwise it multiplies each lane by float32(0.01), then uses target HP/AP virtual accessors. These arithmetic regions have no Steam factor. Admission hooks, script/reaction side effects, team policy, alternate branches and the Master accessor implementation are not converted into a universal outcome claim.",
+      "status": "proven"
+    },
+    {
+      "id": "potion.npc-steam-scope-boundary",
+      "claim": "The separately pinned CPlayer receiver explicitly reads inflictor Steam+2c40==1 and multiplies its prepared lanes by float32(1.3). The proved common outgoing recipe, selected handoffs and bounded NPC arithmetic do not establish any equivalent universal NPC post-damage scalar. Applying an extra1.3 to every positive player-to-NPC Web amount has no support from these native paths. Removing that extra layer does not prove every original projectile, subclass callback, network path or server rule is Steam-independent.",
+      "status": "proven"
+    }
+  ],
+  "nativePins": [
+    {
+      "source": "code",
+      "rva": "0x17b1e0",
+      "bytes": 657,
+      "sha256": "c1f4809320746b6bd09caabe265515ac3232fd822d72d7328c6a73fa89d15b7e",
+      "meaning": "complete common SetupDamageInfo, staged unsigned16 stores and non-player bonus"
+    },
+    {
+      "source": "code",
+      "rva": "0x1413c0",
+      "bytes": 281,
+      "sha256": "279f9a225c9af83b67e7f9e42a1799a7400ce1b97ae79d215c67affd0fe56c9b",
+      "meaning": "GetHitPower reads four stat handles and form; no Steam handle"
+    },
+    {
+      "source": "code",
+      "rva": "0x194d0",
+      "bytes": 34,
+      "sha256": "11bfb8e7da9eb561608f2d54feb5e08f4bab7d1787164f8cfc25c081ada5e1b7",
+      "meaning": "fourth stat protected-u32 getter"
+    },
+    {
+      "source": "code",
+      "rva": "0x177a30",
+      "bytes": 96,
+      "sha256": "410ece421cae1e4dcc462dfe00d2b405b2ae0860b402d60e7ae2a3552e472f89",
+      "meaning": "GetHitType code and both dispatch tables"
+    },
+    {
+      "source": "code",
+      "rva": "0x177e80",
+      "bytes": 7,
+      "sha256": "c4ead592093c82fcaec09324e11beabd00c48b6e26ef7f17fbd1695949037ade",
+      "meaning": "GetPlayer returns weapons owner+120"
+    },
+    {
+      "source": "code",
+      "rva": "0x1356d0",
+      "bytes": 7,
+      "sha256": "2a0fa10391d2ab5e04cb59c5090b3d93efbc5521ed51c2d488c54e19e528f8e6",
+      "meaning": "GetPlayerWeapons returns player+494"
+    },
+    {
+      "source": "code",
+      "rva": "0x161960",
+      "bytes": 40,
+      "sha256": "69287360736e7346d005d343c194fefa01372182ca7a1acc793456dcd8311cbc",
+      "meaning": "GetCharaData class selector and global-table copy"
+    },
+    {
+      "source": "code",
+      "rva": "0x1414e0",
+      "bytes": 37,
+      "sha256": "7df9f6f5e682cfcdbb912cbd5c3168168944d35541d87564c59b16c3da9e83f6",
+      "meaning": "GetCharaType protected selector"
+    },
+    {
+      "source": "code",
+      "rva": "0x1dd720",
+      "bytes": 6,
+      "sha256": "545016b92ef15e2abdcf066b25b3a27002bb72906f36081b893c04a8b56b72c3",
+      "meaning": "CharaData global array identity"
+    },
+    {
+      "source": "code",
+      "rva": "0x16b7a0",
+      "bytes": 41,
+      "sha256": "de65f3f32fac5aef121644440f5897ad80a0efd1d3587ce7cd2b2b6f219e06a7",
+      "meaning": "CharaData stride1218 and copy call"
+    },
+    {
+      "source": "code",
+      "rva": "0x16b6c0",
+      "bytes": 221,
+      "sha256": "be6d16e5ea69a30315cb8bdb634cffa40f28f41f53d7e7e1cde79f7bf87c6324",
+      "meaning": "CharaData action block copied verbatim with rep movsd"
+    },
+    {
+      "source": "code",
+      "rva": "0x178170",
+      "bytes": 84,
+      "sha256": "99fb66f9ad45413b38e762cfb5db1ef42ae7a9060516cbe583f29f688fcafe26",
+      "meaning": "13-slot CreateElemental populates Attack collection via kit factory"
+    },
+    {
+      "source": "code",
+      "rva": "0x1781d0",
+      "bytes": 128,
+      "sha256": "7b8e65ca610a990026c7a9bc89d07148a413c7aaf4107ecd8c4a81738cea89f2",
+      "meaning": "Attack adds virtual+1a8 float results; logging does not feed returned local sum"
+    },
+    {
+      "source": "code",
+      "rva": "0x17d5d0",
+      "bytes": 3,
+      "sha256": "19d200194d49b34530548575f37a1bb4203ee60f18d42f0084e86b7a8c899faa",
+      "meaning": "collection count is plain first dword"
+    },
+    {
+      "source": "code",
+      "rva": "0x1cdea0",
+      "bytes": 35,
+      "sha256": "ab3dbf268a18142b70043071370fe8878d91f8153a5089a63b94759fc9530e62",
+      "meaning": "kit factory selects only index0 Trail and index3 Emitter"
+    },
+    {
+      "source": "code",
+      "rva": "0x1cda80",
+      "bytes": 1053,
+      "sha256": "750dfe14a079d28459086fa4452e44b6b413ab14009edb36ae2d2e52083a727e",
+      "meaning": "Trail component42b01 creation and Lua configuration"
+    },
+    {
+      "source": "code",
+      "rva": "0x1cd0c0",
+      "bytes": 2483,
+      "sha256": "f0b7e47e1045c1fa3623db9c653d3876c07cd34c9a17082671a4e94223c43b91",
+      "meaning": "Emitter component42b06 creation and AttackMin/AttackMax stores"
+    },
+    {
+      "source": "code",
+      "rva": "0x1cb9c0",
+      "bytes": 93,
+      "sha256": "449d9f0c27c59921547f748b67cb97dc87186f421240f16c4d26244371bec36c",
+      "meaning": "weapon effect Attack range arithmetic and imported rand"
+    },
+    {
+      "source": "code",
+      "rva": "0x1cba30",
+      "bytes": 20,
+      "sha256": "ce99a3b6370d80656e281490e21202cb883f9db06ad95c6f923bc121bc6bda4c",
+      "meaning": "weapon effect virtual Attack reads min/max+3e0/+3e4"
+    },
+    {
+      "source": "code",
+      "rva": "0x251144",
+      "bytes": 117,
+      "sha256": "5333b186c02836974c6f792303aeb2c00d856316b93ccbbe65f51def6ae661b4",
+      "meaning": "shared x87 integer conversion helper, finite in-range truncation"
+    },
+    {
+      "source": "code",
+      "rva": "0x2a9ba5",
+      "bytes": 25,
+      "sha256": "332744feca317a42fdd9f26449f921b65aaef8aa88275a678dc9cab141c6ff44",
+      "meaning": "Trail component construction joins42b01 to class filename"
+    },
+    {
+      "source": "code",
+      "rva": "0x2a9c39",
+      "bytes": 30,
+      "sha256": "02d6f012c200133a54b6c33f7477ef98b33ae72cbb482e075681e6232220dfc2",
+      "meaning": "Emitter component construction joins42b06 to class filename"
+    },
+    {
+      "source": "code",
+      "rva": "0x17bc82",
+      "bytes": 162,
+      "sha256": "1a7dd4029e968a9a998065cadd8ae28835433084e585cce4fb0c14c2866eb2e3",
+      "meaning": "blade common-builder path and unchanged words/source into target virtual12c"
+    },
+    {
+      "source": "code",
+      "rva": "0xbbc3b",
+      "bytes": 146,
+      "sha256": "c4c910777d16df6b00ed6d34c6116c825986dabe10c5ac1b464bd720f402fd74",
+      "meaning": "bomb-region common builder18 and source+36c virtual12c handoff"
+    },
+    {
+      "source": "code",
+      "rva": "0xbfa92",
+      "bytes": 135,
+      "sha256": "577ba616f80b776172f21ad1c6c9c33c0af1293cc4c00c546d8e3e47570da92c",
+      "meaning": "missile-region common builder19 and source+368 virtual12c handoff"
+    },
+    {
+      "source": "code",
+      "rva": "0x19eb0e",
+      "bytes": 121,
+      "sha256": "29ea83d3e14dc99e346d3b9e755be3a72eb2ac15774b470714c731d696465466",
+      "meaning": "range-region common builder and source+368 virtual12c handoff"
+    },
+    {
+      "source": "code",
+      "rva": "0x19f53c",
+      "bytes": 113,
+      "sha256": "ec46c5ce96137b128d621cc3676380eb180df367273035703c7a63cd5f12de10",
+      "meaning": "second range-region common builder and source+368 virtual12c handoff"
+    },
+    {
+      "source": "code",
+      "rva": "0x1b128a",
+      "bytes": 108,
+      "sha256": "a0fd986b97f8e17d2b08ca38f51c514c38b043ebc6e56e29b1adfb58ebf7fc41",
+      "meaning": "spine-region common builder and source+368 virtual12c handoff"
+    },
+    {
+      "source": "code",
+      "rva": "0xf5430",
+      "bytes": 2008,
+      "sha256": "54fd2ab1d31e14eff82812ae0eb0835d24c69cdc8aaff3de872aa70c3669f2b0",
+      "meaning": "complete ChocolateCake receiver; team-selected direct HP/AP lane arithmetic"
+    },
+    {
+      "source": "code",
+      "rva": "0x1021d0",
+      "bytes": 2083,
+      "sha256": "0a37203fac720d81e4afd7f580f1d0b9f3b74da2a8aa5829a30402da81aadc49",
+      "meaning": "complete GoldGolem receiver; team-selected direct HP/AP lane arithmetic"
+    },
+    {
+      "source": "code",
+      "rva": "0x116390",
+      "bytes": 2638,
+      "sha256": "1e8e207e2996ad5ec41132caf8f95502b596240c54222c7110e8e3e6a10cfc2a",
+      "meaning": "complete MasterGolem receiver; distinct source+2b98 full-vs-one-percent gate"
+    },
+    {
+      "source": "code",
+      "rva": "0x12a340",
+      "bytes": 2048,
+      "sha256": "c097457fefdd45dbf6bc9295547dc3d95497846e439ae956690139caebcb0e15",
+      "meaning": "complete TaurusBase receiver; ordinary local direct HP/AP lane arithmetic"
+    },
+    {
+      "source": "code",
+      "rva": "0x1cfef0",
+      "bytes": 72,
+      "sha256": "68fbf531fd5d6c3de27ecc1767bcd1a653a47dffdf5d3ca09b6854c6912ce9fa",
+      "meaning": "weapon-effect allocator or concrete constructor through successful return"
+    },
+    {
+      "source": "code",
+      "rva": "0x1cff50",
+      "bytes": 137,
+      "sha256": "3181b8ad02b253fa3e0faaa70f14df4fc6f4795fd7cda0afe4cdf89ce123f98b",
+      "meaning": "weapon-effect allocator or concrete constructor through successful return"
+    },
+    {
+      "source": "code",
+      "rva": "0x1cc510",
+      "bytes": 72,
+      "sha256": "96c500de47c0f34809fd0c48e073f15a386191ab1ae5b43912ed3ed9db578bf1",
+      "meaning": "weapon-effect allocator or concrete constructor through successful return"
+    },
+    {
+      "source": "code",
+      "rva": "0x1ccc30",
+      "bytes": 88,
+      "sha256": "85d0e7ded86684edd9fd7113e067c10e7ae9505a096f1057c0cda009ac237e5b",
+      "meaning": "weapon-effect allocator or concrete constructor through successful return"
+    },
+    {
+      "source": "data",
+      "rva": "0x391b98",
+      "bytes": 52,
+      "sha256": "c27cfe017c34e3cda297008ba30457843059fed6e01f9f7ebc9a66581b82a677",
+      "meaning": "live weapon-effect class descriptor and component/constructor ownership"
+    },
+    {
+      "source": "data",
+      "rva": "0x391a18",
+      "bytes": 52,
+      "sha256": "6185c62af3b9e9a7a844e7e87c91d9f7157ccb0c96b0c605e3e78fc32e8ab9f1",
+      "meaning": "live weapon-effect class descriptor and component/constructor ownership"
+    },
+    {
+      "source": "data",
+      "rva": "0x391a98",
+      "bytes": 52,
+      "sha256": "9d94ae643574cda324c43313c5b3cc01dde180f96b64c9184582028ce416f5d5",
+      "meaning": "live weapon-effect class descriptor and component/constructor ownership"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2e8a40",
+      "bytes": 4,
+      "sha256": "3079b211f92472f188894420d809ec4610f200fe30971e1b3378bc7950906150",
+      "meaning": "Trail virtual Attack slot"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2e8358",
+      "bytes": 4,
+      "sha256": "3079b211f92472f188894420d809ec4610f200fe30971e1b3378bc7950906150",
+      "meaning": "Emitter virtual Attack slot"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2df47c",
+      "bytes": 36,
+      "sha256": "5ddc85e3c9da1ff9c99a31ebee3d142cd79f99382e39471faa4a9506a37bc0a0",
+      "meaning": "Trail EFNM class filename"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2df4a0",
+      "bytes": 38,
+      "sha256": "761fe8a787e27c8313f8d7e122fd56a786746f498b8a91b99cd12952d57ccf9c",
+      "meaning": "Emitter EFNM class filename"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2b4468",
+      "bytes": 4,
+      "sha256": "0d66bd808e9247acb560fe33efaa62ad6f11ee6f85cc4f61bd17673263de04ee",
+      "meaning": "float32 .01"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2b4474",
+      "bytes": 8,
+      "sha256": "434b26042aff3fb844a4c4c6be0d81a079b0ce84cfb8190679024404e5dc4822",
+      "meaning": "float32 one and zero"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2be744",
+      "bytes": 4,
+      "sha256": "2817a2b3ce848459dce7da01a0c7ca38abecd4441cf8da0a0b4dd8769d66da31",
+      "meaning": "float32 AP overflow1.2"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2dd9c0",
+      "bytes": 8,
+      "sha256": "c738dd99fada954a0be83cb94069e65973256ed5a199cd293841c789ad3b0910",
+      "meaning": "double .01"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2bbfe8",
+      "bytes": 8,
+      "sha256": "6c3c396ed6b5c36dcae172271f462051b1266b851e92df3deea8ac65478fd712",
+      "meaning": "double one"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2b78e4",
+      "bytes": 4,
+      "sha256": "9d459b445179d46efc315fd7ef9a5c8185bd7f3e2860dc6d325ab1b85acf6a96",
+      "meaning": "u32 signed-conversion correction"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2baf80",
+      "bytes": 4,
+      "sha256": "07883481b5c147464597d44401db095d88c2a6b049fbbcd7b278de98a5ceeb71",
+      "meaning": "random range scale1000"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2b9fa8",
+      "bytes": 8,
+      "sha256": "cb529eddce2ef8826d77d57b8acb0f1b648ed6a4b1b5358696939aab6ee2b17c",
+      "meaning": "random range scale .001"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2e854c",
+      "bytes": 22,
+      "sha256": "56a0d695b56de02864eaa75caa434346b9e0e0aef37aecb0e9f21c47525f2c9a",
+      "meaning": "AttackMax and AttackMin Lua field names"
+    },
+    {
+      "source": "code",
+      "rva": "0xf36b0",
+      "bytes": 183,
+      "sha256": "1fee3c255801e8d0d7e0d84cc1c94c7746d1a611401178a6d9f2d6142d1035f8",
+      "meaning": "protected float addition and return for HP overflow"
+    },
+    {
+      "source": "code",
+      "rva": "0xf35f0",
+      "bytes": 183,
+      "sha256": "cf9a5e31fcb3de8e6df3101a1fc0612b4cae32d557c3a9e6cd8dead8c55684a8",
+      "meaning": "protected float multiplication and return for AP overflow"
+    },
+    {
+      "source": "code",
+      "rva": "0xf3470",
+      "bytes": 92,
+      "sha256": "ab08761c9bd3f9dd4c903bb47351cff2347e31396bfccf0dcb843dee2cd40bdf",
+      "meaning": "protected float copy constructor used by overflow helpers"
+    },
+    {
+      "source": "code",
+      "rva": "0x19370",
+      "bytes": 171,
+      "sha256": "211ff935fa3c6c17f926df37729b8a95aa43238d2ce31084a1ba110207e2a332",
+      "meaning": "protected write implementation"
+    },
+    {
+      "source": "code",
+      "rva": "0x86c0",
+      "bytes": 200,
+      "sha256": "d7e5facacb49dffb1113a660c3748704d6bfb86425c1191d7b60d1c7b1833990",
+      "meaning": "protected read including special ones result"
+    },
+    {
+      "source": "code",
+      "rva": "0xf1180",
+      "bytes": 2479,
+      "sha256": "eeb72f42240c348d303b21c735429d1af6610f45a4503f1b52ed727170f9e60a",
+      "meaning": "complete NPC DamageInfo receiver"
+    },
+    {
+      "source": "code",
+      "rva": "0x152da0",
+      "bytes": 273,
+      "sha256": "6d69489d79c68e0396c676c584eb5406897c6653930e758936767f6b968557fc",
+      "meaning": "CPlayer contrast: ReceiveDamage frame, inflictor class and exact protected Steam state equality"
+    },
+    {
+      "source": "code",
+      "rva": "0xf3050",
+      "bytes": 49,
+      "sha256": "e28e8daba91d0d1238be75d48c3dec548a968321e4c1c9d7a9fb33a2f0cd63c9",
+      "meaning": "CPlayer contrast: u32 equality helper reads object+4 handle and compares against pointed-to u32"
+    },
+    {
+      "source": "code",
+      "rva": "0x152eb1",
+      "bytes": 243,
+      "sha256": "a67d238cae5fb43ed158d37b620f90b09e9a6fec781f2c303a7e7b892ed9295e",
+      "meaning": "CPlayer contrast: two unsigned16 lanes, common defense factor, Steam factor, target form factor, float32 stores"
+    },
+    {
+      "source": "code",
+      "rva": "0x152fa4",
+      "bytes": 884,
+      "sha256": "8d295ae9f2a575ca28a46d3beaee19dafd5bc198fbdd5a8a52ca02727ac1b742",
+      "meaning": "CPlayer contrast: admission branches and original DamageInfo guard dispatch precede the admitted event path"
+    },
+    {
+      "source": "code",
+      "rva": "0x153318",
+      "bytes": 209,
+      "sha256": "18c9abda9389d681a41c44c2938991d67a373faf9f0a73d3316a1355ee4680d5",
+      "meaning": "CPlayer contrast: scaled float32 lanes copied to EPlayerDamage then passed to ApplyReceiveDamage"
+    },
+    {
+      "source": "code",
+      "rva": "0x166140",
+      "bytes": 96,
+      "sha256": "1c9ab3c374ec006376c993fc2b926a2f82fc4095e5acb359e8e79699760ef29e",
+      "meaning": "CPlayer contrast: EPlayerDamage copy preserves both prepared lane bit patterns at+10/+14"
+    },
+    {
+      "source": "data",
+      "rva": "0x38a618",
+      "bytes": 52,
+      "sha256": "1a6490b17f8855d3a6b80fb838e2283abf29b73c2e57b1e9ebf9333ca87a9d35",
+      "meaning": "NPC class inheritance and constructor: CNpcBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38a770",
+      "bytes": 52,
+      "sha256": "4bf1f11382411f17117a3ae6830805b8d611a31e34ef196d6509a2b5d34283a5",
+      "meaning": "NPC class inheritance and constructor: CNpcChocolateCake_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xf4d10",
+      "bytes": 72,
+      "sha256": "4a3ac785b128f86eba77f8186e211efaca8a1b91f3d0b3449fdb814d49f8814b",
+      "meaning": "successful factory path: CNpcChocolateCake_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xf4630",
+      "bytes": 78,
+      "sha256": "f73c1a4deb1155b5183c19579c08d12c0fc22285302d3e208bd4469a86f1b339",
+      "meaning": "concrete constructor path: CNpcChocolateCake_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d1524",
+      "bytes": 8,
+      "sha256": "3374a1bb1b2e1d06252903902dc3f67f8d1fab1caa684ed0dbd6f324b6c2ba29",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcChocolateCake_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38a7d0",
+      "bytes": 52,
+      "sha256": "7fddf6f7ffc2e3127041fe403904abf43fe0292d8e5e2226088a89258116e8ee",
+      "meaning": "NPC class inheritance and constructor: CNpcCrossBow1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xf8300",
+      "bytes": 83,
+      "sha256": "e769056251bad4067f0c958e1a47e6de4b327903dc9a852a904558485f8353b8",
+      "meaning": "successful factory path: CNpcCrossBow1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d1a3c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcCrossBow1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38a880",
+      "bytes": 52,
+      "sha256": "1f9458ad8f3eee39834fec27fd6c7a20e4437592ab6dfb397ef85654448da8ea",
+      "meaning": "NPC class inheritance and constructor: CNpcCrossBow2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xf8890",
+      "bytes": 83,
+      "sha256": "7c87289ae15ba81f0d80c0e5e433025070133e0534c86cd7d60b0faf6e0b5b77",
+      "meaning": "successful factory path: CNpcCrossBow2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d1cc4",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcCrossBow2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38a8e0",
+      "bytes": 52,
+      "sha256": "ea2a862312c6c302c1c83bb2e40c999505cc1c8622a33b59f18278257f0192e1",
+      "meaning": "NPC class inheritance and constructor: CNpcCrossBow3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xf9500",
+      "bytes": 83,
+      "sha256": "885d42f5d8fae952f56cb77e6bbb325ae652eeb7c28ec098e467f03807b025fa",
+      "meaning": "successful factory path: CNpcCrossBow3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d1fb4",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcCrossBow3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38a940",
+      "bytes": 52,
+      "sha256": "c57b03fff45a9e549fb9a96637b3dbf4818f909c12a66a9a43ffa17a8835def0",
+      "meaning": "NPC class inheritance and constructor: CNpcCrossBow4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xf9830",
+      "bytes": 83,
+      "sha256": "5b30563348f98d6eca2154f51ee2cbcfae5693781a6550b4a4344eef93eb3c5e",
+      "meaning": "successful factory path: CNpcCrossBow4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d2214",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcCrossBow4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38ab80",
+      "bytes": 52,
+      "sha256": "4dfa327db11d82a72220aa5a73be329e44e6edcd4c3aef09c82af374f62ab17a",
+      "meaning": "NPC class inheritance and constructor: CNpcCrossBowBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xfb1d0",
+      "bytes": 72,
+      "sha256": "7483206b1186e196624009994e7c606045780519fde24b6a92f63f5cb776b6bd",
+      "meaning": "successful factory path: CNpcCrossBowBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xf7f90",
+      "bytes": 78,
+      "sha256": "214cb288a6e9d06d41f5bd29fbc0ec6b0d7bb33cad32a781973a953b4eed9e86",
+      "meaning": "concrete constructor path: CNpcCrossBowBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d17ec",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcCrossBowBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38abe0",
+      "bytes": 52,
+      "sha256": "e7ee56b56a3c2db6e71b6aa2abdf08457c9d92a9649c42de133fd3966826cf43",
+      "meaning": "NPC class inheritance and constructor: CNpcDragon1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xfc4b0",
+      "bytes": 95,
+      "sha256": "d2de942ac0da002a20375a9f0dc606665a07ef1d68b4e860e2cf046661494790",
+      "meaning": "successful factory path: CNpcDragon1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d28e4",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcDragon1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38ac40",
+      "bytes": 52,
+      "sha256": "ca656beb76289e1c74804c788476b7551a5c66fe9adf6de0cc9eb931a9595751",
+      "meaning": "NPC class inheritance and constructor: CNpcDragon2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xfc890",
+      "bytes": 95,
+      "sha256": "573232a5e48255758916135e868c4560e7538385825e6ebb103be6b352ba120d",
+      "meaning": "successful factory path: CNpcDragon2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d2b44",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcDragon2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38aca0",
+      "bytes": 52,
+      "sha256": "ad799e303bdcabb8b5b62bcc323a368897288579daea54ef86c00fe493018f1f",
+      "meaning": "NPC class inheritance and constructor: CNpcDragon3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xfcbe0",
+      "bytes": 95,
+      "sha256": "0e9ff88e9f5f7d761eacce20df340a348ef2fe5dea7d07983880b3f08e8b0fda",
+      "meaning": "successful factory path: CNpcDragon3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d2da4",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcDragon3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38ad00",
+      "bytes": 52,
+      "sha256": "e1ebd15c963fd6225897c3da8b17d225c14e49318211ba556f7dc4f148203c80",
+      "meaning": "NPC class inheritance and constructor: CNpcDragon4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xfcf30",
+      "bytes": 95,
+      "sha256": "0c5d6d38ae668bff7e6ed2485d60c076cc54943a5cc9d4b96ea97214aceb364f",
+      "meaning": "successful factory path: CNpcDragon4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d3004",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcDragon4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38af10",
+      "bytes": 52,
+      "sha256": "8087d02e761bbe1027cfb968c32aca753e362227f99f9270b5a325606ddf86d2",
+      "meaning": "NPC class inheritance and constructor: CNpcDragonBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0xfe9b0",
+      "bytes": 95,
+      "sha256": "a285132e7f50d57eb5fb6028d381099d21567d1b136ce50497d7b34869171639",
+      "meaning": "successful factory path: CNpcDragonBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d2694",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcDragonBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b0c8",
+      "bytes": 52,
+      "sha256": "28514be99487de07a75428b46e7a1b548ad5818cac0af3b89b52b45517772c14",
+      "meaning": "NPC class inheritance and constructor: CNpcGoldGolem_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x101660",
+      "bytes": 72,
+      "sha256": "28d678332638d26a8979f33c3c31d172be60dbbb8be0fac7afc30da9b6bcaeb3",
+      "meaning": "successful factory path: CNpcGoldGolem_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x100d50",
+      "bytes": 104,
+      "sha256": "f50beef2041acabd16216ef4872e570d313e0ae64063c87fa04d2e3dba1eb921",
+      "meaning": "concrete constructor path: CNpcGoldGolem_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d34ac",
+      "bytes": 8,
+      "sha256": "4bfa7c3e3bab31d84226aa8e462b53f587681bb755ca8021f628c5471f5985b7",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcGoldGolem_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b128",
+      "bytes": 52,
+      "sha256": "a6e438fc8558bfa564ccb4b60a5fd496337ee594c46ec78f0e797aead6cf706c",
+      "meaning": "NPC class inheritance and constructor: CNpcGolem1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x106590",
+      "bytes": 83,
+      "sha256": "db81959a93bcb18e4292d191ec5087ea9f7deb29c010c25ac01768963274c091",
+      "meaning": "successful factory path: CNpcGolem1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d3afc",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcGolem1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b188",
+      "bytes": 52,
+      "sha256": "e30f35938e77394130cce16a1040e606d00b48cf1cda12ab12bbaeb2fff0730e",
+      "meaning": "NPC class inheritance and constructor: CNpcGolem2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x106aa0",
+      "bytes": 83,
+      "sha256": "c93c8c61d85b34c68680b01d92227fdd752158d744864300ea9bb2497f6f9427",
+      "meaning": "successful factory path: CNpcGolem2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d3d5c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcGolem2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b1e8",
+      "bytes": 52,
+      "sha256": "28e89a42718bcdcca4678cc8c4d15ebd306fc8c5b52af9bf8f9635cb504b73c9",
+      "meaning": "NPC class inheritance and constructor: CNpcGolem3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x106dd0",
+      "bytes": 83,
+      "sha256": "e188f4283affd7afbd00749eef47816fbae34a7eac441d3df911b93606859837",
+      "meaning": "successful factory path: CNpcGolem3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d3fbc",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcGolem3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b248",
+      "bytes": 52,
+      "sha256": "4e044213e6835e9ccc07387e6e9a20e56aa1dd96c11cde0e1248deca210a0e47",
+      "meaning": "NPC class inheritance and constructor: CNpcGolem4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x107100",
+      "bytes": 83,
+      "sha256": "441c5599548caa4d3e4eed55f74edb43c89d68d748171eed0b69ecb73992c3e9",
+      "meaning": "successful factory path: CNpcGolem4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d421c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcGolem4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b3c8",
+      "bytes": 52,
+      "sha256": "aa6c0bb537b175f93ea7eda0228ad3c2070b100b1a4f5fb3ac8cab3e3ed0e71c",
+      "meaning": "NPC class inheritance and constructor: CNpcGolemBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x109780",
+      "bytes": 72,
+      "sha256": "9a31e11909324fb14f240b0b413cfe058cfd84d79ac13ecbb04f8114795b68c2",
+      "meaning": "successful factory path: CNpcGolemBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x1066c0",
+      "bytes": 97,
+      "sha256": "5ac21237abe322840881e97f7da9d2385f1b80ebe7bcd38b88adcebd9aced032",
+      "meaning": "concrete constructor path: CNpcGolemBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d38ac",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcGolemBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b4a8",
+      "bytes": 52,
+      "sha256": "120e9a71dcb81d2807d88306bc69ef36b254dc8cbeb8e373b497ebc28ce2b3bd",
+      "meaning": "NPC class inheritance and constructor: CNpcIceWind1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10a8b0",
+      "bytes": 83,
+      "sha256": "eaabae138d20e5e67f2b1a241b1031efadcb10edc21da3a063455243afef191e",
+      "meaning": "successful factory path: CNpcIceWind1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d47d4",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcIceWind1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b508",
+      "bytes": 52,
+      "sha256": "9a5a326982becd6bd3abaa026edcddc685a29b2de9d5902ec809df89f8cf208f",
+      "meaning": "NPC class inheritance and constructor: CNpcIceWind2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10acc0",
+      "bytes": 83,
+      "sha256": "1a0c8c6c23ab096392346c55969200779bb7127be3c82e943c7352149876d022",
+      "meaning": "successful factory path: CNpcIceWind2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d4a34",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcIceWind2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b568",
+      "bytes": 52,
+      "sha256": "6c6f875aadb2ece76373a6d08baecb71fb0960775c209afdfd3d32647c235855",
+      "meaning": "NPC class inheritance and constructor: CNpcIceWind3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10b050",
+      "bytes": 83,
+      "sha256": "7e6302a8e278aa6f0dbfe435f8f47b167061be7eef6dc8c8c09b9f5d80d8922f",
+      "meaning": "successful factory path: CNpcIceWind3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d4c94",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcIceWind3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b5c8",
+      "bytes": 52,
+      "sha256": "8898c1b792f589a81af2666f8175c0f765ee1c8ea45cbb8802ed349d3d3d7f35",
+      "meaning": "NPC class inheritance and constructor: CNpcIceWind4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10b3e0",
+      "bytes": 83,
+      "sha256": "1dd8310ea4bdb64d6c98d946d4acfa2e93cc249f8ab7e3d7bef72e5be7e2b3b5",
+      "meaning": "successful factory path: CNpcIceWind4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d4ef4",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcIceWind4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b778",
+      "bytes": 52,
+      "sha256": "131019940b05962833eaa2aef70a4fbdc27cdf592e13e0290d002a2fc6762a03",
+      "meaning": "NPC class inheritance and constructor: CNpcIceWindBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10e190",
+      "bytes": 72,
+      "sha256": "746cb52525abed971e2feb5237cbe235f2370af406205581604fa3d244f0c370",
+      "meaning": "successful factory path: CNpcIceWindBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10e0e0",
+      "bytes": 165,
+      "sha256": "4e36309bb7538bdf46b49328d2d4790f588a17309e5a5bc98491821217e90989",
+      "meaning": "concrete constructor path: CNpcIceWindBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d525c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcIceWindBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b7d8",
+      "bytes": 52,
+      "sha256": "f498da350c03f48368b8faca3db449674087af888d31b57dba363c3b54fd7334",
+      "meaning": "NPC class inheritance and constructor: CNpcLongBow1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10e550",
+      "bytes": 83,
+      "sha256": "bce91bd0bd320553b352caca76ef129e333cff92365aa6b3c981a77bcfe610c8",
+      "meaning": "successful factory path: CNpcLongBow1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d574c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcLongBow1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b838",
+      "bytes": 52,
+      "sha256": "9fdd2e81025f5aa06dd22ca6f85a861cd1cbcf2a130619a1af9b556bb1b10b74",
+      "meaning": "NPC class inheritance and constructor: CNpcLongBow2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10e880",
+      "bytes": 83,
+      "sha256": "72e2b954dfa06eccb837c2bb9ddef02b8e1d72d549b47d699bd3ef9e653fcf40",
+      "meaning": "successful factory path: CNpcLongBow2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d59ac",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcLongBow2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b898",
+      "bytes": 52,
+      "sha256": "fe6b50923f0397f0f96a95aa90a4afed9fa5b28aa6d2606e33048be54f0dbf3f",
+      "meaning": "NPC class inheritance and constructor: CNpcLongBow3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10ebb0",
+      "bytes": 83,
+      "sha256": "26933620be7f69637e2350ef6b6a1d24515be9e7760f54b1b7b82f60bb1ed66f",
+      "meaning": "successful factory path: CNpcLongBow3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d5c0c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcLongBow3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38b8f8",
+      "bytes": 52,
+      "sha256": "d215b180a75bf6ba2e304896b45acd8f4a47cf73b40c098bf764018599624552",
+      "meaning": "NPC class inheritance and constructor: CNpcLongBow4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10eee0",
+      "bytes": 83,
+      "sha256": "0e1801b59613efbf1a35a9f1c29ccbfe2dd3cf7a14c4a47cc9de1c15add322a8",
+      "meaning": "successful factory path: CNpcLongBow4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d5e6c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcLongBow4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38bab8",
+      "bytes": 52,
+      "sha256": "815c30291147b1421b460ac6f03fc3c82886919b3379a6db11b3d053e7137ca5",
+      "meaning": "NPC class inheritance and constructor: CNpcLongBowBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x1102f0",
+      "bytes": 72,
+      "sha256": "39de9f16bbb808fbca0992ba4d26dab7ab3c49fcc6407c52712f9a719b92d7eb",
+      "meaning": "successful factory path: CNpcLongBowBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x10e210",
+      "bytes": 78,
+      "sha256": "31079902ba80a019ac3f77a8f4a19ecdc80052b57df949c70050f83fe547a31c",
+      "meaning": "concrete constructor path: CNpcLongBowBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d54fc",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcLongBowBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38bb18",
+      "bytes": 52,
+      "sha256": "027bc2889ee9d12af6fff95668fbb4f898c0fbe0332bb6c3f7db1d68cae56f6b",
+      "meaning": "NPC class inheritance and constructor: CNpcBlazer1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x111410",
+      "bytes": 83,
+      "sha256": "8709cda11be98601c8f61d7c2ad14c013aaf4244fd319460184348735ebaac6e",
+      "meaning": "successful factory path: CNpcBlazer1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d621c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcBlazer1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38bb78",
+      "bytes": 52,
+      "sha256": "c609c52065512cb95d9ad6feb5bcdac79a09adc3b63b1cb8e26d249d18c3834f",
+      "meaning": "NPC class inheritance and constructor: CNpcBlazer2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x1117a0",
+      "bytes": 83,
+      "sha256": "49c0ae9274f2d45c9f9ff326a216b7cc703f1253a39c47bf0b0250c67552d68d",
+      "meaning": "successful factory path: CNpcBlazer2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d649c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcBlazer2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38bbd8",
+      "bytes": 52,
+      "sha256": "73678f4d56c4b0df0922556a003d38e674c33619a42e9224370adf0a5d1d6cd9",
+      "meaning": "NPC class inheritance and constructor: CNpcBlazer3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x112070",
+      "bytes": 83,
+      "sha256": "e6d50f7dce5bc9e69a3f71a8dea1b6df3276a9cece06c91dfdd8b64e1d8f85fa",
+      "meaning": "successful factory path: CNpcBlazer3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d6724",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcBlazer3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38bc38",
+      "bytes": 52,
+      "sha256": "efb875f414cee7541df601c64eff05bfd9c823004bd8b031fbcfb61d60dcec16",
+      "meaning": "NPC class inheritance and constructor: CNpcBlazer4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x112400",
+      "bytes": 83,
+      "sha256": "209ea0ef9941927a5a4eb4d9c5d7da0ee82b5da3422e74dd42a7dda4b81c2cbe",
+      "meaning": "successful factory path: CNpcBlazer4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d6984",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcBlazer4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38bd68",
+      "bytes": 52,
+      "sha256": "41c93a6589321edbf3b458c789eb1a7755df10f7205a69dc1e4f35a942bd2fa9",
+      "meaning": "NPC class inheritance and constructor: CNpcBlazerBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x1131f0",
+      "bytes": 72,
+      "sha256": "e81619bc152be94c3d0f088e283f478d19207029c9fa5524ac5b05de4bde2ca7",
+      "meaning": "successful factory path: CNpcBlazerBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x112850",
+      "bytes": 44,
+      "sha256": "fac6cd0c5e4d1f605b0d20cc27e9ab139c613e32976d621cf12d83694e58a8f7",
+      "meaning": "concrete constructor path: CNpcBlazerBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d6c1c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcBlazerBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38bf18",
+      "bytes": 52,
+      "sha256": "ee17509b46d949235b5b9677484e06a0cc0a434c7aeade9698baa9609a71c355",
+      "meaning": "NPC class inheritance and constructor: CNpcMasterGolem_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x115350",
+      "bytes": 72,
+      "sha256": "79ad3d2ee075a3e8461a884dd14df865a52e57561832420c37729b0ea81aa795",
+      "meaning": "successful factory path: CNpcMasterGolem_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x1142c0",
+      "bytes": 105,
+      "sha256": "09ff8297e34fcc1f26da8d58afbd0c35dc7d95f119c4585fdfcd4356b13e2bec",
+      "meaning": "concrete constructor path: CNpcMasterGolem_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d6f34",
+      "bytes": 8,
+      "sha256": "e5577246043d3e23fbaa70beca8864c89d53587b640b3d281239f5b5a675f679",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcMasterGolem_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38bf78",
+      "bytes": 52,
+      "sha256": "981d1dfd07b35d6ef84312a318b8e0c250c16c33105aaff0dc977c9e5b3b4650",
+      "meaning": "NPC class inheritance and constructor: CNpcNak1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x117f40",
+      "bytes": 83,
+      "sha256": "f20944f08fb6b5fbea62771a8f854163cf7c3c654d14d60a61f939b37048598c",
+      "meaning": "successful factory path: CNpcNak1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d74bc",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcNak1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38bfd8",
+      "bytes": 52,
+      "sha256": "09eeb7c6708553247426916b56d7b5d23a6d46f2d18f4c2c3a0b652d24697a9d",
+      "meaning": "NPC class inheritance and constructor: CNpcNak2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x118350",
+      "bytes": 83,
+      "sha256": "7286b857e5dbacc5d0d5c1efae306444c538a13bd878892511ca2ce514752c83",
+      "meaning": "successful factory path: CNpcNak2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d7714",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcNak2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c038",
+      "bytes": 52,
+      "sha256": "291ea6edb46235ee3fa3521767357e67a69c20c572e8cf32eddf493338e3f7ad",
+      "meaning": "NPC class inheritance and constructor: CNpcNak3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x118680",
+      "bytes": 83,
+      "sha256": "17069a43093f24edef4067be58e315fed32878a11e36ab594a19e9bf663fa520",
+      "meaning": "successful factory path: CNpcNak3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d796c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcNak3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c098",
+      "bytes": 52,
+      "sha256": "5e9a11c7a58f00ac97c930eb7fe636d3d7baa3874715110a74a54f70c122b316",
+      "meaning": "NPC class inheritance and constructor: CNpcNak4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x1189b0",
+      "bytes": 83,
+      "sha256": "fa7a601e81d816cb11bfff9467b4a78d8e9be6b903d524219a7f011131209ba3",
+      "meaning": "successful factory path: CNpcNak4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d7bc4",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcNak4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c2c8",
+      "bytes": 52,
+      "sha256": "7d3cb01308b3fa027c4ad091c452c2dfae7a8b5d3a5f476d34e60a8438a23679",
+      "meaning": "NPC class inheritance and constructor: CNpcNakBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x11b760",
+      "bytes": 72,
+      "sha256": "8c9642f4a34027cfeab5f503f0a424558b6214babe5a102d75f64c0674d25351",
+      "meaning": "successful factory path: CNpcNakBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x117fa0",
+      "bytes": 89,
+      "sha256": "6fa55ddf295b8079e3b665b61a0327727611f4c9e6ebd6d8ec7cbda53eb44e13",
+      "meaning": "concrete constructor path: CNpcNakBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d726c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcNakBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c328",
+      "bytes": 52,
+      "sha256": "c5cab3e1089b928eea8ad0802952e47f36e609b2207b36c4bf440c704c3564cd",
+      "meaning": "NPC class inheritance and constructor: CNpcPanzer1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x11bad0",
+      "bytes": 83,
+      "sha256": "63a2fcf04ad1bcd5eba48fb972ab5575d63aa04a889cde99bbd9338fbfcb7c27",
+      "meaning": "successful factory path: CNpcPanzer1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d8144",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcPanzer1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c388",
+      "bytes": 52,
+      "sha256": "597b46134ad12fdab056ea0e25226b7e65f690b85de7cb82b51a1e9338b57762",
+      "meaning": "NPC class inheritance and constructor: CNpcPanzer2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x11be30",
+      "bytes": 83,
+      "sha256": "e874e6bb625f66769a1ee9e60d6c61bc19d17c2e8ed73813143287d293c2ddb5",
+      "meaning": "successful factory path: CNpcPanzer2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d83c4",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcPanzer2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c3e8",
+      "bytes": 52,
+      "sha256": "36022037459fa40ceba6e8689818707892c2e86ec6ac051a3bd47b8b44d33b5e",
+      "meaning": "NPC class inheritance and constructor: CNpcPanzer3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x11c190",
+      "bytes": 83,
+      "sha256": "edf6cd1bdcce22506f885125cd0e1da16534d890db6a789479fa13b76b5b03d7",
+      "meaning": "successful factory path: CNpcPanzer3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d864c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcPanzer3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c448",
+      "bytes": 52,
+      "sha256": "7220cb300f249766e6da5850bcf45ad9ca21a0103a8480a64c7de0d7d0b3f605",
+      "meaning": "NPC class inheritance and constructor: CNpcPanzer4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x11c4f0",
+      "bytes": 83,
+      "sha256": "3ab402b7720b3a8f6e095d0d2cd91993d81695c9a1f586ef610b29aed31dc6ed",
+      "meaning": "successful factory path: CNpcPanzer4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d88ac",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcPanzer4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c6c8",
+      "bytes": 52,
+      "sha256": "94164666215459c9ba4011642446e29d821222188cd69cd14ecb6f09746de8ac",
+      "meaning": "NPC class inheritance and constructor: CNpcPanzerBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x11e040",
+      "bytes": 83,
+      "sha256": "b4337aefacc3f26252a594b3111afca8896a2b4d44bcec6d4da843070dde7ae4",
+      "meaning": "successful factory path: CNpcPanzerBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d7ef4",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcPanzerBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c860",
+      "bytes": 52,
+      "sha256": "ddb805b6cd1e1971e58b045171de21bfa6f4d58d830daf74046eee863677c5b6",
+      "meaning": "NPC class inheritance and constructor: CNpcSoulCannon1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x120b80",
+      "bytes": 83,
+      "sha256": "3d91efcd39dae4e7a79c99a17468e5a5f16a875784826950769befa4d0ec21ad",
+      "meaning": "successful factory path: CNpcSoulCannon1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d90ac",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcSoulCannon1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c8c0",
+      "bytes": 52,
+      "sha256": "851063e2b8cf52aa691ed8874ada131401e35a74a110f124aa6aff9a4f2e1e89",
+      "meaning": "NPC class inheritance and constructor: CNpcSoulCannon2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x121320",
+      "bytes": 83,
+      "sha256": "25ca594b7c070d54710cd4cf84813e1b7e88de0119c0cbee5def3d029e15d9ad",
+      "meaning": "successful factory path: CNpcSoulCannon2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d930c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcSoulCannon2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c920",
+      "bytes": 52,
+      "sha256": "1fd9785cc8a71f605630d3df378fa26e72f02ec4dad1806c27411f365d98fbbd",
+      "meaning": "NPC class inheritance and constructor: CNpcSoulCannon3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x121810",
+      "bytes": 83,
+      "sha256": "d96e6a55553caa7be92bcdd0c79cd5a55d9b481720cf709038b9743d953d6072",
+      "meaning": "successful factory path: CNpcSoulCannon3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d956c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcSoulCannon3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38c980",
+      "bytes": 52,
+      "sha256": "cfd937af4a197845bd762bb53f6f503a1ed36acbcbbf2672a31d9203ba6ec30f",
+      "meaning": "NPC class inheritance and constructor: CNpcSoulCannon4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x121d00",
+      "bytes": 83,
+      "sha256": "88841bc408350d194a6ae3ffdca8edb28a157cb9c0239c258bdedc84666b15ca",
+      "meaning": "successful factory path: CNpcSoulCannon4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d97cc",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcSoulCannon4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38cbb0",
+      "bytes": 52,
+      "sha256": "46f6210dbce45cd36e893c83487dcb18a5e98407cf8269b85e58d893fa79927b",
+      "meaning": "NPC class inheritance and constructor: CNpcSoulCannonBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x124300",
+      "bytes": 72,
+      "sha256": "048a69236767285685e76aa2b6f45b726ceb195701be46d0660c09db93cc0703",
+      "meaning": "successful factory path: CNpcSoulCannonBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x120dd0",
+      "bytes": 157,
+      "sha256": "724644e1833a80ccda63d1c9c99450a52e179266520d7c2ff6bebabda16752a1",
+      "meaning": "concrete constructor path: CNpcSoulCannonBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d8e5c",
+      "bytes": 8,
+      "sha256": "c8fb1b8aa640b93385d3cbf6c07d566bf7f3f95ec82116474dd57a40992ba219",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcSoulCannonBase_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38cc10",
+      "bytes": 52,
+      "sha256": "40195d5ee931d89472ce3cd64826f40b29e27ba65b6502dd6a93bbad5dc31f01",
+      "meaning": "NPC class inheritance and constructor: CNpcTaurus1_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x1262f0",
+      "bytes": 83,
+      "sha256": "96aa447856844521f34accf5f0286963835085870a3d6c94c676bf1b84921b73",
+      "meaning": "successful factory path: CNpcTaurus1_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d9e34",
+      "bytes": 8,
+      "sha256": "b7632147ed3a9f25d6aa361f5a8d2a0cf9511013f005e4aa28c811c963db6840",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcTaurus1_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38cc70",
+      "bytes": 52,
+      "sha256": "ef74c06586dfe3aa9be5a0b55d8117afe57d19b38d5811fee6d79b55b437d09d",
+      "meaning": "NPC class inheritance and constructor: CNpcTaurus2_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x126700",
+      "bytes": 83,
+      "sha256": "69b63d6e6431c3d7b5ffdf73cb4523f0ec51d8afa809ce1b6da7201bc82a6790",
+      "meaning": "successful factory path: CNpcTaurus2_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2da0c4",
+      "bytes": 8,
+      "sha256": "b7632147ed3a9f25d6aa361f5a8d2a0cf9511013f005e4aa28c811c963db6840",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcTaurus2_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38ccd0",
+      "bytes": 52,
+      "sha256": "8d8cf0717eb1fe92bc56223eb98ff8fd9e18b1851f7863d7beb478eb55928399",
+      "meaning": "NPC class inheritance and constructor: CNpcTaurus3_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x1271c0",
+      "bytes": 83,
+      "sha256": "3db6f32c9cacba00b0e560bf9171d4fef6d08f5a3529f594e60238543a04ad85",
+      "meaning": "successful factory path: CNpcTaurus3_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2da364",
+      "bytes": 8,
+      "sha256": "b7632147ed3a9f25d6aa361f5a8d2a0cf9511013f005e4aa28c811c963db6840",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcTaurus3_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38cd30",
+      "bytes": 52,
+      "sha256": "450fca713492e9032da8a40982c8dc6e3260b2868be4720f88836fd9f93dc000",
+      "meaning": "NPC class inheritance and constructor: CNpcTaurus4_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x1274f0",
+      "bytes": 83,
+      "sha256": "d4a01b6aa135f78ab8b80b549cf55c915e12faae47175d06b806a87cc9699057",
+      "meaning": "successful factory path: CNpcTaurus4_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2da5cc",
+      "bytes": 8,
+      "sha256": "b7632147ed3a9f25d6aa361f5a8d2a0cf9511013f005e4aa28c811c963db6840",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcTaurus4_DLLClass"
+    },
+    {
+      "source": "data",
+      "rva": "0x38cf40",
+      "bytes": 52,
+      "sha256": "97685937ddf85c417ce4c6957586269b1201efefdd587a740c08157004836956",
+      "meaning": "NPC class inheritance and constructor: CNpcTaurusBase_DLLClass"
+    },
+    {
+      "source": "code",
+      "rva": "0x128a30",
+      "bytes": 83,
+      "sha256": "2f20ccfda0e7e1580f04aed96241f62be60036406dffd9532c948a386b392b47",
+      "meaning": "successful factory path: CNpcTaurusBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2d9bd4",
+      "bytes": 8,
+      "sha256": "b7632147ed3a9f25d6aa361f5a8d2a0cf9511013f005e4aa28c811c963db6840",
+      "meaning": "NPC DamageInfo and legacy receiver slots: CNpcTaurusBase_DLLClass"
+    },
+    {
+      "source": "rdata",
+      "rva": "0x2ba630",
+      "bytes": 7,
+      "sha256": "91a008024ce891726c1fea45e1f804c1d9bde27f3b62305ac1c2f1f6e40a9729",
+      "meaning": "MasterGolem source class literal Player"
+    }
+  ],
+  "liveExports": [
+    {
+      "name": "?SetupDamageInfo@CPlayerWeapons@@QAEXW4EEntityClassType@@PAUDamageInfo@@JV?$Vector@M$02@@2@Z",
+      "rva": "0x17b1e0"
+    },
+    {
+      "name": "?Attack@CPlayerWeapons@@QAEMXZ",
+      "rva": "0x1781d0"
+    },
+    {
+      "name": "?GetHitPower@CPlayer@@QAEMW4EHitType@@@Z",
+      "rva": "0x1413c0"
+    },
+    {
+      "name": "?CreateElemental@CPlayerWeapons@@QAEXXZ",
+      "rva": "0x178170"
+    },
+    {
+      "name": "?GetPlayer@CPlayerWeapons@@QAEPAVCPlayer@@XZ",
+      "rva": "0x177e80"
+    },
+    {
+      "name": "?GetPlayerWeapons@CPlayer@@QAEPAVCPlayerWeapons@@XZ",
+      "rva": "0x1356d0"
+    },
+    {
+      "name": "?GetCharaData@CPlayer@@QAE?AUCharaData@@XZ",
+      "rva": "0x161960"
+    },
+    {
+      "name": "?CutWithBlade@CPlayerWeapons@@QAEHV?$Vector@M$02@@0M@Z",
+      "rva": "0x17b480"
+    },
+    {
+      "name": "?ReceiveDamage@CNpcBase@@UAEXPAVCEntity@@PBUDamageInfo@@@Z",
+      "rva": "0xf1180"
+    },
+    {
+      "name": "?ReceiveDamage@CPlayer@@UAEXPAVCEntity@@PBUDamageInfo@@@Z",
+      "rva": "0x152da0"
+    },
+    {
+      "name": "CWeaponEffectTrail_DLLClass",
+      "rva": "0x391b98"
+    },
+    {
+      "name": "CWeaponEffectEmitter_DLLClass",
+      "rva": "0x391a18"
+    },
+    {
+      "name": "CWeaponEffectKit_DLLClass",
+      "rva": "0x391a98"
+    },
+    {
+      "name": "CNpcBase_DLLClass",
+      "rva": "0x38a618"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b422c",
+      "module": "MSVCR71.dll",
+      "name": "rand",
+      "kind": 6,
+      "nativeWrapperRequested": false
+    },
+    {
+      "iatRva": "0x2b3c2c",
+      "module": "Engine.dll",
+      "name": "?getInstance@TestLog@@SAAAV1@XZ",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x1999d0"
+    },
+    {
+      "iatRva": "0x2b3c28",
+      "module": "Engine.dll",
+      "name": "?vStr@TestLog@@QAAPBDPADZZ",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x1996f0"
+    },
+    {
+      "iatRva": "0x2b3f78",
+      "module": "KERNEL32.dll",
+      "name": "OutputDebugStringA",
+      "kind": 2,
+      "nativeWrapperRequested": true
+    },
+    {
+      "iatRva": "0x2b3344",
+      "module": "Engine.dll",
+      "name": "?IsDerivedFromClass@@YAHPAVCEntity@@PAVCDLLEntityClass@@@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x11f970"
+    },
+    {
+      "iatRva": "0x2b3490",
+      "module": "Engine.dll",
+      "name": "?IsOfClass@@YAHPAVCEntity@@PBD@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x11f850"
+    },
+    {
+      "iatRva": "0x2b32d8",
+      "module": "Engine.dll",
+      "name": "?theEncryptMemory@Memory@Foundation@Xenesis2@@YAAAVxEncryptMemory@123@XZ",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x1986e0"
+    },
+    {
+      "iatRva": "0x2b3330",
+      "module": "Engine.dll",
+      "name": "?CreateEntity@CEntity@@QAEPAV1@ABVCPlacement3D@@JKH@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x121310"
+    },
+    {
+      "iatRva": "0x2b335c",
+      "module": "Engine.dll",
+      "name": "??0CEntityComponent@@QAE@W4EntityComponentType@@KKPAD@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x71c0"
+    },
+    {
+      "iatRva": "0x2b35b4",
+      "module": "Engine.dll",
+      "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0xcfc0"
+    }
+  ],
+  "constants": [
+    {
+      "rva": "0x2b4468",
+      "type": "float32",
+      "value": 0.009999999776482582
+    },
+    {
+      "rva": "0x2be744",
+      "type": "float32",
+      "value": 1.2000000476837158
+    },
+    {
+      "rva": "0x2dd9c0",
+      "type": "float64",
+      "value": 0.01
+    },
+    {
+      "rva": "0x2bbfe8",
+      "type": "float64",
+      "value": 1.0
+    },
+    {
+      "rva": "0x2b4474",
+      "type": "float32",
+      "value": 1.0
+    },
+    {
+      "rva": "0x2b78e4",
+      "type": "float32",
+      "value": 4294967296.0
+    },
+    {
+      "rva": "0x2baf80",
+      "type": "float32",
+      "value": 1000.0
+    },
+    {
+      "rva": "0x2b9fa8",
+      "type": "float64",
+      "value": 0.001
+    }
+  ],
+  "weaponEffectClasses": {
+    "archive": "Classes.xfs",
+    "sha256": "c6d498010bcf1d5dbcf2d22cfb591258dc2883b48331f5f991458c1372a29007",
+    "version": 257,
+    "entryCount": 271,
+    "selected": [
+      {
+        "class": "CWeaponEffectTrail",
+        "componentId": "0x42b01",
+        "classFile": "classes\\weaponeffecttrail.ecl",
+        "classFileSha256": "0f70eac95e74bd6d5ab6fea8a06df5c9e30a38eb6517a0915a8f8b9c0044e8a3",
+        "descriptorRva": "0x391b98",
+        "factoryRva": "0x1cfef0",
+        "constructorRva": "0x1cff50",
+        "vtableRva": "0x2e8898",
+        "attackVirtualOffset": "0x1a8",
+        "attackTargetRva": "0x1cba30"
+      },
+      {
+        "class": "CWeaponEffectEmitter",
+        "componentId": "0x42b06",
+        "classFile": "classes\\weaponeffectemitter.ecl",
+        "classFileSha256": "719ef000799503f4beddf10405a52144f523f8a8e23ec4b8db97edfd08dff234",
+        "descriptorRva": "0x391a18",
+        "factoryRva": "0x1cc510",
+        "constructorRva": "0x1ccc30",
+        "vtableRva": "0x2e81b0",
+        "attackVirtualOffset": "0x1a8",
+        "attackTargetRva": "0x1cba30"
+      }
+    ]
+  },
+  "npcReceiverInventory": {
+    "baseAbstractClass": "CNpcBase_DLLClass",
+    "concreteClassCount": 53,
+    "receiverClassCounts": {
+      "0x1021d0": 1,
+      "0x116390": 1,
+      "0x12a340": 5,
+      "0xf1180": 45,
+      "0xf5430": 1
+    },
+    "classes": [
+      {
+        "class": "CNpcChocolateCake_DLLClass",
+        "descriptorRva": "0x38a770",
+        "factoryRva": "0xf4d10",
+        "concreteConstructorRva": "0xf4630",
+        "vtableStoreRva": "0xf4660",
+        "vtableRva": "0x2d13f8",
+        "damageInfoReceiverRva": "0xf5430",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcCrossBow1_DLLClass",
+        "descriptorRva": "0x38a7d0",
+        "factoryRva": "0xf8300",
+        "concreteConstructorRva": "0xf8300",
+        "vtableStoreRva": "0xf833b",
+        "vtableRva": "0x2d1910",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcCrossBow2_DLLClass",
+        "descriptorRva": "0x38a880",
+        "factoryRva": "0xf8890",
+        "concreteConstructorRva": "0xf8890",
+        "vtableStoreRva": "0xf88cb",
+        "vtableRva": "0x2d1b98",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcCrossBow3_DLLClass",
+        "descriptorRva": "0x38a8e0",
+        "factoryRva": "0xf9500",
+        "concreteConstructorRva": "0xf9500",
+        "vtableStoreRva": "0xf953b",
+        "vtableRva": "0x2d1e88",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcCrossBow4_DLLClass",
+        "descriptorRva": "0x38a940",
+        "factoryRva": "0xf9830",
+        "concreteConstructorRva": "0xf9830",
+        "vtableStoreRva": "0xf986b",
+        "vtableRva": "0x2d20e8",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcCrossBowBase_DLLClass",
+        "descriptorRva": "0x38ab80",
+        "factoryRva": "0xfb1d0",
+        "concreteConstructorRva": "0xf7f90",
+        "vtableStoreRva": "0xf7fc0",
+        "vtableRva": "0x2d16c0",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcDragon1_DLLClass",
+        "descriptorRva": "0x38abe0",
+        "factoryRva": "0xfc4b0",
+        "concreteConstructorRva": "0xfc4b0",
+        "vtableStoreRva": "0xfc4f7",
+        "vtableRva": "0x2d27b8",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcDragon2_DLLClass",
+        "descriptorRva": "0x38ac40",
+        "factoryRva": "0xfc890",
+        "concreteConstructorRva": "0xfc890",
+        "vtableStoreRva": "0xfc8d7",
+        "vtableRva": "0x2d2a18",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcDragon3_DLLClass",
+        "descriptorRva": "0x38aca0",
+        "factoryRva": "0xfcbe0",
+        "concreteConstructorRva": "0xfcbe0",
+        "vtableStoreRva": "0xfcc27",
+        "vtableRva": "0x2d2c78",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcDragon4_DLLClass",
+        "descriptorRva": "0x38ad00",
+        "factoryRva": "0xfcf30",
+        "concreteConstructorRva": "0xfcf30",
+        "vtableStoreRva": "0xfcf77",
+        "vtableRva": "0x2d2ed8",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcDragonBase_DLLClass",
+        "descriptorRva": "0x38af10",
+        "factoryRva": "0xfe9b0",
+        "concreteConstructorRva": "0xfe9b0",
+        "vtableStoreRva": "0xfe9ed",
+        "vtableRva": "0x2d2568",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcGoldGolem_DLLClass",
+        "descriptorRva": "0x38b0c8",
+        "factoryRva": "0x101660",
+        "concreteConstructorRva": "0x100d50",
+        "vtableStoreRva": "0x100d80",
+        "vtableRva": "0x2d3380",
+        "damageInfoReceiverRva": "0x1021d0",
+        "legacyReceiverRva": "0xfff30"
+      },
+      {
+        "class": "CNpcGolem1_DLLClass",
+        "descriptorRva": "0x38b128",
+        "factoryRva": "0x106590",
+        "concreteConstructorRva": "0x106590",
+        "vtableStoreRva": "0x1065cb",
+        "vtableRva": "0x2d39d0",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcGolem2_DLLClass",
+        "descriptorRva": "0x38b188",
+        "factoryRva": "0x106aa0",
+        "concreteConstructorRva": "0x106aa0",
+        "vtableStoreRva": "0x106adb",
+        "vtableRva": "0x2d3c30",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcGolem3_DLLClass",
+        "descriptorRva": "0x38b1e8",
+        "factoryRva": "0x106dd0",
+        "concreteConstructorRva": "0x106dd0",
+        "vtableStoreRva": "0x106e0b",
+        "vtableRva": "0x2d3e90",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcGolem4_DLLClass",
+        "descriptorRva": "0x38b248",
+        "factoryRva": "0x107100",
+        "concreteConstructorRva": "0x107100",
+        "vtableStoreRva": "0x10713b",
+        "vtableRva": "0x2d40f0",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcGolemBase_DLLClass",
+        "descriptorRva": "0x38b3c8",
+        "factoryRva": "0x109780",
+        "concreteConstructorRva": "0x1066c0",
+        "vtableStoreRva": "0x1066f0",
+        "vtableRva": "0x2d3780",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcIceWind1_DLLClass",
+        "descriptorRva": "0x38b4a8",
+        "factoryRva": "0x10a8b0",
+        "concreteConstructorRva": "0x10a8b0",
+        "vtableStoreRva": "0x10a8eb",
+        "vtableRva": "0x2d46a8",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcIceWind2_DLLClass",
+        "descriptorRva": "0x38b508",
+        "factoryRva": "0x10acc0",
+        "concreteConstructorRva": "0x10acc0",
+        "vtableStoreRva": "0x10acfb",
+        "vtableRva": "0x2d4908",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcIceWind3_DLLClass",
+        "descriptorRva": "0x38b568",
+        "factoryRva": "0x10b050",
+        "concreteConstructorRva": "0x10b050",
+        "vtableStoreRva": "0x10b08b",
+        "vtableRva": "0x2d4b68",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcIceWind4_DLLClass",
+        "descriptorRva": "0x38b5c8",
+        "factoryRva": "0x10b3e0",
+        "concreteConstructorRva": "0x10b3e0",
+        "vtableStoreRva": "0x10b41b",
+        "vtableRva": "0x2d4dc8",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcIceWindBase_DLLClass",
+        "descriptorRva": "0x38b778",
+        "factoryRva": "0x10e190",
+        "concreteConstructorRva": "0x10e0e0",
+        "vtableStoreRva": "0x10e112",
+        "vtableRva": "0x2d5130",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcLongBow1_DLLClass",
+        "descriptorRva": "0x38b7d8",
+        "factoryRva": "0x10e550",
+        "concreteConstructorRva": "0x10e550",
+        "vtableStoreRva": "0x10e58b",
+        "vtableRva": "0x2d5620",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcLongBow2_DLLClass",
+        "descriptorRva": "0x38b838",
+        "factoryRva": "0x10e880",
+        "concreteConstructorRva": "0x10e880",
+        "vtableStoreRva": "0x10e8bb",
+        "vtableRva": "0x2d5880",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcLongBow3_DLLClass",
+        "descriptorRva": "0x38b898",
+        "factoryRva": "0x10ebb0",
+        "concreteConstructorRva": "0x10ebb0",
+        "vtableStoreRva": "0x10ebeb",
+        "vtableRva": "0x2d5ae0",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcLongBow4_DLLClass",
+        "descriptorRva": "0x38b8f8",
+        "factoryRva": "0x10eee0",
+        "concreteConstructorRva": "0x10eee0",
+        "vtableStoreRva": "0x10ef1b",
+        "vtableRva": "0x2d5d40",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcLongBowBase_DLLClass",
+        "descriptorRva": "0x38bab8",
+        "factoryRva": "0x1102f0",
+        "concreteConstructorRva": "0x10e210",
+        "vtableStoreRva": "0x10e240",
+        "vtableRva": "0x2d53d0",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcBlazer1_DLLClass",
+        "descriptorRva": "0x38bb18",
+        "factoryRva": "0x111410",
+        "concreteConstructorRva": "0x111410",
+        "vtableStoreRva": "0x11144b",
+        "vtableRva": "0x2d60f0",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcBlazer2_DLLClass",
+        "descriptorRva": "0x38bb78",
+        "factoryRva": "0x1117a0",
+        "concreteConstructorRva": "0x1117a0",
+        "vtableStoreRva": "0x1117db",
+        "vtableRva": "0x2d6370",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcBlazer3_DLLClass",
+        "descriptorRva": "0x38bbd8",
+        "factoryRva": "0x112070",
+        "concreteConstructorRva": "0x112070",
+        "vtableStoreRva": "0x1120ab",
+        "vtableRva": "0x2d65f8",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcBlazer4_DLLClass",
+        "descriptorRva": "0x38bc38",
+        "factoryRva": "0x112400",
+        "concreteConstructorRva": "0x112400",
+        "vtableStoreRva": "0x11243b",
+        "vtableRva": "0x2d6858",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcBlazerBase_DLLClass",
+        "descriptorRva": "0x38bd68",
+        "factoryRva": "0x1131f0",
+        "concreteConstructorRva": "0x112850",
+        "vtableStoreRva": "0x112872",
+        "vtableRva": "0x2d6af0",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcMasterGolem_DLLClass",
+        "descriptorRva": "0x38bf18",
+        "factoryRva": "0x115350",
+        "concreteConstructorRva": "0x1142c0",
+        "vtableStoreRva": "0x1142f7",
+        "vtableRva": "0x2d6e08",
+        "damageInfoReceiverRva": "0x116390",
+        "legacyReceiverRva": "0x1146b0"
+      },
+      {
+        "class": "CNpcNak1_DLLClass",
+        "descriptorRva": "0x38bf78",
+        "factoryRva": "0x117f40",
+        "concreteConstructorRva": "0x117f40",
+        "vtableStoreRva": "0x117f7b",
+        "vtableRva": "0x2d7390",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcNak2_DLLClass",
+        "descriptorRva": "0x38bfd8",
+        "factoryRva": "0x118350",
+        "concreteConstructorRva": "0x118350",
+        "vtableStoreRva": "0x11838b",
+        "vtableRva": "0x2d75e8",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcNak3_DLLClass",
+        "descriptorRva": "0x38c038",
+        "factoryRva": "0x118680",
+        "concreteConstructorRva": "0x118680",
+        "vtableStoreRva": "0x1186bb",
+        "vtableRva": "0x2d7840",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcNak4_DLLClass",
+        "descriptorRva": "0x38c098",
+        "factoryRva": "0x1189b0",
+        "concreteConstructorRva": "0x1189b0",
+        "vtableStoreRva": "0x1189eb",
+        "vtableRva": "0x2d7a98",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcNakBase_DLLClass",
+        "descriptorRva": "0x38c2c8",
+        "factoryRva": "0x11b760",
+        "concreteConstructorRva": "0x117fa0",
+        "vtableStoreRva": "0x117fd0",
+        "vtableRva": "0x2d7140",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcPanzer1_DLLClass",
+        "descriptorRva": "0x38c328",
+        "factoryRva": "0x11bad0",
+        "concreteConstructorRva": "0x11bad0",
+        "vtableStoreRva": "0x11bb0b",
+        "vtableRva": "0x2d8018",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcPanzer2_DLLClass",
+        "descriptorRva": "0x38c388",
+        "factoryRva": "0x11be30",
+        "concreteConstructorRva": "0x11be30",
+        "vtableStoreRva": "0x11be6b",
+        "vtableRva": "0x2d8298",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcPanzer3_DLLClass",
+        "descriptorRva": "0x38c3e8",
+        "factoryRva": "0x11c190",
+        "concreteConstructorRva": "0x11c190",
+        "vtableStoreRva": "0x11c1cb",
+        "vtableRva": "0x2d8520",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcPanzer4_DLLClass",
+        "descriptorRva": "0x38c448",
+        "factoryRva": "0x11c4f0",
+        "concreteConstructorRva": "0x11c4f0",
+        "vtableStoreRva": "0x11c52b",
+        "vtableRva": "0x2d8780",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcPanzerBase_DLLClass",
+        "descriptorRva": "0x38c6c8",
+        "factoryRva": "0x11e040",
+        "concreteConstructorRva": "0x11e040",
+        "vtableStoreRva": "0x11e07b",
+        "vtableRva": "0x2d7dc8",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcSoulCannon1_DLLClass",
+        "descriptorRva": "0x38c860",
+        "factoryRva": "0x120b80",
+        "concreteConstructorRva": "0x120b80",
+        "vtableStoreRva": "0x120bbb",
+        "vtableRva": "0x2d8f80",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcSoulCannon2_DLLClass",
+        "descriptorRva": "0x38c8c0",
+        "factoryRva": "0x121320",
+        "concreteConstructorRva": "0x121320",
+        "vtableStoreRva": "0x12135b",
+        "vtableRva": "0x2d91e0",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcSoulCannon3_DLLClass",
+        "descriptorRva": "0x38c920",
+        "factoryRva": "0x121810",
+        "concreteConstructorRva": "0x121810",
+        "vtableStoreRva": "0x12184b",
+        "vtableRva": "0x2d9440",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcSoulCannon4_DLLClass",
+        "descriptorRva": "0x38c980",
+        "factoryRva": "0x121d00",
+        "concreteConstructorRva": "0x121d00",
+        "vtableStoreRva": "0x121d3b",
+        "vtableRva": "0x2d96a0",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcSoulCannonBase_DLLClass",
+        "descriptorRva": "0x38cbb0",
+        "factoryRva": "0x124300",
+        "concreteConstructorRva": "0x120dd0",
+        "vtableStoreRva": "0x120df4",
+        "vtableRva": "0x2d8d30",
+        "damageInfoReceiverRva": "0xf1180",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcTaurus1_DLLClass",
+        "descriptorRva": "0x38cc10",
+        "factoryRva": "0x1262f0",
+        "concreteConstructorRva": "0x1262f0",
+        "vtableStoreRva": "0x12632b",
+        "vtableRva": "0x2d9d08",
+        "damageInfoReceiverRva": "0x12a340",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcTaurus2_DLLClass",
+        "descriptorRva": "0x38cc70",
+        "factoryRva": "0x126700",
+        "concreteConstructorRva": "0x126700",
+        "vtableStoreRva": "0x12673b",
+        "vtableRva": "0x2d9f98",
+        "damageInfoReceiverRva": "0x12a340",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcTaurus3_DLLClass",
+        "descriptorRva": "0x38ccd0",
+        "factoryRva": "0x1271c0",
+        "concreteConstructorRva": "0x1271c0",
+        "vtableStoreRva": "0x1271fb",
+        "vtableRva": "0x2da238",
+        "damageInfoReceiverRva": "0x12a340",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcTaurus4_DLLClass",
+        "descriptorRva": "0x38cd30",
+        "factoryRva": "0x1274f0",
+        "concreteConstructorRva": "0x1274f0",
+        "vtableStoreRva": "0x12752b",
+        "vtableRva": "0x2da4a0",
+        "damageInfoReceiverRva": "0x12a340",
+        "legacyReceiverRva": "0xea530"
+      },
+      {
+        "class": "CNpcTaurusBase_DLLClass",
+        "descriptorRva": "0x38cf40",
+        "factoryRva": "0x128a30",
+        "concreteConstructorRva": "0x128a30",
+        "vtableStoreRva": "0x128a6b",
+        "vtableRva": "0x2d9aa8",
+        "damageInfoReceiverRva": "0x12a340",
+        "legacyReceiverRva": "0xea530"
+      }
+    ],
+    "scope": "Original exported descriptors and their reviewed successful constructor paths; not every dynamic vtable replacement, factory override or server entity."
+  },
+  "selectedHandoffs": [
+    {
+      "id": "blade-common-path",
+      "setupCallRva": "0x17bd05",
+      "receiveCallRva": "0x17bd1e",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": null,
+      "fixedAction": null,
+      "canonicalFramePayloadOffset": "0x1350",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    },
+    {
+      "id": "bomb-code-region",
+      "setupCallRva": "0xbbc8f",
+      "receiveCallRva": "0xbbcc7",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x36c",
+      "fixedAction": 18,
+      "canonicalFramePayloadOffset": "0x139c",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    },
+    {
+      "id": "missile-code-region",
+      "setupCallRva": "0xbfae6",
+      "receiveCallRva": "0xbfb13",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x368",
+      "fixedAction": 19,
+      "canonicalFramePayloadOffset": "0x139c",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    },
+    {
+      "id": "range-code-region-first",
+      "setupCallRva": "0x19eb69",
+      "receiveCallRva": "0x19eb81",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x368",
+      "fixedAction": null,
+      "canonicalFramePayloadOffset": "0x1350",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    },
+    {
+      "id": "range-code-region-second",
+      "setupCallRva": "0x19f58f",
+      "receiveCallRva": "0x19f5a7",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x368",
+      "fixedAction": null,
+      "canonicalFramePayloadOffset": "0x1350",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    },
+    {
+      "id": "spine-code-region",
+      "setupCallRva": "0x1b12d7",
+      "receiveCallRva": "0x1b12f0",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x368",
+      "fixedAction": null,
+      "canonicalFramePayloadOffset": "0x1334",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    }
+  ],
+  "scope": {
+    "universalNpcSteamMultiplierEstablished": false,
+    "universalNpcSteamAbsenceEstablished": false,
+    "allNpcAdmissionAndSideEffectsRecovered": false,
+    "originalServerRulesRecovered": false,
+    "sameInputsCommonLaneRecipeHasSteamTerm": false
+  },
+  "limitations": ["Arithmetic dataflow is bounded to unchanged admitted inputs; it is not a whole-program noninterference proof.", "No original server rules, remote damage authority, complete projectile initialization or all legacy virtual+130 paths are established.", "The base receiver invokes earlier listener hooks. Original scripts, callbacks, alternate ownership branches and later reactions remain separate.", "MasterGolem virtual HP/AP accessors and team-selection policy are identified dependencies, not complete outcome proofs.", "Current exported class/constructor inventory does not prove every runtime vtable mutation or external subclass.", "Normal protected storage is assumed for decoded values. The reader manager+34 exceptional path fills1.", "Imported CRT rand and debug-log functions are named, not executed. Their full implementations and the protected OutputDebugString wrapper are outside this proof.", "No exact x87 control word/precision, overflow/NaN behavior or cross-platform arithmetic identity is claimed.", "Damage action-row contents, Lua configuration history and RNG scheduling are held fixed, not recomputed here.", "No Web damage implementation is changed by this evidence."]
+}

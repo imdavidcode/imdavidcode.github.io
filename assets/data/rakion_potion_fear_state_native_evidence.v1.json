@@ -1,0 +1,4840 @@
+{
+  "schema": "rakion-potion-fear-state-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_potion_fear_state_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Fresh pure-static DLL/data decoding and archive extraction, pinned reviewed control flow, live imports/exports and declarative state-table resolution.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sourceSha256": {
+    "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+  },
+  "decodedCodeSha256": {
+    "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "decodedDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+  "nativePins": [
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15a260",
+      "bytes": 106,
+      "meaning": "NewClearState appends an empty animation state with current timer and supplied fade",
+      "sha256": "5bad4ab0bdd4dd6461d056156508116dbc43218da6c931eec08b26f082d49779"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x128a90",
+      "bytes": 233,
+      "meaning": "SendEvent allocation, admission gate, reference retention and event copy",
+      "sha256": "9958946b7b50b8e5ecdcbc74fa84d094c39801657e876a8e0ca5ae533023ce54"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x123090",
+      "bytes": 165,
+      "meaning": "HandleSentEvents growing queue drain, deleted flag and virtual dispatch",
+      "sha256": "4dc390b039b99320fadd2563cbda9826aeae912b66d32519fe214a462ae3475e"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x124ae0",
+      "bytes": 89,
+      "meaning": "CRational HandleEvent top-to-bottom stack dispatch",
+      "sha256": "e5316d952fb5a58cd7f322a2e6505053ea066a0ec098991235ecb5f1b7c75de5"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x11ffc0",
+      "bytes": 19,
+      "meaning": "CEntity state handler lookup",
+      "sha256": "c9849ce73ff7629eef9b0da6b996aa20d7693f6bd24c93139dbb26b85cc812f1"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12b390",
+      "bytes": 19,
+      "meaning": "CEntityClass descriptor handler lookup",
+      "sha256": "0ff35ad1a0d10f7094764b49f568ea9c9854ff79038f5816836ce70d3b78bc50"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12af80",
+      "bytes": 74,
+      "meaning": "CDLLEntityClass state-only lookup through parents",
+      "sha256": "7d44659029b18f3bfa1c3fb0ce8f78d797a0ffb7070173d7ea423ee1912db7ae"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12b020",
+      "bytes": 77,
+      "meaning": "GetOverridenState repeated derived override lookup",
+      "sha256": "4e2adc4a7cfbeceddea888bfcd70bab2c94346c8be7607af3b57288645e091ba"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x124a00",
+      "bytes": 208,
+      "meaning": "UnwindStack, Jump and Return synchronous dispatch",
+      "sha256": "a89f553e121c85c67e304d166f41fb440630646b41e3c939e487ee31a2f17093"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1268a0",
+      "bytes": 125,
+      "meaning": "Call unwinds previous nested frames then pushes resolved state",
+      "sha256": "8a6b332ab224db7ff2adbd56aa56df59f75ca70549344acc4f155e265125760b"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x19d8a0",
+      "bytes": 197,
+      "meaning": "EDamage construction and code50010",
+      "sha256": "c2ee9932f702f9dacc2f8b3ee9f07e7b6df10067b0ab626828b1821283da3a74"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x19cf00",
+      "bytes": 288,
+      "meaning": "EInternal, EVoid, EReturn and EBegin constructor identities",
+      "sha256": "71fdf034282326f940e73aeb560efd843a8c6ccc6b0cdc6af8211cb1db25f576"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x158950",
+      "bytes": 105,
+      "meaning": "GetAnimLength distinguishes frames and frames-minus-one",
+      "sha256": "98c24109e0fbd58c69a32168b2cf3333e31a89330a0472fd9c077ad5a199fd49"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x14e7a0",
+      "bytes": 276,
+      "meaning": "ANIM14 reader stores serialized SPF at8 and frameCount at4",
+      "sha256": "c657f184a71bad97162874e0a13f2fd22f2a57ec63b4adc4feda2fbb2ae20298"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x158890",
+      "bytes": 192,
+      "meaning": "FindAnimationByID used by GetAnimLength",
+      "sha256": "34ebbf9bad1de27b07888e81aa2e8d2dd9ab851f2b44c003092a1bd161a17ee6"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1223e0",
+      "bytes": 24,
+      "meaning": "SetTimerAfter adds Timer current tick and stores f32 deadline",
+      "sha256": "fd52bde391a8741d7b6bdfd72a6b81a45281b07567ca7b1a29a2473d383f4d83"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x157a40",
+      "bytes": 7,
+      "meaning": "GetTimeAnimEnd loads model118",
+      "sha256": "2658bac4f7aed0c3264cbaf1577efc2becb3aa109ad1533b5e6aab032cfc4e62"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15a800",
+      "bytes": 523,
+      "meaning": "AddAnimation flag2 same-animation gate and model end timestamp",
+      "sha256": "ab30755a920e8ab01fcbd94e26aa123cfc8b7f61edc9639be4e9d0b1ce98ba24"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x158a20",
+      "bytes": 288,
+      "meaning": "IsAnimationPlaying used by flag2 including authored end test",
+      "sha256": "437186a620b3326b39a4520046d2cd6a0bed5cfbde182b43550d905df8c9b232"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120120",
+      "bytes": 207,
+      "meaning": "Entity AddAnimation forwards root/child model arguments",
+      "sha256": "74c2308ca604b5f450fb81a707cd6159f6f3a5f9601c31153445ef7d50c404ea"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xecdb0",
+      "bytes": 76,
+      "meaning": "CNpcBase HandleEvent delegates to CRational",
+      "sha256": "5833fe7e5b7051e4328c26b28fa5b45e2b4bfe22b63e2c2d96aa15f4c258768c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d95c",
+      "bytes": 6,
+      "meaning": "HandlerForStateAndEvent import thunk",
+      "sha256": "913ddf44103da3322d3b9f7b4343d432e404ab7d8e70d062509ab3256869ed48"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d998",
+      "bytes": 6,
+      "meaning": "AddAnimation import thunk",
+      "sha256": "d1b2bd6bf4500e0f13abada847e600fa83f4159ba3b9d19368a4b8d1346a58e3"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf15d6",
+      "bytes": 136,
+      "meaning": "CNpcBase populates and conditionally queues EDamage before selector",
+      "sha256": "9704cec3808e3f0df029915c4f563005852a4b2e8551b85d633f48ac0708b908"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe0a60",
+      "bytes": 115,
+      "meaning": "ENpcBaseDamage constructor44d000d",
+      "sha256": "a10ec6ef64d89552981a8bb26c462ef605abedc0be347dcb8d2335de8108d1dd"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdc610",
+      "bytes": 24,
+      "meaning": "Think event44d0009 constructor",
+      "sha256": "674f20c01c7cfa77e6580f069e9930b06f607cfdb56b8035e831518fbe4af666"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf01d0",
+      "bytes": 1104,
+      "meaning": "Active EDamage to queued damage event; overridden reaction Call and EReturn rethink",
+      "sha256": "eecb665a2bc206f8ce2784a9a3e871de11d939eb3e0b9a3ca0f19369e723cd8c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe8bb0",
+      "bytes": 784,
+      "meaning": "Inactive EDamage directly calls overridden reaction",
+      "sha256": "985c8b6f9f02b8137abbec2273b46b27aa453b32cf02e524a9579249814d4967"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x119bc0",
+      "bytes": 160,
+      "meaning": "Nak Active entry into48c0017",
+      "sha256": "7479db443d6368029919957ce93dc225f9277129b45d070d1bb2fd1c6a55e1d6"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x11b290",
+      "bytes": 1552,
+      "meaning": "Nak Active damage route",
+      "sha256": "2dcb1e2e1fb57190fbcb2df86d64d3304cfb719f1de8e254ae40b32c4e28de96"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x11a2b0",
+      "bytes": 160,
+      "meaning": "Nak Inactive entry into48c001a",
+      "sha256": "0fa222bdddbc5e3dfa01a22397c4dd3b6f1c427f6b0d9fa4ba5a7939cfbdcb8b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x11a5d0",
+      "bytes": 688,
+      "meaning": "Nak Inactive damage route",
+      "sha256": "d3898ece0a8119d7dc296b465956e3576ead3601edcbaf8bf12fd81007e92189"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xedfd0",
+      "bytes": 288,
+      "meaning": "Base authored reaction with class-specific clearing",
+      "sha256": "e9807dad9a30c459a05f306d4faf65db5147d5d659958ac51c004150889db459"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xde960",
+      "bytes": 276,
+      "meaning": "Base timer expiry and EReturn",
+      "sha256": "c00ef268c5a34fbac3e3b19e19a4746a6abccca420a71ceca4c2ccc924dae9d0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x119260",
+      "bytes": 1269,
+      "meaning": "Nak down/raw58/Rise_Front/return chain",
+      "sha256": "4c8791787ccbed67357e5849a8d5098fb557d91dcfc97a0f39c7c39a6b8db402"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xfa1a0",
+      "bytes": 1269,
+      "meaning": "CrossBow down/raw58/Rise_Front/return chain",
+      "sha256": "83824d66c9e4d599d8553a5a37e620cbd6f251eea0acb50e9087b8fd58c42011"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x11cd50",
+      "bytes": 1269,
+      "meaning": "Panzer down/raw58/Rise_Front/return chain",
+      "sha256": "60df3e1dba11a2767b63988062fe7d79b91995b34a034ade533392b526badadf"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x10f820",
+      "bytes": 1316,
+      "meaning": "LongBow down/raw58/Rise_Front/return chain and ARROW removal",
+      "sha256": "e3e2b14ae1369ff22ba658bcc6b30380d56f5b2a815cd4640842110c46e0bf3b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x10bfc0",
+      "bytes": 597,
+      "meaning": "IceWind emitter disable and single authored reaction",
+      "sha256": "21435918b1e0a804e27de82785daa8b1f89b2ccff0f0282c78fc1bc5b395acaf"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdd970",
+      "bytes": 59,
+      "meaning": "NPC SKA GetAnimLength explicitly passes includeLastFrame0",
+      "sha256": "392a73868a00a7e888a6d695875782d5109cfb86db5115e882fa568af77ac48e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xecca0",
+      "bytes": 91,
+      "meaning": "ChangeAnimation ID forwards flags and speed1 unless frozen",
+      "sha256": "f341bdce81ed2baacc172ac6d0037ea30f3810cae8ab2acfb0b2740cedc46159"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xecb30",
+      "bytes": 170,
+      "meaning": "ChangeAnimation string lookup forwards flags and speed1",
+      "sha256": "9105b9cde4901d4f358d76f478095705837ce125b1611978657429401374eb80"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x228d10",
+      "bytes": 1961,
+      "meaning": "Creatures.dat sequential parser including column58",
+      "sha256": "6680627b4ca89597f17c1dd2f756f65d0c9a4e3212fdc380c4a033fa421cd0d5"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdcc10",
+      "bytes": 40,
+      "meaning": "Level and creature-index status accessors",
+      "sha256": "37f86bd9fb2c4eac5b006889d55701a78e207ac0ef77459722c38c22a4e17c9c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1dd710",
+      "bytes": 6,
+      "meaning": "GetNpcSetupData singleton identity",
+      "sha256": "c46c135dd4c0fda5d66ae530ba044918120cccf3d516947564028825fe268173"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1dd540",
+      "bytes": 11,
+      "meaning": "ReadNpcDataFromFile invokes pinned parser on singleton",
+      "sha256": "aeb6bcf4837d741a812f506abaf357c7e94baa6129636cc9c634fb2a918c8db0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe5130",
+      "bytes": 160,
+      "meaning": "Normal receiver admission includes summoning exclusion",
+      "sha256": "2fa396fbb57a33ae69ae40a45812b6994308872bdb0d711f6b2aa208910068c3"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x127a60",
+      "bytes": 14,
+      "meaning": "Taurus model end getter",
+      "sha256": "1b8375c47b085674405ac3beacf6251769358f435abdd3d29946ac1230bc947e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12a270",
+      "bytes": 152,
+      "meaning": "Taurus Update virtual current-state work gates",
+      "sha256": "d02fb6605cdc49762a1336d7422cfa7ebddc85d56bd78dcb758e954a06ae1c43"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x129370",
+      "bytes": 818,
+      "meaning": "Taurus local/frozen/hold gates, state5 authored end and idle event",
+      "sha256": "92ecf28b2ece33bac4a0f7cd4bdb95aebc72ba7633f234fe30a2b87706a6c1f1"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdc3e0",
+      "bytes": 24,
+      "meaning": "Taurus idle event44d0000 constructor",
+      "sha256": "38c4c9b68c1f234d96853390d9eccf91965894489d394b8db4969058fbcc63e5"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x128f30",
+      "bytes": 633,
+      "meaning": "Taurus current main handler idle event dispatch",
+      "sha256": "7b6cf1049676c48bf6729ea26280254899c9252caebb42bfb9226ca06dad66cc"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x127800",
+      "bytes": 97,
+      "meaning": "Taurus reset state0 and Idle00 animation",
+      "sha256": "a912bb2fc08c35887aecb6de76ae2b0a029541124be3392dd4a13aedb9a9688e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x127da0",
+      "bytes": 118,
+      "meaning": "Taurus main entry installs4930002",
+      "sha256": "a93fd262f87646f4f27f7e510e62dabbb0d31157dfa1b636e9406606a3efbdca"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1288d0",
+      "bytes": 128,
+      "meaning": "Taurus main-loop final state enters4930001",
+      "sha256": "1a32810d48b01f85c61913f90d59938fc56f055c4c8a2cb7af6b547cc62d4dc8"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12a220",
+      "bytes": 76,
+      "meaning": "Taurus prior loop transition enters4930019",
+      "sha256": "0c88586fb24b8bc373d4aa18dbbece7eed85104d7fffe3a4aec978215827d4e7"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf00e0",
+      "bytes": 240,
+      "meaning": "ClearStateAndChangeAnimation forwarding",
+      "sha256": "0ac9515be8b33b92b348f6362bbf7775e021c70dddede1ebbaa370f884f22eb1"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xed9a0",
+      "bytes": 862,
+      "meaning": "Base attack dispatcher passes damage events upward",
+      "sha256": "c9115aa33ae0e979905848190689a29802782bcffbf5ef22ccc20ef39d99bc58"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf88f0",
+      "bytes": 814,
+      "meaning": "BlackCrossBow attack passes damage events upward",
+      "sha256": "2ec2dcf027ab824cce413abdb2b29b149113cc5fec14b92cb14f80353b188d3c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1107d0",
+      "bytes": 814,
+      "meaning": "LongBow attack passes damage events upward",
+      "sha256": "78ee7e838d4328c97c1e18ff4260cd0d26f778aeea462ba5b0aca32c97f45ce9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x10d500",
+      "bytes": 1122,
+      "meaning": "IceWind attack passes damage events upward",
+      "sha256": "08705f3f9acd1cbfbd3c18805253552fe1216d30d0b21e08108edbd536b0c28d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x11ad20",
+      "bytes": 1381,
+      "meaning": "Nak attack passes damage events upward",
+      "sha256": "e43c1e5c1f31f333252789ca147b3969d02b311e0b577182c0b93cfd9c65c188"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xfda20",
+      "bytes": 240,
+      "meaning": "Dragon attack wait damage cleanup and event table",
+      "sha256": "31cca28df9e47c02dbe351215073b2a15fb1daac155b063cc80eddc53d1be695"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xfdbd0",
+      "bytes": 232,
+      "meaning": "Dragon second attack wait damage cleanup and event table",
+      "sha256": "6cf5c154be0d4dcb867ad3902b3a3df9337dc6a3640b727435a2b5c199946bd4"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38a618",
+      "bytes": 52,
+      "meaning": "CNpcBase_DLLClass descriptor",
+      "sha256": "1a6490b17f8855d3a6b80fb838e2283abf29b73c2e57b1e9ebf9333ca87a9d35"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x389fb8",
+      "bytes": 1632,
+      "meaning": "CNpcBase_DLLClass complete handler/override table",
+      "sha256": "36a85a193b51721cba2f97577a657bd5b00e215aca2b68424f3f819afacd346b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38a7d0",
+      "bytes": 52,
+      "meaning": "CNpcCrossBow1_DLLClass descriptor",
+      "sha256": "7fddf6f7ffc2e3127041fe403904abf43fe0292d8e5e2226088a89258116e8ee"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38a7c0",
+      "bytes": 16,
+      "meaning": "CNpcCrossBow1_DLLClass complete handler/override table",
+      "sha256": "390b73ec89e6c3c0c9152279bd061a061ba4ed44339d94ec1c00d17d1e9f5eb6"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38a880",
+      "bytes": 52,
+      "meaning": "CNpcCrossBow2_DLLClass descriptor",
+      "sha256": "1f9458ad8f3eee39834fec27fd6c7a20e4437592ab6dfb397ef85654448da8ea"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38a820",
+      "bytes": 96,
+      "meaning": "CNpcCrossBow2_DLLClass complete handler/override table",
+      "sha256": "650e889a29be201e58f51fe23a9935f57f984fb82c17d255b00108c9e0c3c739"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38ab80",
+      "bytes": 52,
+      "meaning": "CNpcCrossBowBase_DLLClass descriptor",
+      "sha256": "4dfa327db11d82a72220aa5a73be329e44e6edcd4c3aef09c82af374f62ab17a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38a990",
+      "bytes": 496,
+      "meaning": "CNpcCrossBowBase_DLLClass complete handler/override table",
+      "sha256": "66da367deb1d19291685b1f121875bf3702ca351dd59288bbbc0d4b15876bc00"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38abe0",
+      "bytes": 52,
+      "meaning": "CNpcDragon1_DLLClass descriptor",
+      "sha256": "e7ee56b56a3c2db6e71b6aa2abdf08457c9d92a9649c42de133fd3966826cf43"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38abd0",
+      "bytes": 16,
+      "meaning": "CNpcDragon1_DLLClass complete handler/override table",
+      "sha256": "83f49207f501a014d9fe9ab16d69046cbe87bbdfcb26cc5c10b2e0666b5e6a06"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38af10",
+      "bytes": 52,
+      "meaning": "CNpcDragonBase_DLLClass descriptor",
+      "sha256": "8087d02e761bbe1027cfb968c32aca753e362227f99f9270b5a325606ddf86d2"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38ad50",
+      "bytes": 448,
+      "meaning": "CNpcDragonBase_DLLClass complete handler/override table",
+      "sha256": "bbc7e206dfec0234e68d8ec7ee63a4800301978065ed5deb99732a6e5ddf352d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b128",
+      "bytes": 52,
+      "meaning": "CNpcGolem1_DLLClass descriptor",
+      "sha256": "a6e438fc8558bfa564ccb4b60a5fd496337ee594c46ec78f0e797aead6cf706c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b118",
+      "bytes": 16,
+      "meaning": "CNpcGolem1_DLLClass complete handler/override table",
+      "sha256": "7cef3643dfb94a8f8977d06a5589ef57fd22bb8cad09c23b44e08a444a3cae62"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b1e8",
+      "bytes": 52,
+      "meaning": "CNpcGolem3_DLLClass descriptor",
+      "sha256": "28e89a42718bcdcca4678cc8c4d15ebd306fc8c5b52af9bf8f9635cb504b73c9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b1d8",
+      "bytes": 16,
+      "meaning": "CNpcGolem3_DLLClass complete handler/override table",
+      "sha256": "6d5b426e7ad1e62b3fc3ad241ec13d2f16cdf7f81f2ad77ea9f9a2533e45be9a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b3c8",
+      "bytes": 52,
+      "meaning": "CNpcGolemBase_DLLClass descriptor",
+      "sha256": "aa6c0bb537b175f93ea7eda0228ad3c2070b100b1a4f5fb3ac8cab3e3ed0e71c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b298",
+      "bytes": 304,
+      "meaning": "CNpcGolemBase_DLLClass complete handler/override table",
+      "sha256": "03a7afdcf65d23f8a6a3452e4f0524de4019cbc6938b80c330683125b059197d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b4a8",
+      "bytes": 52,
+      "meaning": "CNpcIceWind1_DLLClass descriptor",
+      "sha256": "120e9a71dcb81d2807d88306bc69ef36b254dc8cbeb8e373b497ebc28ce2b3bd"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b498",
+      "bytes": 16,
+      "meaning": "CNpcIceWind1_DLLClass complete handler/override table",
+      "sha256": "e86057252d48fc09e7a19b8b95d6b03414ef64a2918c7d0a172172d7348aea12"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b778",
+      "bytes": 52,
+      "meaning": "CNpcIceWindBase_DLLClass descriptor",
+      "sha256": "131019940b05962833eaa2aef70a4fbdc27cdf592e13e0290d002a2fc6762a03"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b618",
+      "bytes": 352,
+      "meaning": "CNpcIceWindBase_DLLClass complete handler/override table",
+      "sha256": "d0643cee34fe0a36896178190c0328b6f009c66f519d6fea1ba063dd019c99f6"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b7d8",
+      "bytes": 52,
+      "meaning": "CNpcLongBow1_DLLClass descriptor",
+      "sha256": "f498da350c03f48368b8faca3db449674087af888d31b57dba363c3b54fd7334"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b7c8",
+      "bytes": 16,
+      "meaning": "CNpcLongBow1_DLLClass complete handler/override table",
+      "sha256": "cea33842317f4fd7078a7a0df1d6d65f9afd3982df9f07eab1020c0980c86076"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bab8",
+      "bytes": 52,
+      "meaning": "CNpcLongBowBase_DLLClass descriptor",
+      "sha256": "815c30291147b1421b460ac6f03fc3c82886919b3379a6db11b3d053e7137ca5"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b948",
+      "bytes": 368,
+      "meaning": "CNpcLongBowBase_DLLClass complete handler/override table",
+      "sha256": "215585339f0de73a8df74230f59bbd336b2709ba9731ac4d701987de2844c875"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bb18",
+      "bytes": 52,
+      "meaning": "CNpcBlazer1_DLLClass descriptor",
+      "sha256": "027bc2889ee9d12af6fff95668fbb4f898c0fbe0332bb6c3f7db1d68cae56f6b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bb08",
+      "bytes": 16,
+      "meaning": "CNpcBlazer1_DLLClass complete handler/override table",
+      "sha256": "613ff4aa8189382ab9c896d9a27196c685bc4b61856224cd8fb94874587a762d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bb78",
+      "bytes": 52,
+      "meaning": "CNpcBlazer2_DLLClass descriptor",
+      "sha256": "c609c52065512cb95d9ad6feb5bcdac79a09adc3b63b1cb8e26d249d18c3834f"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bb68",
+      "bytes": 16,
+      "meaning": "CNpcBlazer2_DLLClass complete handler/override table",
+      "sha256": "d02e5cc5b45b58cdcc8d4fc0783bf5a2f82752c06f462b2c1071254c50ba76cd"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bbd8",
+      "bytes": 52,
+      "meaning": "CNpcBlazer3_DLLClass descriptor",
+      "sha256": "73678f4d56c4b0df0922556a003d38e674c33619a42e9224370adf0a5d1d6cd9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bbc8",
+      "bytes": 16,
+      "meaning": "CNpcBlazer3_DLLClass complete handler/override table",
+      "sha256": "532c52c418d0ac5f83a9381b2f412bc7def440db21466e71b96a49fe92907386"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bd68",
+      "bytes": 52,
+      "meaning": "CNpcBlazerBase_DLLClass descriptor",
+      "sha256": "41c93a6589321edbf3b458c789eb1a7755df10f7205a69dc1e4f35a942bd2fa9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bc88",
+      "bytes": 224,
+      "meaning": "CNpcBlazerBase_DLLClass complete handler/override table",
+      "sha256": "e496357817737948cff4d528dbc8a6de9afb01b2ff3e78acac838f724e71045a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bf78",
+      "bytes": 52,
+      "meaning": "CNpcNak1_DLLClass descriptor",
+      "sha256": "981d1dfd07b35d6ef84312a318b8e0c250c16c33105aaff0dc977c9e5b3b4650"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bf68",
+      "bytes": 16,
+      "meaning": "CNpcNak1_DLLClass complete handler/override table",
+      "sha256": "83bcce375a79c4792e1de0a63e92246e0a46d1b0ca0fd1a647d429f69fd22036"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c038",
+      "bytes": 52,
+      "meaning": "CNpcNak3_DLLClass descriptor",
+      "sha256": "291ea6edb46235ee3fa3521767357e67a69c20c572e8cf32eddf493338e3f7ad"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c028",
+      "bytes": 16,
+      "meaning": "CNpcNak3_DLLClass complete handler/override table",
+      "sha256": "7e458653291d49a42fa057424f5bb511eec999a6eeceec8b8eb0af68f676e121"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c2c8",
+      "bytes": 52,
+      "meaning": "CNpcNakBase_DLLClass descriptor",
+      "sha256": "7d3cb01308b3fa027c4ad091c452c2dfae7a8b5d3a5f476d34e60a8438a23679"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c0e8",
+      "bytes": 480,
+      "meaning": "CNpcNakBase_DLLClass complete handler/override table",
+      "sha256": "fd14f8a456ff987a3f20063c44368840d22b6c9001ec17934c8c24d4130a2b01"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c328",
+      "bytes": 52,
+      "meaning": "CNpcPanzer1_DLLClass descriptor",
+      "sha256": "c5cab3e1089b928eea8ad0802952e47f36e609b2207b36c4bf440c704c3564cd"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c318",
+      "bytes": 16,
+      "meaning": "CNpcPanzer1_DLLClass complete handler/override table",
+      "sha256": "76239531d53b5e12bb22896fff9f437f850fed0e4089f31f6a25c31d2b125c6a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c388",
+      "bytes": 52,
+      "meaning": "CNpcPanzer2_DLLClass descriptor",
+      "sha256": "597b46134ad12fdab056ea0e25226b7e65f690b85de7cb82b51a1e9338b57762"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c378",
+      "bytes": 16,
+      "meaning": "CNpcPanzer2_DLLClass complete handler/override table",
+      "sha256": "82748f903fadb5cf05b186e89f4ada0270ea7039ba6b8d42db5f6aa56c73c7cb"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c3e8",
+      "bytes": 52,
+      "meaning": "CNpcPanzer3_DLLClass descriptor",
+      "sha256": "36022037459fa40ceba6e8689818707892c2e86ec6ac051a3bd47b8b44d33b5e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c3d8",
+      "bytes": 16,
+      "meaning": "CNpcPanzer3_DLLClass complete handler/override table",
+      "sha256": "cab141f58e07a82f5ac73a9aa52cde12e022ec29554cef43f689d431abee2781"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c6c8",
+      "bytes": 52,
+      "meaning": "CNpcPanzerBase_DLLClass descriptor",
+      "sha256": "94164666215459c9ba4011642446e29d821222188cd69cd14ecb6f09746de8ac"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c498",
+      "bytes": 560,
+      "meaning": "CNpcPanzerBase_DLLClass complete handler/override table",
+      "sha256": "e198b9a971aea4847e8be1acb28839223fe0a5b3c56693d83e5e8f096fd0e378"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c860",
+      "bytes": 52,
+      "meaning": "CNpcSoulCannon1_DLLClass descriptor",
+      "sha256": "ddb805b6cd1e1971e58b045171de21bfa6f4d58d830daf74046eee863677c5b6"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c850",
+      "bytes": 16,
+      "meaning": "CNpcSoulCannon1_DLLClass complete handler/override table",
+      "sha256": "a6c805c1d5c30b72e00896207bf13a7fa5c1891fd73277ac3d2e590c00f2081d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38cbb0",
+      "bytes": 52,
+      "meaning": "CNpcSoulCannonBase_DLLClass descriptor",
+      "sha256": "46f6210dbce45cd36e893c83487dcb18a5e98407cf8269b85e58d893fa79927b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38c9d0",
+      "bytes": 480,
+      "meaning": "CNpcSoulCannonBase_DLLClass complete handler/override table",
+      "sha256": "e7e9af5272a1be62a6a4543e40cd2dceaccc516228dc6597fd26581b7008ff47"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38cc10",
+      "bytes": 52,
+      "meaning": "CNpcTaurus1_DLLClass descriptor",
+      "sha256": "40195d5ee931d89472ce3cd64826f40b29e27ba65b6502dd6a93bbad5dc31f01"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38cc00",
+      "bytes": 16,
+      "meaning": "CNpcTaurus1_DLLClass complete handler/override table",
+      "sha256": "e820949f4dab05375131ef37b79e191d831fd078cefb52bc43223be278d6b28a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38cc70",
+      "bytes": 52,
+      "meaning": "CNpcTaurus2_DLLClass descriptor",
+      "sha256": "ef74c06586dfe3aa9be5a0b55d8117afe57d19b38d5811fee6d79b55b437d09d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38cc60",
+      "bytes": 16,
+      "meaning": "CNpcTaurus2_DLLClass complete handler/override table",
+      "sha256": "bf971b3856e82253bfcf0207159a379ee0ed4cfa2222dc93409ab876534a0899"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38cf40",
+      "bytes": 52,
+      "meaning": "CNpcTaurusBase_DLLClass descriptor",
+      "sha256": "97685937ddf85c417ce4c6957586269b1201efefdd587a740c08157004836956"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38cd90",
+      "bytes": 432,
+      "meaning": "CNpcTaurusBase_DLLClass complete handler/override table",
+      "sha256": "4de47d526d0c05e25e33c6011fc8432d10df92ecee4a8795e1a85b17a9cb57f9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38b0c8",
+      "bytes": 52,
+      "meaning": "CNpcGoldGolem_DLLClass descriptor",
+      "sha256": "28514be99487de07a75428b46e7a1b548ad5818cac0af3b89b52b45517772c14"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38af78",
+      "bytes": 336,
+      "meaning": "CNpcGoldGolem_DLLClass complete handler/override table",
+      "sha256": "2e3ecb038dad34e81698453a3a5304dc3112f99ae2b07e26ab16abbeee6a9612"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bf18",
+      "bytes": 52,
+      "meaning": "CNpcMasterGolem_DLLClass descriptor",
+      "sha256": "ee17509b46d949235b5b9677484e06a0cc0a434c7aeade9698baa9609a71c355"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38bdc8",
+      "bytes": 336,
+      "meaning": "CNpcMasterGolem_DLLClass complete handler/override table",
+      "sha256": "543772ecc0d2b7339cf9f6293e547c906ead2b63ff3379ed7ba78beec7ffc09e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d73bc",
+      "bytes": 4,
+      "meaning": "CNpcNak1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d73ec",
+      "bytes": 4,
+      "meaning": "CNpcNak1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d73f0",
+      "bytes": 4,
+      "meaning": "CNpcNak1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8044",
+      "bytes": 4,
+      "meaning": "CNpcPanzer1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8074",
+      "bytes": 4,
+      "meaning": "CNpcPanzer1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8078",
+      "bytes": 4,
+      "meaning": "CNpcPanzer1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d193c",
+      "bytes": 4,
+      "meaning": "CNpcCrossBow1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d196c",
+      "bytes": 4,
+      "meaning": "CNpcCrossBow1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1970",
+      "bytes": 4,
+      "meaning": "CNpcCrossBow1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d611c",
+      "bytes": 4,
+      "meaning": "CNpcBlazer1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d614c",
+      "bytes": 4,
+      "meaning": "CNpcBlazer1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6150",
+      "bytes": 4,
+      "meaning": "CNpcBlazer1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d39fc",
+      "bytes": 4,
+      "meaning": "CNpcGolem1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3a2c",
+      "bytes": 4,
+      "meaning": "CNpcGolem1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3a30",
+      "bytes": 4,
+      "meaning": "CNpcGolem1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8fac",
+      "bytes": 4,
+      "meaning": "CNpcSoulCannon1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8fdc",
+      "bytes": 4,
+      "meaning": "CNpcSoulCannon1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8fe0",
+      "bytes": 4,
+      "meaning": "CNpcSoulCannon1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d564c",
+      "bytes": 4,
+      "meaning": "CNpcLongBow1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d567c",
+      "bytes": 4,
+      "meaning": "CNpcLongBow1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d5680",
+      "bytes": 4,
+      "meaning": "CNpcLongBow1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9d34",
+      "bytes": 4,
+      "meaning": "CNpcTaurus1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9d64",
+      "bytes": 4,
+      "meaning": "CNpcTaurus1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9d68",
+      "bytes": 4,
+      "meaning": "CNpcTaurus1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9e24",
+      "bytes": 4,
+      "meaning": "CNpcTaurus1 Update slot",
+      "sha256": "80201d7b90d6cc4ef2d879aad14431542dcb6838ffd6e744e855c07b12adc121"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d46d4",
+      "bytes": 4,
+      "meaning": "CNpcIceWind1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d4704",
+      "bytes": 4,
+      "meaning": "CNpcIceWind1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d4708",
+      "bytes": 4,
+      "meaning": "CNpcIceWind1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d27e4",
+      "bytes": 4,
+      "meaning": "CNpcDragon1 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d2814",
+      "bytes": 4,
+      "meaning": "CNpcDragon1 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d2818",
+      "bytes": 4,
+      "meaning": "CNpcDragon1 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d786c",
+      "bytes": 4,
+      "meaning": "CNpcNak3 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d789c",
+      "bytes": 4,
+      "meaning": "CNpcNak3 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d78a0",
+      "bytes": 4,
+      "meaning": "CNpcNak3 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d82c4",
+      "bytes": 4,
+      "meaning": "CNpcPanzer2 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d82f4",
+      "bytes": 4,
+      "meaning": "CNpcPanzer2 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d82f8",
+      "bytes": 4,
+      "meaning": "CNpcPanzer2 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d854c",
+      "bytes": 4,
+      "meaning": "CNpcPanzer3 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d857c",
+      "bytes": 4,
+      "meaning": "CNpcPanzer3 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8580",
+      "bytes": 4,
+      "meaning": "CNpcPanzer3 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1bc4",
+      "bytes": 4,
+      "meaning": "CNpcCrossBow2 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1bf4",
+      "bytes": 4,
+      "meaning": "CNpcCrossBow2 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1bf8",
+      "bytes": 4,
+      "meaning": "CNpcCrossBow2 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d639c",
+      "bytes": 4,
+      "meaning": "CNpcBlazer2 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d63cc",
+      "bytes": 4,
+      "meaning": "CNpcBlazer2 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d63d0",
+      "bytes": 4,
+      "meaning": "CNpcBlazer2 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6624",
+      "bytes": 4,
+      "meaning": "CNpcBlazer3 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6654",
+      "bytes": 4,
+      "meaning": "CNpcBlazer3 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6658",
+      "bytes": 4,
+      "meaning": "CNpcBlazer3 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3ebc",
+      "bytes": 4,
+      "meaning": "CNpcGolem3 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3eec",
+      "bytes": 4,
+      "meaning": "CNpcGolem3 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3ef0",
+      "bytes": 4,
+      "meaning": "CNpcGolem3 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9fc4",
+      "bytes": 4,
+      "meaning": "CNpcTaurus2 AddAnimation slot",
+      "sha256": "113bdd1f714c63245da8e7a075bd9f2880eaa185b61021aa253493624bf7fbf9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9ff4",
+      "bytes": 4,
+      "meaning": "CNpcTaurus2 HandlerForStateAndEvent slot",
+      "sha256": "0aa2aaa99d5ab59cddc2dac3d2f7d7218e9d1b87017f9253c722c86a934b0e2a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9ff8",
+      "bytes": 4,
+      "meaning": "CNpcTaurus2 HandleEvent slot",
+      "sha256": "abc3351d9b1270f5fb8702a2725466203b07490a0720ca402a7b68d64616d1ab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2da0b4",
+      "bytes": 4,
+      "meaning": "CNpcTaurus2 Update slot",
+      "sha256": "80201d7b90d6cc4ef2d879aad14431542dcb6838ffd6e744e855c07b12adc121"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d7578",
+      "bytes": 4,
+      "meaning": "CNpcNak1 status initializer slot",
+      "sha256": "4a4a5f39ba90e53701cfb5320a25e5cd0d225e0638577472cfda7ddda2490b56"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x117d40",
+      "bytes": 391,
+      "meaning": "CNpcNak1 level status copy to7dc",
+      "sha256": "0c2a9b16455d7e701e15e7e2b3dd36083f47c3e3e178f085f1306fc0329b4511"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8200",
+      "bytes": 4,
+      "meaning": "CNpcPanzer1 status initializer slot",
+      "sha256": "fa305127974bb6054f453829a33e6ed228589b2531dc1854556df89bae46a6fd"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x11b8a0",
+      "bytes": 388,
+      "meaning": "CNpcPanzer1 level status copy to7dc",
+      "sha256": "f0f47004c8b0d5213b18c05c88db697dfabc202e27aa6d163c43dd320aa0aba5"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1af8",
+      "bytes": 4,
+      "meaning": "CNpcCrossBow1 status initializer slot",
+      "sha256": "bb8155b4ee6d8c27b207dc9ec4a5c41bd3f8ce15cda469ad808449448d0e63b4"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf80d0",
+      "bytes": 397,
+      "meaning": "CNpcCrossBow1 level status copy to7dc",
+      "sha256": "07b8136a64addac3c2df38f2bca27cc8addcec933a60a5dc02a9aa805ba2572e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d5808",
+      "bytes": 4,
+      "meaning": "CNpcLongBow1 status initializer slot",
+      "sha256": "ae1f735fa9771e8b6bff45eb7b55320c1c7c487c594c87a834748fb2f26bc286"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x10e350",
+      "bytes": 397,
+      "meaning": "CNpcLongBow1 level status copy to7dc",
+      "sha256": "01022fe6b4e2064ebf1dfde26defc8488c96c24845997f832dabe7c721661ea1"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d7a28",
+      "bytes": 4,
+      "meaning": "CNpcNak3 status initializer slot",
+      "sha256": "7b34d8e0b6fbe8271ae59941f9b3a893f61fc81e5830a0238d531eff30bfc5c8"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x118480",
+      "bytes": 391,
+      "meaning": "CNpcNak3 level status copy to7dc",
+      "sha256": "7e505713cc819284392016704f1a63aa03bdaf20b62032ea6a3e895be7947ad2"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8480",
+      "bytes": 4,
+      "meaning": "CNpcPanzer2 status initializer slot",
+      "sha256": "e84c59709df225388a2d42a6ecaf6b7661c0af0b660645c28c585575f2f9c46d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x11bc00",
+      "bytes": 391,
+      "meaning": "CNpcPanzer2 level status copy to7dc",
+      "sha256": "e79ed905f984e46b3111a9d37525ca4817c57a10dc850f40ed020e7d17e125f9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8708",
+      "bytes": 4,
+      "meaning": "CNpcPanzer3 status initializer slot",
+      "sha256": "714075244ff34bac14f55da1398725467239ee7783ce3017cbe0531986bb642a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x11bf60",
+      "bytes": 391,
+      "meaning": "CNpcPanzer3 level status copy to7dc",
+      "sha256": "b8fa1e2a643fa685c00d25e1d0dbd4689dac97b309f35a261d5d34203f214917"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1d80",
+      "bytes": 4,
+      "meaning": "CNpcCrossBow2 status initializer slot",
+      "sha256": "103b7366d32506d46850512ea6b6955720a9c65257f2b945786c4b1a32854e49"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf8430",
+      "bytes": 396,
+      "meaning": "CNpcCrossBow2 level status copy to7dc",
+      "sha256": "770db4db3ed4286029f029f2c0dd486edfaa7a2c79ee64853545166c0054cc1c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d24e8",
+      "bytes": 11,
+      "meaning": "Rise_Front name",
+      "sha256": "223c60c445dc4fe0d8582bce18166539780a11a8cc58cb4c47637d5c5bd276da"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6080",
+      "bytes": 6,
+      "meaning": "LongBow ARROW name",
+      "sha256": "1122f5c6a2860ecad631586c772918f7f4b8d26d26dd20ba353a361e33d57302"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0b7c",
+      "bytes": 7,
+      "meaning": "Taurus Idle00 name",
+      "sha256": "c7d00e7077447cae6ed8978ae3c34b2c68cf7313bd1617cbd6ee153e24399225"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b4c28",
+      "bytes": 4,
+      "meaning": "Taurus next attack0.2 f32",
+      "sha256": "5d96a77c55b4ac1eea2d77815396c4349292b85e3b07beaca6aff933e7ef8752"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0b24",
+      "bytes": 15,
+      "meaning": "NpcMasterGolem clear-state exception",
+      "sha256": "bc481a5b9012299feae768cd6d9073d83d180dc6293c5c6e88148ac740869fe3"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0a0c",
+      "bytes": 13,
+      "meaning": "NpcGoldGolem clear-state exception",
+      "sha256": "e082bb36b0c1d14654887871e21d3559a0fb0392ebf97deb5171150a9c1b4214"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0b14",
+      "bytes": 13,
+      "meaning": "NpcGolemBase clear-state exception",
+      "sha256": "53dd77b34c98786b6b18e11ab3b1de7c03aef929c149ac843e002b69234c1938"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x2165f4",
+      "bytes": 16,
+      "meaning": "EDamage copy/type virtual table",
+      "sha256": "a99ea4104212a8ea61b2350af8f3f2d914bff52ef2d227e6dea9d000daf1464b"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x19d370",
+      "bytes": 6,
+      "meaning": "EDamage event queue gate returns1",
+      "sha256": "2db31f4e09597946e56e859813bfdad7046d457c32332c3a882654d1e3ffdf67"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x19d880",
+      "bytes": 31,
+      "meaning": "EDamage allocates and copies event",
+      "sha256": "187bb43dca243c42f1607b080da469b206da62be4474121ad63902feab5ad322"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xddb60",
+      "bytes": 176,
+      "meaning": "Ordinary idle/move/attack nested wait event fallthrough",
+      "sha256": "c4ddaa966fcc24b47b955b7bc7683c4d9ff7ee5cf57417b0316331bca416c230"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xddc80",
+      "bytes": 256,
+      "meaning": "Ordinary idle/move/attack nested wait event fallthrough",
+      "sha256": "fe22732101cf80ea4ef423450e8254fc93bca4d2a491c128ca80ee81a6d331a4"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe89b0",
+      "bytes": 156,
+      "meaning": "Ordinary idle/move/attack nested wait event fallthrough",
+      "sha256": "9d7757b2cfcd9d1dd4830c6d943aa5b09edb29f8a17fc9c4b80c0d48e8d2205c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xddd90",
+      "bytes": 168,
+      "meaning": "Ordinary idle/move/attack nested wait event fallthrough",
+      "sha256": "948fe90cf7aa11fc8c38831eb0fe9c271399cea19ea6ba1ccd5fd043e2e5da5b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xddeb0",
+      "bytes": 168,
+      "meaning": "Ordinary idle/move/attack nested wait event fallthrough",
+      "sha256": "d6fe58f112db3c9e2daf74d823c09814c649c2a5ff309752eb9bdfeb21d8cd22"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe8a50",
+      "bytes": 338,
+      "meaning": "Ordinary idle/move/attack nested wait event fallthrough",
+      "sha256": "c373d33f31b17b0ce4a060246111a7ffcf01fd84ac2f4dfd0bde79dafe5c4528"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xde1b0",
+      "bytes": 168,
+      "meaning": "Ordinary idle/move/attack nested wait event fallthrough",
+      "sha256": "9da5cdb7742d8447860b435c23eea4564cdf497096d84dbda70fc3246bcb939d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xfabe0",
+      "bytes": 168,
+      "meaning": "Ordinary idle/move/attack nested wait event fallthrough",
+      "sha256": "c49cb4af2da6db2eebc4647427682fd43f8a0d6209274ea14b45152711daaf09"
+    }
+  ],
+  "dependency": {
+    "generator": "tools/verify_potion_fear_reaction_native.py",
+    "artifactSha256": "ae130e0ef9e899c4ea30a21d2dc1510741f8d06a56ecf3e978b4a9aa5c6eac7e",
+    "claims": [
+      "potion.fear-npc-concrete-dispatch",
+      "potion.fear-npc-selector-context",
+      "potion.fear-npc-default-reactions",
+      "potion.fear-taurus-direct-reaction",
+      "potion.fear-zero-lane-reaction-admission",
+      "potion.fear-npc-authored-reaction-procedure"
+    ]
+  },
+  "creaturesData": {
+    "archive": "DataSetup.xfs",
+    "entry": "DataSetup\\Creatures.dat",
+    "sha256": "de97e9aa6fa47792fe9de38770d77b55bb6bc308db9444d8a314d6681d554e3f"
+  },
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b31d8",
+      "name": "?HandleEvent@CRationalEntity@@UAEHABVCEntityEvent@@@Z",
+      "liveExportRva": "0x124ae0"
+    },
+    {
+      "iatRva": "0x2b31dc",
+      "name": "?HandlerForStateAndEvent@CEntity@@UAEP81@AEHABVCEntityEvent@@@ZJJ@Z",
+      "liveExportRva": "0x11ffc0"
+    },
+    {
+      "iatRva": "0x2b3098",
+      "name": "?Call@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+      "liveExportRva": "0x1268a0"
+    },
+    {
+      "iatRva": "0x2b3094",
+      "name": "??0EVoid@@QAE@XZ",
+      "liveExportRva": "0x19cf50"
+    },
+    {
+      "iatRva": "0x2b308c",
+      "name": "??0EReturn@@QAE@XZ",
+      "liveExportRva": "0x19cfa0"
+    },
+    {
+      "iatRva": "0x2b3074",
+      "name": "??0EBegin@@QAE@XZ",
+      "liveExportRva": "0x19cff0"
+    },
+    {
+      "iatRva": "0x2b306c",
+      "name": "??0EInternal@@QAE@XZ",
+      "liveExportRva": "0x19cf00"
+    },
+    {
+      "iatRva": "0x2b3078",
+      "name": "?SetTimerAfter@CRationalEntity@@QAEXM@Z",
+      "liveExportRva": "0x1223e0"
+    },
+    {
+      "iatRva": "0x2b30a4",
+      "name": "?UnsetTimer@CRationalEntity@@QAEXXZ",
+      "liveExportRva": "0x1213c0"
+    },
+    {
+      "iatRva": "0x2b3068",
+      "name": "?Jump@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+      "liveExportRva": "0x124a40"
+    },
+    {
+      "iatRva": "0x2b3088",
+      "name": "?Return@CRationalEntity@@QAEXJABVCEntityEvent@@@Z",
+      "liveExportRva": "0x124aa0"
+    },
+    {
+      "iatRva": "0x2b3534",
+      "name": "?GetTimeAnimEnd@CModelInstance@@QAEMXZ",
+      "liveExportRva": "0x157a40"
+    },
+    {
+      "iatRva": "0x2b30a0",
+      "name": "?SendEvent@CEntity@@QAEXABVCEntityEvent@@H@Z",
+      "liveExportRva": "0x128a90"
+    },
+    {
+      "iatRva": "0x2b3ae0",
+      "name": "??0EDamage@@QAE@XZ",
+      "liveExportRva": "0x19d8a0"
+    },
+    {
+      "iatRva": "0x2b30a8",
+      "name": "?GetAnimLength@CModelInstance@@QAEMJH@Z",
+      "liveExportRva": "0x158950"
+    },
+    {
+      "iatRva": "0x2b3034",
+      "name": "?GetModelInstance@CEntity@@QAEPAVCModelInstance@@XZ",
+      "liveExportRva": "0x5f20"
+    },
+    {
+      "iatRva": "0x2b3600",
+      "name": "?EntityExists@CWorld@@QAEHKAAPAVCEntity@@@Z",
+      "liveExportRva": "0xc3530"
+    },
+    {
+      "iatRva": "0x2b3204",
+      "name": "?AddAnimation@CEntity@@UAEXJKMJJMMJ@Z",
+      "liveExportRva": "0x120120"
+    },
+    {
+      "iatRva": "0x2b309c",
+      "name": "?SetTimerAt@CRationalEntity@@QAEXM@Z",
+      "liveExportRva": "0x122360"
+    }
+  ],
+  "liveEngineExports": [
+    {
+      "name": "?NewClearState@CModelInstance@@QAEXM@Z",
+      "rva": "0x15a260"
+    },
+    {
+      "name": "?AddAnimation@CModelInstance@@QAEXJKMJM@Z",
+      "rva": "0x15a800"
+    },
+    {
+      "name": "?GetAnimLength@CModelInstance@@QAEMJH@Z",
+      "rva": "0x158950"
+    },
+    {
+      "name": "?GetOverridenState@CDLLEntityClass@@QAEJJ@Z",
+      "rva": "0x12b020"
+    },
+    {
+      "name": "?HandleSentEvents@CEntity@@SAXXZ",
+      "rva": "0x123090"
+    },
+    {
+      "name": "?HandlerForStateAndEvent@CDLLEntityClass@@QAEP8CEntity@@AEHABVCEntityEvent@@@ZJJ@Z",
+      "rva": "0x12af80"
+    },
+    {
+      "name": "?IsAnimationPlaying@CModelInstance@@QAEHJ@Z",
+      "rva": "0x158a20"
+    },
+    {
+      "name": "?Read_t@CAnimSet@@UAEXPAVCTStream@@@Z",
+      "rva": "0x14e7a0"
+    }
+  ],
+  "stateTables": [
+    {
+      "descriptor": "0x38a618",
+      "name": "CNpcBase_DLLClass",
+      "parent": null,
+      "tableRva": "0x389fb8",
+      "rows": [
+        {
+          "state": "0x44d0019",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddae0"
+        },
+        {
+          "state": "0x44d001a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddb60"
+        },
+        {
+          "state": "0x44d001b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddc10"
+        },
+        {
+          "state": "0x44d001c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xed300"
+        },
+        {
+          "state": "0x44d001d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xed3d0"
+        },
+        {
+          "state": "0x44d001e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xed440"
+        },
+        {
+          "state": "0x44d001f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddc80"
+        },
+        {
+          "state": "0x44d0020",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddd10"
+        },
+        {
+          "state": "0x44d0021",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xe89b0"
+        },
+        {
+          "state": "0x44d0022",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xed530"
+        },
+        {
+          "state": "0x44d0023",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xf1b30"
+        },
+        {
+          "state": "0x44d0024",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddd80"
+        },
+        {
+          "state": "0x44d0025",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xed610"
+        },
+        {
+          "state": "0x44d0026",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddd90"
+        },
+        {
+          "state": "0x44d0027",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdde40"
+        },
+        {
+          "state": "0x44d0028",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddeb0"
+        },
+        {
+          "state": "0x44d0029",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddf60"
+        },
+        {
+          "state": "0x44d002a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xddfd0"
+        },
+        {
+          "state": "0x44d002b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xe8a50"
+        },
+        {
+          "state": "0x44d002c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde140"
+        },
+        {
+          "state": "0x44d002d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde060"
+        },
+        {
+          "state": "0x44d002e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xed7b0"
+        },
+        {
+          "state": "0x44d002f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xed820"
+        },
+        {
+          "state": "0x44d0030",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde1b0"
+        },
+        {
+          "state": "0x44d0031",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde260"
+        },
+        {
+          "state": "0x44d0032",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xe2a60"
+        },
+        {
+          "state": "0x44d0033",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xf0160"
+        },
+        {
+          "state": "0x44d0034",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde2d0"
+        },
+        {
+          "state": "0x44d0035",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xed9a0"
+        },
+        {
+          "state": "0x44d0036",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde370"
+        },
+        {
+          "state": "0x44d0037",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xed890"
+        },
+        {
+          "state": "0x44d0038",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde3e0"
+        },
+        {
+          "state": "0x44d0039",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xedd00"
+        },
+        {
+          "state": "0x44d003a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde3f0"
+        },
+        {
+          "state": "0x44d003b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde4a0"
+        },
+        {
+          "state": "0x44d003c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde510"
+        },
+        {
+          "state": "0x44d003d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde580"
+        },
+        {
+          "state": "0x44d003e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde630"
+        },
+        {
+          "state": "0x44d003f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde730"
+        },
+        {
+          "state": "0x44d0040",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde6a0"
+        },
+        {
+          "state": "0x44d0041",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde7a0"
+        },
+        {
+          "state": "0x44d0042",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xedea0"
+        },
+        {
+          "state": "0x44d0043",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde810"
+        },
+        {
+          "state": "0x44d0044",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde880"
+        },
+        {
+          "state": "0x44d0045",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde8f0"
+        },
+        {
+          "state": "0x44d0046",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xedfd0"
+        },
+        {
+          "state": "0x44d0047",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xde960"
+        },
+        {
+          "state": "0x44d0048",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdea10"
+        },
+        {
+          "state": "0x44d0049",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xee0f0"
+        },
+        {
+          "state": "0x44d004a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdea80"
+        },
+        {
+          "state": "0x44d004b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdeb20"
+        },
+        {
+          "state": "0x44d004c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdeb90"
+        },
+        {
+          "state": "0x44d004d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdec00"
+        },
+        {
+          "state": "0x44d004e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xe2b10"
+        },
+        {
+          "state": "0x44d004f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdecb0"
+        },
+        {
+          "state": "0x44d0050",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xe2b80"
+        },
+        {
+          "state": "0x44d0051",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xded90"
+        },
+        {
+          "state": "0x44d0052",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xee190"
+        },
+        {
+          "state": "0x44d0053",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdee00"
+        },
+        {
+          "state": "0x44d0054",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xe2ca0"
+        },
+        {
+          "state": "0x44d0055",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xee230"
+        },
+        {
+          "state": "0x44d0056",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdee70"
+        },
+        {
+          "state": "0x44d0057",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xee5f0"
+        },
+        {
+          "state": "0x44d0058",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdef40"
+        },
+        {
+          "state": "0x44d0059",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xf01d0"
+        },
+        {
+          "state": "0x44d005a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdefc0"
+        },
+        {
+          "state": "0x44d005b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xee700"
+        },
+        {
+          "state": "0x44d005c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xe8bb0"
+        },
+        {
+          "state": "0x44d005d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdefd0"
+        },
+        {
+          "state": "0x44d005e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xee7e0"
+        },
+        {
+          "state": "0x44d005f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xee970"
+        },
+        {
+          "state": "0x44d0060",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdefe0"
+        },
+        {
+          "state": "0x44d0061",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdeff0"
+        },
+        {
+          "state": "0x44d0062",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xeeed0"
+        },
+        {
+          "state": "0x44d0063",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf080"
+        },
+        {
+          "state": "0x44d0064",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf090"
+        },
+        {
+          "state": "0x44d0065",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf170"
+        },
+        {
+          "state": "0x44d0066",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf200"
+        },
+        {
+          "state": "0x44d0067",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xef5d0"
+        },
+        {
+          "state": "0x44d0068",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf270"
+        },
+        {
+          "state": "0x44d0069",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf300"
+        },
+        {
+          "state": "0x44d006a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf430"
+        },
+        {
+          "state": "0x44d006b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf4c0"
+        },
+        {
+          "state": "0x44d006c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf5f0"
+        },
+        {
+          "state": "0x44d006d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf680"
+        },
+        {
+          "state": "0x44d006e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf7b0"
+        },
+        {
+          "state": "0x44d006f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf840"
+        },
+        {
+          "state": "0x44d0070",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf930"
+        },
+        {
+          "state": "0x44d0071",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf8b0"
+        },
+        {
+          "state": "0x44d0072",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf9a0"
+        },
+        {
+          "state": "0x44d0073",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf6f0"
+        },
+        {
+          "state": "0x44d0074",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdfa10"
+        },
+        {
+          "state": "0x44d0075",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf530"
+        },
+        {
+          "state": "0x44d0076",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdfa80"
+        },
+        {
+          "state": "0x44d0077",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdf370"
+        },
+        {
+          "state": "0x44d0078",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xef790"
+        },
+        {
+          "state": "0x44d0079",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdfaf0"
+        },
+        {
+          "state": "0x44d007a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdfc80"
+        },
+        {
+          "state": "0x44d007b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdfd60"
+        },
+        {
+          "state": "0x44d007c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdfe10"
+        },
+        {
+          "state": "0x44d007d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xe8ec0"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xdfe80"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38a7d0",
+      "name": "CNpcCrossBow1_DLLClass",
+      "parent": "0x38ab80",
+      "tableRva": "0x38a7c0",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xf8260"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38a880",
+      "name": "CNpcCrossBow2_DLLClass",
+      "parent": "0x38ab80",
+      "tableRva": "0x38a820",
+      "rows": [
+        {
+          "state": "0x4770000",
+          "overridesState": "0x44d0034",
+          "handlerRva": "0xf85c0"
+        },
+        {
+          "state": "0x4770001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xf88f0"
+        },
+        {
+          "state": "0x4770002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xf8660"
+        },
+        {
+          "state": "0x4770003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xf8780"
+        },
+        {
+          "state": "0x4770004",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xf86d0"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xf86e0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38ab80",
+      "name": "CNpcCrossBowBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38a990",
+      "rows": [
+        {
+          "state": "0x48e0000",
+          "overridesState": "0x44d0046",
+          "handlerRva": "0xfa1a0"
+        },
+        {
+          "state": "0x48e0001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa240"
+        },
+        {
+          "state": "0x48e0002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa2f0"
+        },
+        {
+          "state": "0x48e0003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa3b0"
+        },
+        {
+          "state": "0x48e0004",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa460"
+        },
+        {
+          "state": "0x48e0005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa510"
+        },
+        {
+          "state": "0x48e0006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa5c0"
+        },
+        {
+          "state": "0x48e0007",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa630"
+        },
+        {
+          "state": "0x48e0008",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa6a0"
+        },
+        {
+          "state": "0x48e0009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa760"
+        },
+        {
+          "state": "0x48e000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa810"
+        },
+        {
+          "state": "0x48e000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa880"
+        },
+        {
+          "state": "0x48e000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfa9a0"
+        },
+        {
+          "state": "0x48e000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfaa50"
+        },
+        {
+          "state": "0x48e000e",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0xfb230"
+        },
+        {
+          "state": "0x48e000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfaac0"
+        },
+        {
+          "state": "0x48e0010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfab70"
+        },
+        {
+          "state": "0x48e0011",
+          "overridesState": "0x44d0043",
+          "handlerRva": "0xfb360"
+        },
+        {
+          "state": "0x48e0012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfabe0"
+        },
+        {
+          "state": "0x48e0013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfac90"
+        },
+        {
+          "state": "0x48e0014",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0xfb420"
+        },
+        {
+          "state": "0x48e0015",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfad00"
+        },
+        {
+          "state": "0x48e0016",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfadb0"
+        },
+        {
+          "state": "0x48e0017",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfae20"
+        },
+        {
+          "state": "0x48e0018",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfaed0"
+        },
+        {
+          "state": "0x48e0019",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfafe0"
+        },
+        {
+          "state": "0x48e001a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfaf40"
+        },
+        {
+          "state": "0x48e001b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfb050"
+        },
+        {
+          "state": "0x48e001c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfb580"
+        },
+        {
+          "state": "0x48e001d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfb0c0"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfb160"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38abe0",
+      "name": "CNpcDragon1_DLLClass",
+      "parent": "0x38af10",
+      "tableRva": "0x38abd0",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfc440"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38af10",
+      "name": "CNpcDragonBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38ad50",
+      "rows": [
+        {
+          "state": "0x4940000",
+          "overridesState": "0x44d0045",
+          "handlerRva": "0xff460"
+        },
+        {
+          "state": "0x4940001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfd620"
+        },
+        {
+          "state": "0x4940002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfd6d0"
+        },
+        {
+          "state": "0x4940003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfd740"
+        },
+        {
+          "state": "0x4940004",
+          "overridesState": "0x44d0043",
+          "handlerRva": "0xfe470"
+        },
+        {
+          "state": "0x4940005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfd7c0"
+        },
+        {
+          "state": "0x4940006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfd870"
+        },
+        {
+          "state": "0x4940007",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfd8f0"
+        },
+        {
+          "state": "0x4940008",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfd990"
+        },
+        {
+          "state": "0x4940009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfe600"
+        },
+        {
+          "state": "0x494000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfda20"
+        },
+        {
+          "state": "0x494000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfdb10"
+        },
+        {
+          "state": "0x494000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfdbd0"
+        },
+        {
+          "state": "0x494000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfdcc0"
+        },
+        {
+          "state": "0x494000e",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0xfdd50"
+        },
+        {
+          "state": "0x494000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfde20"
+        },
+        {
+          "state": "0x4940010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfded0"
+        },
+        {
+          "state": "0x4940011",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0xfe730"
+        },
+        {
+          "state": "0x4940012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfdf40"
+        },
+        {
+          "state": "0x4940013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfdff0"
+        },
+        {
+          "state": "0x4940014",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfe060"
+        },
+        {
+          "state": "0x4940015",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfe110"
+        },
+        {
+          "state": "0x4940016",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfe210"
+        },
+        {
+          "state": "0x4940017",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfe180"
+        },
+        {
+          "state": "0x4940018",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfe280"
+        },
+        {
+          "state": "0x4940019",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfe890"
+        },
+        {
+          "state": "0x494001a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfe2f0"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0xfe3c0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38b128",
+      "name": "CNpcGolem1_DLLClass",
+      "parent": "0x38b3c8",
+      "tableRva": "0x38b118",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x106520"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38b1e8",
+      "name": "CNpcGolem3_DLLClass",
+      "parent": "0x38b3c8",
+      "tableRva": "0x38b1d8",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x106d60"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38b3c8",
+      "name": "CNpcGolemBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38b298",
+      "rows": [
+        {
+          "state": "0x4900000",
+          "overridesState": "0x44d0043",
+          "handlerRva": "0x1078a0"
+        },
+        {
+          "state": "0x4900001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107970"
+        },
+        {
+          "state": "0x4900002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107a20"
+        },
+        {
+          "state": "0x4900003",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0x107a90"
+        },
+        {
+          "state": "0x4900004",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107bc0"
+        },
+        {
+          "state": "0x4900005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107c70"
+        },
+        {
+          "state": "0x4900006",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0x108190"
+        },
+        {
+          "state": "0x4900007",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107ce0"
+        },
+        {
+          "state": "0x4900008",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107d90"
+        },
+        {
+          "state": "0x4900009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107e00"
+        },
+        {
+          "state": "0x490000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107eb0"
+        },
+        {
+          "state": "0x490000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107fb0"
+        },
+        {
+          "state": "0x490000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x107f20"
+        },
+        {
+          "state": "0x490000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x108020"
+        },
+        {
+          "state": "0x490000e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1083f0"
+        },
+        {
+          "state": "0x490000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x108090"
+        },
+        {
+          "state": "0x4900010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1082f0"
+        },
+        {
+          "state": "0x4900011",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x109670"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x108100"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38b4a8",
+      "name": "CNpcIceWind1_DLLClass",
+      "parent": "0x38b778",
+      "tableRva": "0x38b498",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10a650"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38b778",
+      "name": "CNpcIceWindBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38b618",
+      "rows": [
+        {
+          "state": "0x4950000",
+          "overridesState": "0x44d0045",
+          "handlerRva": "0x10d290"
+        },
+        {
+          "state": "0x4950001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10be90"
+        },
+        {
+          "state": "0x4950002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10bf50"
+        },
+        {
+          "state": "0x4950003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10d470"
+        },
+        {
+          "state": "0x4950004",
+          "overridesState": "0x44d0046",
+          "handlerRva": "0x10bfc0"
+        },
+        {
+          "state": "0x4950005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c100"
+        },
+        {
+          "state": "0x4950006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c1b0"
+        },
+        {
+          "state": "0x4950007",
+          "overridesState": "0x44d0034",
+          "handlerRva": "0x10c220"
+        },
+        {
+          "state": "0x4950008",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10d500"
+        },
+        {
+          "state": "0x4950009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c2c0"
+        },
+        {
+          "state": "0x495000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10df70"
+        },
+        {
+          "state": "0x495000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c330"
+        },
+        {
+          "state": "0x495000c",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0x10c7c0"
+        },
+        {
+          "state": "0x495000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c340"
+        },
+        {
+          "state": "0x495000e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c3f0"
+        },
+        {
+          "state": "0x495000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c4f0"
+        },
+        {
+          "state": "0x4950010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c460"
+        },
+        {
+          "state": "0x4950011",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0x10c910"
+        },
+        {
+          "state": "0x4950012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c560"
+        },
+        {
+          "state": "0x4950013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c610"
+        },
+        {
+          "state": "0x4950014",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c680"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10c750"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38b7d8",
+      "name": "CNpcLongBow1_DLLClass",
+      "parent": "0x38bab8",
+      "tableRva": "0x38b7c8",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10e4e0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38bab8",
+      "name": "CNpcLongBowBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38b948",
+      "rows": [
+        {
+          "state": "0x4920000",
+          "overridesState": "0x44d0046",
+          "handlerRva": "0x10f820"
+        },
+        {
+          "state": "0x4920001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10f8f0"
+        },
+        {
+          "state": "0x4920002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10f9a0"
+        },
+        {
+          "state": "0x4920003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10fa60"
+        },
+        {
+          "state": "0x4920004",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10fb10"
+        },
+        {
+          "state": "0x4920005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10fbc0"
+        },
+        {
+          "state": "0x4920006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10fc70"
+        },
+        {
+          "state": "0x4920007",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10fce0"
+        },
+        {
+          "state": "0x4920008",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0x110350"
+        },
+        {
+          "state": "0x4920009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10fd50"
+        },
+        {
+          "state": "0x492000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10fe00"
+        },
+        {
+          "state": "0x492000b",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0x110570"
+        },
+        {
+          "state": "0x492000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10fe70"
+        },
+        {
+          "state": "0x492000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10ff20"
+        },
+        {
+          "state": "0x492000e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x110020"
+        },
+        {
+          "state": "0x492000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x10ff90"
+        },
+        {
+          "state": "0x4920010",
+          "overridesState": "0x44d0034",
+          "handlerRva": "0x110090"
+        },
+        {
+          "state": "0x4920011",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1107d0"
+        },
+        {
+          "state": "0x4920012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x110130"
+        },
+        {
+          "state": "0x4920013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1106c0"
+        },
+        {
+          "state": "0x4920014",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1101a0"
+        },
+        {
+          "state": "0x4920015",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1101b0"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x110280"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38bb18",
+      "name": "CNpcBlazer1_DLLClass",
+      "parent": "0x38bd68",
+      "tableRva": "0x38bb08",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x111370"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38bb78",
+      "name": "CNpcBlazer2_DLLClass",
+      "parent": "0x38bd68",
+      "tableRva": "0x38bb68",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x111700"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38bbd8",
+      "name": "CNpcBlazer3_DLLClass",
+      "parent": "0x38bd68",
+      "tableRva": "0x38bbc8",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x111fd0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38bd68",
+      "name": "CNpcBlazerBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38bc88",
+      "rows": [
+        {
+          "state": "0x48f0000",
+          "overridesState": "0x44d0045",
+          "handlerRva": "0x113c50"
+        },
+        {
+          "state": "0x48f0001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x112c70"
+        },
+        {
+          "state": "0x48f0002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x112d30"
+        },
+        {
+          "state": "0x48f0003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x113e20"
+        },
+        {
+          "state": "0x48f0004",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0x113250"
+        },
+        {
+          "state": "0x48f0005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x112da0"
+        },
+        {
+          "state": "0x48f0006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x112e50"
+        },
+        {
+          "state": "0x48f0007",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0x113380"
+        },
+        {
+          "state": "0x48f0008",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x112ec0"
+        },
+        {
+          "state": "0x48f0009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x112f70"
+        },
+        {
+          "state": "0x48f000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x113070"
+        },
+        {
+          "state": "0x48f000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x112fe0"
+        },
+        {
+          "state": "0x48f000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1130e0"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x113180"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38bf78",
+      "name": "CNpcNak1_DLLClass",
+      "parent": "0x38c2c8",
+      "tableRva": "0x38bf68",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x117ed0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38c038",
+      "name": "CNpcNak3_DLLClass",
+      "parent": "0x38c2c8",
+      "tableRva": "0x38c028",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x118610"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38c2c8",
+      "name": "CNpcNakBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38c0e8",
+      "rows": [
+        {
+          "state": "0x48c0000",
+          "overridesState": "0x44d0046",
+          "handlerRva": "0x119260"
+        },
+        {
+          "state": "0x48c0001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119300"
+        },
+        {
+          "state": "0x48c0002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1193b0"
+        },
+        {
+          "state": "0x48c0003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119470"
+        },
+        {
+          "state": "0x48c0004",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119520"
+        },
+        {
+          "state": "0x48c0005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1195d0"
+        },
+        {
+          "state": "0x48c0006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119680"
+        },
+        {
+          "state": "0x48c0007",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1196f0"
+        },
+        {
+          "state": "0x48c0008",
+          "overridesState": "0x44d0055",
+          "handlerRva": "0x11ac30"
+        },
+        {
+          "state": "0x48c0009",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0x119f10"
+        },
+        {
+          "state": "0x48c000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119760"
+        },
+        {
+          "state": "0x48c000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119810"
+        },
+        {
+          "state": "0x48c000c",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0x11a040"
+        },
+        {
+          "state": "0x48c000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119880"
+        },
+        {
+          "state": "0x48c000e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119930"
+        },
+        {
+          "state": "0x48c000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119a30"
+        },
+        {
+          "state": "0x48c0010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1199a0"
+        },
+        {
+          "state": "0x48c0011",
+          "overridesState": "0x44d0034",
+          "handlerRva": "0x119aa0"
+        },
+        {
+          "state": "0x48c0012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11ad20"
+        },
+        {
+          "state": "0x48c0013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119b40"
+        },
+        {
+          "state": "0x48c0014",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11a1a0"
+        },
+        {
+          "state": "0x48c0015",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119bb0"
+        },
+        {
+          "state": "0x48c0016",
+          "overridesState": "0x44d0058",
+          "handlerRva": "0x119bc0"
+        },
+        {
+          "state": "0x48c0017",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11b290"
+        },
+        {
+          "state": "0x48c0018",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119c40"
+        },
+        {
+          "state": "0x48c0019",
+          "overridesState": "0x44d005b",
+          "handlerRva": "0x11a2b0"
+        },
+        {
+          "state": "0x48c001a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11a5d0"
+        },
+        {
+          "state": "0x48c001b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119c50"
+        },
+        {
+          "state": "0x48c001c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119c60"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x119d60"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38c328",
+      "name": "CNpcPanzer1_DLLClass",
+      "parent": "0x38c6c8",
+      "tableRva": "0x38c318",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11ba30"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38c388",
+      "name": "CNpcPanzer2_DLLClass",
+      "parent": "0x38c6c8",
+      "tableRva": "0x38c378",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11bd90"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38c3e8",
+      "name": "CNpcPanzer3_DLLClass",
+      "parent": "0x38c6c8",
+      "tableRva": "0x38c3d8",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11c0f0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38c6c8",
+      "name": "CNpcPanzerBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38c498",
+      "rows": [
+        {
+          "state": "0x48d0000",
+          "overridesState": "0x44d0046",
+          "handlerRva": "0x11cd50"
+        },
+        {
+          "state": "0x48d0001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11cdf0"
+        },
+        {
+          "state": "0x48d0002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11cea0"
+        },
+        {
+          "state": "0x48d0003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11cf60"
+        },
+        {
+          "state": "0x48d0004",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d010"
+        },
+        {
+          "state": "0x48d0005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d0c0"
+        },
+        {
+          "state": "0x48d0006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d170"
+        },
+        {
+          "state": "0x48d0007",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d1e0"
+        },
+        {
+          "state": "0x48d0008",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d250"
+        },
+        {
+          "state": "0x48d0009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d370"
+        },
+        {
+          "state": "0x48d000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d420"
+        },
+        {
+          "state": "0x48d000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d490"
+        },
+        {
+          "state": "0x48d000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d5b0"
+        },
+        {
+          "state": "0x48d000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d660"
+        },
+        {
+          "state": "0x48d000e",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0x11d6d0"
+        },
+        {
+          "state": "0x48d000f",
+          "overridesState": "0x44d0043",
+          "handlerRva": "0x11e0a0"
+        },
+        {
+          "state": "0x48d0010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d750"
+        },
+        {
+          "state": "0x48d0011",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d800"
+        },
+        {
+          "state": "0x48d0012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d930"
+        },
+        {
+          "state": "0x48d0013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d9e0"
+        },
+        {
+          "state": "0x48d0014",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11dac0"
+        },
+        {
+          "state": "0x48d0015",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11db70"
+        },
+        {
+          "state": "0x48d0016",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11dbe0"
+        },
+        {
+          "state": "0x48d0017",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11dc50"
+        },
+        {
+          "state": "0x48d0018",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11da50"
+        },
+        {
+          "state": "0x48d0019",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11dcc0"
+        },
+        {
+          "state": "0x48d001a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11d870"
+        },
+        {
+          "state": "0x48d001b",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0x11e1c0"
+        },
+        {
+          "state": "0x48d001c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11dd30"
+        },
+        {
+          "state": "0x48d001d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11dde0"
+        },
+        {
+          "state": "0x48d001e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11de50"
+        },
+        {
+          "state": "0x48d001f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11dec0"
+        },
+        {
+          "state": "0x48d0020",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11e380"
+        },
+        {
+          "state": "0x48d0021",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11df30"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x11dfd0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38c860",
+      "name": "CNpcSoulCannon1_DLLClass",
+      "parent": "0x38cbb0",
+      "tableRva": "0x38c850",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1207c0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38cbb0",
+      "name": "CNpcSoulCannonBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38c9d0",
+      "rows": [
+        {
+          "state": "0x4910000",
+          "overridesState": "0x44d0061",
+          "handlerRva": "0x123670"
+        },
+        {
+          "state": "0x4910001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x123ef0"
+        },
+        {
+          "state": "0x4910002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1225b0"
+        },
+        {
+          "state": "0x4910003",
+          "overridesState": "0x44d0043",
+          "handlerRva": "0x1225c0"
+        },
+        {
+          "state": "0x4910004",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1226f0"
+        },
+        {
+          "state": "0x4910005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1227a0"
+        },
+        {
+          "state": "0x4910006",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0x122810"
+        },
+        {
+          "state": "0x4910007",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122940"
+        },
+        {
+          "state": "0x4910008",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122a30"
+        },
+        {
+          "state": "0x4910009",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0x123700"
+        },
+        {
+          "state": "0x491000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122aa0"
+        },
+        {
+          "state": "0x491000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122b50"
+        },
+        {
+          "state": "0x491000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122bc0"
+        },
+        {
+          "state": "0x491000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122c70"
+        },
+        {
+          "state": "0x491000e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122d70"
+        },
+        {
+          "state": "0x491000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122ce0"
+        },
+        {
+          "state": "0x4910010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122de0"
+        },
+        {
+          "state": "0x4910011",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x124970"
+        },
+        {
+          "state": "0x4910012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122e50"
+        },
+        {
+          "state": "0x4910013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x123860"
+        },
+        {
+          "state": "0x4910014",
+          "overridesState": "0x44d004f",
+          "handlerRva": "0x122ec0"
+        },
+        {
+          "state": "0x4910015",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122f60"
+        },
+        {
+          "state": "0x4910016",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x125b10"
+        },
+        {
+          "state": "0x4910017",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x123960"
+        },
+        {
+          "state": "0x4910018",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x123090"
+        },
+        {
+          "state": "0x4910019",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x122ff0"
+        },
+        {
+          "state": "0x491001a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x123100"
+        },
+        {
+          "state": "0x491001b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x123a80"
+        },
+        {
+          "state": "0x491001c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x123170"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x123240"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38cc10",
+      "name": "CNpcTaurus1_DLLClass",
+      "parent": "0x38cf40",
+      "tableRva": "0x38cc00",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x126250"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38cc70",
+      "name": "CNpcTaurus2_DLLClass",
+      "parent": "0x38cf40",
+      "tableRva": "0x38cc60",
+      "rows": [
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1265b0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38cf40",
+      "name": "CNpcTaurusBase_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38cd90",
+      "rows": [
+        {
+          "state": "0x4930001",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x127da0"
+        },
+        {
+          "state": "0x4930002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128f30"
+        },
+        {
+          "state": "0x4930003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x127e20"
+        },
+        {
+          "state": "0x4930004",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x127e30"
+        },
+        {
+          "state": "0x4930005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x127f40"
+        },
+        {
+          "state": "0x4930006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x127fd0"
+        },
+        {
+          "state": "0x4930007",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x129c20"
+        },
+        {
+          "state": "0x4930008",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128040"
+        },
+        {
+          "state": "0x4930009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1280d0"
+        },
+        {
+          "state": "0x493000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128210"
+        },
+        {
+          "state": "0x493000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1282a0"
+        },
+        {
+          "state": "0x493000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1283d0"
+        },
+        {
+          "state": "0x493000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128460"
+        },
+        {
+          "state": "0x493000e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128590"
+        },
+        {
+          "state": "0x493000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128620"
+        },
+        {
+          "state": "0x4930010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128710"
+        },
+        {
+          "state": "0x4930011",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128690"
+        },
+        {
+          "state": "0x4930012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128780"
+        },
+        {
+          "state": "0x4930013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1284d0"
+        },
+        {
+          "state": "0x4930014",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1287f0"
+        },
+        {
+          "state": "0x4930015",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128310"
+        },
+        {
+          "state": "0x4930016",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128860"
+        },
+        {
+          "state": "0x4930017",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128150"
+        },
+        {
+          "state": "0x4930018",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x129e30"
+        },
+        {
+          "state": "0x4930019",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1288d0"
+        },
+        {
+          "state": "0x493001a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128950"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x128960"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38b0c8",
+      "name": "CNpcGoldGolem_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38af78",
+      "rows": [
+        {
+          "state": "0x4690002",
+          "overridesState": "0x44d0043",
+          "handlerRva": "0x100420"
+        },
+        {
+          "state": "0x4690003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1004f0"
+        },
+        {
+          "state": "0x4690004",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1005a0"
+        },
+        {
+          "state": "0x4690005",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0x100610"
+        },
+        {
+          "state": "0x4690006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100740"
+        },
+        {
+          "state": "0x4690007",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1007f0"
+        },
+        {
+          "state": "0x4690008",
+          "overridesState": "0x44d0055",
+          "handlerRva": "0x104ed0"
+        },
+        {
+          "state": "0x4690009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1058d0"
+        },
+        {
+          "state": "0x469000a",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100860"
+        },
+        {
+          "state": "0x469000b",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0x1012e0"
+        },
+        {
+          "state": "0x469000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100870"
+        },
+        {
+          "state": "0x469000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100920"
+        },
+        {
+          "state": "0x469000e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100990"
+        },
+        {
+          "state": "0x469000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100a40"
+        },
+        {
+          "state": "0x4690010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100b40"
+        },
+        {
+          "state": "0x4690011",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100ab0"
+        },
+        {
+          "state": "0x4690012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100bb0"
+        },
+        {
+          "state": "0x4690013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x101540"
+        },
+        {
+          "state": "0x4690014",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x100c20"
+        },
+        {
+          "state": "0x4690015",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x101440"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x105aa0"
+        }
+      ]
+    },
+    {
+      "descriptor": "0x38bf18",
+      "name": "CNpcMasterGolem_DLLClass",
+      "parent": "0x38a618",
+      "tableRva": "0x38bdc8",
+      "rows": [
+        {
+          "state": "0x4650001",
+          "overridesState": "0x44d0043",
+          "handlerRva": "0x114a80"
+        },
+        {
+          "state": "0x4650002",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x114b50"
+        },
+        {
+          "state": "0x4650003",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x114c00"
+        },
+        {
+          "state": "0x4650004",
+          "overridesState": "0x44d0044",
+          "handlerRva": "0x114c70"
+        },
+        {
+          "state": "0x4650005",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x114da0"
+        },
+        {
+          "state": "0x4650006",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x114e50"
+        },
+        {
+          "state": "0x4650007",
+          "overridesState": "0x44d0055",
+          "handlerRva": "0x116fc0"
+        },
+        {
+          "state": "0x4650008",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x117560"
+        },
+        {
+          "state": "0x4650009",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x114ec0"
+        },
+        {
+          "state": "0x465000a",
+          "overridesState": "0x44d0039",
+          "handlerRva": "0x1156e0"
+        },
+        {
+          "state": "0x465000b",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x114ed0"
+        },
+        {
+          "state": "0x465000c",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x114f80"
+        },
+        {
+          "state": "0x465000d",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x114ff0"
+        },
+        {
+          "state": "0x465000e",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1150a0"
+        },
+        {
+          "state": "0x465000f",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x1151a0"
+        },
+        {
+          "state": "0x4650010",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x115110"
+        },
+        {
+          "state": "0x4650011",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x115210"
+        },
+        {
+          "state": "0x4650012",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x115940"
+        },
+        {
+          "state": "0x4650013",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x115280"
+        },
+        {
+          "state": "0x4650014",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x115840"
+        },
+        {
+          "state": "0x1",
+          "overridesState": "0xffffffff",
+          "handlerRva": "0x117630"
+        }
+      ]
+    }
+  ],
+  "classes": [
+    {
+      "webKey": "nak",
+      "class": "CNpcNak1",
+      "descriptor": "0x38bf78",
+      "creatureIndex": 0,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x48c0000",
+        "handlerRva": "0x119260",
+        "declaringDescriptor": "0x38c2c8"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_FrontDown",
+        "Struck_BackDown"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "level raw0x58 wait",
+        "Rise_Front authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": 4,
+      "raw0x58Levels": [
+        1,
+        99
+      ],
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "panzer",
+      "class": "CNpcPanzer1",
+      "descriptor": "0x38c328",
+      "creatureIndex": 1,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x48d0000",
+        "handlerRva": "0x11cd50",
+        "declaringDescriptor": "0x38c6c8"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_FrontDown",
+        "Struck_BackDown"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "level raw0x58 wait",
+        "Rise_Front authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": 2,
+      "raw0x58Levels": [
+        1,
+        99
+      ],
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "crossbow",
+      "class": "CNpcCrossBow1",
+      "descriptor": "0x38a7d0",
+      "creatureIndex": 2,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x48e0000",
+        "handlerRva": "0xfa1a0",
+        "declaringDescriptor": "0x38ab80"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_FrontDown",
+        "Struck_BackDown"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "level raw0x58 wait",
+        "Rise_Front authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": 5,
+      "raw0x58Levels": [
+        1,
+        99
+      ],
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "blazer",
+      "class": "CNpcBlazer1",
+      "descriptor": "0x38bb18",
+      "creatureIndex": 3,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "golem",
+      "class": "CNpcGolem1",
+      "descriptor": "0x38b128",
+      "creatureIndex": 4,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "soulcannon",
+      "class": "CNpcSoulCannon1",
+      "descriptor": "0x38c860",
+      "creatureIndex": 5,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "longbow",
+      "class": "CNpcLongBow1",
+      "descriptor": "0x38b7d8",
+      "creatureIndex": 6,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x4920000",
+        "handlerRva": "0x10f820",
+        "declaringDescriptor": "0x38bab8"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_FrontDown",
+        "Struck_BackDown"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "level raw0x58 wait",
+        "Rise_Front authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": 5.5,
+      "raw0x58Levels": [
+        1,
+        99
+      ],
+      "entryCleanup": "StopMoving; remove ARROW child"
+    },
+    {
+      "webKey": "taurus",
+      "class": "CNpcTaurus1",
+      "descriptor": "0x38cc10",
+      "creatureIndex": 7,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "actualReactionRoute": "direct Taurus state5",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 2,
+      "steps": [
+        "selected clip until model118; then idle event"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "local movement fields5a0/5a4 zeroed"
+    },
+    {
+      "webKey": "icewind",
+      "class": "CNpcIceWind1",
+      "descriptor": "0x38b4a8",
+      "creatureIndex": 8,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x4950004",
+        "handlerRva": "0x10bfc0",
+        "declaringDescriptor": "0x38b778"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "StopMoving; clear38ec; disable four present emitters"
+    },
+    {
+      "webKey": "dragon",
+      "class": "CNpcDragon1",
+      "descriptor": "0x38abe0",
+      "creatureIndex": 9,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "bloodnak",
+      "class": "CNpcNak3",
+      "descriptor": "0x38c038",
+      "creatureIndex": 13,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x48c0000",
+        "handlerRva": "0x119260",
+        "declaringDescriptor": "0x38c2c8"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_FrontDown",
+        "Struck_BackDown"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "level raw0x58 wait",
+        "Rise_Front authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": 3,
+      "raw0x58Levels": [
+        1,
+        99
+      ],
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "blackpenzer",
+      "class": "CNpcPanzer2",
+      "descriptor": "0x38c388",
+      "creatureIndex": 15,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x48d0000",
+        "handlerRva": "0x11cd50",
+        "declaringDescriptor": "0x38c6c8"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_FrontDown",
+        "Struck_BackDown"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "level raw0x58 wait",
+        "Rise_Front authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": 2,
+      "raw0x58Levels": [
+        1,
+        99
+      ],
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "assaultpanzer",
+      "class": "CNpcPanzer3",
+      "descriptor": "0x38c3e8",
+      "creatureIndex": 16,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x48d0000",
+        "handlerRva": "0x11cd50",
+        "declaringDescriptor": "0x38c6c8"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_FrontDown",
+        "Struck_BackDown"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "level raw0x58 wait",
+        "Rise_Front authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": 2,
+      "raw0x58Levels": [
+        1,
+        99
+      ],
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "blackcrossbow",
+      "class": "CNpcCrossBow2",
+      "descriptor": "0x38a880",
+      "creatureIndex": 18,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x48e0000",
+        "handlerRva": "0xfa1a0",
+        "declaringDescriptor": "0x38ab80"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_FrontDown",
+        "Struck_BackDown"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "level raw0x58 wait",
+        "Rise_Front authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": 5,
+      "raw0x58Levels": [
+        1,
+        99
+      ],
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "blackblazer",
+      "class": "CNpcBlazer2",
+      "descriptor": "0x38bb78",
+      "creatureIndex": 21,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "skyblazer",
+      "class": "CNpcBlazer3",
+      "descriptor": "0x38bbd8",
+      "creatureIndex": 22,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "irongolem",
+      "class": "CNpcGolem3",
+      "descriptor": "0x38b1e8",
+      "creatureIndex": 25,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "actualReactionRoute": "queued EDamage and state stack",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 8,
+      "steps": [
+        "selected authored clip",
+        "EReturn"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "StopMoving"
+    },
+    {
+      "webKey": "blacktaurus",
+      "class": "CNpcTaurus2",
+      "descriptor": "0x38cc70",
+      "creatureIndex": 33,
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "actualReactionRoute": "direct Taurus state5",
+      "selectedAnimations": [
+        "Struck_Right",
+        "Struck_Left"
+      ],
+      "flags": 2,
+      "steps": [
+        "selected clip until model118; then idle event"
+      ],
+      "raw0x58WaitSeconds": null,
+      "raw0x58Levels": null,
+      "entryCleanup": "local movement fields5a0/5a4 zeroed"
+    }
+  ],
+  "objectiveProcedureResolution": [
+    {
+      "class": "CNpcGoldGolem",
+      "descriptor": "0x38b0c8",
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "completeReceiverEventRouteProven": false
+    },
+    {
+      "class": "CNpcMasterGolem",
+      "descriptor": "0x38bf18",
+      "resolvedBeAttackedProcedure": {
+        "state": "0x44d0046",
+        "handlerRva": "0xedfd0",
+        "declaringDescriptor": "0x38a618"
+      },
+      "completeReceiverEventRouteProven": false
+    }
+  ],
+  "summary": {
+    "total": 8,
+    "proven": 8,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion.fear-native-event-queue",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Admitted CNpcBase EDamage50010 is copied into Engine SendEvent queue before the receiver returns. HandleSentEvents uses the live growing count, dispatches non-deleted recipients through virtual+60, then releases records. Current eighteen Cells route through CNpcBase HandleEvent into CRational. This is queue order, not a wall-clock callback cadence."
+    },
+    {
+      "id": "potion.fear-current-state-dispatch",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "CRational HandleEvent searches the current state stack top-to-bottom and stops at a true handler result. HandlerForStateAndEvent resolves state IDs through derived-to-base descriptor tables; event codes are interpreted inside handlers, not the second table word. That word is overridden-state ID. Call unwinds nested states to its specified caller, resolves derived overrides, pushes the procedure and synchronously dispatches its input event; Return pops and synchronously dispatches EReturn to the parent."
+    },
+    {
+      "id": "potion.fear-active-inactive-routing",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Ordinary Active44d0059 handles EDamage by resolving its owner, setting the target, WoundedNotify and queuing ENpcBaseDamage44d000d. That event calls overridden BeAttackedAnimation44d0046 from Active. Inactive44d005c calls it directly after its target notification. Nak overrides Active/Inactive and directly calls48c0000. Reviewed ordinary idle/move/attack waits pass these damage events upward; Dragon attack waits first clear movement. Call discards nested attack/recovery states; it does not preserve an interrupted attack for later continuation. Active EReturn queues a rethink event."
+    },
+    {
+      "id": "potion.fear-down-rise-recovery",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The complete registered Nak, Panzer, CrossBow and LongBow recovery chains StopMoving, play the selected clip with flags8, wait GetAnimLength, then when field7d8 equals2 wait field7dc, play Rise_Front with flags8, wait that authored duration and Return. Type125 writes7d8=2 in the dependency proof. All eight concrete status initializers copy per-level Creatures.dat row58 into7dc. Original levels1..99 are Nak4, BloodNak3, all Panzer2, both CrossBow5 and LongBow5.5 seconds. LongBow removes the ARROW model child at entry. A universal two-second recovery is unsupported."
+    },
+    {
+      "id": "potion.fear-single-clip-recovery",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Blazer, Golem, Dragon and SoulCannon resolve the base44d0046 procedure: StopMoving, existing frozen/class-specific animation clearing gates, selected clip flags8, authored timer, Return. IceWind overrides it with a single authored-clip chain, also clears38ec and disables its four existing emitters. IceWind raw58 is not inserted as an extra wait. Gold/Master objective descriptors also resolve the base procedure, but their complete custom-main event route is not certified here."
+    },
+    {
+      "id": "potion.fear-authored-animation-timing",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "ANIM14 source header fields populate Animation+8 secondsPerFrame and+4 frameCount. NPC SKA GetAnimLength explicitly passes includeLastFrame0: Engine computes (frameCount−1)*original f32 SPF; includeLastFrame1 instead uses frameCount. Normal recovery stores that duration as f32 before SetTimerAfter adds current Timer+0c and stores an f32 deadline. Rounded catalog SPF must not replace the original header value."
+    },
+    {
+      "id": "potion.fear-taurus-state5-completion",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Taurus Update reaches state work only through its existing ownership/availability gates. State work also rejects nonlocal, frozen and held7f4 states. State5 waits while Timer+0c is below model GetTimeAnimEnd(+118); equality is eligible. It sets near/far next-attack timestamps to current time plus f32(0.2), queues44d0000 with flag1, and the registered4930002 handler invokes127800 to write state0 and Idle00. These are current-main-state transitions, not a universal callback/frame schedule."
+    },
+    {
+      "id": "potion.fear-taurus-animation-reuse",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Taurus direct Fear reaction uses ChangeAnimation flags2 and speed1. Entity AddAnimation forwards to model AddAnimation: when IsAnimationPlaying reports the same clip active, flags2 without flags1 returns before adding animation or updating model118. Otherwise model118 is f32(currentTime + (frameCount−1)*originalSPF*inverseSpeed), with inverseSpeed stored f32. A repeated same-playing clip may retain its existing end timestamp; normal flags8 recovery instead begins a new animation state."
+    }
+  ],
+  "completeFearRuntimeParity": false,
+  "completeAllNpcStates": false,
+  "limitations": [
+    "No original execution/emulation or browser result. The proof covers the listed ordinary current-state routes, not all possible native AI/death/recall/remote/custom states.",
+    "Web idle/move/attack/struck labels do not encode the complete native rational stack. Any mapping must retain its explicit adaptation boundary.",
+    "Source receiver eligibility, NoAnimation, frozen, local ownership and death gates remain effective. Recall invulnerability is a separate existing +5b8 admission gate, not an ordinary struck state.",
+    "Reaction clip choice was written before queued handling, so another admitted damage before dispatch may replace the selected clip; no per-packet animation snapshot is implied.",
+    "The ordinary Update callback cadence and timer-dispatch phase within each simulation step remain unproven. No fixed frame count or immediate same-frame effect is claimed.",
+    "Global brush-sector membership, source/team/mass/kick and player receivers require their separate proofs. These state routes do not authorize a radius-only candidate approximation.",
+    "Gold/Master descriptors prove base-procedure selection only. Their custom main-loop state behavior and objective damage policy are not claimed equivalent.",
+    "Exact visual blending, audio, interpolation, and complete effect presentation remain separate from these gameplay state/timer claims."
+  ]
+}

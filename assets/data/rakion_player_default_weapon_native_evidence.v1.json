@@ -1,0 +1,2802 @@
+{
+  "schemaVersion": 1,
+  "build": 1026,
+  "method": "Pure-static original bytes/data; no original execution or emulation",
+  "sources": {
+    "originalSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "decodedDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+    "protectedImports": {
+      "ok": true,
+      "sourceBuild": 1026,
+      "executedOriginalCode": false,
+      "emulatedOriginalCode": false,
+      "programDataSha256": "e57e7a466fabf702600c267c069cf9be523ef54963c13497411a61a18bad75da",
+      "originalMetadataRva": "0x4cee0f",
+      "metadataBytes": 52903,
+      "metadataSha256": "bd4c44f8529ef80a4d88826455f64bd1558ed22612922e3d3bdef94b24765dfc",
+      "protectedTableBytes": 47459,
+      "protectedTableSha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148",
+      "imports": 1180,
+      "liveEngineExportMatches": 973,
+      "selectedIdentities": [
+        {
+          "iatRva": 2831796,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 53184
+        },
+        {
+          "iatRva": 2831824,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?FindFirstAnimationID@CModelInstance@@QAEJXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1411328
+        },
+        {
+          "iatRva": 2833716,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?GetKeyCmd@CKeyCommand@@QAEJXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610176
+        },
+        {
+          "iatRva": 2833720,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?SetKeyCmd@CKeyCommand@@QAEXJ@Z",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610144
+        },
+        {
+          "iatRva": 2833724,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?AddKeyCmd@CKeyCommand@@QAEXJ@Z",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610160
+        }
+      ],
+      "thirdSection": {
+        "rva": "0x37e000",
+        "nativeDecodedBytes": 86016,
+        "consumedBytes": 26671,
+        "huffmanRebuilds": 4,
+        "sha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4"
+      },
+      "productionGameplayAuthorityGranted": false
+    },
+    "originalCodeExecutedOrEmulated": false
+  },
+  "inherited": {
+    "sha256": "dc4e26296b9525ca59a6652300e29542583b6fc7a51f0a1c527aa4e901887d48",
+    "claims": ["weapon.folder-model-selection", "weapon.current-child-mount", "weapon.initial-rest-pose", "weapon.blade-marker-selector", "weapon.marker-pose-query", "weapon.marker-consumers"]
+  },
+  "claims": [
+    {
+      "id": "weapon.default-accessory-selection",
+      "scope": "Fresh v18 dependency proves initial zero IDs choose non-05 Standard folders, current nonzero item folders and fixed Chaos folders. Close case is the same primary folder/name plus _Case.smc; range case is the same secondary folder/name plus _Case.smc; Archer left Bow uses that same secondary folder. These suffix helpers are not independent hardcoded default resources. Data rows record successful original resources; default fields remain mutable."
+    },
+    {
+      "id": "weapon.accessory-mount-dispatch",
+      "scope": "On the successful ChangePlayerModel path SetArmor precedes SetWeapon. Standard SetArmor calls SetAccessariesOn: remove old L_WEAPON/CLOSE_WEAPON_CASE/RANGE_WEAPON_CASE; Archer class1 then adds Bow at L_Weapon, primary close case at Ponytail_D and secondary range case at Case_D. Other Standard classes except Mage3 add only range case at Case_D. Chaos SetArmor adds only Archer Bow at L_Weapon on this accessory branch. Case visibility across later gameplay, armor slots and failure/exception handling are not generalized."
+    },
+    {
+      "id": "weapon.initial-active-stowed-dispatch",
+      "scope": "SetWeapon reads current slot for Standard. Slot1 calls SetWeaponOn1; slot2 calls SetWeaponOn2 then SetWeaponOff1 (restow primary). Chaos first forces Archer slot2 or other classes slot1, then calls SetWeaponOn of that slot and skips Standard restow. Actual On/Off child names/mounts, Blacksmith switch, Mage offhand, source OFFSET, and initial empty animation queue are inherited immutable v18 claims. This is bounded reconstruction dispatch, not every later weapon/action transition or simultaneous visibility policy."
+    },
+    {
+      "id": "weapon.observed-case-offset",
+      "scope": "Inherited native SMC OFFSET reader/SetOffset/FromEuler and AddChild retention establish translation then heading-Y * pitch-X * bank-Z rotation. The only nonzero selected accessory offsets in these rows are Archer Dirk_Case item2433/2434/2435: [0,-.02,0,0,-30,0]. Thus its semantic rotation is X=-30 degrees, quaternion XYZW[-sin(15deg),0,0,cos(15deg)], applied below the parent bone. Reported float32 quaternion is a bounded math projection; native FSIN accuracy, global x87 modes, arbitrary Euler inputs and bit-exact final matrices are not claimed."
+    },
+    {
+      "id": "weapon.ordered-bow-envelopes",
+      "scope": "The ANIM14 reader retains each serialized bone envelope in a 0x2c-stride array. MatchAnims iterates that array in increasing order, resolves each envelope to the current model skeleton bone, and updates the same render-bone record before the next envelope. At effective animation weight1, later duplicate position/rotation envelopes replace earlier ones, including the observed duplicate Bow_UBone04/Bow_DBone04 tracks. During partial fade/strength each duplicate is processed sequentially; deduplicating to the final envelope is not claimed equivalent. Complete animation-queue timing, interpolation/FPU equivalence and cache scheduling are excluded."
+    }
+  ],
+  "pins": [
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x149dc0",
+      "bytes": 628,
+      "meaning": "Whole Standard accessory routine: class1 Bow/close case/range case; non-Mage other classes range case",
+      "sha256": "5879149d9fa697d7053b5f6711f52cfc7cda358f8722328bbefa293913affc84"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x14a040",
+      "bytes": 391,
+      "meaning": "Whole SetArmor: Chaos Archer left Bow; Standard calls accessory routine",
+      "sha256": "63d647807e76aca9efb2159964b81b8ffaa7e76cf27443f6d85ad749a430401b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x138aa0",
+      "bytes": 266,
+      "meaning": "Close case filename uses primary folder/name plus _Case.smc",
+      "sha256": "d962b7e97a930addf35eba89eb6d9def5f1b5472116cc8d6d068f67985cd5ac4"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x138bb0",
+      "bytes": 266,
+      "meaning": "Range case filename uses secondary folder/name plus _Case.smc",
+      "sha256": "8201cb2ce8f644dc36d43ab32ccb025a84fae9dde0c13c58eba97d7e2ba4ed30"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1738c0",
+      "bytes": 275,
+      "meaning": "SetWeapon resets latches; Chaos fixes slot2 Archer/slot1 others; slot2 Standard restows primary",
+      "sha256": "1fe77449fe0e287f1692ad30de2c5ec6f7d66ceec502deb237aabc0294aebf9b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x154510",
+      "bytes": 104,
+      "meaning": "ChangePlayerModel calls InitArmorFlag then SetArmor then SetWeapon in order",
+      "sha256": "405ac51ab8341188873a3d65ce14513b861147ee76681c6ac2f7fad38d54256a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dbcac",
+      "bytes": 9,
+      "meaning": "L_WEAPON",
+      "sha256": "708fe92daa2738fb372892523228a9f859b1c140430b0a44ba0cab1ed0eb5fca"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dbc98",
+      "bytes": 18,
+      "meaning": "CLOSE_WEAPON_CASE",
+      "sha256": "d5ecec142e7047bed1ea07980b7ed384cdc95ffa8f44585516c4690fb928f154"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dbc84",
+      "bytes": 18,
+      "meaning": "RANGE_WEAPON_CASE",
+      "sha256": "e924de8551aab1fcdeb4facf649e7768afe5fbc321c201e3edef1fc7bdb9b5a6"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3610",
+      "bytes": 9,
+      "meaning": "L_Weapon",
+      "sha256": "aa1a6eb67b449c2734a2e55a5b02ae9cf6a7494d5c7a4082179974e91bfe5a2e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dd728",
+      "bytes": 11,
+      "meaning": "Ponytail_D",
+      "sha256": "efce326b907253100307f8b2141befb9e671ccb881816c4e3d72971b47a75f85"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dd720",
+      "bytes": 7,
+      "meaning": "Case_D",
+      "sha256": "c8667fc539fb868ad347ef711a7b8bdebd3aea091b0ed044fc3045786ac184ee"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dc6ac",
+      "bytes": 10,
+      "meaning": "_Case.smc",
+      "sha256": "75280f12e7fc4156267b85d2f5a2b4c2da320791004dc7ecac83b94888fda0ae"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x14e7a0",
+      "bytes": 1456,
+      "meaning": "Whole ANIM v14 reader retains serialized bone-envelope order with 0x2c entries",
+      "sha256": "f5abc0f3eb65af6ab7d644da29f56bdeff95db865975addce84b3c87b56effa5"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x162ae0",
+      "bytes": 4088,
+      "meaning": "Whole MatchAnims: sequential envelope updates including full-strength replacement and partial interpolation",
+      "sha256": "08750abe2d574c68f2233d6be9bd322d0da7e2e04858d0d565e76b871622e11c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x16c1a0",
+      "bytes": 58,
+      "meaning": "FindBoneInLOD resolves each envelope global ID in current model skeleton LOD",
+      "sha256": "486d5c02c903f92f112dab263541713c842c8fe5bca24789f4b2878d4f063aee"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x16be40",
+      "bytes": 106,
+      "meaning": "Bone index hash-table lookup success returns skeleton index",
+      "sha256": "d3ec8d3e1f0a24c05a416bd0a9489caf93f8b436ab1c0779e1850390d4c5e119"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xc240",
+      "bytes": 4,
+      "meaning": "Bone envelope array count accessor",
+      "sha256": "4fcfd6da6fcdfea316f1412a15ebf64eb1f695772ed7cf4034e966166fceccaa"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x14f570",
+      "bytes": 504,
+      "meaning": "Quaternion Slerp helper used for frame interpolation and partial animation blend",
+      "sha256": "2e4137da7f3be06eb97c6866606cf6c1513ba10856c404d87e46eda2d64deba5"
+    }
+  ],
+  "liveExports": [
+    {
+      "module": "entitiesmp",
+      "name": "?SetAccessariesOn@CPlayer@@QAEXXZ",
+      "rva": "0x149dc0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?SetArmor@CPlayer@@QAEXXZ",
+      "rva": "0x14a040"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?GetFileName_CloseWeapon_Case@CPlayer@@QAE?AVCTFileName@@XZ",
+      "rva": "0x138aa0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?GetFileName_RangeWeapon_Case@CPlayer@@QAE?AVCTFileName@@XZ",
+      "rva": "0x138bb0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?GetFileName_L_Weapon@CPlayer@@QAE?AVCTFileName@@XZ",
+      "rva": "0x1389e0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?SetWeapon@CPlayerAnimator@@QAEXXZ",
+      "rva": "0x1738c0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?ChangePlayerModel@CPlayer@@QAEXVCTFileName@@@Z",
+      "rva": "0x154510"
+    },
+    {
+      "module": "engine",
+      "name": "?Read_t@CAnimSet@@UAEXPAVCTStream@@@Z",
+      "rva": "0x14e7a0"
+    },
+    {
+      "module": "engine",
+      "name": "?FindBoneInLOD@CSkeleton@@QBEJJJ@Z",
+      "rva": "0x16c1a0"
+    }
+  ],
+  "contract": {
+    "classes": [
+      {
+        "classId": 0,
+        "className": "swordman",
+        "primaryName": "Sword",
+        "secondaryName": "Dagger",
+        "leftName": null
+      },
+      {
+        "classId": 1,
+        "className": "battlebow",
+        "primaryName": "Dirk",
+        "secondaryName": "Arrow",
+        "leftName": "Bow"
+      },
+      {
+        "classId": 2,
+        "className": "blacksmith",
+        "primaryName": "Maul",
+        "secondaryName": "Axe",
+        "leftName": null
+      },
+      {
+        "classId": 3,
+        "className": "mage",
+        "primaryName": "Wand",
+        "secondaryName": "Mace",
+        "leftName": null
+      },
+      {
+        "classId": 4,
+        "className": "ninja",
+        "primaryName": "Katana",
+        "secondaryName": "Shuriken",
+        "leftName": null
+      }
+    ],
+    "accessoryDefaults": [
+      {
+        "classId": 0,
+        "className": "swordman",
+        "form": 0,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_00/dagger_case.smc",
+            "sourceSha256": "f88319882d417eca67d8089eea839770a20c4039767d72e9743743985232d402",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "classId": 1,
+        "className": "battlebow",
+        "form": 0,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/bow.smc",
+            "sourceSha256": "884c7d48943ef0e7052edf763e14abc21bf5076c324285e282354c57eaabcd84",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_00/dirk_case.smc",
+            "sourceSha256": "3d61b49b80b84742460de4c16c0ad7db104b2f78dc3ddfb180b612049f394f53",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow_case.smc",
+            "sourceSha256": "dd45c2a1da24dde06d943c96766709cc84436e4a84aecd3b6fa1228bf43296e7",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "classId": 2,
+        "className": "blacksmith",
+        "form": 0,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_00/axe_case.smc",
+            "sourceSha256": "77dbfbcbc4770f223b1cb69384dcaeea20322efd15a03fef78d32cdaab6b18bc",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "classId": 3,
+        "className": "mage",
+        "form": 0,
+        "accessories": []
+      },
+      {
+        "classId": 4,
+        "className": "ninja",
+        "form": 0,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_00/shuriken_case.smc",
+            "sourceSha256": "09ca8f659cf112996bae27bca1f528c830929ab8d88120de3bfdc4a86538f42f",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "classId": 0,
+        "className": "swordman",
+        "form": 1,
+        "accessories": []
+      },
+      {
+        "classId": 1,
+        "className": "battlebow",
+        "form": 1,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/chaos/weapon/bow.smc",
+            "sourceSha256": "74b13b64eb92b67864aa950ee43b814b376100aa064ab948d8186ba49b380b73",
+            "bytes": 450,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "classId": 2,
+        "className": "blacksmith",
+        "form": 1,
+        "accessories": []
+      },
+      {
+        "classId": 3,
+        "className": "mage",
+        "form": 1,
+        "accessories": []
+      },
+      {
+        "classId": 4,
+        "className": "ninja",
+        "form": 1,
+        "accessories": []
+      }
+    ],
+    "selectedItemAccessories": [
+      {
+        "itemId": 1501,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_01/dagger_case.smc",
+            "sourceSha256": "51013cd4eec207b40d596613ca8babfc5daeea3b2dc0ac18ad8e56ff666016f9",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1504,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_02/dagger_case.smc",
+            "sourceSha256": "eb44265e85655459f6673624a27347ff462301e27203384bd58149beed7cdb27",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1508,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_03/dagger_case.smc",
+            "sourceSha256": "9f6a123e8ace94eecb9147c799e9ab5215312478158b6251ad7ea84966ef0115",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1509,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_03/dagger_case.smc",
+            "sourceSha256": "9f6a123e8ace94eecb9147c799e9ab5215312478158b6251ad7ea84966ef0115",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1510,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/05_item/weapon_secondary/secondary_00/dagger_case.smc",
+            "sourceSha256": "90e84570223af30e6c53f9287ed07132079ddd3284cc2b9394f63d194f04d753",
+            "bytes": 551,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1511,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_04/dagger_case.smc",
+            "sourceSha256": "02e0175d26ad452b1e51f97975ff2e8acbb72d4a98757b7199df1697b5ebd58c",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1512,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_09/dagger_case.smc",
+            "sourceSha256": "e1ed1ec4f652425c06945bdf437bda536d7b27cd7ce45bf612ab4ce964149a58",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1513,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_10/dagger_case.smc",
+            "sourceSha256": "b1bf0462621a24c9d02480926635912528820c2583437b58c9177a9f455e0d62",
+            "bytes": 542,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1514,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/05_item/weapon_secondary/secondary_01/dagger_case.smc",
+            "sourceSha256": "44d4d60aefe94745900c355a0ff193f5abb18a9f8aec0f7e84e72d7fa4f768b9",
+            "bytes": 551,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1515,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_05/dagger_case.smc",
+            "sourceSha256": "a7efb0b7065dfabb04d4ec7e83ffe8b5cbf4819d5b30736a7b3ab56371bec58c",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1518,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/05_item/weapon_secondary/secondary_02/dagger_case.smc",
+            "sourceSha256": "8bf359b857260a09e26ee9d9d8f8cd029df52fce31c0af8e12c1d9dfa4c7ef42",
+            "bytes": 551,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1519,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_06/dagger_case.smc",
+            "sourceSha256": "677569d7c8d78c60c02ad4fd90acab1a9962d8006e876ff961026c6f74a29737",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1520,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_06/dagger_case.smc",
+            "sourceSha256": "677569d7c8d78c60c02ad4fd90acab1a9962d8006e876ff961026c6f74a29737",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1523,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/05_item/weapon_secondary/secondary_03/dagger_case.smc",
+            "sourceSha256": "fc1a0bdb1e88094e1a2db34455f7307f0755e57f00ef05bb2ed9412bb3841fff",
+            "bytes": 551,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1524,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_07/dagger_case.smc",
+            "sourceSha256": "9d0bace33d7992ae1b0a316e847f47f0c602d94479a89ac8df25db8179f233d9",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1525,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/05_item/weapon_secondary/secondary_04/dagger_case.smc",
+            "sourceSha256": "67804bde8dd783dff76e4588c15fb1e31029de6281beddbd126162eb28b2c88d",
+            "bytes": 650,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1526,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/05_item/weapon_secondary/secondary_04/dagger_case.smc",
+            "sourceSha256": "67804bde8dd783dff76e4588c15fb1e31029de6281beddbd126162eb28b2c88d",
+            "bytes": 650,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1530,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_08/dagger_case.smc",
+            "sourceSha256": "fc81ef8359bf9453cac47730a8958d71a4a0967c031f8280e95fb8f9af314164",
+            "bytes": 535,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1533,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/05_item/weapon_secondary/secondary_05/dagger_case.smc",
+            "sourceSha256": "f3ffa9e722ecc6456333c43da0cac9c756523a757889d292a8a15adc1387c500",
+            "bytes": 551,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1534,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/05_item/weapon_secondary/secondary_05/dagger_case.smc",
+            "sourceSha256": "f3ffa9e722ecc6456333c43da0cac9c756523a757889d292a8a15adc1387c500",
+            "bytes": 551,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1535,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/05_item/weapon_secondary/secondary_05/dagger_case.smc",
+            "sourceSha256": "f3ffa9e722ecc6456333c43da0cac9c756523a757889d292a8a15adc1387c500",
+            "bytes": 551,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1536,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_11/dagger_case.smc",
+            "sourceSha256": "e3373d425787db69997d244f38e1719f82240824b869d52c0afc36b0b9991634",
+            "bytes": 542,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 1537,
+        "classId": 0,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/swordman/standard/weapon_secondary/secondary_12/dagger_case.smc",
+            "sourceSha256": "8489dfa9e1743b6ee5b5b73d099564e1783416c727d1ff05bda7f430b67da756",
+            "bytes": 542,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2401,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_01/dirk_case.smc",
+            "sourceSha256": "99c455283cae51d745c04e6978fb2d4947b6962d7f17cb97bf1e91f7879ca314",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2404,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_02/dirk_case.smc",
+            "sourceSha256": "0b4b82ee7f8b7aa08225532e77a73777642b9a2359509d5314968df651d2946f",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2408,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_03/dirk_case.smc",
+            "sourceSha256": "2dc20de2d590f36ad8d48c4d0ef6b2b70e13f54b9dc13dfb4e858e8f67fb7b81",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2409,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_03/dirk_case.smc",
+            "sourceSha256": "2dc20de2d590f36ad8d48c4d0ef6b2b70e13f54b9dc13dfb4e858e8f67fb7b81",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2410,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_00/dirk_case.smc",
+            "sourceSha256": "b301fe2181b7fd65feb008d217a079be766619babdcf7a8475febd1c2c10c5e3",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2411,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_04/dirk_case.smc",
+            "sourceSha256": "3748bdf1108735fde763aa5826b2d2a01d1bfa6535273847ce23aa7fb026c0c9",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2412,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_09/dirk_case.smc",
+            "sourceSha256": "a75ff188a86a8050867cc2452c9e9a35b80f466c2e4ba8602b2870cafc6ebba6",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2413,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_10/dirk_case.smc",
+            "sourceSha256": "3d46a94741b7ede62390d708362a0a414f51d78fb0dfc97b9ded5e400c8f922d",
+            "bytes": 522,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2414,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_01/dirk_case.smc",
+            "sourceSha256": "09549d03565adcf2acf6ae3dbbf904dce47872882f9a258598550c1a437b79ab",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2415,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_05/dirk_case.smc",
+            "sourceSha256": "3748bdf1108735fde763aa5826b2d2a01d1bfa6535273847ce23aa7fb026c0c9",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2418,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_02/dirk_case.smc",
+            "sourceSha256": "63fdde130532eb2cb106d7e35f77a99068b5a1156ec277cc90948f5ba27d9ea9",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2419,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_06/dirk_case.smc",
+            "sourceSha256": "30fc22bab5970f58c7c0d2f7169f91e2a155f8b0cff1c09e421f8a5c9083b826",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2420,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_06/dirk_case.smc",
+            "sourceSha256": "30fc22bab5970f58c7c0d2f7169f91e2a155f8b0cff1c09e421f8a5c9083b826",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2423,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_03/dirk_case.smc",
+            "sourceSha256": "b30b2b4ffd1fb908b545a03fd389e8362b8d40eeb35368e1c8f441348f4c350f",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2424,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_07/dirk_case.smc",
+            "sourceSha256": "6a6f5651a69fc251a8c104b87483d79cabd18b74c63d32ba4116902a12d6a7f2",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2425,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_04/dirk_case.smc",
+            "sourceSha256": "a10a75bc0c0fe1e87c3733710a3942e88e44cc810ca5dbfde4ed8d641486de13",
+            "bytes": 492,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2426,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_04/dirk_case.smc",
+            "sourceSha256": "a10a75bc0c0fe1e87c3733710a3942e88e44cc810ca5dbfde4ed8d641486de13",
+            "bytes": 492,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2430,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_08/dirk_case.smc",
+            "sourceSha256": "4f4d8dfba75c1191ea647249014a527fa1ae1c294e84f0171f9dfca0b83db309",
+            "bytes": 515,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2433,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_05/dirk_case.smc",
+            "sourceSha256": "0c0dda8a3830e228ad8199f61e4fc43257f8c27101a955dfc72550724c344323",
+            "bytes": 562,
+            "offsetHpb": [0.0, -0.02, 0.0, 0.0, -30.0, 0.0]
+          }
+        ]
+      },
+      {
+        "itemId": 2434,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_05/dirk_case.smc",
+            "sourceSha256": "0c0dda8a3830e228ad8199f61e4fc43257f8c27101a955dfc72550724c344323",
+            "bytes": 562,
+            "offsetHpb": [0.0, -0.02, 0.0, 0.0, -30.0, 0.0]
+          }
+        ]
+      },
+      {
+        "itemId": 2435,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_05/dirk_case.smc",
+            "sourceSha256": "0c0dda8a3830e228ad8199f61e4fc43257f8c27101a955dfc72550724c344323",
+            "bytes": 562,
+            "offsetHpb": [0.0, -0.02, 0.0, 0.0, -30.0, 0.0]
+          }
+        ]
+      },
+      {
+        "itemId": 2436,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_11/dirk_case.smc",
+            "sourceSha256": "029b3dbaa640fb2eefb7e42afb3bdfef9b8dd49b1dd94cca34c6d1fd3fdbae4d",
+            "bytes": 522,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2437,
+        "classId": 1,
+        "weapon": 1,
+        "accessories": [
+          {
+            "childName": "CLOSE_WEAPON_CASE",
+            "parentBone": "Ponytail_D",
+            "weaponFolder": 1,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_primary/primary_12/dirk_case.smc",
+            "sourceSha256": "4d854c3df75a2a83cddba42884865e24d5323744d463b0655162a6af673d4ab0",
+            "bytes": 522,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2501,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/bow.smc",
+            "sourceSha256": "0e96c9be46fbdc19d1dd5545f5d3e4addf1b72124863503c7001c08ae3188cfd",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/arrow_case.smc",
+            "sourceSha256": "ca74527fe338fd246b6e5161fa3f8812c0324988d0137cbb15b59c8d68ab33cb",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2502,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/bow.smc",
+            "sourceSha256": "0e96c9be46fbdc19d1dd5545f5d3e4addf1b72124863503c7001c08ae3188cfd",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/arrow_case.smc",
+            "sourceSha256": "ca74527fe338fd246b6e5161fa3f8812c0324988d0137cbb15b59c8d68ab33cb",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2503,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/bow.smc",
+            "sourceSha256": "0e96c9be46fbdc19d1dd5545f5d3e4addf1b72124863503c7001c08ae3188cfd",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/arrow_case.smc",
+            "sourceSha256": "ca74527fe338fd246b6e5161fa3f8812c0324988d0137cbb15b59c8d68ab33cb",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2504,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/bow.smc",
+            "sourceSha256": "65197ed980e16489f3a5a04ddfc9b1aaa7bd4f894600a457188430cf72470fa9",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/arrow_case.smc",
+            "sourceSha256": "061b024ab4b3e0638de469eebef3e0d551ab4a032fee499bd4548490f22f2164",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2505,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/bow.smc",
+            "sourceSha256": "65197ed980e16489f3a5a04ddfc9b1aaa7bd4f894600a457188430cf72470fa9",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/arrow_case.smc",
+            "sourceSha256": "061b024ab4b3e0638de469eebef3e0d551ab4a032fee499bd4548490f22f2164",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2508,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/bow.smc",
+            "sourceSha256": "963934b5a11c826ba7bbfe5ef474b867dae1ea784311282b86bbe69183bcba3f",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow_case.smc",
+            "sourceSha256": "01d353dcb631a8c694ccc4be0968108ec5a7c34777835430795aff4bbbbf954f",
+            "bytes": 478,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2509,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/bow.smc",
+            "sourceSha256": "963934b5a11c826ba7bbfe5ef474b867dae1ea784311282b86bbe69183bcba3f",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow_case.smc",
+            "sourceSha256": "01d353dcb631a8c694ccc4be0968108ec5a7c34777835430795aff4bbbbf954f",
+            "bytes": 478,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2510,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/bow.smc",
+            "sourceSha256": "abb409350c708fe59591ae7e21f4c2bce4ba45d5765b0d21b1bc7723f6465ab7",
+            "bytes": 575,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow_case.smc",
+            "sourceSha256": "f52e6735e549bb86db378b725c379f3cb44f057206daf61aa5f9d1f07d888408",
+            "bytes": 549,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2511,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/bow.smc",
+            "sourceSha256": "00ddbd39569a89690b365483b282225c427a5525aa400dfd841916b74292765f",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/arrow_case.smc",
+            "sourceSha256": "82260373b415ff33539f54beb93ae4e83ad2e7f429904e86cfe3e62b403841e9",
+            "bytes": 478,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2512,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/bow.smc",
+            "sourceSha256": "bc3aa7bb187c86624398cc2483dc6b9f5a6cae3d16b48e2ccbedcdd4b5ea3be5",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/arrow_case.smc",
+            "sourceSha256": "357ea96438f357f8cef32e9be2098da72ad0f83284eb2015bfa2ee204f6a7fe9",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2513,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/bow.smc",
+            "sourceSha256": "13181a2d96b516befef54a8b48ba59bf43e0bac03f7d1e721c7be49f4fca0d6a",
+            "bytes": 566,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow_case.smc",
+            "sourceSha256": "52ab5e1db640b4337e3022a0de33ad097e327b74d93c1b23057b4a6bcf89cfcb",
+            "bytes": 540,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2514,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/bow.smc",
+            "sourceSha256": "931df2f56f529d9515e0437b1d16e40912a1b2e52c8db6cbc940287ee17b3c43",
+            "bytes": 575,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/arrow_case.smc",
+            "sourceSha256": "d1937fd378110d2f95598d88bbfd669d8b0c8bd396423a605fdaaa35b9ef3017",
+            "bytes": 549,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2515,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/bow.smc",
+            "sourceSha256": "6f66e60794c23456eac5f0754fcebd5e593a35bdd3a230227bfdedf954348484",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/arrow_case.smc",
+            "sourceSha256": "daa082ee79ef4aa11253c2f0940ce5779c3a66a4fe9f5ef81b4762ee7b748399",
+            "bytes": 478,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2516,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/bow.smc",
+            "sourceSha256": "6f66e60794c23456eac5f0754fcebd5e593a35bdd3a230227bfdedf954348484",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/arrow_case.smc",
+            "sourceSha256": "daa082ee79ef4aa11253c2f0940ce5779c3a66a4fe9f5ef81b4762ee7b748399",
+            "bytes": 478,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2518,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/bow.smc",
+            "sourceSha256": "fd5a23abbe014242b7258df93e263c22296f96331fe44e0b8781f3b52efab2df",
+            "bytes": 575,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/arrow_case.smc",
+            "sourceSha256": "266743ba5478b186b8e09c3e62f6b98b8e1714f2fdc700cfc1747b8b1a7f3093",
+            "bytes": 549,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2519,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/bow.smc",
+            "sourceSha256": "6e206c4de8cbb8778214036b6f4eed1d39f92def2384ee697f584b4d22479a8f",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow_case.smc",
+            "sourceSha256": "d147f7e56c33e71205771cd26c4d80cbf99212a66a9d5a360986c8c39ab1aaf8",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2520,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/bow.smc",
+            "sourceSha256": "6e206c4de8cbb8778214036b6f4eed1d39f92def2384ee697f584b4d22479a8f",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow_case.smc",
+            "sourceSha256": "d147f7e56c33e71205771cd26c4d80cbf99212a66a9d5a360986c8c39ab1aaf8",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2522,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/bow.smc",
+            "sourceSha256": "b2944c389ab699cf1c00c05dfcdc3bfcfaf6ca3f59a5bb91e19568fb3424c1f0",
+            "bytes": 587,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/arrow_case.smc",
+            "sourceSha256": "53dbbae06beea41216d05c64f8badf59bfefbec9bd222154c70cc3955771aca0",
+            "bytes": 549,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2523,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/bow.smc",
+            "sourceSha256": "b2944c389ab699cf1c00c05dfcdc3bfcfaf6ca3f59a5bb91e19568fb3424c1f0",
+            "bytes": 587,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/arrow_case.smc",
+            "sourceSha256": "53dbbae06beea41216d05c64f8badf59bfefbec9bd222154c70cc3955771aca0",
+            "bytes": 549,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2524,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/bow.smc",
+            "sourceSha256": "953b7b6afb0aeaf581a9d112c8de6b1f2ebd241834e5e23ef5132bffc95f5a0b",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/arrow_case.smc",
+            "sourceSha256": "3bbe4189e209594ea9ba37dac460d49df76dc676f3724b330e87674e4e8276ee",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2525,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/bow.smc",
+            "sourceSha256": "f5192ac29f8fb5dae79056e56ecdd964640d9228a30bf541a676521e842a09ca",
+            "bytes": 609,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/arrow_case.smc",
+            "sourceSha256": "4dd081045e021a588c44b113b33d84653065046c93094a904d13ea4092ae1115",
+            "bytes": 510,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2526,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/bow.smc",
+            "sourceSha256": "f5192ac29f8fb5dae79056e56ecdd964640d9228a30bf541a676521e842a09ca",
+            "bytes": 609,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/arrow_case.smc",
+            "sourceSha256": "4dd081045e021a588c44b113b33d84653065046c93094a904d13ea4092ae1115",
+            "bytes": 510,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2530,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/bow.smc",
+            "sourceSha256": "ed4c882d36ba5dd2f5658c401ba6cf207c05d8e882830ec29258cc102ceb93ef",
+            "bytes": 559,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/arrow_case.smc",
+            "sourceSha256": "54233be33b576936ebba4831fd3b4dd74feae6d6bc49be61f53aed3275246aa1",
+            "bytes": 533,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2533,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/bow.smc",
+            "sourceSha256": "1db6a9eabb6ef4278acf7d949543c67e589d5cc3e049488ee76206a07e0dc606",
+            "bytes": 575,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow_case.smc",
+            "sourceSha256": "a0e70bbdeeda50d5260bce8a51a8d57dae50856916203ce042b0fee7004802a0",
+            "bytes": 549,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2534,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/bow.smc",
+            "sourceSha256": "1db6a9eabb6ef4278acf7d949543c67e589d5cc3e049488ee76206a07e0dc606",
+            "bytes": 575,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow_case.smc",
+            "sourceSha256": "a0e70bbdeeda50d5260bce8a51a8d57dae50856916203ce042b0fee7004802a0",
+            "bytes": 549,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2535,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/bow.smc",
+            "sourceSha256": "1db6a9eabb6ef4278acf7d949543c67e589d5cc3e049488ee76206a07e0dc606",
+            "bytes": 575,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow_case.smc",
+            "sourceSha256": "a0e70bbdeeda50d5260bce8a51a8d57dae50856916203ce042b0fee7004802a0",
+            "bytes": 549,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2536,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/bow.smc",
+            "sourceSha256": "7f7c4549de7a6c373e070c7a41a312cc6334b337808d04db381be32694bd82ba",
+            "bytes": 566,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/arrow_case.smc",
+            "sourceSha256": "962af80ce71f5b3629390727c800d6bf2b8af778f2d822c537ba1d6f4352130c",
+            "bytes": 540,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 2537,
+        "classId": 1,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "L_WEAPON",
+            "parentBone": "L_Weapon",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/bow.smc",
+            "sourceSha256": "5b974cb5e487e2abf71dbdfef96706304f40432b58e74e6827d7bbbb3385af74",
+            "bytes": 566,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          },
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/arrow_case.smc",
+            "sourceSha256": "ca1de4647bc1c7f972bda2befe1b813566dc3087c5d4440a9eb01bbf12e2fb59",
+            "bytes": 540,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3501,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_01/axe_case.smc",
+            "sourceSha256": "ece6b56c278ad2dd368c1a423d0e35c2d7e868faf08d81e9cf2126fd68eb5757",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3504,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_02/axe_case.smc",
+            "sourceSha256": "55fe0aa7edfd93bd57b40dc76d521a9480468f432d6a4c832105df0e964c8327",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3508,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_03/axe_case.smc",
+            "sourceSha256": "1605a6db0df872a295b503b82d51e51bcf8a6e11869a1304fcfa3998ed11cba4",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3509,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_03/axe_case.smc",
+            "sourceSha256": "1605a6db0df872a295b503b82d51e51bcf8a6e11869a1304fcfa3998ed11cba4",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3510,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_00/axe_case.smc",
+            "sourceSha256": "00ca1696c36f3fb46986561d228732420a9dc86a7b7cdda6d1eb16623c3754f3",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3511,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_04/axe_case.smc",
+            "sourceSha256": "8f35880c95cb5044300145afe8ac45aef6cf45b08639705abdfecdc8964aaaca",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3512,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_09/axe_case.smc",
+            "sourceSha256": "28efd8acf5f7c78225d0a3cc27e22f403fe80a92077c091354bfa28db5563880",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3513,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_10/axe_case.smc",
+            "sourceSha256": "56328acabb1f503e4310ac3b0dd8855e37cc49ff6c95e41e285e4c454002459d",
+            "bytes": 536,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3514,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_01/axe_case.smc",
+            "sourceSha256": "31a00a3c12b74aa9f273721d4ba0e0de84abce8f1c8f519e324284a91a670896",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3515,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_05/axe_case.smc",
+            "sourceSha256": "c13084915e2eddb66be97916af6c0d1cf3b1fb8c30a519e116ef3f2e8590b05e",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3518,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_02/axe_case.smc",
+            "sourceSha256": "c37d4b206054df50bfd2000967fbc558bce63c0f55ae653f62cf53054d3c52e6",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3519,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_06/axe_case.smc",
+            "sourceSha256": "0d828d57fadf40fb32e01bf1e99e3045002de16d3648a2876aa3938e095a983a",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3520,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_06/axe_case.smc",
+            "sourceSha256": "0d828d57fadf40fb32e01bf1e99e3045002de16d3648a2876aa3938e095a983a",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3523,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_03/axe_case.smc",
+            "sourceSha256": "785736328641faa96307699a9752745de4a985b31122a1598694593e0c2cda22",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3524,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_07/axe_case.smc",
+            "sourceSha256": "4292a5a5766315c0954189820df89dd76b6b2be06b36e41e5ec899d3a4e3ec1a",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3525,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_04/axe_case.smc",
+            "sourceSha256": "7974a20bfb5b2dff309ed46fafb922ebe2cf0a1c5d5057ebc17d5e2a59183952",
+            "bytes": 563,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3526,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_04/axe_case.smc",
+            "sourceSha256": "7974a20bfb5b2dff309ed46fafb922ebe2cf0a1c5d5057ebc17d5e2a59183952",
+            "bytes": 563,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3530,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_08/axe_case.smc",
+            "sourceSha256": "32c04491f4ee4daa327af6e5ed9e96f7ec477af0e2da3c28bf6eba23b0f6cb1b",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3533,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_05/axe_case.smc",
+            "sourceSha256": "8ff644a84edccbb28675fa6aa1b9bc27884da4973c61afe99be0e02d74a099d1",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3534,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_05/axe_case.smc",
+            "sourceSha256": "8ff644a84edccbb28675fa6aa1b9bc27884da4973c61afe99be0e02d74a099d1",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3535,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_05/axe_case.smc",
+            "sourceSha256": "8ff644a84edccbb28675fa6aa1b9bc27884da4973c61afe99be0e02d74a099d1",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3536,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_11/axe_case.smc",
+            "sourceSha256": "6fddc637bbcf37775c280f57ca425712b9ea6959c7ba49a890a8ff99513bcc20",
+            "bytes": 536,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 3537,
+        "classId": 2,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/blacksmith/standard/weapon_secondary/secondary_12/axe_case.smc",
+            "sourceSha256": "a1c44ca1041ab4d39634cd289d1b2621a05790a50906ec3e6547e5a10cfa0295",
+            "bytes": 536,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5501,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_01/shuriken_case.smc",
+            "sourceSha256": "4b2e1ba646b43dbcf42d7da754399f2965f7893c2ac798991947f73cdef40052",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5504,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_02/shuriken_case.smc",
+            "sourceSha256": "c0822b3dc3e8da6c137ff4300fbfea3b1638853b00f5a40586eb66a9ca48d9eb",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5508,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_03/shuriken_case.smc",
+            "sourceSha256": "5bf1cc5708c829471b3546a2281934927c48f90a225423171e10587a4bbbb30a",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5509,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_03/shuriken_case.smc",
+            "sourceSha256": "5bf1cc5708c829471b3546a2281934927c48f90a225423171e10587a4bbbb30a",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5510,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/05_item/weapon_secondary/secondary_00/shuriken_case.smc",
+            "sourceSha256": "a4adb0d94b6935368eefe4119ebb502928fc9387dfe261e6d8ce3a5c01314717",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5511,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_04/shuriken_case.smc",
+            "sourceSha256": "ba9150664b5aa48bd29c096084588edb2d383e4d40436e8eb4ba99285e6f3417",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5512,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_09/shuriken_case.smc",
+            "sourceSha256": "647cb6eb373abc74a20f0b1cbc9416972a6dd770f40b156a991f41968b25d4d1",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5513,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_10/shuriken_case.smc",
+            "sourceSha256": "b051ccb2656f7e5465c273079c43fb9e524434e825d538366dc0fb97058ed7fe",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5514,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/05_item/weapon_secondary/secondary_01/shuriken_case.smc",
+            "sourceSha256": "7702604a75b024e934c2eeb1c505ead8244d4db1ae866d75fa32efe6bb0fb4cb",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5515,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_05/shuriken_case.smc",
+            "sourceSha256": "85a1dcf641d9c2f13d965bcf2f3d0d7a70f1410c707a47f2a865df78c44c84e8",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5518,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/05_item/weapon_secondary/secondary_02/shuriken_case.smc",
+            "sourceSha256": "ef2574ef645e18286938cc921409f95bac398d9c13fd34d1c9664da2ced35ee6",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5519,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_06/shuriken_case.smc",
+            "sourceSha256": "04b1e344a179183136a9df849e7ebe27c1168412628c69381b7b046e57460d87",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5520,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_06/shuriken_case.smc",
+            "sourceSha256": "04b1e344a179183136a9df849e7ebe27c1168412628c69381b7b046e57460d87",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5523,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/05_item/weapon_secondary/secondary_03/shuriken_case.smc",
+            "sourceSha256": "fa6f17951c436b679ca967c590d036c306b66891413240dd964c46b87a19913b",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5524,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_07/shuriken_case.smc",
+            "sourceSha256": "be57b9be3d67ca8d8dd2f72d9a0177c1fc3d7fa5430424d1883e270eed73b040",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5525,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/05_item/weapon_secondary/secondary_04/shuriken_case.smc",
+            "sourceSha256": "c8a95c746cdd553c629d1f63d1fbe9ddf47e6db6e0d93d7ecc0d1ea4668bf4cc",
+            "bytes": 563,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5526,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/05_item/weapon_secondary/secondary_04/shuriken_case.smc",
+            "sourceSha256": "c8a95c746cdd553c629d1f63d1fbe9ddf47e6db6e0d93d7ecc0d1ea4668bf4cc",
+            "bytes": 563,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5530,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_08/shuriken_case.smc",
+            "sourceSha256": "4b8d85acbb78b1772e4c3c11fae1321c3f897bdad26c779c2b8ccee0b5b0ff64",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5533,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/05_item/weapon_secondary/secondary_05/shuriken_case.smc",
+            "sourceSha256": "2617a2b2d1de23224a4547e41d76384f277a0fe776c3b45ee4267625e10d62dc",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5534,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/05_item/weapon_secondary/secondary_05/shuriken_case.smc",
+            "sourceSha256": "2617a2b2d1de23224a4547e41d76384f277a0fe776c3b45ee4267625e10d62dc",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5535,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/05_item/weapon_secondary/secondary_05/shuriken_case.smc",
+            "sourceSha256": "2617a2b2d1de23224a4547e41d76384f277a0fe776c3b45ee4267625e10d62dc",
+            "bytes": 547,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5536,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_11/shuriken_case.smc",
+            "sourceSha256": "18d6a88304c71a568175c2cdbd1e9d033b2be275ee3e6a15981c35521dc4eb50",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      },
+      {
+        "itemId": 5537,
+        "classId": 4,
+        "weapon": 2,
+        "accessories": [
+          {
+            "childName": "RANGE_WEAPON_CASE",
+            "parentBone": "Case_D",
+            "weaponFolder": 2,
+            "selectedSmc": "modelssv/players/ninja/standard/weapon_secondary/secondary_12/shuriken_case.smc",
+            "sourceSha256": "07877d22919b781cc62efefa27857687708e47fb1377300fa6bc636ef8dae5c8",
+            "bytes": 531,
+            "offsetHpb": [0, 0, 0, 0, 0, 0]
+          }
+        ]
+      }
+    ],
+    "observedCaseOffsets": [
+      {
+        "itemId": 2433,
+        "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_05/dirk_case.smc",
+        "sourceSha256": "0c0dda8a3830e228ad8199f61e4fc43257f8c27101a955dfc72550724c344323",
+        "offsetHpb": [0.0, -0.02, 0.0, 0.0, -30.0, 0.0],
+        "projection": {
+          "translation": [0, -0.019999999552965164, 0],
+          "quaternionXyzw": [-0.258819043636322, 0, 0, 0.9659258127212524]
+        }
+      },
+      {
+        "itemId": 2434,
+        "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_05/dirk_case.smc",
+        "sourceSha256": "0c0dda8a3830e228ad8199f61e4fc43257f8c27101a955dfc72550724c344323",
+        "offsetHpb": [0.0, -0.02, 0.0, 0.0, -30.0, 0.0],
+        "projection": {
+          "translation": [0, -0.019999999552965164, 0],
+          "quaternionXyzw": [-0.258819043636322, 0, 0, 0.9659258127212524]
+        }
+      },
+      {
+        "itemId": 2435,
+        "selectedSmc": "modelssv/players/battlebow/standard/05_item/weapon_primary/primary_05/dirk_case.smc",
+        "sourceSha256": "0c0dda8a3830e228ad8199f61e4fc43257f8c27101a955dfc72550724c344323",
+        "offsetHpb": [0.0, -0.02, 0.0, 0.0, -30.0, 0.0],
+        "projection": {
+          "translation": [0, -0.019999999552965164, 0],
+          "quaternionXyzw": [-0.258819043636322, 0, 0, 0.9659258127212524]
+        }
+      }
+    ],
+    "selectedCaseRows": 120,
+    "bowAnimationSources": [
+      {
+        "path": "modelssv/players/battlebow/chaos/weapon/bow.ba",
+        "sha256": "fc5931af83fb0ef015a4f32bf6543ebe93adf82740e40d748e2af69afa5b1267",
+        "bytes": 25945,
+        "duplicates": []
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/bow.ba",
+        "sha256": "3b42d8ae505b2898993a6cbd64534f1c24e2f7ecf57bd92deee41997cad5edf9",
+        "bytes": 9435,
+        "duplicates": [
+          {
+            "animation": "Range_Draw",
+            "secondsPerFrame": 0.03333299979567528,
+            "frames": 15,
+            "duplicateEnvelopes": {
+              "Bow_DBone04": [
+                {
+                  "index": 12,
+                  "bone": "Bow_DBone04",
+                  "positionKeys": 2,
+                  "rotationKeys": 2,
+                  "sha256": "7f1cf3821b4fa9d85e47b00538fc7933adaf4275ad58433c2d0c6fb580545c3d"
+                },
+                {
+                  "index": 16,
+                  "bone": "Bow_DBone04",
+                  "positionKeys": 2,
+                  "rotationKeys": 2,
+                  "sha256": "7a256db6dead448aca699ee5bf6d8aa19ea5a4a42ca4439764452110d217faa2"
+                }
+              ],
+              "Bow_UBone04": [
+                {
+                  "index": 5,
+                  "bone": "Bow_UBone04",
+                  "positionKeys": 5,
+                  "rotationKeys": 2,
+                  "sha256": "ee6d82bc7f3576102867e932783de7b14d378275827a749bcffbd6007b5a8ad2"
+                },
+                {
+                  "index": 17,
+                  "bone": "Bow_UBone04",
+                  "positionKeys": 2,
+                  "rotationKeys": 2,
+                  "sha256": "41ae4167e69383b47cd786d50efa4fa5372fbb6b703bce71a0061e01f0eaf38a"
+                }
+              ]
+            }
+          },
+          {
+            "animation": "Range_Shoot",
+            "secondsPerFrame": 0.03333299979567528,
+            "frames": 12,
+            "duplicateEnvelopes": {
+              "Bow_DBone04": [
+                {
+                  "index": 12,
+                  "bone": "Bow_DBone04",
+                  "positionKeys": 2,
+                  "rotationKeys": 2,
+                  "sha256": "bf3a219ed3cffbfadba5a9be99eb75106e0647820614947ffa5217688ae62a78"
+                },
+                {
+                  "index": 16,
+                  "bone": "Bow_DBone04",
+                  "positionKeys": 2,
+                  "rotationKeys": 2,
+                  "sha256": "586525f9485c39e94d14db31a42213517619a685cfec79e636acf20e3563b2ae"
+                }
+              ],
+              "Bow_UBone04": [
+                {
+                  "index": 5,
+                  "bone": "Bow_UBone04",
+                  "positionKeys": 3,
+                  "rotationKeys": 2,
+                  "sha256": "e667d35fb83730eddbb6d265bdc7db7cd3ca5058d2bfd044a173d3f038b2f6fb"
+                },
+                {
+                  "index": 17,
+                  "bone": "Bow_UBone04",
+                  "positionKeys": 2,
+                  "rotationKeys": 2,
+                  "sha256": "29c215e0987cc3741d67269de2e764f8770d8feb7eb3b6a4f308f544f25ba1ea"
+                }
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/bow.ba",
+        "sha256": "18b8fb9b818cf8021b9d2cf26546d7447da3ceaf7f45dff4551cfc7bcf736ce9",
+        "bytes": 6419,
+        "duplicates": []
+      }
+    ],
+    "duplicateEnvelopePolicy": {
+      "serializedOrder": true,
+      "fullWeightLastWins": true,
+      "partialWeightDeduplicationEquivalent": false
+    },
+    "standardCurrentSlotIsCallerInput": true,
+    "chaosSlotByClass": [1, 2, 1, 1, 1],
+    "bowMountOverride": {
+      "childName": "L_WEAPON",
+      "parentBone": "L_Weapon",
+      "classId": 1,
+      "forms": [0, 1],
+      "folderSource": "same selected secondary folder as GetFolderName_Weapon02"
+    },
+    "smcOffsetRetained": true,
+    "automaticFirstBaAnimation": false,
+    "completePoseCache": false,
+    "finalPresentation": false
+  },
+  "limitations": ["Successful normal protected-storage and model-loading paths only; no exception/lifetime VM.", "Default IDs may change through serialized/copy or other writes; zero selection requires actual zero/default input.", "Absent derived Chaos secondary filenames are not evidence they are selected; SetWeapon forces class-specific active slot.", "Accessory construction does not establish visibility across every later action, event or model replacement.", "Tint, shader/lighting, animation timing, callbacks/cache, complete mounts outside these consumers and final pixels are separate."]
+}

@@ -1,0 +1,598 @@
+{
+  "schemaVersion": 1,
+  "generator": "tools/build_magic_creature_assets.py",
+  "build": 1026,
+  "note": "SkyBlazer (8022) is the Blazer model tinted with its Items.dat colour (reconstructed); BlackBlazer (8021) uses its own retextured SMC.",
+  "models": {
+    "icewind_current.glb": {
+      "itemId": 8008,
+      "creatureIndex": 8,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\icewind\\icewind.smc",
+        "smcSha256": "2a595dd502115a542970afe7c8c935c0242a32e5aa4f2c85becb3d0cd756fb51"
+      },
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py --include-collision-boxes",
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "builderLog": [
+        "-> public/assets/models/npc/icewind_current.glb (2,815,108 bytes)",
+        "   character=icewind components=1 meshes=1 verts=1118 bones=106 textures=2 clips=17",
+        "   [root] Icewind -> <scene> verts=1118 bones=106 EOF(mesh/skel/anim)=True/True/True"
+      ],
+      "decoded": {
+        "bytes": 2815108,
+        "sha256": "9b2a51e749cd2fdfe4c986e18456f241395f50f7907ba794430faef2517e4503",
+        "vertices": 1118,
+        "bones": 106,
+        "materials": 4,
+        "textures": 2,
+        "clips": [
+          "Icewind",
+          "Recall",
+          "Idle00",
+          "Idle01",
+          "Idle02",
+          "Move",
+          "Attack_01",
+          "Attack_02",
+          "Struck_Left",
+          "Struck_Right",
+          "Struck_Front",
+          "Struck_Back",
+          "Struck_UpSlide",
+          "Struck_DownSlide",
+          "Struck_FrontDown",
+          "Struck_BackDown",
+          "Die"
+        ],
+        "collisionBoxes": [
+          {
+            "name": "Stand",
+            "bounds": [
+              -0.5,
+              0.0,
+              -0.5,
+              0.5,
+              2.0,
+              0.5
+            ]
+          }
+        ],
+        "bbox": [
+          -0.5,
+          0.0,
+          -0.5,
+          0.5,
+          2.0,
+          0.5
+        ],
+        "facing": "-Z",
+        "parserEOF": true
+      }
+    },
+    "dragon_current.glb": {
+      "itemId": 8009,
+      "creatureIndex": 9,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\dragon\\dragon.smc",
+        "smcSha256": "e1fc1cac959ba5c62a663cb721941ff72bfc08e8b5ff7eb3183406b94cf33527"
+      },
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py --include-collision-boxes",
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "builderLog": [
+        "-> public/assets/models/npc/dragon_current.glb (4,533,600 bytes)",
+        "   character=dragon components=1 meshes=1 verts=888 bones=150 textures=1 clips=23",
+        "   [root] Dragon -> <scene> verts=888 bones=150 EOF(mesh/skel/anim)=True/True/True"
+      ],
+      "decoded": {
+        "bytes": 4533600,
+        "sha256": "6277f0f0b736483590afa4fdcccfac00fc583aba27f78e1cd120602623ff95dd",
+        "vertices": 888,
+        "bones": 150,
+        "materials": 6,
+        "textures": 1,
+        "clips": [
+          "Dragon",
+          "Recall",
+          "Idle00",
+          "Idle01",
+          "Idle02",
+          "TurnLeft_Start",
+          "TurnLeft",
+          "TurnLeft_End",
+          "TurnRight_Start",
+          "TurnRight",
+          "TurnRight_End",
+          "ShootFlame_Sky",
+          "ShootFlame_Ground_Start",
+          "ShootFlame_Ground",
+          "Hold_Start",
+          "Hold",
+          "Struck_Left",
+          "Struck_Right",
+          "Struck_Back",
+          "Struck_Front",
+          "Struck_UpSlide",
+          "Struck_DownSlide",
+          "Die"
+        ],
+        "collisionBoxes": [
+          {
+            "name": "Stand",
+            "bounds": [
+              -1.75,
+              0.0,
+              -2.75,
+              1.75,
+              2.5,
+              2.75
+            ]
+          },
+          {
+            "name": "CollisionDie",
+            "bounds": [
+              -0.5,
+              1.0,
+              -2.5,
+              0.5,
+              1.4,
+              1.5
+            ]
+          }
+        ],
+        "bbox": [
+          -5.0,
+          -3.0,
+          -5.0,
+          5.0,
+          7.0,
+          5.0
+        ],
+        "facing": "-Z",
+        "parserEOF": true
+      }
+    },
+    "blackblazer_current.glb": {
+      "itemId": 8021,
+      "creatureIndex": 21,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\blackblazer\\blazer.smc",
+        "smcSha256": "c3563a6d2e0e5687e7797479b64f03bf8ba9eaea2619953398acdb6360657fb6"
+      },
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py --include-collision-boxes",
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "builderLog": [
+        "-> public/assets/models/npc/blackblazer_current.glb (1,456,204 bytes)",
+        "   character=blackblazer components=1 meshes=1 verts=1191 bones=54 textures=3 clips=16",
+        "   [root] Blazer -> <scene> verts=1191 bones=54 EOF(mesh/skel/anim)=True/True/True"
+      ],
+      "decoded": {
+        "bytes": 1456204,
+        "sha256": "f99ed33746824f176580f5a1aa3dc13f957e4b5919dec8cd42da4ae259b7836a",
+        "vertices": 1191,
+        "bones": 54,
+        "materials": 4,
+        "textures": 3,
+        "clips": [
+          "Blazer",
+          "Recall",
+          "Idle00",
+          "Idle01",
+          "Idle02",
+          "MoveStart",
+          "Moving",
+          "MoveEnd",
+          "Attack_01",
+          "Struck_Left",
+          "Struck_Right",
+          "Struck_Front",
+          "Struck_Back",
+          "Struck_UpSlide",
+          "Struck_DownSlide",
+          "Die"
+        ],
+        "collisionBoxes": [
+          {
+            "name": "Stand",
+            "bounds": [
+              -0.5,
+              0.0,
+              -0.5,
+              0.5,
+              2.0,
+              0.5
+            ]
+          }
+        ],
+        "bbox": [
+          -0.5,
+          0.0,
+          -0.75,
+          0.5,
+          2.3,
+          0.75
+        ],
+        "facing": "-Z",
+        "parserEOF": true
+      }
+    },
+    "skyblazer_current.glb": {
+      "itemId": 8022,
+      "creatureIndex": 22,
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\blazer\\blazer.smc",
+        "smcSha256": "c32b9803759408db2bbec4cb82f24f0c013159d62d6e12d6019299f5f40cee66"
+      },
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py --include-collision-boxes",
+      "provenance": "Native build-1026 conversion from app/ModelsSV.xfs (no import).",
+      "builderLog": [
+        "-> public/assets/models/npc/skyblazer_current.glb (972,516 bytes)",
+        "   character=skyblazer components=1 meshes=1 verts=1191 bones=54 textures=3 clips=16",
+        "   [root] Blazer -> <scene> verts=1191 bones=54 EOF(mesh/skel/anim)=True/True/True"
+      ],
+      "tint": {
+        "rrggbbaa": "0x8798deff",
+        "source": "Items.dat colour of the cell item (catalog item.color)",
+        "applied": "baseColorFactor = decode_sRGB(colour); fidelity: reconstructed (point of application in the native game not proven), sRGB decode is an adaptation",
+        "linearFactor": [
+          0.242281,
+          0.313989,
+          0.730461,
+          1.0
+        ]
+      },
+      "decoded": {
+        "bytes": 973236,
+        "sha256": "aab1ac36e10a7cdf0258aad268725fc2348e7d6e358c7cbac50b6968b53ae04a",
+        "vertices": 1191,
+        "bones": 54,
+        "materials": 4,
+        "textures": 3,
+        "clips": [
+          "Blazer",
+          "Recall",
+          "Idle00",
+          "Idle01",
+          "Idle02",
+          "MoveStart",
+          "Moving",
+          "MoveEnd",
+          "Attack_01",
+          "Struck_Left",
+          "Struck_Right",
+          "Struck_Front",
+          "Struck_Back",
+          "Struck_UpSlide",
+          "Struck_DownSlide",
+          "Die"
+        ],
+        "collisionBoxes": [
+          {
+            "name": "Stand",
+            "bounds": [
+              -0.5,
+              0.0,
+              -0.5,
+              0.5,
+              2.0,
+              0.5
+            ]
+          }
+        ],
+        "bbox": [
+          -0.5,
+          0.0,
+          -0.75,
+          0.5,
+          2.3,
+          0.75
+        ],
+        "facing": "-Z",
+        "parserEOF": true
+      }
+    }
+  },
+  "effects": {
+    "icewind_bullet.glb": {
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\icewind\\icewind\\icewind_bullet\\icebullet.smc",
+        "smcSha256": "82bc04e263340ba8ec78a8736d1b093f8c1ae3214dedcc27b8daa4afecbf3532"
+      },
+      "decoded": {
+        "bytes": 179152,
+        "sha256": "babf39cc21e0d302a22ac39d53ee2a5cb8af3f392e26e60327edd2de125c4749",
+        "vertices": 396,
+        "bones": 2,
+        "materials": 1,
+        "textures": 1,
+        "clips": [
+          "icebullet"
+        ],
+        "collisionBoxes": [
+          {
+            "name": "Default",
+            "bounds": [
+              -0.5,
+              -0.5,
+              -0.5,
+              0.5,
+              0.5,
+              1.5
+            ]
+          }
+        ],
+        "bbox": [
+          -0.5,
+          -0.5,
+          -0.5,
+          0.5,
+          0.5,
+          1.5
+        ],
+        "facing": "-Z",
+        "parserEOF": true
+      },
+      "builderLog": [
+        "-> public/assets/effects/summon/icewind_bullet.glb (177,836 bytes)",
+        "   character=icebullet components=1 meshes=1 verts=396 bones=2 textures=1 clips=1",
+        "   [root] icebullet -> <scene> verts=396 bones=2 EOF(mesh/skel/anim)=True/True/True"
+      ]
+    },
+    "dragon_fireball.glb": {
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\dragon\\weapon\\fireball\\fireball.smc",
+        "smcSha256": "e7daaaef6176995839c59409e3a739b84b728256d657d24efc6077dee0cf6dae"
+      },
+      "decoded": {
+        "bytes": 163084,
+        "sha256": "6d7059d35301642d770de5ed2fd0cc5447f2915b0a7438a7bd53d89e4cd0f37e",
+        "vertices": 76,
+        "bones": 2,
+        "materials": 1,
+        "textures": 1,
+        "clips": [
+          "FireBall"
+        ],
+        "collisionBoxes": [
+          {
+            "name": "Default",
+            "bounds": [
+              -0.5,
+              0.0,
+              -0.3,
+              0.5,
+              1.0,
+              1.7
+            ]
+          }
+        ],
+        "bbox": [
+          -0.5,
+          0.0,
+          -0.5,
+          0.5,
+          2.0,
+          0.5
+        ],
+        "facing": "-Z",
+        "parserEOF": true
+      },
+      "builderLog": [
+        "-> public/assets/effects/summon/dragon_fireball.glb (161,796 bytes)",
+        "   character=dragonfireball components=1 meshes=1 verts=76 bones=2 textures=1 clips=1",
+        "   [root] FireBall -> <scene> verts=76 bones=2 EOF(mesh/skel/anim)=True/True/True"
+      ]
+    }
+  },
+  "freeze": {
+    "ice_crust.glb": {
+      "source": {
+        "model": "ModelsSV.xfs::modelssv\\npc\\icewind\\icewind\\icewind\\curst_icewind.mdl",
+        "modelSha256": "07d9091666b1e1c151f80f530faa1eb5f21421a9c2993e08dd9cbd9ba41c56bc",
+        "texture": "ModelsSV.xfs::modelssv\\effects\\magehold\\curst.tex",
+        "textureSha256": "a6442b1fa784ccf1241ef2bb23090ce313a6f63eed55d5bd7a03fe497ddfe074",
+        "fidelity": "model, texture and their pairing are source-backed (evidence freeze-crust-model: CFreeze SetModel 0x27264 / SetModelMainTexture 0x27265)"
+      },
+      "bytes": 161720,
+      "sha256": "b1fa77aa2d5a3fbc915ade9b92501381e4ffc2588a7889b6ec1fdd42c4f83962",
+      "bounds": {
+        "min": [
+          -1.8356629610061646,
+          -0.7364979386329651,
+          -1.6216773986816406
+        ],
+        "max": [
+          1.9309278726577759,
+          2.388408899307251,
+          1.7902419567108157
+        ]
+      },
+      "builderLog": [
+        "-> public/assets/effects/summon/ice_crust.glb (161,720 bytes) placed=1 skipped=0 meshes=1 textures=1"
+      ]
+    }
+  },
+  "particles": {
+    "icesmoke.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\icesmoke.tex",
+      "sourceSha256": "4b60d4ba1604cf25e4bde3b005ecfe1a3281138b445844fc4bad17844a36e238",
+      "size": [
+        512,
+        64
+      ],
+      "sha256": "74b6e8f6480b360cb0d42cb8dbf2ba8a81fac663c580b09c79ca8bdf2294bc94"
+    },
+    "icespark.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\icespark.tex",
+      "sourceSha256": "dbb081b7caa86a5b0e719e6cae2a90627be15e7687d0a71651442994dc21d966",
+      "size": [
+        128,
+        16
+      ],
+      "sha256": "c2eb35b54aa79cfed440974014134d88cfe0a280e76217d1599542670cfb9fab"
+    },
+    "icedebris.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\icedebris.tex",
+      "sourceSha256": "2456e08011278fe397b1794a0d8ee3150c18a2f841bb0fee6e1daa53a59cc8c8",
+      "size": [
+        256,
+        64
+      ],
+      "sha256": "cb8305a4ae36e48b0d1ea8ebef700459470ad830b37af6d42d89a8406712ea8e"
+    },
+    "explosionspark.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\explosionspark.tex",
+      "sourceSha256": "7d0e68cca51b9c084249b90266d02264749c9ef1bb86a4f8a572f9f195afb164",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "afb665ba5affa49edf7dc722aabd4d9ada09940145b9b9d90777ac63fa759646"
+    },
+    "explosiondebris.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\explosiondebris.tex",
+      "sourceSha256": "1c8dc0025cb3137271538cacf4b65c1b27822b9ec46ba64bb58873b238b99c19",
+      "size": [
+        128,
+        16
+      ],
+      "sha256": "85dff83c6b9deac0ab81026b42f44a8e65fa5c96c6fd58bed0a5e37f257c2a3a"
+    },
+    "fireballtrail00.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\fireballtrail00.tex",
+      "sourceSha256": "ef17290a00c16bcf8c9ea3c77c76fe1a0aa7263fac52f8f1072d8708fab480de",
+      "size": [
+        32,
+        32
+      ],
+      "sha256": "bee097cd6501b909fee51ea90036b0458bee0323c39fa797df43639f4415223d"
+    },
+    "trailblazerfireball.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\trailblazerfireball.tex",
+      "sourceSha256": "48cbc63b905a28940c2cc12ecf5fd35010ddef74df2416c3612245f25ec18946",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "af2c0640267da359615ff515799ec76f360ad1599c87a3d5dd8bcad41f0bd9eb"
+    },
+    "blazerhandflameeffect01.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\blazerhandflameeffect01.tex",
+      "sourceSha256": "0aae22b2852b24c01a56b5799cc56244c34f643127ca879be18a37f437ef2647",
+      "size": [
+        512,
+        64
+      ],
+      "sha256": "45b59463afb7eb69636b73e37e4b91811427061cf16659c10bb23536c81c4c4c"
+    },
+    "blazerhandflameeffect02.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\blazerhandflameeffect02.tex",
+      "sourceSha256": "a0ee88a864956723fc67a93db06c976ab41e1c80fb2f174cf70bea9bd36f433e",
+      "size": [
+        128,
+        32
+      ],
+      "sha256": "50eb8b53688ec7c635ca153d6e77cda1179bc63a24665b7443875eb51d70e039"
+    },
+    "smoke.png": {
+      "source": "texturessv.xfs::effects\\particles\\npc\\smoke.tex",
+      "sourceSha256": "ce5f082270e2e5730d041b6b5e141b3676ed733dea18ff3285d59f1cf4fd06c3",
+      "size": [
+        128,
+        32
+      ],
+      "sha256": "623b91af7a171c420c9dd5dbe2f42f2c9bfee32758f4a4d9554496a037d9e18b"
+    },
+    "flame.png": {
+      "source": "texturessv.xfs::effects\\particles\\flame.tex",
+      "sourceSha256": "6f3098320801c99c21077f7608d503fd286a2c592d444fceff3e1b8b8710a876",
+      "size": [
+        512,
+        64
+      ],
+      "sha256": "bb9953102f7d4227f26c52c51214a22f03e18c1972190c6412ef26bf0fc12f2e"
+    },
+    "golemdust.png": {
+      "source": "modelssv.xfs::effects\\golemdust\\golemdust.tex",
+      "sourceSha256": "84085dc263c809e3639b092fa83a10e465d944686fde3630e89ef5b50788d39b",
+      "size": [
+        512,
+        64
+      ],
+      "sha256": "c665772562e29749bacc2ff190a48da5d6943ef13ec6d7dab917dbead2b62887"
+    }
+  },
+  "hudIcons": {
+    "charged_8.png": {
+      "source": "TexturesSV.xfs::ui\\cells\\charged_8.tex",
+      "sourceSha256": "760ba329127c0d916163790fceb462ba453d0639c3828cacdfad783a39671d66",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "ed514b21909932059ef0dd09333ea33ddd26edfb5135b745fe1e09a7d1db8fbb"
+    },
+    "uncharged_8.png": {
+      "source": "TexturesSV.xfs::ui\\cells\\uncharged_8.tex",
+      "sourceSha256": "a25f137892094d9930411a822b6a0fc107640faa23286593a38db921d535439e",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "449f9542f6296946152059257fa36e696a33c399f4e43efe99ad06d47d8333e4"
+    },
+    "charged_9.png": {
+      "source": "TexturesSV.xfs::ui\\cells\\charged_9.tex",
+      "sourceSha256": "ebe3776996dee235139e9e446f8cc1ef59358b54f6a23db61e8f6e9be18c5caa",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "9b4e9e6cf29e1a483ed49c7c1849777672d7abd535e1fe57c06e4148ef11168f"
+    },
+    "uncharged_9.png": {
+      "source": "TexturesSV.xfs::ui\\cells\\uncharged_9.tex",
+      "sourceSha256": "103ece95f98a41b4d90d1311e597513afa5b5ddae9230149caee6d895381b3dc",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "6cb70a57fd2da0f0b999b16121ff2a9b96aa889cc59df2ab965b7b85149e2f4c"
+    },
+    "charged_21.png": {
+      "source": "TexturesSV.xfs::ui\\cells\\charged_21.tex",
+      "sourceSha256": "cf37ca562efaad811122d7520d2e42ed844cf6bf54a398329eab6799ddfb6864",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "ee4bc9fa8c012b32882234e4ba81ef0211fe7c44e06ea037074f426f185f10ef"
+    },
+    "uncharged_21.png": {
+      "source": "TexturesSV.xfs::ui\\cells\\uncharged_21.tex",
+      "sourceSha256": "8938123280919af205dc63c1b78da1d465d08ba2b35c93745df9b1e2c0bed647",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "15b59f28f71cd7cb94e6210b65ae1308cd2e65ef20bccabe3485bec2aaa3ec0c"
+    },
+    "charged_22.png": {
+      "source": "TexturesSV.xfs::ui\\cells\\charged_22.tex",
+      "sourceSha256": "f9571f10b0cb386dad2cb00a6c41598c86b51884a76b44a52d4ce4c57d88d862",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "550bedfc3da6dea17ebf91922eed91c8e1c331a16987e4ad805c9319ceec8ed1"
+    },
+    "uncharged_22.png": {
+      "source": "TexturesSV.xfs::ui\\cells\\uncharged_22.tex",
+      "sourceSha256": "50944e52aab0af2e6dc8c361cb3a8cbd9af85513a2bd91868a6ed8e4e3d3ba6a",
+      "size": [
+        64,
+        64
+      ],
+      "sha256": "80eedad457820fd5bd39c4c79869c0b644d56deb99d6f986f266134addeee8ef"
+    }
+  }
+}

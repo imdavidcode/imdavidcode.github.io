@@ -1,0 +1,1293 @@
+{
+  "schema": "RAKION_WLD_WORLD_RENDER_V1",
+  "generator": "tools/build_world_render_passes.py",
+  "worldKey": "tomb",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/tomb/tomb.wld",
+    "bytes": 1435892,
+    "sha256": "6a8c12c7c385b0fd9b0dfefa7f707d6798f7be2d5bbf4976017961876cceafff"
+  },
+  "level": {
+    "url": "/assets/models/tomb_current.glb",
+    "bytes": 3648428,
+    "sha256": "8ef87e8b5d084179153010e12118429e0132338160a46e2260b034053bff6ee5",
+    "triangles": 1909,
+    "identityAttribute": "_RAKION_SHAL_ID",
+    "identityComponents": ["brush", "mip", "sector", "polygon"]
+  },
+  "worldState": {
+    "chunk": "WSTA",
+    "version": 9,
+    "byteOffset": 962438,
+    "colBackground": "0xbfbfbf00",
+    "nextEntityId": 7756,
+    "backgroundViewerId": 504,
+    "colBackgroundRgb": [191, 191, 191],
+    "colBackgroundNote": "Serious COLOR 0xRRGGBBAA. With a background viewer the far sentinel is a dummy polygon (RSRemoveDummyPolygons drops it) so it is not drawn; without one RenderSceneBackground fills the view with it."
+  },
+  "backgroundViewer": {
+    "entityId": 504,
+    "entityClass": "Classes/BackgroundViewer.ecl",
+    "source": "WSTA/BGVW entity id + ENs2 CPlacement3D",
+    "positionNative": [-91.5, 24.75, -8.5],
+    "anglesDegrees": [0.0, 0.0, 0.0]
+  },
+  "background": {
+    "entityFlag": "ENF_BACKGROUND (1<<9)",
+    "brushes": [
+      {
+        "brushIndex": 8,
+        "entityId": 1709,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000602",
+        "zoning": true,
+        "renderedPolygons": 32,
+        "renderedTriangles": 56,
+        "textures": {
+          "SKY.tex": 32
+        }
+      },
+      {
+        "brushIndex": 27,
+        "entityId": 1836,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000200",
+        "zoning": false,
+        "renderedPolygons": 6,
+        "renderedTriangles": 12,
+        "textures": {
+          "SKY1.tex": 6
+        }
+      }
+    ],
+    "models": [],
+    "lightEntityIds": [3879],
+    "triangles": 68,
+    "groups": [
+      {
+        "style": {
+          "texture": "SKY.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 18,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [8, 1, 0, 0],
+          [8, 1, 0, 1],
+          [8, 1, 0, 2],
+          [8, 1, 0, 3],
+          [8, 1, 0, 4],
+          [8, 1, 0, 5],
+          [8, 1, 0, 6],
+          [8, 1, 0, 7],
+          [8, 1, 0, 8],
+          [8, 1, 0, 9],
+          [8, 1, 0, 10],
+          [8, 1, 0, 11],
+          [8, 1, 0, 12],
+          [8, 1, 0, 13],
+          [8, 1, 0, 14],
+          [8, 1, 0, 15],
+          [8, 1, 0, 16],
+          [8, 1, 0, 17],
+          [8, 1, 0, 18],
+          [8, 1, 0, 19],
+          [8, 1, 0, 20],
+          [8, 1, 0, 21],
+          [8, 1, 0, 22],
+          [8, 1, 0, 23],
+          [8, 1, 0, 24],
+          [8, 1, 0, 25],
+          [8, 1, 0, 26],
+          [8, 1, 0, 27],
+          [8, 1, 0, 28],
+          [8, 1, 0, 29],
+          [8, 1, 0, 30],
+          [8, 1, 0, 31]
+        ],
+        "triangles": 56
+      },
+      {
+        "style": {
+          "texture": "SKY1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [27, 1, 0, 0],
+          [27, 1, 0, 1],
+          [27, 1, 0, 2],
+          [27, 1, 0, 3],
+          [27, 1, 0, 4],
+          [27, 1, 0, 5]
+        ],
+        "triangles": 12
+      }
+    ],
+    "layerTextures": [
+      {
+        "url": "/assets/stages/sky/levels_tomb_sky1.png",
+        "source": "TexturesSV/Levels/Tomb/SKY1.tex",
+        "sourceSha256": "2509cac4b348ca3666f60197b1e55311a47b5ef1f1776a6aa481baa286db5178",
+        "pngSha256": "8a8cb22ddf9924ffb2230e7461cc679e6d0a2c0e97e38214a9879090a78693c4",
+        "width": 256,
+        "height": 256,
+        "mex": [512, 512],
+        "hasAlpha": false,
+        "container": "TVER-FRMS",
+        "vFlip": false
+      }
+    ],
+    "overlays": [
+      {
+        "style": {
+          "texture": "SKY1.tex",
+          "layer": 1,
+          "blend": "add",
+          "blendIndex": 3,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 17,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true,
+          "textureUrl": "/assets/stages/sky/levels_tomb_sky1.png"
+        },
+        "polygons": [
+          {
+            "identity": [8, 1, 0, 0],
+            "vertices": [
+              [-79.12563, 13.0, -20.87437, -2.2109354, 1.1456089],
+              [-80.06757, 19.69696, -19.932426, -2.3185914, 1.2532579],
+              [-91.5, 13.0, -26.0, -3.625148, 0.5598211],
+              [-91.5, 19.69696, -24.667892, -3.6251535, 0.7120605]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 1],
+            "vertices": [
+              [-74.0, 13.0, -8.500002, -3.559814, 0.6251552],
+              [-75.33211, 19.69696, -8.500001, -3.7120533, 0.6251608],
+              [-79.12563, 13.0, -20.87437, -4.1456017, -0.7890576],
+              [-80.06757, 19.69696, -19.932426, -4.253251, -0.6814015]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 2],
+            "vertices": [
+              [-79.12563, 13.0, 3.874368, -4.145602, -0.6966529],
+              [-80.06757, 19.69696, 2.9324253, -4.253251, -0.80430895],
+              [-74.0, 13.0, -8.500002, -3.5598142, -2.1108658],
+              [-75.33211, 19.69696, -8.500001, -3.7120535, -2.1108713]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 3],
+            "vertices": [
+              [-91.5, 13.0, 9.0, -3.625148, -2.0455313],
+              [-91.5, 19.69696, 7.667892, -3.6251535, -2.1977706],
+              [-79.12563, 13.0, 3.874368, -2.2109354, -2.631319],
+              [-80.06757, 19.69696, 2.9324253, -2.3185914, -2.7389681]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 4],
+            "vertices": [
+              [-103.87437, 13.0, 3.8743699, -2.3033397, -2.631319],
+              [-102.93243, 19.69696, 2.9324272, -2.1956837, -2.7389681],
+              [-91.5, 13.0, 9.0, -0.8891272, -2.0455313],
+              [-91.5, 19.69696, 7.667892, -0.88912165, -2.1977706]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 5],
+            "vertices": [
+              [-109.0, 13.0, -8.499998, -0.95446134, -2.1108658],
+              [-107.66789, 19.69696, -8.499999, -0.8022221, -2.1108713],
+              [-103.87437, 13.0, 3.8743699, -0.36867347, -0.696653],
+              [-102.93243, 19.69696, 2.9324272, -0.26102462, -0.80430907]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 6],
+            "vertices": [
+              [-103.87437, 13.0, -20.874369, -0.36867344, -0.78905743],
+              [-102.93243, 19.69696, -19.932425, -0.2610245, -0.68140155],
+              [-109.0, 13.0, -8.499998, -0.95446146, 0.62515545],
+              [-107.66789, 19.69696, -8.499999, -0.8022221, 0.62516075]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 7],
+            "vertices": [
+              [-91.5, 13.0, -26.0, -0.8891272, 0.55982107],
+              [-91.5, 19.69696, -24.667892, -0.88912165, 0.7120604],
+              [-103.87437, 13.0, -20.874369, -2.30334, 1.1456089],
+              [-102.93243, 19.69696, -19.932425, -2.1956837, 1.2532578]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 8],
+            "vertices": [
+              [-80.06757, 19.69696, -19.932426, -2.1584544, 0.8666622],
+              [-82.75, 25.374369, -17.25, -2.4650187, 1.1732252],
+              [-91.5, 19.69696, -24.667892, -3.4650168, 0.3254662],
+              [-91.5, 25.374369, -20.874369, -3.4650183, 0.7590117]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 9],
+            "vertices": [
+              [-75.33211, 19.69696, -8.500001, -3.3254597, 0.46502483],
+              [-79.12563, 25.374369, -8.500001, -3.7590055, 0.46502483],
+              [-80.06757, 19.69696, -19.932426, -3.8666544, -0.84153813],
+              [-82.75, 25.374369, -17.25, -4.1732183, -0.5349752]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 10],
+            "vertices": [
+              [-80.06757, 19.69696, 2.9324253, -3.8666544, -0.6441722],
+              [-82.75, 25.374369, 0.24999928, -4.1732183, -0.9507352],
+              [-75.33211, 19.69696, -8.500001, -3.3254597, -1.9507352],
+              [-79.12563, 25.374369, -8.500001, -3.7590055, -1.9507352]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 11],
+            "vertices": [
+              [-91.5, 19.69696, 7.667892, -3.4650168, -1.8111764],
+              [-91.5, 25.374369, 3.8743684, -3.4650183, -2.244722],
+              [-80.06757, 19.69696, 2.9324253, -2.1584544, -2.3523724],
+              [-82.75, 25.374369, 0.24999928, -2.4650187, -2.6589355]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 12],
+            "vertices": [
+              [-102.93243, 19.69696, 2.9324272, -2.355821, -2.3523724],
+              [-100.25, 25.374369, 0.25000072, -2.0492563, -2.6589355],
+              [-91.5, 19.69696, 7.667892, -1.0492585, -1.8111764],
+              [-91.5, 25.374369, 3.8743684, -1.0492569, -2.244722]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 13],
+            "vertices": [
+              [-107.66789, 19.69696, -8.499999, -1.1888158, -1.9507353],
+              [-103.87437, 25.374369, -8.499999, -0.75526977, -1.9507353],
+              [-102.93243, 19.69696, 2.9324272, -0.64762115, -0.6441723],
+              [-100.25, 25.374369, 0.25000072, -0.3410573, -0.95073533]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 14],
+            "vertices": [
+              [-102.93243, 19.69696, -19.932425, -0.64762115, -0.84153813],
+              [-100.25, 25.374369, -17.25, -0.3410573, -0.5349752],
+              [-107.66789, 19.69696, -8.499999, -1.1888158, 0.4650248],
+              [-103.87437, 25.374369, -8.499999, -0.75526977, 0.4650248]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 15],
+            "vertices": [
+              [-91.5, 19.69696, -24.667892, -1.0492585, 0.32546625],
+              [-91.5, 25.374369, -20.874369, -1.0492569, 0.75901175],
+              [-102.93243, 19.69696, -19.932425, -2.355821, 0.86666226],
+              [-100.25, 25.374369, -17.25, -2.0492563, 1.1732253]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 16],
+            "vertices": [
+              [-82.75, 25.374369, -17.25, -2.1145432, 0.32710546],
+              [-86.764534, 29.167892, -13.235466, -2.57335, 0.7859094],
+              [-91.5, 25.374369, -20.874369, -3.1145418, -0.08710809],
+              [-91.5, 29.167892, -15.1969595, -3.114545, 0.56173867]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 17],
+            "vertices": [
+              [-79.12563, 25.374369, -8.500001, -2.9128864, 0.114550546],
+              [-84.80304, 29.167892, -8.500001, -3.5617337, 0.114550546],
+              [-82.75, 25.374369, -17.25, -3.3270965, -0.8854494],
+              [-86.764534, 29.167892, -13.235466, -3.7859025, -0.42664552]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 18],
+            "vertices": [
+              [-82.75, 25.374369, 0.24999928, -3.327096, -0.6002609],
+              [-86.764534, 29.167892, -3.7645347, -3.785902, -1.0590649],
+              [-79.12563, 25.374369, -8.500001, -2.912886, -1.6002609],
+              [-84.80304, 29.167892, -8.500001, -3.5617332, -1.6002609]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 19],
+            "vertices": [
+              [-91.5, 25.374369, 3.8743684, -3.1145418, -1.3986024],
+              [-91.5, 29.167892, -1.8030405, -3.114545, -2.047449],
+              [-82.75, 25.374369, 0.24999928, -2.1145432, -1.8128159],
+              [-86.764534, 29.167892, -3.7645347, -2.57335, -2.2716198]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 20],
+            "vertices": [
+              [-100.25, 25.374369, 0.25000072, -2.399732, -1.8128161],
+              [-96.235466, 29.167892, -3.764534, -1.9409256, -2.27162],
+              [-91.5, 25.374369, 3.8743684, -1.3997337, -1.3986026],
+              [-91.5, 29.167892, -1.8030405, -1.3997303, -2.0474494]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 21],
+            "vertices": [
+              [-103.87437, 25.374369, -8.499999, -1.6013892, -1.6002609],
+              [-98.19696, 29.167892, -8.499999, -0.95254207, -1.6002609],
+              [-100.25, 25.374369, 0.25000072, -1.1871792, -0.6002609],
+              [-96.235466, 29.167892, -3.764534, -0.7283732, -1.0590649]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 22],
+            "vertices": [
+              [-100.25, 25.374369, -17.25, -1.1871791, -0.88544947],
+              [-96.235466, 29.167892, -13.235465, -0.7283731, -0.42664555],
+              [-103.87437, 25.374369, -8.499999, -1.601389, 0.114550516],
+              [-98.19696, 29.167892, -8.499999, -0.95254195, 0.114550516]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 23],
+            "vertices": [
+              [-91.5, 25.374369, -20.874369, -1.3997337, -0.08710797],
+              [-91.5, 29.167892, -15.1969595, -1.3997303, 0.5617388],
+              [-100.25, 25.374369, -17.25, -2.399732, 0.32710558],
+              [-96.235466, 29.167892, -13.235465, -1.9409256, 0.78590953]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 24],
+            "vertices": [
+              [-91.5, 29.167892, -15.1969595, -2.5721066, -0.74782056],
+              [-86.764534, 29.167892, -13.235466, -2.0309103, -0.5236498],
+              [-91.5, 30.5, -8.500001, -2.5721054, 0.017546194]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 25],
+            "vertices": [
+              [-86.764534, 29.167892, -13.235466, -2.4763434, -0.9690827],
+              [-84.80304, 29.167892, -8.500001, -2.2521718, -0.42788664],
+              [-91.5, 30.5, -8.500001, -3.0175385, -0.42788672]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 26],
+            "vertices": [
+              [-84.80304, 29.167892, -8.500001, -2.2521718, -1.0578238],
+              [-86.764534, 29.167892, -3.7645347, -2.4763434, -0.51662767],
+              [-91.5, 30.5, -8.500001, -3.0175385, -1.0578238]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 27],
+            "vertices": [
+              [-86.764534, 29.167892, -3.7645347, -2.0309103, -0.96206045],
+              [-91.5, 29.167892, -1.8030405, -2.5721066, -0.73788977],
+              [-91.5, 30.5, -8.500001, -2.5721054, -1.5032567]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 28],
+            "vertices": [
+              [-91.5, 29.167892, -1.8030405, -1.9421686, -0.73788965],
+              [-96.235466, 29.167892, -3.764534, -2.483365, -0.96206033],
+              [-91.5, 30.5, -8.500001, -1.9421698, -1.5032566]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 29],
+            "vertices": [
+              [-96.235466, 29.167892, -3.764534, -2.037932, -0.51662767],
+              [-98.19696, 29.167892, -8.499999, -2.2621033, -1.0578238],
+              [-91.5, 30.5, -8.500001, -1.4967366, -1.0578238]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 30],
+            "vertices": [
+              [-98.19696, 29.167892, -8.499999, -2.2621033, -0.4278867],
+              [-96.235466, 29.167892, -13.235465, -2.0379317, -0.9690828],
+              [-91.5, 30.5, -8.500001, -1.4967365, -0.42788678]
+            ]
+          },
+          {
+            "identity": [8, 1, 0, 31],
+            "vertices": [
+              [-96.235466, 29.167892, -13.235465, -2.4833648, -0.5236498],
+              [-91.5, 29.167892, -15.1969595, -1.9421684, -0.74782056],
+              [-91.5, 30.5, -8.500001, -1.9421695, 0.017546194]
+            ]
+          }
+        ],
+        "triangles": 56
+      },
+      {
+        "style": {
+          "texture": "SKY1.tex",
+          "layer": 1,
+          "blend": "shade",
+          "blendIndex": 1,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false,
+          "textureUrl": "/assets/stages/sky/levels_tomb_sky1.png"
+        },
+        "polygons": [
+          {
+            "identity": [27, 1, 0, 0],
+            "vertices": [
+              [-74.0, 14.0, 8.999997, 4.4285765, 4.5714307],
+              [-74.0, 14.0, -26.000004, 4.4285765, 0.5714307],
+              [-109.0, 14.0, 9.0, 0.42857665, 4.5714307],
+              [-109.0, 14.0, -26.0, 0.42857665, 0.5714307]
+            ]
+          }
+        ],
+        "triangles": 2
+      }
+    ]
+  },
+  "engineHidden": {
+    "rule": "BPOF_INVISIBLE | BPOF_OCCLUDER | (BPOF_PORTAL without BPOF_TRANSLUCENT/BPOF_TRANSPARENT)",
+    "triangles": 0,
+    "groups": []
+  },
+  "fullBright": {
+    "rule": "BPOF_FULLBRIGHT outside background brushes: no shadow map (RenCache.cpp:624), texture x layer colour",
+    "triangles": 72,
+    "groups": [
+      {
+        "style": {
+          "texture": "A1_center_dr.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [69, 1, 0, 0],
+          [69, 1, 0, 1],
+          [69, 1, 0, 2],
+          [71, 1, 0, 0],
+          [71, 1, 0, 1],
+          [71, 1, 0, 2]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "A4_Newdr.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [7, 1, 0, 0],
+          [7, 1, 0, 1],
+          [7, 1, 0, 2],
+          [34, 1, 0, 0],
+          [34, 1, 0, 1],
+          [34, 1, 0, 2],
+          [48, 1, 0, 0],
+          [48, 1, 0, 1],
+          [48, 1, 0, 2],
+          [74, 1, 0, 0],
+          [74, 1, 0, 1],
+          [74, 1, 0, 2]
+        ],
+        "triangles": 24
+      },
+      {
+        "style": {
+          "texture": "A8_dr_center.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [51, 1, 0, 0],
+          [51, 1, 0, 1],
+          [51, 1, 0, 2],
+          [66, 1, 0, 0],
+          [66, 1, 0, 1],
+          [66, 1, 0, 2],
+          [68, 1, 0, 0],
+          [68, 1, 0, 1],
+          [68, 1, 0, 2],
+          [79, 1, 0, 0],
+          [79, 1, 0, 1],
+          [79, 1, 0, 2]
+        ],
+        "triangles": 24
+      },
+      {
+        "style": {
+          "texture": "A8_dr_center_1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [18, 1, 0, 0],
+          [18, 1, 0, 1],
+          [18, 1, 0, 2],
+          [52, 1, 0, 0],
+          [52, 1, 0, 1],
+          [52, 1, 0, 2]
+        ],
+        "triangles": 12
+      }
+    ]
+  },
+  "translucentPortals": {
+    "rule": "BPOF_PORTAL + BPOF_TRANSLUCENT with a Blend/Add base layer: drawn in the translucent pass (RenCache.cpp MakeScreenPolygon BPOF_RENDERTRANSLUCENT) with the layer alpha/add",
+    "triangles": 0,
+    "groups": []
+  },
+  "scrolling": {
+    "rule": "lit polygons whose base layer has bpt_ubScroll != 0 (wo_attTextureTransformations, CWorldBase_OnWorldRender entitiesmp 0x1D8580)",
+    "triangles": 0,
+    "groups": []
+  },
+  "propTranslucentSurfaces": {
+    "rule": "SKA surfaces with Shaders/Translucent.sha: lit, SRC_ALPHA/INV_SRC_ALPHA blend, depth test, no depth write (SE1 Shaders/Translucent.cpp); the props GLB alpha-tests them",
+    "models": []
+  },
+  "animatedTextures": {
+    "rule": "base textures with td_ctFrames > 1 play their first CAnimData animation (frame sequence, seconds per frame) on every polygon that uses them; the level GLB embeds frame 0 only",
+    "textures": []
+  },
+  "detailLayers": {
+    "rule": "texture layers 1/2 of lit main-pass polygons: drawn after layer 0 and before the shadow map (DrawPort_RenderScene.cpp RSRenderGroupInternal GF_TX1/GF_TX2 before GF_SHD), each with its own CMappingDefinition (uv = row . [x,y,z,1] over the exact texture mex), bpt_colColor and blending (Shade = 2*src*dst, Blend = src alpha, Add, Opaque) evaluated on 8-bit values",
+    "textures": [
+      {
+        "url": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+        "source": "TexturesSV/Levels/Tomb/A1_badac2.tex",
+        "sourceSha256": "f404b46b26e9e41b905843bd2f48b139df1ac25d78b2a2f2485d76eda2fea1b8",
+        "pngSha256": "e83fd8a87d19b2d189493f5acf7d59358abb718180e10559317217329eba91d4",
+        "width": 256,
+        "height": 256,
+        "mex": [512, 512],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_tomb_a1_center_cir.png",
+        "source": "TexturesSV/Levels/Tomb/A1_center_cir.tex",
+        "sourceSha256": "ba222e97b0d517bccbec639c89d2ae29de06f4dd20686439e9ab4a271f217d42",
+        "pngSha256": "efe03aa1badee5724e65fa707a6ca3ff2e452ba40917682149dd6c3002de5a57",
+        "width": 128,
+        "height": 128,
+        "mex": [512, 512],
+        "hasAlpha": true
+      },
+      {
+        "url": "/assets/stages/layers/levels_tomb_a1_center_wall.png",
+        "source": "TexturesSV/Levels/Tomb/A1_center_wall.tex",
+        "sourceSha256": "950dc8a94ce01972e615906f90fb9484fe9fee8c53403033b9cf0c252a2ea961",
+        "pngSha256": "f78861b605cb8d744b7ae1fbc85ac50bd7349ecd9f654ca73ad7c2be57d65f9b",
+        "width": 256,
+        "height": 256,
+        "mex": [512, 512],
+        "hasAlpha": false
+      }
+    ],
+    "triangles": 76,
+    "skippedTriangles": {},
+    "polygons": [
+      {
+        "identity": [12, 1, 0, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [2.0, 0.0, 0.0, 20.0],
+              [0.0, -2.0, 0.0, -8.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 2, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.15384616, -5.3726754],
+              [-0.15384617, 0.0, 0.0, 0.48959038]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 2, 8],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.068802096, 0.13760419, -4.637643],
+              [-0.15384616, 0.0, 0.0, 0.48959053]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 2, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.15384616, -5.3726754],
+              [-0.15384617, 0.0, 0.0, 0.48959038]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 2, 10],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.068802096, 0.13760419, -4.268403],
+              [-0.15384616, 0.0, 0.0, 0.48959053]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 2, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.15384616, -5.3726754],
+              [-0.15384617, 0.0, 0.0, 0.48959038]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 2, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.15384616, -5.3726754],
+              [-0.15384617, 0.0, 0.0, 0.48959038]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 2, 16],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.15384616, -5.3726754],
+              [-0.15384617, 0.0, 0.0, 0.48959038]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 3, 0],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd0d0d0ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.29796883],
+              [-0.1495327, 0.0, 0.0, -9.3407545]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 3, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd0d0d0ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.29796883],
+              [-0.1495327, 0.0, 0.0, -9.3407545]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 3, 2],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd0d0d0ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.29796883],
+              [-0.1495327, 0.0, 0.0, -9.3407545]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 3, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd0d0d0ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.29796883],
+              [-0.1495327, 0.0, 0.0, -9.3407545]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 3, 4],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd0d0d0ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.29796883],
+              [-0.1495327, 0.0, 0.0, -9.3407545]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 8, 5],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.44750178],
+              [-0.1495327, 0.0, 0.0, -3.2099073]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 8, 6],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.44750178],
+              [-0.1495327, 0.0, 0.0, -3.2099073]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 8, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.44750178],
+              [-0.1495327, 0.0, 0.0, -3.2099073]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 8, 8],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.44750178],
+              [-0.1495327, 0.0, 0.0, -3.2099073]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 8, 9],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1495327, 0.44750178],
+              [-0.1495327, 0.0, 0.0, -3.2099073]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [14, 1, 0, 5],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_center_cir.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.125, 0.0, 0.0, -0.7425054],
+              [0.0, -0.125, 0.0, -1.634242]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [14, 1, 0, 9],
+        "triangles": 10,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1, 0.0, 0.0, -0.70000005],
+              [0.0, -0.099999994, 0.0, 0.5999999]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [35, 1, 0, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_center_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1, 0.0, 0.0, -1.9924481],
+              [0.0, -0.05263158, -4.3024873e-09, 3.3719547]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.125, 1.6644757e-08, 0.0, -1.1250005],
+              [1.6644757e-08, -0.125, -1.02184075e-08, 5.4999995]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [35, 1, 0, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 1.142462e-08, 0.22222222, 4.5555553],
+              [0.0, -0.22222222, 1.1424622e-08, 9.777778]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [50, 1, 0, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -1.142462e-08, -0.22222222, -5.5555553],
+              [0.0, -0.22222222, -1.8166057e-08, 9.777778]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [50, 1, 0, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_center_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1, 0.0, 0.0, 1.79043],
+              [0.0, -0.05263158, -4.3024873e-09, 2.3681066]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.125, 1.6644757e-08, 0.0, 1.1249995],
+              [1.6644757e-08, -0.125, -1.02184075e-08, 5.5]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "faceForward": {
+    "rule": "MDAT V010 md_Flags (u32 after 'MDATV010', Model.cpp CModelData::Read_t): MF_HALF_FACE_FORWARD (1<<3) keeps the model Y axis and turns it to the viewer; MF_FACE_FORWARD (1<<0) aligns the model with the view axes keeping only its banking (RenderModel.cpp PrepareView)",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Mdl/fire/001.mdl",
+        "sha256": "dabdfa75d46515412cc7100b586421044a92f9eba70c460fbf3cbf5429638c37",
+        "mdFlags": "0x00000019",
+        "mode": "half",
+        "entities": [4374, 4376, 4378, 4386, 4388, 4390, 4391, 4392, 4403, 4404, 4626, 4631, 6068, 6070, 6072, 6074, 6076, 6078, 6080, 6082, 6084, 6086]
+      },
+      {
+        "sourceModel": "ModelsSV/Mdl/lensflare/lnsflare.mdl",
+        "sha256": "68da5aa785cefd644d5e47947e53172576d3b0b5e19d4dc275160386378ba94d",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [7130, 7133, 7138, 7139, 7140, 7141, 7142, 7143, 7186, 7187, 7188, 7189, 7190, 7191, 7192, 7193, 7194, 7195, 7196, 7197, 7198, 7199, 7200, 7201, 7202, 7203, 7204, 7205, 7206, 7207, 7208, 7209, 7210, 7211, 7212, 7213, 7214, 7215, 7216, 7217, 7218, 7219, 7220, 7221, 7222, 7223, 7224, 7225, 7226, 7268]
+      },
+      {
+        "sourceModel": "ModelsSV/Mdl/tele01/001.mdl",
+        "sha256": "9a82f856a3a50f674af5190da1121dcd92207476eab7602db0ca21b9f6293ada",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [7643, 7649]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/StageA/warpzone/warpzone.mdl",
+        "sha256": "b1f5b31064138e8ba7fab114bf49895dc948e9ca89b24f6ceb64ad6eb614215e",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [7645, 7650]
+      }
+    ]
+  },
+  "litColor": {
+    "rule": "lit main-pass polygons (not full-bright/translucent/scrolling) whose opaque/shade base layer colour is not white: texture x bpt_colColor (RenCache.cpp SetOneTextureParameters spo_acolColors[0], DrawPort_RenderScene.cpp RSSetTextureColors); scrolling and translucent polygons apply the colour of their own style",
+    "triangles": 48,
+    "groups": [
+      {
+        "style": {
+          "texture": "A4_badac2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xc3c3c3ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [1024, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [12, 1, 1, 18]
+        ],
+        "triangles": 28
+      },
+      {
+        "style": {
+          "texture": "A4_badac2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xcacacaff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [1024, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [12, 1, 1, 6]
+        ],
+        "triangles": 14
+      },
+      {
+        "style": {
+          "texture": "A4_badac3_1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xcacacaff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 128],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [12, 1, 1, 28]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "A6_badac.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xcdcdcdff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [12, 1, 3, 12]
+        ],
+        "triangles": 4
+      }
+    ]
+  },
+  "alphaKey": {
+    "rule": "only BPOF_TRANSPARENT polygons alpha-test their texture (RenCache.cpp:676 SPOF_TRANSPARENT -> GF_KEY -> gfxEnableAlphaTest, DrawPort_RenderScene.cpp:465/1597); the level GLB alpha-tests every polygon of an alpha texture (MASK), so the other lit polygons of those materials are drawn without the test",
+    "transparentPolygons": [],
+    "transparentTriangles": 0,
+    "opaqueTriangles": 227,
+    "opaqueTextures": {
+      "A1_badac1.tex": 12,
+      "A1_roof.tex": 132,
+      "A4_nan.tex": 83
+    },
+    "keptBlendBaseLayerTriangles": {},
+    "keptBlendBaseLayerPolygons": [],
+    "keptBlendBaseLayerNote": "base layers with Blend/Add blending keep the GLB alpha test: the engine blends them in the opaque span-buffer pass (not reproduced)"
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed: Serious Engine Render.cpp background projection + ENF_BACKGROUND",
+    "backgroundEntitiesAndViewer": "source-backed: decoded WSTA/BGVW, ENT4 en_ulFlags, ENs2 placement",
+    "engineHiddenRule": "source-backed: RenCache.cpp portal/invisible handling (same rule as wld_build_glb --cull-engine-hidden)",
+    "fullBrightRule": "source-backed: RenCache.cpp:624 no shadow map for BPOF_FULLBRIGHT",
+    "layerColorAndBlend": "source-backed for blend 0-3 (Brush.h BPT_BLEND_*); rows >= 4 named from public WorldBase.es only",
+    "textureScroll": "applied: offsets 1-7/37-45 and rotations 17-25/27-35 byte-verified in CWorldBase_OnWorldRender (entitiesmp 0x1D8580; 17/18 are 0.25/0.5 deg/s in build 1026); water 11-15 follow the public WorldBase.es",
+    "extraTextureLayers": "background polygons: source-backed layer UV (CMappingDefinition + mex) and blend 1/3 (Shade = 2*src*dst, Add); other polygons: only the GLB base layer"
+  }
+}

@@ -1,0 +1,338 @@
+{
+  "schemaVersion": 1,
+  "build": 1026,
+  "method": "Pure-static source/data; no original execution or emulation",
+  "sources": {
+    "originalSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "decodedDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+    "protectedImports": {
+      "ok": true,
+      "sourceBuild": 1026,
+      "executedOriginalCode": false,
+      "emulatedOriginalCode": false,
+      "programDataSha256": "e57e7a466fabf702600c267c069cf9be523ef54963c13497411a61a18bad75da",
+      "originalMetadataRva": "0x4cee0f",
+      "metadataBytes": 52903,
+      "metadataSha256": "bd4c44f8529ef80a4d88826455f64bd1558ed22612922e3d3bdef94b24765dfc",
+      "protectedTableBytes": 47459,
+      "protectedTableSha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148",
+      "imports": 1180,
+      "liveEngineExportMatches": 973,
+      "selectedIdentities": [
+        {
+          "iatRva": 2831796,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 53184
+        },
+        {
+          "iatRva": 2831824,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?FindFirstAnimationID@CModelInstance@@QAEJXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1411328
+        },
+        {
+          "iatRva": 2833716,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?GetKeyCmd@CKeyCommand@@QAEJXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610176
+        },
+        {
+          "iatRva": 2833720,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?SetKeyCmd@CKeyCommand@@QAEXJ@Z",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610144
+        },
+        {
+          "iatRva": 2833724,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?AddKeyCmd@CKeyCommand@@QAEXJ@Z",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610160
+        }
+      ],
+      "thirdSection": {
+        "rva": "0x37e000",
+        "nativeDecodedBytes": 86016,
+        "consumedBytes": 26671,
+        "huffmanRebuilds": 4,
+        "sha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4"
+      },
+      "productionGameplayAuthorityGranted": false
+    },
+    "originalCodeExecutedOrEmulated": false
+  },
+  "inherited": {
+    "sha256": "e1753f8fe67fc7078fe285592e4279d55526f0643102081a8508d52a7765081c",
+    "claims": ["weapon.default-accessory-selection", "weapon.accessory-mount-dispatch", "weapon.initial-active-stowed-dispatch", "weapon.observed-case-offset", "weapon.ordered-bow-envelopes"]
+  },
+  "claims": [
+    {
+      "id": "ska.missing-weight-local-resolution",
+      "scope": "BuildHierarchy resolves each mesh weight-map ID using only the owning model skeleton and selected skeleton LOD. FindBoneInLOD uses that local ID table; absent skeleton/LOD or absent bone stores RenWeight index -1. It does not borrow a same-named parent/body/sibling bone. This is weight binding, distinct from the root-global gameplay bone lookup."
+    },
+    {
+      "id": "ska.missing-weight-transform-consumer",
+      "scope": "For each surface palette byte, hardware palette setup maps the local weight index to RenWeight; index -1 passes the owning RenModel+0x3c matrix to shaSetBoneMatrix at the same palette position. Shader setup uploads these matrix pointers as three constants each, beginning at constant21. Software palette construction has the same fallback (plus out-of-range-index protection); its one-influence path uses the packed vertex palette byte to transform the original position by that matrix and normal by the corresponding un-stretched matrix. Missing weight is neither dropped nor renamed. Backend shader execution and general multiple-influence arithmetic are excluded."
+    },
+    {
+      "id": "ska.missing-weight-model-space-adapter",
+      "scope": "The fallback position matrix is built as parent attachment bone stretched transform * model SMC OFFSET * model stretch. Actual RenBone inverse-bind multiplication occurs afterward and does not alter this model fallback matrix. Across all95 selected case SMCs, exactly four resources/five item rows have missing local weight names; every affected vertex is map0 weight1 with packed [0,0,0,0,255,0,0,0], one-entry surface palette and zero SMC offset. Thus an identity joint at the component model origin preserves this rigid fallback relation while retaining source vertices, packed weights and both authored case bones. This is an explicit glTF adapter for these four resources; arbitrary mixed weights, backend/FPU equality, animated parent parity and final pixels are not established."
+    }
+  ],
+  "pins": [
+    {
+      "bytes": 3359,
+      "meaning": "Whole MESH reader including serialized weight names, surface palettes and packed vertex bytes",
+      "module": "engine",
+      "rva": "0x152b70",
+      "sha256": "8ac0801d9f91956923de5b75bf21d1ff7807343c41cd41809d08c9d7b565e6b1",
+      "source": "code"
+    },
+    {
+      "bytes": 1740,
+      "meaning": "Whole BuildHierarchy: owning model/parent, current skeleton LOD and local weight lookup; missing index -1",
+      "module": "engine",
+      "rva": "0x166d20",
+      "sha256": "478007b2d2298525910935bf0767f1fd5c54372e1312599ba24bf8c526a99c3a",
+      "source": "code"
+    },
+    {
+      "bytes": 58,
+      "meaning": "FindBoneInLOD uses specified skeleton LOD and local bone-ID hash table",
+      "module": "engine",
+      "rva": "0x16c1a0",
+      "sha256": "486d5c02c903f92f112dab263541713c842c8fe5bca24789f4b2878d4f063aee",
+      "source": "code"
+    },
+    {
+      "bytes": 106,
+      "meaning": "Bone-ID hash lookup returns matched local index or -1",
+      "module": "engine",
+      "rva": "0x16be40",
+      "sha256": "d3ec8d3e1f0a24c05a416bd0a9489caf93f8b436ab1c0779e1850390d4c5e119",
+      "source": "code"
+    },
+    {
+      "bytes": 516,
+      "meaning": "Each model transform is parent attachment bone times SMC offset times model stretch",
+      "module": "engine",
+      "rva": "0x161459",
+      "sha256": "7ea40acf1f7e146348b8e03a6951d51f1565f3878da4d01a999cd4c92d4b1d25",
+      "source": "code"
+    },
+    {
+      "bytes": 299,
+      "meaning": "Subsequent inverse-bind multiplication updates actual RenBone matrices separately",
+      "module": "engine",
+      "rva": "0x16165f",
+      "sha256": "705b9fa0abef5dbf96ff79bf73c7031bd8bcd3bb865cab887d265a97f509578a",
+      "source": "code"
+    },
+    {
+      "bytes": 105,
+      "meaning": "Hardware surface palette selects model transform for missing weight, otherwise resolved bone transform",
+      "module": "engine",
+      "rva": "0x161a90",
+      "sha256": "f63e4227a8254365240a3f40f0925d7b18c192acc8f801d1024b176f13b47593",
+      "source": "code"
+    },
+    {
+      "bytes": 92,
+      "meaning": "Hardware render branch binds weight buffer, clamps influence count and calls palette setup",
+      "module": "engine",
+      "rva": "0x1640cb",
+      "sha256": "06f9ef28efdda9d26e08816c11491ca559af4052d44b4d7d87b7f13db1d458eb",
+      "source": "code"
+    },
+    {
+      "bytes": 22,
+      "meaning": "Live shaSetWeightBufferID stores buffer and dispatches binding",
+      "module": "engine",
+      "rva": "0x89700",
+      "sha256": "cce8d3cc3f88ccac32f1c929edd821aa5cdb37e4e4ca29452786f47164436d56",
+      "source": "code"
+    },
+    {
+      "bytes": 22,
+      "meaning": "Live shaSetBoneMatrix stores selected matrix by palette index",
+      "module": "engine",
+      "rva": "0x89760",
+      "sha256": "74cf6d254bc48c43e91c814cdaf85e0b931ee08fbee41e952d5c2a2e3feb64d1",
+      "source": "code"
+    },
+    {
+      "bytes": 10,
+      "meaning": "Live shaSetWeightsPerVertex stores count",
+      "module": "engine",
+      "rva": "0x89780",
+      "sha256": "8e58cfeef4ffa69d2bb22bd3cd6f479ddc4800ca6bed7d45988f04b1f4d26f95",
+      "source": "code"
+    },
+    {
+      "bytes": 431,
+      "meaning": "Shader constants setup uploads each stored palette matrix to three consecutive constants beginning at 21",
+      "module": "engine",
+      "rva": "0x89e30",
+      "sha256": "452ed04697e96e87cdebce4cc4f4bbba3f2905e057ce6919ed3fad383aea28b9",
+      "source": "code"
+    },
+    {
+      "bytes": 954,
+      "meaning": "Software palette build copies missing model position/normal matrices and resolved bone matrices",
+      "module": "engine",
+      "rva": "0x164430",
+      "sha256": "6b8e3672cb1a1f45837328b0e048106d5d2b9311f11905f64e70b043baa0c7b0",
+      "source": "code"
+    },
+    {
+      "bytes": 823,
+      "meaning": "Software caller builds palette then one-influence path indexes packed bytes and transforms original positions/normals",
+      "module": "engine",
+      "rva": "0x164e40",
+      "sha256": "cd0d59e63fd811b233ccd694368a1be081cb28eb1def15942eec7da5fb9c66f5",
+      "source": "code"
+    }
+  ],
+  "liveExports": [
+    {
+      "module": "engine",
+      "name": "?Read_t@CMesh@@UAEXPAVCTStream@@@Z",
+      "rva": "0x152b70"
+    },
+    {
+      "module": "engine",
+      "name": "?FindBoneInLOD@CSkeleton@@QBEJJJ@Z",
+      "rva": "0x16c1a0"
+    },
+    {
+      "module": "engine",
+      "name": "?shaSetBoneMatrix@@YAXPAY0M@$$CBMJ@Z",
+      "rva": "0x89760"
+    },
+    {
+      "module": "engine",
+      "name": "?shaSetWeightBufferID@@YAXJ@Z",
+      "rva": "0x89700"
+    },
+    {
+      "module": "engine",
+      "name": "?shaSetWeightsPerVertex@@YAXJ@Z",
+      "rva": "0x89780"
+    }
+  ],
+  "contract": {
+    "missingWeightBonePolicy": {
+      "lookup": "current-model-skeleton-only",
+      "missingRenBone": -1,
+      "fallback": "model-transform",
+      "parentBoneBorrowed": false,
+      "matrixOrder": ["parent-attachment-bone", "smc-offset", "model-stretch"],
+      "singleInfluenceIdentityComponentRootEquivalent": true
+    },
+    "selectedCaseResources": 95,
+    "missingWeightCaseResources": [
+      {
+        "missingBone": "Bone11",
+        "weightMapIndex": 0,
+        "vertices": 170,
+        "packedVertices": 170,
+        "allVerticesWeightOne": true,
+        "allSurfacePalettes": [
+          [0]
+        ],
+        "packedInfluencesSha256": "250ee9ad13b01405fc0b8015e0c7c96422eaf7e40d922c2a46aa6e9d9bc645a5",
+        "positionsSha256": "a101d25a4c910644395e9e2770f46a1ca5710b9bf157cfcb8e4699c1a90125fd",
+        "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow_case.smc",
+        "itemIds": [2513],
+        "sourceSha256": "52ab5e1db640b4337e3022a0de33ad097e327b74d93c1b23057b4a6bcf89cfcb",
+        "mesh": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow_case.bm",
+        "meshSha256": "e0f9c80934bc6ab244f241d4007b75428cd19c91a8715d0aecbfdfdc19f308e7",
+        "skeleton": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow_case.bs",
+        "skeletonSha256": "11c2184c4d823818136c06f6152758e80ded60ad704445327acb667e28b2d9eb",
+        "skeletonBones": ["Case_Bone01", "Case_Bone02"],
+        "sourceOffsetHpb": [0, 0, 0, 0, 0, 0]
+      },
+      {
+        "missingBone": "Bone11",
+        "weightMapIndex": 0,
+        "vertices": 170,
+        "packedVertices": 170,
+        "allVerticesWeightOne": true,
+        "allSurfacePalettes": [
+          [0]
+        ],
+        "packedInfluencesSha256": "250ee9ad13b01405fc0b8015e0c7c96422eaf7e40d922c2a46aa6e9d9bc645a5",
+        "positionsSha256": "a101d25a4c910644395e9e2770f46a1ca5710b9bf157cfcb8e4699c1a90125fd",
+        "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/arrow_case.smc",
+        "itemIds": [2536],
+        "sourceSha256": "962af80ce71f5b3629390727c800d6bf2b8af778f2d822c537ba1d6f4352130c",
+        "mesh": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow_case.bm",
+        "meshSha256": "e0f9c80934bc6ab244f241d4007b75428cd19c91a8715d0aecbfdfdc19f308e7",
+        "skeleton": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow_case.bs",
+        "skeletonSha256": "11c2184c4d823818136c06f6152758e80ded60ad704445327acb667e28b2d9eb",
+        "skeletonBones": ["Case_Bone01", "Case_Bone02"],
+        "sourceOffsetHpb": [0, 0, 0, 0, 0, 0]
+      },
+      {
+        "missingBone": "Bone11",
+        "weightMapIndex": 0,
+        "vertices": 170,
+        "packedVertices": 170,
+        "allVerticesWeightOne": true,
+        "allSurfacePalettes": [
+          [0]
+        ],
+        "packedInfluencesSha256": "250ee9ad13b01405fc0b8015e0c7c96422eaf7e40d922c2a46aa6e9d9bc645a5",
+        "positionsSha256": "a101d25a4c910644395e9e2770f46a1ca5710b9bf157cfcb8e4699c1a90125fd",
+        "selectedSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/arrow_case.smc",
+        "itemIds": [2537],
+        "sourceSha256": "ca1de4647bc1c7f972bda2befe1b813566dc3087c5d4440a9eb01bbf12e2fb59",
+        "mesh": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow_case.bm",
+        "meshSha256": "e0f9c80934bc6ab244f241d4007b75428cd19c91a8715d0aecbfdfdc19f308e7",
+        "skeleton": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow_case.bs",
+        "skeletonSha256": "11c2184c4d823818136c06f6152758e80ded60ad704445327acb667e28b2d9eb",
+        "skeletonBones": ["Case_Bone01", "Case_Bone02"],
+        "sourceOffsetHpb": [0, 0, 0, 0, 0, 0]
+      },
+      {
+        "missingBone": "Blade_Start",
+        "weightMapIndex": 0,
+        "vertices": 222,
+        "packedVertices": 222,
+        "allVerticesWeightOne": true,
+        "allSurfacePalettes": [
+          [0]
+        ],
+        "packedInfluencesSha256": "5cb36d0e59dd436e495e9357251944ccdf31e84433ba2507fa1e7a9ae1a76626",
+        "positionsSha256": "1aed3e14d3b9c89a3f5a233b076341badfbbdfac546534d835aea52237e7c8a3",
+        "selectedSmc": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_04/axe_case.smc",
+        "itemIds": [3525, 3526],
+        "sourceSha256": "7974a20bfb5b2dff309ed46fafb922ebe2cf0a1c5d5057ebc17d5e2a59183952",
+        "mesh": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_04/axe_case.bm",
+        "meshSha256": "58b5c1839e861705283b7bc12b86df6eddf8ec7406e428ea79bc10520e1cfd54",
+        "skeleton": "modelssv/players/blacksmith/standard/05_item/weapon_secondary/secondary_04/axe_case.bs",
+        "skeletonSha256": "3a4f07161dccbf9ab7a18632b91b017d44a634d55369045e0969c905e66f54fe",
+        "skeletonBones": ["Case_Bone01", "Case_Bone02"],
+        "sourceOffsetHpb": [0, 0, 0, 0, 0, 0]
+      }
+    ]
+  },
+  "limitations": ["Only the exact four single-LOD all-weight1 resources admit the identity-root asset adapter.", "No substitute skeleton, renamed weight or parent/global bone borrowing is permitted.", "Hardware palette dispatch is byte-pinned; backend vertex shader execution/full GPU/FPU equivalence is excluded.", "Other influence counts, global weight-count settings, arbitrary morphs, complete rendering/cache callbacks and final pixels remain outside this proof."]
+}

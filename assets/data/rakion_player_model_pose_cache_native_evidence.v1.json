@@ -1,0 +1,6331 @@
+{
+  "schemaVersion": 1,
+  "build": 1026,
+  "method": "Fresh pure-static source decode and bounded explicit-input cache association/reference",
+  "originalExecution": false,
+  "originalEmulation": false,
+  "runtimeMounted": false,
+  "fullNativePresentation": false,
+  "sources": {
+    "originalSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+      "shaders": "393700add9ee42db1f351b008f06d552c083f9d8303e3be333387b57204974ff"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    }
+  },
+  "dependencies": [
+    {
+      "path": "tools/player_ordinary_pose_contract.py",
+      "bytes": 271451,
+      "sha256": "66b5bf04aa6dde9798c76af99656bbd6faf8555a107e5d8140a94d84c05cd58a"
+    },
+    {
+      "path": "tools/verify_player_ordinary_pose_native.py",
+      "bytes": 11574,
+      "sha256": "4900d9fcb63ed59e55e883db28781266de9758a2117cf61f315b96dc9e8aa537"
+    },
+    {
+      "path": "public/assets/data/rakion_player_ordinary_pose_native_evidence.v1.json",
+      "bytes": 363876,
+      "sha256": "6ee8aabfc949cb4757ebf34b9af501d216e56f6caf18136cd0096dfb38010641"
+    },
+    {
+      "path": "tools/player_animation_sampling_contract.py",
+      "bytes": 243414,
+      "sha256": "645f20f0d181fa2adb24d6f73ff775ebcffc880bd56774cc2221351106ec594e"
+    },
+    {
+      "path": "tools/verify_player_animation_sampling_native.py",
+      "bytes": 17248,
+      "sha256": "819e2daa8ad60d7587ef6d105f04185bc1176404756b8052ee0bb5ec8624a510"
+    },
+    {
+      "path": "public/assets/data/rakion_player_animation_sampling_native_evidence.v1.json",
+      "bytes": 315636,
+      "sha256": "ca1fa43deb582c61f141672a4835d6b4e4d996eabcc2f4198b3004a80761c72d"
+    }
+  ],
+  "pins": [
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e700",
+      "bytes": 391,
+      "meaning": "skeleton-lod-selector",
+      "sha256": "b8206fd3bdef8d77b25a2f76595ba34babac7f5c842b97bee45a80c658bb95d3"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e890",
+      "bytes": 183,
+      "meaning": "mesh-lod-selector",
+      "sha256": "50b4d0da6266e8415b8b3dc3fdf829dde3e5c29b63cd8b6a04c6fea2005c15af"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x194920",
+      "bytes": 34,
+      "meaning": "mesh-option-byte-scan",
+      "sha256": "0a02fc6724a0bc187127b72bed5c16924ffc6dedd6ecbae9e23b1004814cb12e"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15a320",
+      "bytes": 602,
+      "meaning": "model-constructor-default-transform",
+      "sha256": "5433d79ae1b691c14dba56cf9d216054c0a4abaca4532469ceaf9f3d6eb5e72a"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x157950",
+      "bytes": 13,
+      "meaning": "set-parent-bone",
+      "sha256": "45a0a8c764e695301a7a5fdf1230a0457eaa5bd09e05a8344b25d6b75c91c35c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x157960",
+      "bytes": 29,
+      "meaning": "set-offset-position",
+      "sha256": "d9f4be03886be3dc340e89e0c75de8c7d374b53660770e0838ef60ed7ce8fd0a"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1579b0",
+      "bytes": 29,
+      "meaning": "set-model-stretch",
+      "sha256": "277572e5739b37f2aee349c941b29717ac3f69199ff16f7a04363bae3652bd76"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x158160",
+      "bytes": 91,
+      "meaning": "set-model-offset",
+      "sha256": "ac8aec849476fb1ae7d4f1229941187f18861c54714bd22c315f475b341fad4e"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x159bc0",
+      "bytes": 39,
+      "meaning": "add-child",
+      "sha256": "552deca51dabbe4f29f15a63149018207eec7a7000fb1840121edec1fa34de89"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e690",
+      "bytes": 97,
+      "meaning": "direct-root-placement",
+      "sha256": "e5834bd6473f6c56fd395e209c42ab220559fc2f89bfacce674dcc291732aff4"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15b710",
+      "bytes": 434,
+      "meaning": "euler-quaternion-provider-boundary",
+      "sha256": "5399e4a29a21d9ad382b5f13f87048b5cf356c3af1854e1c5b6d060abaa28907"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x43ea0",
+      "bytes": 100,
+      "meaning": "angle-sine-provider-boundary",
+      "sha256": "5a53a41a980f1b0b6c556895f67d0deb0d455d19bf6d308255f3e9655f72f86b"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x43f10",
+      "bytes": 100,
+      "meaning": "angle-cosine-provider-boundary",
+      "sha256": "02304e41b01325a15b1f4483f8ea94177cae35e8610b6047aab8b0d83487d1b4"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x32aa0",
+      "bytes": 4,
+      "meaning": "child-count",
+      "sha256": "916ae10aa3fd76a4d5b25b2fb66e9df0fd04957c7ab10930268d1ed7808be689"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x32ab0",
+      "bytes": 13,
+      "meaning": "child-at",
+      "sha256": "da1c0b5074b32d4e80b5f5f042a075a73f60de8e9432201ad45100959599be93"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x32a00",
+      "bytes": 4,
+      "meaning": "mesh-count",
+      "sha256": "4fcfd6da6fcdfea316f1412a15ebf64eb1f695772ed7cf4034e966166fceccaa"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xbe50",
+      "bytes": 3,
+      "meaning": "skeleton-lod-count",
+      "sha256": "19d200194d49b34530548575f37a1bb4203ee60f18d42f0084e86b7a8c899faa"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xbd80",
+      "bytes": 3,
+      "meaning": "mesh-lod-count",
+      "sha256": "19d200194d49b34530548575f37a1bb4203ee60f18d42f0084e86b7a8c899faa"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1557e0",
+      "bytes": 3,
+      "meaning": "weight-map-count",
+      "sha256": "19d200194d49b34530548575f37a1bb4203ee60f18d42f0084e86b7a8c899faa"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x155820",
+      "bytes": 3,
+      "meaning": "morph-map-count",
+      "sha256": "19d200194d49b34530548575f37a1bb4203ee60f18d42f0084e86b7a8c899faa"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1ac084",
+      "bytes": 106,
+      "meaning": "smc-root-set-offset-block",
+      "sha256": "e8a76a45ddcebd24894d10d67cfaa3b413c421886386558f115bd62a747d1c23"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1ac20f",
+      "bytes": 47,
+      "meaning": "smc-offset-default-block",
+      "sha256": "3637ec2a061134a4d764d6004cd483dd5f0e0ecd1579bc5c214b071f74482fee"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1ac269",
+      "bytes": 72,
+      "meaning": "smc-explicit-offset-block",
+      "sha256": "a716bac666f2b9a63a370c3ed03e29a3ee73fdfae529a3e320e921e815cd3fdb"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1ac2b1",
+      "bytes": 236,
+      "meaning": "smc-child-parent-offset-block",
+      "sha256": "48585fe4715b4cd6a0b81f6e4bade2a42bc7c1f47a8abe8866a4a9242808b92c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x83018",
+      "bytes": 46,
+      "meaning": "animate-mesh-registration-block",
+      "sha256": "7b41d73e4d4e86e9801c0e30922aa82e3bd24d7b018590775493929b7bd06ea8"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x21a8e0",
+      "bytes": 4,
+      "meaning": "angle-half",
+      "sha256": "d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x222c80",
+      "bytes": 4,
+      "meaning": "mesh-tenfold",
+      "sha256": "80c8a717ccd70c8809eb78e6a9591c003e11c721fe0ccaf62fd592abda1a5593"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x21f52c",
+      "bytes": 38,
+      "meaning": "animate-mesh-declaration",
+      "sha256": "5440f9d5aba8c5e77701a12708c4e1217e2da7bdf20900dabfda0d217afee5ab"
+    }
+  ],
+  "controlFlow": [
+    {
+      "id": "skeleton-lod-selector",
+      "module": "engine",
+      "entries": ["0x15e700"],
+      "executableRanges": [
+        ["0x15e700", "0x15e887"]
+      ],
+      "instructionCount": 126,
+      "instructionBytes": 383,
+      "instructionsSha256": "30ab8529e9e9484551f3f58e07f62aa9408e49327d7f05f4fbb314477d898048"
+    },
+    {
+      "id": "mesh-lod-selector",
+      "module": "engine",
+      "entries": ["0x15e890"],
+      "executableRanges": [
+        ["0x15e890", "0x15e947"]
+      ],
+      "instructionCount": 70,
+      "instructionBytes": 183,
+      "instructionsSha256": "b5900ff82837319a1e6a4b10b18275c7e031b22cbadf39a96bfc292857d29629"
+    },
+    {
+      "id": "mesh-option-byte-scan",
+      "module": "engine",
+      "entries": ["0x194920"],
+      "executableRanges": [
+        ["0x194920", "0x194942"]
+      ],
+      "instructionCount": 12,
+      "instructionBytes": 34,
+      "instructionsSha256": "11b68864c6a1599cd1048b15bce8b580666c8f7a5b5d0fdbd6f9ff50ec0ec87e"
+    },
+    {
+      "id": "model-constructor-default-transform",
+      "module": "engine",
+      "entries": ["0x15a320"],
+      "executableRanges": [
+        ["0x15a320", "0x15a57a"]
+      ],
+      "instructionCount": 148,
+      "instructionBytes": 602,
+      "instructionsSha256": "adcf1e4ce687db1c7f175f26e19da7c04655812fc2d3c65d88d1b71724b767a3"
+    },
+    {
+      "id": "set-parent-bone",
+      "module": "engine",
+      "entries": ["0x157950"],
+      "executableRanges": [
+        ["0x157950", "0x15795d"]
+      ],
+      "instructionCount": 3,
+      "instructionBytes": 13,
+      "instructionsSha256": "cbdaab3e95af7aab8582282d65cc2ee3aaab280ecea1ebe6b4956653c4a436da"
+    },
+    {
+      "id": "set-offset-position",
+      "module": "engine",
+      "entries": ["0x157960"],
+      "executableRanges": [
+        ["0x157960", "0x15797d"]
+      ],
+      "instructionCount": 8,
+      "instructionBytes": 29,
+      "instructionsSha256": "52d128a8547b5859b395c0805d85a055a3e893ec62b6c8c722b77cafd2377a0b"
+    },
+    {
+      "id": "set-model-stretch",
+      "module": "engine",
+      "entries": ["0x1579b0"],
+      "executableRanges": [
+        ["0x1579b0", "0x1579cd"]
+      ],
+      "instructionCount": 9,
+      "instructionBytes": 29,
+      "instructionsSha256": "73c44e6258b7deb4026b0ada241006956ff92b8287f75c5dabf692ffee00d229"
+    },
+    {
+      "id": "set-model-offset",
+      "module": "engine",
+      "entries": ["0x158160"],
+      "executableRanges": [
+        ["0x158160", "0x1581bb"]
+      ],
+      "instructionCount": 29,
+      "instructionBytes": 90,
+      "instructionsSha256": "6f2fa6f0b2171828ce88e476c7a6437f9995fed984b19a9d8503da0ce43b43b8"
+    },
+    {
+      "id": "add-child",
+      "module": "engine",
+      "entries": ["0x159bc0"],
+      "executableRanges": [
+        ["0x159bc0", "0x159be7"]
+      ],
+      "instructionCount": 15,
+      "instructionBytes": 38,
+      "instructionsSha256": "aaba9043fcc83c4c45c16b3991e0b7621f14b831574251bf95629bf5ec975b9d"
+    },
+    {
+      "id": "direct-root-placement",
+      "module": "engine",
+      "entries": ["0x15e690"],
+      "executableRanges": [
+        ["0x15e690", "0x15e6f1"]
+      ],
+      "instructionCount": 30,
+      "instructionBytes": 97,
+      "instructionsSha256": "5b69ea0e9ac5a4abc39707ef8f5565d133f67e13aa54dbf145e04a54e0e6a85b"
+    },
+    {
+      "id": "euler-quaternion-provider-boundary",
+      "module": "engine",
+      "entries": ["0x15b710"],
+      "executableRanges": [
+        ["0x15b710", "0x15b8c2"]
+      ],
+      "instructionCount": 123,
+      "instructionBytes": 434,
+      "instructionsSha256": "65218cf1423f104c728bdfee66e957fe37188103a9393c959382c1cae8935a7f"
+    },
+    {
+      "id": "angle-sine-provider-boundary",
+      "module": "engine",
+      "entries": ["0x43ea0"],
+      "executableRanges": [
+        ["0x43ea0", "0x43f04"]
+      ],
+      "instructionCount": 24,
+      "instructionBytes": 100,
+      "instructionsSha256": "3eb803ac35c9ef6ef6768c3666ae5216a8e6dda794d7175d4530e7cd5663a5fe"
+    },
+    {
+      "id": "angle-cosine-provider-boundary",
+      "module": "engine",
+      "entries": ["0x43f10"],
+      "executableRanges": [
+        ["0x43f10", "0x43f74"]
+      ],
+      "instructionCount": 24,
+      "instructionBytes": 100,
+      "instructionsSha256": "bb2158557d400bca90770f19148146211f5d67ae5f208f63eed08d188707b6cb"
+    },
+    {
+      "id": "child-count",
+      "module": "engine",
+      "entries": ["0x32aa0"],
+      "executableRanges": [
+        ["0x32aa0", "0x32aa4"]
+      ],
+      "instructionCount": 2,
+      "instructionBytes": 4,
+      "instructionsSha256": "3d1c935f274168f42d9fb84e02fff04bc7ab26b2e65207bea4c3de51a6ad9b80"
+    },
+    {
+      "id": "child-at",
+      "module": "engine",
+      "entries": ["0x32ab0"],
+      "executableRanges": [
+        ["0x32ab0", "0x32abd"]
+      ],
+      "instructionCount": 4,
+      "instructionBytes": 13,
+      "instructionsSha256": "94972a8d78290a3e5b2db90dfd488668ddc7d2e65f621dbb8bf171a701292877"
+    },
+    {
+      "id": "mesh-count",
+      "module": "engine",
+      "entries": ["0x32a00"],
+      "executableRanges": [
+        ["0x32a00", "0x32a04"]
+      ],
+      "instructionCount": 2,
+      "instructionBytes": 3,
+      "instructionsSha256": "5cf1b63582b3cc5b709bad05cb9c41bf1028fde816b542249d9f8512a101e252"
+    },
+    {
+      "id": "skeleton-lod-count",
+      "module": "engine",
+      "entries": ["0xbe50"],
+      "executableRanges": [
+        ["0xbe50", "0xbe53"]
+      ],
+      "instructionCount": 2,
+      "instructionBytes": 3,
+      "instructionsSha256": "42760d36ccba8a5f317ba1b38843c999b8babd58e71b9f888247a55934f5a45d"
+    },
+    {
+      "id": "mesh-lod-count",
+      "module": "engine",
+      "entries": ["0xbd80"],
+      "executableRanges": [
+        ["0xbd80", "0xbd83"]
+      ],
+      "instructionCount": 2,
+      "instructionBytes": 3,
+      "instructionsSha256": "cdcde7250a38af0e93c55aa20a8284e3baef971bcc9fb951dbbcf9895a80556e"
+    },
+    {
+      "id": "weight-map-count",
+      "module": "engine",
+      "entries": ["0x1557e0"],
+      "executableRanges": [
+        ["0x1557e0", "0x1557e3"]
+      ],
+      "instructionCount": 2,
+      "instructionBytes": 3,
+      "instructionsSha256": "805fdfc40a131c56dc5231b31453bbe74c2508b2f2a5dfbc88658c3a92dfd871"
+    },
+    {
+      "id": "morph-map-count",
+      "module": "engine",
+      "entries": ["0x155820"],
+      "executableRanges": [
+        ["0x155820", "0x155823"]
+      ],
+      "instructionCount": 2,
+      "instructionBytes": 3,
+      "instructionsSha256": "6e8ca9716a5301f6770d467c71317026bf092bf573cdfb8bbbb489ad8ce99682"
+    },
+    {
+      "id": "smc-root-set-offset-block",
+      "module": "engine",
+      "entries": ["0x1ac084"],
+      "executableRanges": [
+        ["0x1ac084", "0x1ac0ee"]
+      ],
+      "instructionCount": 26,
+      "instructionBytes": 106,
+      "instructionsSha256": "ddb536338fea797f7a224727c5f955a4027a1fabd28740a8ce90c1b92e44a392"
+    },
+    {
+      "id": "smc-offset-default-block",
+      "module": "engine",
+      "entries": ["0x1ac20f"],
+      "executableRanges": [
+        ["0x1ac20f", "0x1ac23e"]
+      ],
+      "instructionCount": 7,
+      "instructionBytes": 47,
+      "instructionsSha256": "1a69f70ddda94dc1edaf687d5ef10226684df72adbfb53b005f592aaf4fdf2be"
+    },
+    {
+      "id": "smc-explicit-offset-block",
+      "module": "engine",
+      "entries": ["0x1ac269"],
+      "executableRanges": [
+        ["0x1ac269", "0x1ac2b1"]
+      ],
+      "instructionCount": 16,
+      "instructionBytes": 72,
+      "instructionsSha256": "bf032f23267ed4d57a9ddc72096441ee59f01fbc19b137c698a3912a2129dd94"
+    },
+    {
+      "id": "smc-child-parent-offset-block",
+      "module": "engine",
+      "entries": ["0x1ac2b1"],
+      "executableRanges": [
+        ["0x1ac2b1", "0x1ac39d"]
+      ],
+      "instructionCount": 60,
+      "instructionBytes": 236,
+      "instructionsSha256": "08a3dc1bb100286727063607feaf96c3c0ac7a0f4ea914304af9dea31250aa6b"
+    },
+    {
+      "id": "animate-mesh-registration-block",
+      "module": "engine",
+      "entries": ["0x83018"],
+      "executableRanges": [
+        ["0x83018", "0x83046"]
+      ],
+      "instructionCount": 10,
+      "instructionBytes": 46,
+      "instructionsSha256": "4e4b998ab5caa703559705dfa97f3dfcdece1c4c2b7612bc05913dee4457df0b"
+    }
+  ],
+  "operands": [
+    {
+      "siteRva": "0xbd80",
+      "instructionHex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "siteRva": "0xbd82",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0xbe50",
+      "instructionHex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "siteRva": "0xbe52",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x32a00",
+      "instructionHex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "siteRva": "0x32a02",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x32aa0",
+      "instructionHex": "8b4108",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx + 8]"
+    },
+    {
+      "siteRva": "0x32aa3",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x32ab0",
+      "instructionHex": "8b4104",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx + 4]"
+    },
+    {
+      "siteRva": "0x32ab3",
+      "instructionHex": "8b4c2404",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 4]"
+    },
+    {
+      "siteRva": "0x32ab7",
+      "instructionHex": "8b0488",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [eax + ecx*4]"
+    },
+    {
+      "siteRva": "0x32aba",
+      "instructionHex": "c20400",
+      "mnemonic": "ret",
+      "operands": "4"
+    },
+    {
+      "siteRva": "0x43ea0",
+      "instructionHex": "83ec08",
+      "mnemonic": "sub",
+      "operands": "esp, 8"
+    },
+    {
+      "siteRva": "0x43ea3",
+      "instructionHex": "d944240c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x43ea7",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x43ea8",
+      "instructionHex": "dd05d8a82136",
+      "mnemonic": "fld",
+      "operands": "qword ptr [0x3621a8d8]"
+    },
+    {
+      "siteRva": "0x43eae",
+      "instructionHex": "e863fa1600",
+      "mnemonic": "call",
+      "operands": "0x1b3916"
+    },
+    {
+      "siteRva": "0x43eb3",
+      "instructionHex": "d9542410",
+      "mnemonic": "fst",
+      "operands": "dword ptr [esp + 0x10]"
+    },
+    {
+      "siteRva": "0x43eb7",
+      "instructionHex": "d805d0a82136",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x3621a8d0]"
+    },
+    {
+      "siteRva": "0x43ebd",
+      "instructionHex": "dd05d8a82136",
+      "mnemonic": "fld",
+      "operands": "qword ptr [0x3621a8d8]"
+    },
+    {
+      "siteRva": "0x43ec3",
+      "instructionHex": "e84efa1600",
+      "mnemonic": "call",
+      "operands": "0x1b3916"
+    },
+    {
+      "siteRva": "0x43ec8",
+      "instructionHex": "dd542404",
+      "mnemonic": "fst",
+      "operands": "qword ptr [esp + 4]"
+    },
+    {
+      "siteRva": "0x43ecc",
+      "instructionHex": "dc0df8a82136",
+      "mnemonic": "fmul",
+      "operands": "qword ptr [0x3621a8f8]"
+    },
+    {
+      "siteRva": "0x43ed2",
+      "instructionHex": "e8a9f51600",
+      "mnemonic": "call",
+      "operands": "0x1b3480"
+    },
+    {
+      "siteRva": "0x43ed7",
+      "instructionHex": "dd442404",
+      "mnemonic": "fld",
+      "operands": "qword ptr [esp + 4]"
+    },
+    {
+      "siteRva": "0x43edb",
+      "instructionHex": "dd05f0a82136",
+      "mnemonic": "fld",
+      "operands": "qword ptr [0x3621a8f0]"
+    },
+    {
+      "siteRva": "0x43ee1",
+      "instructionHex": "c1e004",
+      "mnemonic": "shl",
+      "operands": "eax, 4"
+    },
+    {
+      "siteRva": "0x43ee4",
+      "instructionHex": "8bf0",
+      "mnemonic": "mov",
+      "operands": "esi, eax"
+    },
+    {
+      "siteRva": "0x43ee6",
+      "instructionHex": "e82bfa1600",
+      "mnemonic": "call",
+      "operands": "0x1b3916"
+    },
+    {
+      "siteRva": "0x43eeb",
+      "instructionHex": "dc8680162936",
+      "mnemonic": "fadd",
+      "operands": "qword ptr [esi + 0x36291680]"
+    },
+    {
+      "siteRva": "0x43ef1",
+      "instructionHex": "dc0de8a82136",
+      "mnemonic": "fmul",
+      "operands": "qword ptr [0x3621a8e8]"
+    },
+    {
+      "siteRva": "0x43ef7",
+      "instructionHex": "d9fe",
+      "mnemonic": "fsin",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x43ef9",
+      "instructionHex": "dc8e78162936",
+      "mnemonic": "fmul",
+      "operands": "qword ptr [esi + 0x36291678]"
+    },
+    {
+      "siteRva": "0x43eff",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x43f00",
+      "instructionHex": "83c408",
+      "mnemonic": "add",
+      "operands": "esp, 8"
+    },
+    {
+      "siteRva": "0x43f03",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x43f10",
+      "instructionHex": "83ec08",
+      "mnemonic": "sub",
+      "operands": "esp, 8"
+    },
+    {
+      "siteRva": "0x43f13",
+      "instructionHex": "d944240c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x43f17",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x43f18",
+      "instructionHex": "dd05d8a82136",
+      "mnemonic": "fld",
+      "operands": "qword ptr [0x3621a8d8]"
+    },
+    {
+      "siteRva": "0x43f1e",
+      "instructionHex": "e8f3f91600",
+      "mnemonic": "call",
+      "operands": "0x1b3916"
+    },
+    {
+      "siteRva": "0x43f23",
+      "instructionHex": "d9542410",
+      "mnemonic": "fst",
+      "operands": "dword ptr [esp + 0x10]"
+    },
+    {
+      "siteRva": "0x43f27",
+      "instructionHex": "d805d0a82136",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x3621a8d0]"
+    },
+    {
+      "siteRva": "0x43f2d",
+      "instructionHex": "dd05d8a82136",
+      "mnemonic": "fld",
+      "operands": "qword ptr [0x3621a8d8]"
+    },
+    {
+      "siteRva": "0x43f33",
+      "instructionHex": "e8def91600",
+      "mnemonic": "call",
+      "operands": "0x1b3916"
+    },
+    {
+      "siteRva": "0x43f38",
+      "instructionHex": "dd542404",
+      "mnemonic": "fst",
+      "operands": "qword ptr [esp + 4]"
+    },
+    {
+      "siteRva": "0x43f3c",
+      "instructionHex": "dc0df8a82136",
+      "mnemonic": "fmul",
+      "operands": "qword ptr [0x3621a8f8]"
+    },
+    {
+      "siteRva": "0x43f42",
+      "instructionHex": "e839f51600",
+      "mnemonic": "call",
+      "operands": "0x1b3480"
+    },
+    {
+      "siteRva": "0x43f47",
+      "instructionHex": "dd442404",
+      "mnemonic": "fld",
+      "operands": "qword ptr [esp + 4]"
+    },
+    {
+      "siteRva": "0x43f4b",
+      "instructionHex": "dd05f0a82136",
+      "mnemonic": "fld",
+      "operands": "qword ptr [0x3621a8f0]"
+    },
+    {
+      "siteRva": "0x43f51",
+      "instructionHex": "c1e004",
+      "mnemonic": "shl",
+      "operands": "eax, 4"
+    },
+    {
+      "siteRva": "0x43f54",
+      "instructionHex": "8bf0",
+      "mnemonic": "mov",
+      "operands": "esi, eax"
+    },
+    {
+      "siteRva": "0x43f56",
+      "instructionHex": "e8bbf91600",
+      "mnemonic": "call",
+      "operands": "0x1b3916"
+    },
+    {
+      "siteRva": "0x43f5b",
+      "instructionHex": "dc86c0162936",
+      "mnemonic": "fadd",
+      "operands": "qword ptr [esi + 0x362916c0]"
+    },
+    {
+      "siteRva": "0x43f61",
+      "instructionHex": "dc0de8a82136",
+      "mnemonic": "fmul",
+      "operands": "qword ptr [0x3621a8e8]"
+    },
+    {
+      "siteRva": "0x43f67",
+      "instructionHex": "d9fe",
+      "mnemonic": "fsin",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x43f69",
+      "instructionHex": "dc8eb8162936",
+      "mnemonic": "fmul",
+      "operands": "qword ptr [esi + 0x362916b8]"
+    },
+    {
+      "siteRva": "0x43f6f",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x43f70",
+      "instructionHex": "83c408",
+      "mnemonic": "add",
+      "operands": "esp, 8"
+    },
+    {
+      "siteRva": "0x43f73",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x83018",
+      "instructionHex": "682cf52136",
+      "mnemonic": "push",
+      "operands": "0x3621f52c"
+    },
+    {
+      "siteRva": "0x8301d",
+      "instructionHex": "e81ecef9ff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x83022",
+      "instructionHex": "83c408",
+      "mnemonic": "add",
+      "operands": "esp, 8"
+    },
+    {
+      "siteRva": "0x83025",
+      "instructionHex": "89442410",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x10], eax"
+    },
+    {
+      "siteRva": "0x83029",
+      "instructionHex": "8b0d00c62a36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362ac600]"
+    },
+    {
+      "siteRva": "0x8302f",
+      "instructionHex": "68f42f2936",
+      "mnemonic": "push",
+      "operands": "0x36292ff4"
+    },
+    {
+      "siteRva": "0x83034",
+      "instructionHex": "8d542414",
+      "mnemonic": "lea",
+      "operands": "edx, [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x83038",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "siteRva": "0x83039",
+      "instructionHex": "c744242841000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x28], 0x41"
+    },
+    {
+      "siteRva": "0x83041",
+      "instructionHex": "e81a2bfbff",
+      "mnemonic": "call",
+      "operands": "0x35b60"
+    },
+    {
+      "siteRva": "0x1557e0",
+      "instructionHex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "siteRva": "0x1557e2",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x155820",
+      "instructionHex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "siteRva": "0x155822",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x157950",
+      "instructionHex": "8b442404",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 4]"
+    },
+    {
+      "siteRva": "0x157954",
+      "instructionHex": "8981e8000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0xe8], eax"
+    },
+    {
+      "siteRva": "0x15795a",
+      "instructionHex": "c20400",
+      "mnemonic": "ret",
+      "operands": "4"
+    },
+    {
+      "siteRva": "0x157960",
+      "instructionHex": "8b442404",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 4]"
+    },
+    {
+      "siteRva": "0x157964",
+      "instructionHex": "8b542408",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 8]"
+    },
+    {
+      "siteRva": "0x157968",
+      "instructionHex": "81c1cc000000",
+      "mnemonic": "add",
+      "operands": "ecx, 0xcc"
+    },
+    {
+      "siteRva": "0x15796e",
+      "instructionHex": "8901",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx], eax"
+    },
+    {
+      "siteRva": "0x157970",
+      "instructionHex": "8b44240c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x157974",
+      "instructionHex": "895104",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 4], edx"
+    },
+    {
+      "siteRva": "0x157977",
+      "instructionHex": "894108",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 8], eax"
+    },
+    {
+      "siteRva": "0x15797a",
+      "instructionHex": "c20c00",
+      "mnemonic": "ret",
+      "operands": "0xc"
+    },
+    {
+      "siteRva": "0x1579b0",
+      "instructionHex": "8b442404",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 4]"
+    },
+    {
+      "siteRva": "0x1579b4",
+      "instructionHex": "8b10",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax]"
+    },
+    {
+      "siteRva": "0x1579b6",
+      "instructionHex": "81c190000000",
+      "mnemonic": "add",
+      "operands": "ecx, 0x90"
+    },
+    {
+      "siteRva": "0x1579bc",
+      "instructionHex": "8911",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx], edx"
+    },
+    {
+      "siteRva": "0x1579be",
+      "instructionHex": "8b5004",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 4]"
+    },
+    {
+      "siteRva": "0x1579c1",
+      "instructionHex": "895104",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 4], edx"
+    },
+    {
+      "siteRva": "0x1579c4",
+      "instructionHex": "8b4008",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [eax + 8]"
+    },
+    {
+      "siteRva": "0x1579c7",
+      "instructionHex": "894108",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 8], eax"
+    },
+    {
+      "siteRva": "0x1579ca",
+      "instructionHex": "c20400",
+      "mnemonic": "ret",
+      "operands": "4"
+    },
+    {
+      "siteRva": "0x158160",
+      "instructionHex": "83ec0c",
+      "mnemonic": "sub",
+      "operands": "esp, 0xc"
+    },
+    {
+      "siteRva": "0x158163",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x158164",
+      "instructionHex": "8b742414",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x158168",
+      "instructionHex": "8b460c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi + 0xc]"
+    },
+    {
+      "siteRva": "0x15816b",
+      "instructionHex": "8b5614",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esi + 0x14]"
+    },
+    {
+      "siteRva": "0x15816e",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15816f",
+      "instructionHex": "8bf9",
+      "mnemonic": "mov",
+      "operands": "edi, ecx"
+    },
+    {
+      "siteRva": "0x158171",
+      "instructionHex": "8b4e10",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi + 0x10]"
+    },
+    {
+      "siteRva": "0x158174",
+      "instructionHex": "89442408",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 8], eax"
+    },
+    {
+      "siteRva": "0x158178",
+      "instructionHex": "8d442408",
+      "mnemonic": "lea",
+      "operands": "eax, [esp + 8]"
+    },
+    {
+      "siteRva": "0x15817c",
+      "instructionHex": "894c240c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0xc], ecx"
+    },
+    {
+      "siteRva": "0x158180",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x158181",
+      "instructionHex": "8d8fd8000000",
+      "mnemonic": "lea",
+      "operands": "ecx, [edi + 0xd8]"
+    },
+    {
+      "siteRva": "0x158187",
+      "instructionHex": "89542414",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x14], edx"
+    },
+    {
+      "siteRva": "0x15818b",
+      "instructionHex": "e880350000",
+      "mnemonic": "call",
+      "operands": "0x15b710"
+    },
+    {
+      "siteRva": "0x158190",
+      "instructionHex": "8b0e",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi]"
+    },
+    {
+      "siteRva": "0x158192",
+      "instructionHex": "8b5604",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esi + 4]"
+    },
+    {
+      "siteRva": "0x158195",
+      "instructionHex": "8b4608",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi + 8]"
+    },
+    {
+      "siteRva": "0x158198",
+      "instructionHex": "81c7cc000000",
+      "mnemonic": "add",
+      "operands": "edi, 0xcc"
+    },
+    {
+      "siteRva": "0x15819e",
+      "instructionHex": "890f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edi], ecx"
+    },
+    {
+      "siteRva": "0x1581a0",
+      "instructionHex": "895704",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edi + 4], edx"
+    },
+    {
+      "siteRva": "0x1581a3",
+      "instructionHex": "894708",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edi + 8], eax"
+    },
+    {
+      "siteRva": "0x1581a6",
+      "instructionHex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x1581a7",
+      "instructionHex": "894c2404",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 4], ecx"
+    },
+    {
+      "siteRva": "0x1581ab",
+      "instructionHex": "89542408",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 8], edx"
+    },
+    {
+      "siteRva": "0x1581af",
+      "instructionHex": "8944240c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0xc], eax"
+    },
+    {
+      "siteRva": "0x1581b3",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x1581b4",
+      "instructionHex": "83c40c",
+      "mnemonic": "add",
+      "operands": "esp, 0xc"
+    },
+    {
+      "siteRva": "0x1581b7",
+      "instructionHex": "c20400",
+      "mnemonic": "ret",
+      "operands": "4"
+    },
+    {
+      "siteRva": "0x159bc0",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x159bc1",
+      "instructionHex": "8b742408",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [esp + 8]"
+    },
+    {
+      "siteRva": "0x159bc5",
+      "instructionHex": "85f6",
+      "mnemonic": "test",
+      "operands": "esi, esi"
+    },
+    {
+      "siteRva": "0x159bc7",
+      "instructionHex": "7419",
+      "mnemonic": "je",
+      "operands": "0x159be2"
+    },
+    {
+      "siteRva": "0x159bc9",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x159bca",
+      "instructionHex": "83c14c",
+      "mnemonic": "add",
+      "operands": "ecx, 0x4c"
+    },
+    {
+      "siteRva": "0x159bcd",
+      "instructionHex": "e8de97edff",
+      "mnemonic": "call",
+      "operands": "0x333b0"
+    },
+    {
+      "siteRva": "0x159bd2",
+      "instructionHex": "8b44240c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x159bd6",
+      "instructionHex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "siteRva": "0x159bd8",
+      "instructionHex": "7e08",
+      "mnemonic": "jle",
+      "operands": "0x159be2"
+    },
+    {
+      "siteRva": "0x159bda",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x159bdb",
+      "instructionHex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "siteRva": "0x159bdd",
+      "instructionHex": "e86eddffff",
+      "mnemonic": "call",
+      "operands": "0x157950"
+    },
+    {
+      "siteRva": "0x159be2",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x159be3",
+      "instructionHex": "c20800",
+      "mnemonic": "ret",
+      "operands": "8"
+    },
+    {
+      "siteRva": "0x15a320",
+      "instructionHex": "6aff",
+      "mnemonic": "push",
+      "operands": "-1"
+    },
+    {
+      "siteRva": "0x15a322",
+      "instructionHex": "6899d42036",
+      "mnemonic": "push",
+      "operands": "0x3620d499"
+    },
+    {
+      "siteRva": "0x15a327",
+      "instructionHex": "64a100000000",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr fs:[0]"
+    },
+    {
+      "siteRva": "0x15a32d",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x15a32e",
+      "instructionHex": "64892500000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], esp"
+    },
+    {
+      "siteRva": "0x15a335",
+      "instructionHex": "83ec14",
+      "mnemonic": "sub",
+      "operands": "esp, 0x14"
+    },
+    {
+      "siteRva": "0x15a338",
+      "instructionHex": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "siteRva": "0x15a339",
+      "instructionHex": "55",
+      "mnemonic": "push",
+      "operands": "ebp"
+    },
+    {
+      "siteRva": "0x15a33a",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15a33b",
+      "instructionHex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "siteRva": "0x15a33d",
+      "instructionHex": "33ed",
+      "mnemonic": "xor",
+      "operands": "ebp, ebp"
+    },
+    {
+      "siteRva": "0x15a33f",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15a340",
+      "instructionHex": "89742414",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x14], esi"
+    },
+    {
+      "siteRva": "0x15a344",
+      "instructionHex": "896e04",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 4], ebp"
+    },
+    {
+      "siteRva": "0x15a347",
+      "instructionHex": "896e08",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 8], ebp"
+    },
+    {
+      "siteRva": "0x15a34a",
+      "instructionHex": "bf10000000",
+      "mnemonic": "mov",
+      "operands": "edi, 0x10"
+    },
+    {
+      "siteRva": "0x15a34f",
+      "instructionHex": "896c242c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x2c], ebp"
+    },
+    {
+      "siteRva": "0x15a353",
+      "instructionHex": "896e0c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xc], ebp"
+    },
+    {
+      "siteRva": "0x15a356",
+      "instructionHex": "896e10",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x10], ebp"
+    },
+    {
+      "siteRva": "0x15a359",
+      "instructionHex": "896e14",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x14], ebp"
+    },
+    {
+      "siteRva": "0x15a35c",
+      "instructionHex": "897e18",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x18], edi"
+    },
+    {
+      "siteRva": "0x15a35f",
+      "instructionHex": "896e1c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x1c], ebp"
+    },
+    {
+      "siteRva": "0x15a362",
+      "instructionHex": "896e20",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x20], ebp"
+    },
+    {
+      "siteRva": "0x15a365",
+      "instructionHex": "896e24",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x24], ebp"
+    },
+    {
+      "siteRva": "0x15a368",
+      "instructionHex": "896e28",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x28], ebp"
+    },
+    {
+      "siteRva": "0x15a36b",
+      "instructionHex": "896e2c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x2c], ebp"
+    },
+    {
+      "siteRva": "0x15a36e",
+      "instructionHex": "896e30",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x30], ebp"
+    },
+    {
+      "siteRva": "0x15a371",
+      "instructionHex": "8d4e34",
+      "mnemonic": "lea",
+      "operands": "ecx, [esi + 0x34]"
+    },
+    {
+      "siteRva": "0x15a374",
+      "instructionHex": "e89782f8ff",
+      "mnemonic": "call",
+      "operands": "0xe2610"
+    },
+    {
+      "siteRva": "0x15a379",
+      "instructionHex": "896e44",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x44], ebp"
+    },
+    {
+      "siteRva": "0x15a37c",
+      "instructionHex": "896e48",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x48], ebp"
+    },
+    {
+      "siteRva": "0x15a37f",
+      "instructionHex": "8d4e4c",
+      "mnemonic": "lea",
+      "operands": "ecx, [esi + 0x4c]"
+    },
+    {
+      "siteRva": "0x15a382",
+      "instructionHex": "e8b9200000",
+      "mnemonic": "call",
+      "operands": "0x15c440"
+    },
+    {
+      "siteRva": "0x15a387",
+      "instructionHex": "681c5e2136",
+      "mnemonic": "push",
+      "operands": "0x36215e1c"
+    },
+    {
+      "siteRva": "0x15a38c",
+      "instructionHex": "c644243007",
+      "mnemonic": "mov",
+      "operands": "byte ptr [esp + 0x30], 7"
+    },
+    {
+      "siteRva": "0x15a391",
+      "instructionHex": "8d9e9c000000",
+      "mnemonic": "lea",
+      "operands": "ebx, [esi + 0x9c]"
+    },
+    {
+      "siteRva": "0x15a397",
+      "instructionHex": "e8a45aecff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x15a39c",
+      "instructionHex": "894318",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebx + 0x18], eax"
+    },
+    {
+      "siteRva": "0x15a39f",
+      "instructionHex": "89aebc000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xbc], ebp"
+    },
+    {
+      "siteRva": "0x15a3a5",
+      "instructionHex": "89aec0000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xc0], ebp"
+    },
+    {
+      "siteRva": "0x15a3ab",
+      "instructionHex": "89aec4000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xc4], ebp"
+    },
+    {
+      "siteRva": "0x15a3b1",
+      "instructionHex": "89bec8000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xc8], edi"
+    },
+    {
+      "siteRva": "0x15a3b7",
+      "instructionHex": "681c5e2136",
+      "mnemonic": "push",
+      "operands": "0x36215e1c"
+    },
+    {
+      "siteRva": "0x15a3bc",
+      "instructionHex": "c644243409",
+      "mnemonic": "mov",
+      "operands": "byte ptr [esp + 0x34], 9"
+    },
+    {
+      "siteRva": "0x15a3c1",
+      "instructionHex": "e87a5aecff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x15a3c6",
+      "instructionHex": "8986f4000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xf4], eax"
+    },
+    {
+      "siteRva": "0x15a3cc",
+      "instructionHex": "89aef8000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xf8], ebp"
+    },
+    {
+      "siteRva": "0x15a3d2",
+      "instructionHex": "681c5e2136",
+      "mnemonic": "push",
+      "operands": "0x36215e1c"
+    },
+    {
+      "siteRva": "0x15a3d7",
+      "instructionHex": "c64424380a",
+      "mnemonic": "mov",
+      "operands": "byte ptr [esp + 0x38], 0xa"
+    },
+    {
+      "siteRva": "0x15a3dc",
+      "instructionHex": "e85f5aecff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x15a3e1",
+      "instructionHex": "89860c010000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x10c], eax"
+    },
+    {
+      "siteRva": "0x15a3e7",
+      "instructionHex": "ff0594b62e36",
+      "mnemonic": "inc",
+      "operands": "dword ptr [0x362eb694]"
+    },
+    {
+      "siteRva": "0x15a3ed",
+      "instructionHex": "c74424240000803f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x24], 0x3f800000"
+    },
+    {
+      "siteRva": "0x15a3f5",
+      "instructionHex": "8b542424",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x24]"
+    },
+    {
+      "siteRva": "0x15a3f9",
+      "instructionHex": "8d8e90000000",
+      "mnemonic": "lea",
+      "operands": "ecx, [esi + 0x90]"
+    },
+    {
+      "siteRva": "0x15a3ff",
+      "instructionHex": "8911",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx], edx"
+    },
+    {
+      "siteRva": "0x15a401",
+      "instructionHex": "c74424280000803f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x28], 0x3f800000"
+    },
+    {
+      "siteRva": "0x15a409",
+      "instructionHex": "8b542428",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x28]"
+    },
+    {
+      "siteRva": "0x15a40d",
+      "instructionHex": "895104",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 4], edx"
+    },
+    {
+      "siteRva": "0x15a410",
+      "instructionHex": "c744242c0000803f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x2c], 0x3f800000"
+    },
+    {
+      "siteRva": "0x15a418",
+      "instructionHex": "8b54242c",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x2c]"
+    },
+    {
+      "siteRva": "0x15a41c",
+      "instructionHex": "895108",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 8], edx"
+    },
+    {
+      "siteRva": "0x15a41f",
+      "instructionHex": "b901000000",
+      "mnemonic": "mov",
+      "operands": "ecx, 1"
+    },
+    {
+      "siteRva": "0x15a424",
+      "instructionHex": "83c8ff",
+      "mnemonic": "or",
+      "operands": "eax, 0xffffffff"
+    },
+    {
+      "siteRva": "0x15a427",
+      "instructionHex": "898ec8000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xc8], ecx"
+    },
+    {
+      "siteRva": "0x15a42d",
+      "instructionHex": "894e58",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x58], ecx"
+    },
+    {
+      "siteRva": "0x15a430",
+      "instructionHex": "c64424380b",
+      "mnemonic": "mov",
+      "operands": "byte ptr [esp + 0x38], 0xb"
+    },
+    {
+      "siteRva": "0x15a435",
+      "instructionHex": "896e5c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x5c], ebp"
+    },
+    {
+      "siteRva": "0x15a438",
+      "instructionHex": "892e",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi], ebp"
+    },
+    {
+      "siteRva": "0x15a43a",
+      "instructionHex": "8986e8000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xe8], eax"
+    },
+    {
+      "siteRva": "0x15a440",
+      "instructionHex": "8986f0000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xf0], eax"
+    },
+    {
+      "siteRva": "0x15a446",
+      "instructionHex": "33c9",
+      "mnemonic": "xor",
+      "operands": "ecx, ecx"
+    },
+    {
+      "siteRva": "0x15a448",
+      "instructionHex": "8d96cc000000",
+      "mnemonic": "lea",
+      "operands": "edx, [esi + 0xcc]"
+    },
+    {
+      "siteRva": "0x15a44e",
+      "instructionHex": "890a",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx], ecx"
+    },
+    {
+      "siteRva": "0x15a450",
+      "instructionHex": "894a04",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 4], ecx"
+    },
+    {
+      "siteRva": "0x15a453",
+      "instructionHex": "894a08",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 8], ecx"
+    },
+    {
+      "siteRva": "0x15a456",
+      "instructionHex": "894a0c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 0xc], ecx"
+    },
+    {
+      "siteRva": "0x15a459",
+      "instructionHex": "894a10",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 0x10], ecx"
+    },
+    {
+      "siteRva": "0x15a45c",
+      "instructionHex": "894a14",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 0x14], ecx"
+    },
+    {
+      "siteRva": "0x15a45f",
+      "instructionHex": "894a18",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 0x18], ecx"
+    },
+    {
+      "siteRva": "0x15a462",
+      "instructionHex": "8986ec000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xec], eax"
+    },
+    {
+      "siteRva": "0x15a468",
+      "instructionHex": "33c0",
+      "mnemonic": "xor",
+      "operands": "eax, eax"
+    },
+    {
+      "siteRva": "0x15a46a",
+      "instructionHex": "8d5660",
+      "mnemonic": "lea",
+      "operands": "edx, [esi + 0x60]"
+    },
+    {
+      "siteRva": "0x15a46d",
+      "instructionHex": "8bfa",
+      "mnemonic": "mov",
+      "operands": "edi, edx"
+    },
+    {
+      "siteRva": "0x15a46f",
+      "instructionHex": "c786d80000000000803f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xd8], 0x3f800000"
+    },
+    {
+      "siteRva": "0x15a479",
+      "instructionHex": "89aefc000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xfc], ebp"
+    },
+    {
+      "siteRva": "0x15a47f",
+      "instructionHex": "b90c000000",
+      "mnemonic": "mov",
+      "operands": "ecx, 0xc"
+    },
+    {
+      "siteRva": "0x15a484",
+      "instructionHex": "f3ab",
+      "mnemonic": "rep stosd",
+      "operands": "dword ptr es:[edi], eax"
+    },
+    {
+      "siteRva": "0x15a486",
+      "instructionHex": "b80000803f",
+      "mnemonic": "mov",
+      "operands": "eax, 0x3f800000"
+    },
+    {
+      "siteRva": "0x15a48b",
+      "instructionHex": "8902",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx], eax"
+    },
+    {
+      "siteRva": "0x15a48d",
+      "instructionHex": "894214",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 0x14], eax"
+    },
+    {
+      "siteRva": "0x15a490",
+      "instructionHex": "894228",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 0x28], eax"
+    },
+    {
+      "siteRva": "0x15a493",
+      "instructionHex": "b8000080bf",
+      "mnemonic": "mov",
+      "operands": "eax, 0xbf800000"
+    },
+    {
+      "siteRva": "0x15a498",
+      "instructionHex": "898614010000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x114], eax"
+    },
+    {
+      "siteRva": "0x15a49e",
+      "instructionHex": "898618010000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x118], eax"
+    },
+    {
+      "siteRva": "0x15a4a4",
+      "instructionHex": "c7442424000000bf",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x24], 0xbf000000"
+    },
+    {
+      "siteRva": "0x15a4ac",
+      "instructionHex": "8b4c2424",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x24]"
+    },
+    {
+      "siteRva": "0x15a4b0",
+      "instructionHex": "8bc3",
+      "mnemonic": "mov",
+      "operands": "eax, ebx"
+    },
+    {
+      "siteRva": "0x15a4b2",
+      "instructionHex": "8908",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax], ecx"
+    },
+    {
+      "siteRva": "0x15a4b4",
+      "instructionHex": "8bd5",
+      "mnemonic": "mov",
+      "operands": "edx, ebp"
+    },
+    {
+      "siteRva": "0x15a4b6",
+      "instructionHex": "895004",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 4], edx"
+    },
+    {
+      "siteRva": "0x15a4b9",
+      "instructionHex": "c744242c000000bf",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x2c], 0xbf000000"
+    },
+    {
+      "siteRva": "0x15a4c1",
+      "instructionHex": "8b4c242c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x2c]"
+    },
+    {
+      "siteRva": "0x15a4c5",
+      "instructionHex": "894808",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 8], ecx"
+    },
+    {
+      "siteRva": "0x15a4c8",
+      "instructionHex": "c74424240000003f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x24], 0x3f000000"
+    },
+    {
+      "siteRva": "0x15a4d0",
+      "instructionHex": "8b442424",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x24]"
+    },
+    {
+      "siteRva": "0x15a4d4",
+      "instructionHex": "8d96a8000000",
+      "mnemonic": "lea",
+      "operands": "edx, [esi + 0xa8]"
+    },
+    {
+      "siteRva": "0x15a4da",
+      "instructionHex": "8902",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx], eax"
+    },
+    {
+      "siteRva": "0x15a4dc",
+      "instructionHex": "896c2428",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x28], ebp"
+    },
+    {
+      "siteRva": "0x15a4e0",
+      "instructionHex": "c744242800000040",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x28], 0x40000000"
+    },
+    {
+      "siteRva": "0x15a4e8",
+      "instructionHex": "8b4c2428",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x28]"
+    },
+    {
+      "siteRva": "0x15a4ec",
+      "instructionHex": "c744242c0000003f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x2c], 0x3f000000"
+    },
+    {
+      "siteRva": "0x15a4f4",
+      "instructionHex": "8b44242c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x2c]"
+    },
+    {
+      "siteRva": "0x15a4f8",
+      "instructionHex": "894a04",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 4], ecx"
+    },
+    {
+      "siteRva": "0x15a4fb",
+      "instructionHex": "680cf32236",
+      "mnemonic": "push",
+      "operands": "0x3622f30c"
+    },
+    {
+      "siteRva": "0x15a500",
+      "instructionHex": "c78610010000ffffffff",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x110], 0xffffffff"
+    },
+    {
+      "siteRva": "0x15a50a",
+      "instructionHex": "894208",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 8], eax"
+    },
+    {
+      "siteRva": "0x15a50d",
+      "instructionHex": "e82e59ecff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x15a512",
+      "instructionHex": "83c410",
+      "mnemonic": "add",
+      "operands": "esp, 0x10"
+    },
+    {
+      "siteRva": "0x15a515",
+      "instructionHex": "89442410",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x10], eax"
+    },
+    {
+      "siteRva": "0x15a519",
+      "instructionHex": "8d4c2410",
+      "mnemonic": "lea",
+      "operands": "ecx, [esp + 0x10]"
+    },
+    {
+      "siteRva": "0x15a51d",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "siteRva": "0x15a51e",
+      "instructionHex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "siteRva": "0x15a520",
+      "instructionHex": "c64424300c",
+      "mnemonic": "mov",
+      "operands": "byte ptr [esp + 0x30], 0xc"
+    },
+    {
+      "siteRva": "0x15a525",
+      "instructionHex": "e826d5ffff",
+      "mnemonic": "call",
+      "operands": "0x157a50"
+    },
+    {
+      "siteRva": "0x15a52a",
+      "instructionHex": "8b542410",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x10]"
+    },
+    {
+      "siteRva": "0x15a52e",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "siteRva": "0x15a52f",
+      "instructionHex": "c64424300b",
+      "mnemonic": "mov",
+      "operands": "byte ptr [esp + 0x30], 0xb"
+    },
+    {
+      "siteRva": "0x15a534",
+      "instructionHex": "e86758ecff",
+      "mnemonic": "call",
+      "operands": "0x1fda0"
+    },
+    {
+      "siteRva": "0x15a539",
+      "instructionHex": "89642414",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x14], esp"
+    },
+    {
+      "siteRva": "0x15a53d",
+      "instructionHex": "8bfc",
+      "mnemonic": "mov",
+      "operands": "edi, esp"
+    },
+    {
+      "siteRva": "0x15a53f",
+      "instructionHex": "680df32236",
+      "mnemonic": "push",
+      "operands": "0x3622f30d"
+    },
+    {
+      "siteRva": "0x15a544",
+      "instructionHex": "e8f758ecff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x15a549",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "siteRva": "0x15a54c",
+      "instructionHex": "8bcb",
+      "mnemonic": "mov",
+      "operands": "ecx, ebx"
+    },
+    {
+      "siteRva": "0x15a54e",
+      "instructionHex": "8907",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edi], eax"
+    },
+    {
+      "siteRva": "0x15a550",
+      "instructionHex": "e84b52edff",
+      "mnemonic": "call",
+      "operands": "0x2f7a0"
+    },
+    {
+      "siteRva": "0x15a555",
+      "instructionHex": "8b4c2424",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x24]"
+    },
+    {
+      "siteRva": "0x15a559",
+      "instructionHex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15a55a",
+      "instructionHex": "89ae00010000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x100], ebp"
+    },
+    {
+      "siteRva": "0x15a560",
+      "instructionHex": "c78604010000ffffffff",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x104], 0xffffffff"
+    },
+    {
+      "siteRva": "0x15a56a",
+      "instructionHex": "8bc6",
+      "mnemonic": "mov",
+      "operands": "eax, esi"
+    },
+    {
+      "siteRva": "0x15a56c",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15a56d",
+      "instructionHex": "5d",
+      "mnemonic": "pop",
+      "operands": "ebp"
+    },
+    {
+      "siteRva": "0x15a56e",
+      "instructionHex": "64890d00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], ecx"
+    },
+    {
+      "siteRva": "0x15a575",
+      "instructionHex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "siteRva": "0x15a576",
+      "instructionHex": "83c420",
+      "mnemonic": "add",
+      "operands": "esp, 0x20"
+    },
+    {
+      "siteRva": "0x15a579",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x15b710",
+      "instructionHex": "83ec44",
+      "mnemonic": "sub",
+      "operands": "esp, 0x44"
+    },
+    {
+      "siteRva": "0x15b713",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15b714",
+      "instructionHex": "8b74244c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [esp + 0x4c]"
+    },
+    {
+      "siteRva": "0x15b718",
+      "instructionHex": "d906",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esi]"
+    },
+    {
+      "siteRva": "0x15b71a",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15b71b",
+      "instructionHex": "d80de0a82136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x3621a8e0]"
+    },
+    {
+      "siteRva": "0x15b721",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "siteRva": "0x15b722",
+      "instructionHex": "8bf9",
+      "mnemonic": "mov",
+      "operands": "edi, ecx"
+    },
+    {
+      "siteRva": "0x15b724",
+      "instructionHex": "d91c24",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp]"
+    },
+    {
+      "siteRva": "0x15b727",
+      "instructionHex": "e8e487eeff",
+      "mnemonic": "call",
+      "operands": "0x43f10"
+    },
+    {
+      "siteRva": "0x15b72c",
+      "instructionHex": "d95c2430",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x30]"
+    },
+    {
+      "siteRva": "0x15b730",
+      "instructionHex": "d906",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esi]"
+    },
+    {
+      "siteRva": "0x15b732",
+      "instructionHex": "d80de0a82136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x3621a8e0]"
+    },
+    {
+      "siteRva": "0x15b738",
+      "instructionHex": "d91c24",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp]"
+    },
+    {
+      "siteRva": "0x15b73b",
+      "instructionHex": "e86087eeff",
+      "mnemonic": "call",
+      "operands": "0x43ea0"
+    },
+    {
+      "siteRva": "0x15b740",
+      "instructionHex": "d95c2438",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x38]"
+    },
+    {
+      "siteRva": "0x15b744",
+      "instructionHex": "d94604",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esi + 4]"
+    },
+    {
+      "siteRva": "0x15b747",
+      "instructionHex": "d80de0a82136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x3621a8e0]"
+    },
+    {
+      "siteRva": "0x15b74d",
+      "instructionHex": "d91c24",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp]"
+    },
+    {
+      "siteRva": "0x15b750",
+      "instructionHex": "e8bb87eeff",
+      "mnemonic": "call",
+      "operands": "0x43f10"
+    },
+    {
+      "siteRva": "0x15b755",
+      "instructionHex": "d95c2420",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x20]"
+    },
+    {
+      "siteRva": "0x15b759",
+      "instructionHex": "d94604",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esi + 4]"
+    },
+    {
+      "siteRva": "0x15b75c",
+      "instructionHex": "d80de0a82136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x3621a8e0]"
+    },
+    {
+      "siteRva": "0x15b762",
+      "instructionHex": "d91c24",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp]"
+    },
+    {
+      "siteRva": "0x15b765",
+      "instructionHex": "e83687eeff",
+      "mnemonic": "call",
+      "operands": "0x43ea0"
+    },
+    {
+      "siteRva": "0x15b76a",
+      "instructionHex": "d95c2424",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x24]"
+    },
+    {
+      "siteRva": "0x15b76e",
+      "instructionHex": "d94608",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esi + 8]"
+    },
+    {
+      "siteRva": "0x15b771",
+      "instructionHex": "d80de0a82136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x3621a8e0]"
+    },
+    {
+      "siteRva": "0x15b777",
+      "instructionHex": "d91c24",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp]"
+    },
+    {
+      "siteRva": "0x15b77a",
+      "instructionHex": "e89187eeff",
+      "mnemonic": "call",
+      "operands": "0x43f10"
+    },
+    {
+      "siteRva": "0x15b77f",
+      "instructionHex": "d95c2440",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x40]"
+    },
+    {
+      "siteRva": "0x15b783",
+      "instructionHex": "d94608",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esi + 8]"
+    },
+    {
+      "siteRva": "0x15b786",
+      "instructionHex": "d80de0a82136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x3621a8e0]"
+    },
+    {
+      "siteRva": "0x15b78c",
+      "instructionHex": "d91c24",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp]"
+    },
+    {
+      "siteRva": "0x15b78f",
+      "instructionHex": "e80c87eeff",
+      "mnemonic": "call",
+      "operands": "0x43ea0"
+    },
+    {
+      "siteRva": "0x15b794",
+      "instructionHex": "d9442424",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x24]"
+    },
+    {
+      "siteRva": "0x15b798",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "siteRva": "0x15b79b",
+      "instructionHex": "d80db4652136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x362165b4]"
+    },
+    {
+      "siteRva": "0x15b7a1",
+      "instructionHex": "d9442434",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x34]"
+    },
+    {
+      "siteRva": "0x15b7a5",
+      "instructionHex": "d80db4652136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x362165b4]"
+    },
+    {
+      "siteRva": "0x15b7ab",
+      "instructionHex": "d944241c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x1c]"
+    },
+    {
+      "siteRva": "0x15b7af",
+      "instructionHex": "d84c242c",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esp + 0x2c]"
+    },
+    {
+      "siteRva": "0x15b7b3",
+      "instructionHex": "d8e2",
+      "mnemonic": "fsub",
+      "operands": "st(2)"
+    },
+    {
+      "siteRva": "0x15b7b5",
+      "instructionHex": "d8e1",
+      "mnemonic": "fsub",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b7b7",
+      "instructionHex": "d95c240c",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x15b7bb",
+      "instructionHex": "d944241c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x1c]"
+    },
+    {
+      "siteRva": "0x15b7bf",
+      "instructionHex": "d80db4652136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x362165b4]"
+    },
+    {
+      "siteRva": "0x15b7c5",
+      "instructionHex": "d95c2450",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x50]"
+    },
+    {
+      "siteRva": "0x15b7c9",
+      "instructionHex": "d9442420",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x20]"
+    },
+    {
+      "siteRva": "0x15b7cd",
+      "instructionHex": "d84c242c",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esp + 0x2c]"
+    },
+    {
+      "siteRva": "0x15b7d1",
+      "instructionHex": "d8442450",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [esp + 0x50]"
+    },
+    {
+      "siteRva": "0x15b7d5",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b7d7",
+      "instructionHex": "d944242c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x2c]"
+    },
+    {
+      "siteRva": "0x15b7db",
+      "instructionHex": "d80db4652136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x362165b4]"
+    },
+    {
+      "siteRva": "0x15b7e1",
+      "instructionHex": "d944241c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x1c]"
+    },
+    {
+      "siteRva": "0x15b7e5",
+      "instructionHex": "d84c2434",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esp + 0x34]"
+    },
+    {
+      "siteRva": "0x15b7e9",
+      "instructionHex": "d8c1",
+      "mnemonic": "fadd",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b7eb",
+      "instructionHex": "d8c3",
+      "mnemonic": "fadd",
+      "operands": "st(3)"
+    },
+    {
+      "siteRva": "0x15b7ed",
+      "instructionHex": "d95c2414",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x15b7f1",
+      "instructionHex": "d9442420",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x20]"
+    },
+    {
+      "siteRva": "0x15b7f5",
+      "instructionHex": "d84c2434",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esp + 0x34]"
+    },
+    {
+      "siteRva": "0x15b7f9",
+      "instructionHex": "d8e9",
+      "mnemonic": "fsubr",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b7fb",
+      "instructionHex": "d8442450",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [esp + 0x50]"
+    },
+    {
+      "siteRva": "0x15b7ff",
+      "instructionHex": "d95c2418",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15b803",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15b805",
+      "instructionHex": "d905b4652136",
+      "mnemonic": "fld",
+      "operands": "dword ptr [0x362165b4]"
+    },
+    {
+      "siteRva": "0x15b80b",
+      "instructionHex": "d8c9",
+      "mnemonic": "fmul",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b80d",
+      "instructionHex": "d95c2450",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x50]"
+    },
+    {
+      "siteRva": "0x15b811",
+      "instructionHex": "d9442414",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x15b815",
+      "instructionHex": "d80db4652136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x362165b4]"
+    },
+    {
+      "siteRva": "0x15b81b",
+      "instructionHex": "d95c2408",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 8]"
+    },
+    {
+      "siteRva": "0x15b81f",
+      "instructionHex": "d944240c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x15b823",
+      "instructionHex": "d84c243c",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esp + 0x3c]"
+    },
+    {
+      "siteRva": "0x15b827",
+      "instructionHex": "d8642450",
+      "mnemonic": "fsub",
+      "operands": "dword ptr [esp + 0x50]"
+    },
+    {
+      "siteRva": "0x15b82b",
+      "instructionHex": "d8642408",
+      "mnemonic": "fsub",
+      "operands": "dword ptr [esp + 8]"
+    },
+    {
+      "siteRva": "0x15b82f",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15b833",
+      "instructionHex": "d8cc",
+      "mnemonic": "fmul",
+      "operands": "st(4)"
+    },
+    {
+      "siteRva": "0x15b835",
+      "instructionHex": "dee9",
+      "mnemonic": "fsubp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b837",
+      "instructionHex": "d95c242c",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x2c]"
+    },
+    {
+      "siteRva": "0x15b83b",
+      "instructionHex": "d944240c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x15b83f",
+      "instructionHex": "d80db4652136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x362165b4]"
+    },
+    {
+      "siteRva": "0x15b845",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15b849",
+      "instructionHex": "d80db4652136",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x362165b4]"
+    },
+    {
+      "siteRva": "0x15b84f",
+      "instructionHex": "8b44242c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x2c]"
+    },
+    {
+      "siteRva": "0x15b853",
+      "instructionHex": "d9442414",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x15b857",
+      "instructionHex": "8907",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edi], eax"
+    },
+    {
+      "siteRva": "0x15b859",
+      "instructionHex": "d8cd",
+      "mnemonic": "fmul",
+      "operands": "st(5)"
+    },
+    {
+      "siteRva": "0x15b85b",
+      "instructionHex": "d9c3",
+      "mnemonic": "fld",
+      "operands": "st(3)"
+    },
+    {
+      "siteRva": "0x15b85d",
+      "instructionHex": "d84c243c",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esp + 0x3c]"
+    },
+    {
+      "siteRva": "0x15b861",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b863",
+      "instructionHex": "d8c2",
+      "mnemonic": "fadd",
+      "operands": "st(2)"
+    },
+    {
+      "siteRva": "0x15b865",
+      "instructionHex": "d8e1",
+      "mnemonic": "fsub",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b867",
+      "instructionHex": "d95c2430",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x30]"
+    },
+    {
+      "siteRva": "0x15b86b",
+      "instructionHex": "8b4c2430",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x30]"
+    },
+    {
+      "siteRva": "0x15b86f",
+      "instructionHex": "d9ca",
+      "mnemonic": "fxch",
+      "operands": "st(2)"
+    },
+    {
+      "siteRva": "0x15b871",
+      "instructionHex": "894f04",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edi + 4], ecx"
+    },
+    {
+      "siteRva": "0x15b874",
+      "instructionHex": "d8cc",
+      "mnemonic": "fmul",
+      "operands": "st(4)"
+    },
+    {
+      "siteRva": "0x15b876",
+      "instructionHex": "d8e9",
+      "mnemonic": "fsubr",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b878",
+      "instructionHex": "d9442414",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x15b87c",
+      "instructionHex": "d84c243c",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esp + 0x3c]"
+    },
+    {
+      "siteRva": "0x15b880",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b882",
+      "instructionHex": "d8c2",
+      "mnemonic": "fadd",
+      "operands": "st(2)"
+    },
+    {
+      "siteRva": "0x15b884",
+      "instructionHex": "d95c2434",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x34]"
+    },
+    {
+      "siteRva": "0x15b888",
+      "instructionHex": "8b542434",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x34]"
+    },
+    {
+      "siteRva": "0x15b88c",
+      "instructionHex": "895708",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edi + 8], edx"
+    },
+    {
+      "siteRva": "0x15b88f",
+      "instructionHex": "ddd9",
+      "mnemonic": "fstp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b891",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15b893",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15b895",
+      "instructionHex": "d944240c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x15b899",
+      "instructionHex": "d8c9",
+      "mnemonic": "fmul",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b89b",
+      "instructionHex": "d8442450",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [esp + 0x50]"
+    },
+    {
+      "siteRva": "0x15b89f",
+      "instructionHex": "d8642408",
+      "mnemonic": "fsub",
+      "operands": "dword ptr [esp + 8]"
+    },
+    {
+      "siteRva": "0x15b8a3",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15b8a7",
+      "instructionHex": "d84c243c",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esp + 0x3c]"
+    },
+    {
+      "siteRva": "0x15b8ab",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15b8ad",
+      "instructionHex": "d95c2438",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x38]"
+    },
+    {
+      "siteRva": "0x15b8b1",
+      "instructionHex": "8b442438",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x38]"
+    },
+    {
+      "siteRva": "0x15b8b5",
+      "instructionHex": "89470c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edi + 0xc], eax"
+    },
+    {
+      "siteRva": "0x15b8b8",
+      "instructionHex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15b8b9",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15b8bb",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15b8bc",
+      "instructionHex": "83c444",
+      "mnemonic": "add",
+      "operands": "esp, 0x44"
+    },
+    {
+      "siteRva": "0x15b8bf",
+      "instructionHex": "c20400",
+      "mnemonic": "ret",
+      "operands": "4"
+    },
+    {
+      "siteRva": "0x15e690",
+      "instructionHex": "8b442404",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 4]"
+    },
+    {
+      "siteRva": "0x15e694",
+      "instructionHex": "8b4c2408",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 8]"
+    },
+    {
+      "siteRva": "0x15e698",
+      "instructionHex": "8b11",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx]"
+    },
+    {
+      "siteRva": "0x15e69a",
+      "instructionHex": "895060",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x60], edx"
+    },
+    {
+      "siteRva": "0x15e69d",
+      "instructionHex": "8b5104",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx + 4]"
+    },
+    {
+      "siteRva": "0x15e6a0",
+      "instructionHex": "895064",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x64], edx"
+    },
+    {
+      "siteRva": "0x15e6a3",
+      "instructionHex": "8b5108",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx + 8]"
+    },
+    {
+      "siteRva": "0x15e6a6",
+      "instructionHex": "895068",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x68], edx"
+    },
+    {
+      "siteRva": "0x15e6a9",
+      "instructionHex": "8b54240c",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x15e6ad",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15e6ae",
+      "instructionHex": "8b32",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [edx]"
+    },
+    {
+      "siteRva": "0x15e6b0",
+      "instructionHex": "89706c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x6c], esi"
+    },
+    {
+      "siteRva": "0x15e6b3",
+      "instructionHex": "8b710c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0xc]"
+    },
+    {
+      "siteRva": "0x15e6b6",
+      "instructionHex": "897070",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x70], esi"
+    },
+    {
+      "siteRva": "0x15e6b9",
+      "instructionHex": "8b7110",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0x10]"
+    },
+    {
+      "siteRva": "0x15e6bc",
+      "instructionHex": "897074",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x74], esi"
+    },
+    {
+      "siteRva": "0x15e6bf",
+      "instructionHex": "8b7114",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0x14]"
+    },
+    {
+      "siteRva": "0x15e6c2",
+      "instructionHex": "897078",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x78], esi"
+    },
+    {
+      "siteRva": "0x15e6c5",
+      "instructionHex": "8b7204",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [edx + 4]"
+    },
+    {
+      "siteRva": "0x15e6c8",
+      "instructionHex": "89707c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x7c], esi"
+    },
+    {
+      "siteRva": "0x15e6cb",
+      "instructionHex": "8b7118",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0x18]"
+    },
+    {
+      "siteRva": "0x15e6ce",
+      "instructionHex": "89b080000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x80], esi"
+    },
+    {
+      "siteRva": "0x15e6d4",
+      "instructionHex": "8b711c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0x1c]"
+    },
+    {
+      "siteRva": "0x15e6d7",
+      "instructionHex": "89b084000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x84], esi"
+    },
+    {
+      "siteRva": "0x15e6dd",
+      "instructionHex": "8b4920",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ecx + 0x20]"
+    },
+    {
+      "siteRva": "0x15e6e0",
+      "instructionHex": "898888000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x88], ecx"
+    },
+    {
+      "siteRva": "0x15e6e6",
+      "instructionHex": "8b5208",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [edx + 8]"
+    },
+    {
+      "siteRva": "0x15e6e9",
+      "instructionHex": "89908c000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x8c], edx"
+    },
+    {
+      "siteRva": "0x15e6ef",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15e6f0",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x15e700",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "siteRva": "0x15e701",
+      "instructionHex": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "siteRva": "0x15e702",
+      "instructionHex": "55",
+      "mnemonic": "push",
+      "operands": "ebp"
+    },
+    {
+      "siteRva": "0x15e703",
+      "instructionHex": "8b6c2410",
+      "mnemonic": "mov",
+      "operands": "ebp, dword ptr [esp + 0x10]"
+    },
+    {
+      "siteRva": "0x15e707",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15e708",
+      "instructionHex": "8d4d14",
+      "mnemonic": "lea",
+      "operands": "ecx, [ebp + 0x14]"
+    },
+    {
+      "siteRva": "0x15e70b",
+      "instructionHex": "c744240ce6b1617f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0xc], 0x7f61b1e6"
+    },
+    {
+      "siteRva": "0x15e713",
+      "instructionHex": "83ceff",
+      "mnemonic": "or",
+      "operands": "esi, 0xffffffff"
+    },
+    {
+      "siteRva": "0x15e716",
+      "instructionHex": "e835d7eaff",
+      "mnemonic": "call",
+      "operands": "0xbe50"
+    },
+    {
+      "siteRva": "0x15e71b",
+      "instructionHex": "d944240c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0xc]"
+    },
+    {
+      "siteRva": "0x15e71f",
+      "instructionHex": "8bd8",
+      "mnemonic": "mov",
+      "operands": "ebx, eax"
+    },
+    {
+      "siteRva": "0x15e721",
+      "instructionHex": "33c9",
+      "mnemonic": "xor",
+      "operands": "ecx, ecx"
+    },
+    {
+      "siteRva": "0x15e723",
+      "instructionHex": "83fb04",
+      "mnemonic": "cmp",
+      "operands": "ebx, 4"
+    },
+    {
+      "siteRva": "0x15e726",
+      "instructionHex": "0f8c01010000",
+      "mnemonic": "jl",
+      "operands": "0x15e82d"
+    },
+    {
+      "siteRva": "0x15e72c",
+      "instructionHex": "8b5518",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ebp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e72f",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15e730",
+      "instructionHex": "8d7bfd",
+      "mnemonic": "lea",
+      "operands": "edi, [ebx - 3]"
+    },
+    {
+      "siteRva": "0x15e733",
+      "instructionHex": "83c230",
+      "mnemonic": "add",
+      "operands": "edx, 0x30"
+    },
+    {
+      "siteRva": "0x15e736",
+      "instructionHex": "eb08",
+      "mnemonic": "jmp",
+      "operands": "0x15e740"
+    },
+    {
+      "siteRva": "0x15e740",
+      "instructionHex": "d905ec2f2936",
+      "mnemonic": "fld",
+      "operands": "dword ptr [0x36292fec]"
+    },
+    {
+      "siteRva": "0x15e746",
+      "instructionHex": "d84ad0",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [edx - 0x30]"
+    },
+    {
+      "siteRva": "0x15e749",
+      "instructionHex": "d805002f2b36",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x362b2f00]"
+    },
+    {
+      "siteRva": "0x15e74f",
+      "instructionHex": "d95c2418",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e753",
+      "instructionHex": "d944241c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x1c]"
+    },
+    {
+      "siteRva": "0x15e757",
+      "instructionHex": "d85c2418",
+      "mnemonic": "fcomp",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e75b",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e75d",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e760",
+      "instructionHex": "7a15",
+      "mnemonic": "jp",
+      "operands": "0x15e777"
+    },
+    {
+      "siteRva": "0x15e762",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e766",
+      "instructionHex": "d8d9",
+      "mnemonic": "fcomp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15e768",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e76a",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e76d",
+      "instructionHex": "7a08",
+      "mnemonic": "jp",
+      "operands": "0x15e777"
+    },
+    {
+      "siteRva": "0x15e76f",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15e771",
+      "instructionHex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "siteRva": "0x15e773",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e777",
+      "instructionHex": "d905ec2f2936",
+      "mnemonic": "fld",
+      "operands": "dword ptr [0x36292fec]"
+    },
+    {
+      "siteRva": "0x15e77d",
+      "instructionHex": "d84ae8",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [edx - 0x18]"
+    },
+    {
+      "siteRva": "0x15e780",
+      "instructionHex": "d805002f2b36",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x362b2f00]"
+    },
+    {
+      "siteRva": "0x15e786",
+      "instructionHex": "d95c2418",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e78a",
+      "instructionHex": "d944241c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x1c]"
+    },
+    {
+      "siteRva": "0x15e78e",
+      "instructionHex": "d85c2418",
+      "mnemonic": "fcomp",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e792",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e794",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e797",
+      "instructionHex": "7a16",
+      "mnemonic": "jp",
+      "operands": "0x15e7af"
+    },
+    {
+      "siteRva": "0x15e799",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e79d",
+      "instructionHex": "d8d9",
+      "mnemonic": "fcomp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15e79f",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e7a1",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e7a4",
+      "instructionHex": "7a09",
+      "mnemonic": "jp",
+      "operands": "0x15e7af"
+    },
+    {
+      "siteRva": "0x15e7a6",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15e7a8",
+      "instructionHex": "8d7101",
+      "mnemonic": "lea",
+      "operands": "esi, [ecx + 1]"
+    },
+    {
+      "siteRva": "0x15e7ab",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e7af",
+      "instructionHex": "d905ec2f2936",
+      "mnemonic": "fld",
+      "operands": "dword ptr [0x36292fec]"
+    },
+    {
+      "siteRva": "0x15e7b5",
+      "instructionHex": "d80a",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [edx]"
+    },
+    {
+      "siteRva": "0x15e7b7",
+      "instructionHex": "d805002f2b36",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x362b2f00]"
+    },
+    {
+      "siteRva": "0x15e7bd",
+      "instructionHex": "d95c2418",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e7c1",
+      "instructionHex": "d944241c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x1c]"
+    },
+    {
+      "siteRva": "0x15e7c5",
+      "instructionHex": "d85c2418",
+      "mnemonic": "fcomp",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e7c9",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e7cb",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e7ce",
+      "instructionHex": "7a16",
+      "mnemonic": "jp",
+      "operands": "0x15e7e6"
+    },
+    {
+      "siteRva": "0x15e7d0",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e7d4",
+      "instructionHex": "d8d9",
+      "mnemonic": "fcomp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15e7d6",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e7d8",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e7db",
+      "instructionHex": "7a09",
+      "mnemonic": "jp",
+      "operands": "0x15e7e6"
+    },
+    {
+      "siteRva": "0x15e7dd",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15e7df",
+      "instructionHex": "8d7102",
+      "mnemonic": "lea",
+      "operands": "esi, [ecx + 2]"
+    },
+    {
+      "siteRva": "0x15e7e2",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e7e6",
+      "instructionHex": "d905ec2f2936",
+      "mnemonic": "fld",
+      "operands": "dword ptr [0x36292fec]"
+    },
+    {
+      "siteRva": "0x15e7ec",
+      "instructionHex": "d84a18",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [edx + 0x18]"
+    },
+    {
+      "siteRva": "0x15e7ef",
+      "instructionHex": "d805002f2b36",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x362b2f00]"
+    },
+    {
+      "siteRva": "0x15e7f5",
+      "instructionHex": "d95c2418",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e7f9",
+      "instructionHex": "d944241c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x1c]"
+    },
+    {
+      "siteRva": "0x15e7fd",
+      "instructionHex": "d85c2418",
+      "mnemonic": "fcomp",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e801",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e803",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e806",
+      "instructionHex": "7a16",
+      "mnemonic": "jp",
+      "operands": "0x15e81e"
+    },
+    {
+      "siteRva": "0x15e808",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e80c",
+      "instructionHex": "d8d9",
+      "mnemonic": "fcomp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15e80e",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e810",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e813",
+      "instructionHex": "7a09",
+      "mnemonic": "jp",
+      "operands": "0x15e81e"
+    },
+    {
+      "siteRva": "0x15e815",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15e817",
+      "instructionHex": "8d7103",
+      "mnemonic": "lea",
+      "operands": "esi, [ecx + 3]"
+    },
+    {
+      "siteRva": "0x15e81a",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e81e",
+      "instructionHex": "83c104",
+      "mnemonic": "add",
+      "operands": "ecx, 4"
+    },
+    {
+      "siteRva": "0x15e821",
+      "instructionHex": "83c260",
+      "mnemonic": "add",
+      "operands": "edx, 0x60"
+    },
+    {
+      "siteRva": "0x15e824",
+      "instructionHex": "3bcf",
+      "mnemonic": "cmp",
+      "operands": "ecx, edi"
+    },
+    {
+      "siteRva": "0x15e826",
+      "instructionHex": "0f8c14ffffff",
+      "mnemonic": "jl",
+      "operands": "0x15e740"
+    },
+    {
+      "siteRva": "0x15e82c",
+      "instructionHex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15e82d",
+      "instructionHex": "3bcb",
+      "mnemonic": "cmp",
+      "operands": "ecx, ebx"
+    },
+    {
+      "siteRva": "0x15e82f",
+      "instructionHex": "7d4d",
+      "mnemonic": "jge",
+      "operands": "0x15e87e"
+    },
+    {
+      "siteRva": "0x15e831",
+      "instructionHex": "8b5518",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ebp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e834",
+      "instructionHex": "8d0449",
+      "mnemonic": "lea",
+      "operands": "eax, [ecx + ecx*2]"
+    },
+    {
+      "siteRva": "0x15e837",
+      "instructionHex": "8d14c2",
+      "mnemonic": "lea",
+      "operands": "edx, [edx + eax*8]"
+    },
+    {
+      "siteRva": "0x15e83a",
+      "instructionHex": "8d9b00000000",
+      "mnemonic": "lea",
+      "operands": "ebx, [ebx]"
+    },
+    {
+      "siteRva": "0x15e840",
+      "instructionHex": "d905ec2f2936",
+      "mnemonic": "fld",
+      "operands": "dword ptr [0x36292fec]"
+    },
+    {
+      "siteRva": "0x15e846",
+      "instructionHex": "d80a",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [edx]"
+    },
+    {
+      "siteRva": "0x15e848",
+      "instructionHex": "d805002f2b36",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x362b2f00]"
+    },
+    {
+      "siteRva": "0x15e84e",
+      "instructionHex": "d95c2414",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x15e852",
+      "instructionHex": "d9442418",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e856",
+      "instructionHex": "d85c2414",
+      "mnemonic": "fcomp",
+      "operands": "dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x15e85a",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e85c",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e85f",
+      "instructionHex": "7a15",
+      "mnemonic": "jp",
+      "operands": "0x15e876"
+    },
+    {
+      "siteRva": "0x15e861",
+      "instructionHex": "d9442414",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x15e865",
+      "instructionHex": "d8d9",
+      "mnemonic": "fcomp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15e867",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e869",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e86c",
+      "instructionHex": "7a08",
+      "mnemonic": "jp",
+      "operands": "0x15e876"
+    },
+    {
+      "siteRva": "0x15e86e",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15e870",
+      "instructionHex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "siteRva": "0x15e872",
+      "instructionHex": "d9442414",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x15e876",
+      "instructionHex": "41",
+      "mnemonic": "inc",
+      "operands": "ecx"
+    },
+    {
+      "siteRva": "0x15e877",
+      "instructionHex": "83c218",
+      "mnemonic": "add",
+      "operands": "edx, 0x18"
+    },
+    {
+      "siteRva": "0x15e87a",
+      "instructionHex": "3bcb",
+      "mnemonic": "cmp",
+      "operands": "ecx, ebx"
+    },
+    {
+      "siteRva": "0x15e87c",
+      "instructionHex": "7cc2",
+      "mnemonic": "jl",
+      "operands": "0x15e840"
+    },
+    {
+      "siteRva": "0x15e87e",
+      "instructionHex": "8bc6",
+      "mnemonic": "mov",
+      "operands": "eax, esi"
+    },
+    {
+      "siteRva": "0x15e880",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15e882",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15e883",
+      "instructionHex": "5d",
+      "mnemonic": "pop",
+      "operands": "ebp"
+    },
+    {
+      "siteRva": "0x15e884",
+      "instructionHex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "siteRva": "0x15e885",
+      "instructionHex": "59",
+      "mnemonic": "pop",
+      "operands": "ecx"
+    },
+    {
+      "siteRva": "0x15e886",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x15e890",
+      "instructionHex": "83ec0c",
+      "mnemonic": "sub",
+      "operands": "esp, 0xc"
+    },
+    {
+      "siteRva": "0x15e893",
+      "instructionHex": "8b0d60f23636",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x3636f260]"
+    },
+    {
+      "siteRva": "0x15e899",
+      "instructionHex": "55",
+      "mnemonic": "push",
+      "operands": "ebp"
+    },
+    {
+      "siteRva": "0x15e89a",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15e89b",
+      "instructionHex": "83ceff",
+      "mnemonic": "or",
+      "operands": "esi, 0xffffffff"
+    },
+    {
+      "siteRva": "0x15e89e",
+      "instructionHex": "33ed",
+      "mnemonic": "xor",
+      "operands": "ebp, ebp"
+    },
+    {
+      "siteRva": "0x15e8a0",
+      "instructionHex": "85c9",
+      "mnemonic": "test",
+      "operands": "ecx, ecx"
+    },
+    {
+      "siteRva": "0x15e8a2",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15e8a3",
+      "instructionHex": "c744240ce6b1617f",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0xc], 0x7f61b1e6"
+    },
+    {
+      "siteRva": "0x15e8ab",
+      "instructionHex": "89742410",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x10], esi"
+    },
+    {
+      "siteRva": "0x15e8af",
+      "instructionHex": "7407",
+      "mnemonic": "je",
+      "operands": "0x15e8b8"
+    },
+    {
+      "siteRva": "0x15e8b1",
+      "instructionHex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "siteRva": "0x15e8b3",
+      "instructionHex": "ff5008",
+      "mnemonic": "call",
+      "operands": "dword ptr [eax + 8]"
+    },
+    {
+      "siteRva": "0x15e8b6",
+      "instructionHex": "8be8",
+      "mnemonic": "mov",
+      "operands": "ebp, eax"
+    },
+    {
+      "siteRva": "0x15e8b8",
+      "instructionHex": "8b4c241c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x1c]"
+    },
+    {
+      "siteRva": "0x15e8bc",
+      "instructionHex": "83c114",
+      "mnemonic": "add",
+      "operands": "ecx, 0x14"
+    },
+    {
+      "siteRva": "0x15e8bf",
+      "instructionHex": "e8bcd4eaff",
+      "mnemonic": "call",
+      "operands": "0xbd80"
+    },
+    {
+      "siteRva": "0x15e8c4",
+      "instructionHex": "33ff",
+      "mnemonic": "xor",
+      "operands": "edi, edi"
+    },
+    {
+      "siteRva": "0x15e8c6",
+      "instructionHex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "siteRva": "0x15e8c8",
+      "instructionHex": "89442414",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x14], eax"
+    },
+    {
+      "siteRva": "0x15e8cc",
+      "instructionHex": "7e70",
+      "mnemonic": "jle",
+      "operands": "0x15e93e"
+    },
+    {
+      "siteRva": "0x15e8ce",
+      "instructionHex": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "siteRva": "0x15e8cf",
+      "instructionHex": "33db",
+      "mnemonic": "xor",
+      "operands": "ebx, ebx"
+    },
+    {
+      "siteRva": "0x15e8d1",
+      "instructionHex": "8b4c2420",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x20]"
+    },
+    {
+      "siteRva": "0x15e8d5",
+      "instructionHex": "8b7118",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0x18]"
+    },
+    {
+      "siteRva": "0x15e8d8",
+      "instructionHex": "03f3",
+      "mnemonic": "add",
+      "operands": "esi, ebx"
+    },
+    {
+      "siteRva": "0x15e8da",
+      "instructionHex": "85ed",
+      "mnemonic": "test",
+      "operands": "ebp, ebp"
+    },
+    {
+      "siteRva": "0x15e8dc",
+      "instructionHex": "7421",
+      "mnemonic": "je",
+      "operands": "0x15e8ff"
+    },
+    {
+      "siteRva": "0x15e8de",
+      "instructionHex": "8bcd",
+      "mnemonic": "mov",
+      "operands": "ecx, ebp"
+    },
+    {
+      "siteRva": "0x15e8e0",
+      "instructionHex": "e83b600300",
+      "mnemonic": "call",
+      "operands": "0x194920"
+    },
+    {
+      "siteRva": "0x15e8e5",
+      "instructionHex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "siteRva": "0x15e8e7",
+      "instructionHex": "740b",
+      "mnemonic": "je",
+      "operands": "0x15e8f4"
+    },
+    {
+      "siteRva": "0x15e8e9",
+      "instructionHex": "d905ec2f2936",
+      "mnemonic": "fld",
+      "operands": "dword ptr [0x36292fec]"
+    },
+    {
+      "siteRva": "0x15e8ef",
+      "instructionHex": "d84e4c",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x4c]"
+    },
+    {
+      "siteRva": "0x15e8f2",
+      "instructionHex": "eb0e",
+      "mnemonic": "jmp",
+      "operands": "0x15e902"
+    },
+    {
+      "siteRva": "0x15e8f4",
+      "instructionHex": "d9464c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esi + 0x4c]"
+    },
+    {
+      "siteRva": "0x15e8f7",
+      "instructionHex": "d80d802c2236",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x36222c80]"
+    },
+    {
+      "siteRva": "0x15e8fd",
+      "instructionHex": "eb03",
+      "mnemonic": "jmp",
+      "operands": "0x15e902"
+    },
+    {
+      "siteRva": "0x15e8ff",
+      "instructionHex": "d9464c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esi + 0x4c]"
+    },
+    {
+      "siteRva": "0x15e902",
+      "instructionHex": "d9442424",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0x24]"
+    },
+    {
+      "siteRva": "0x15e906",
+      "instructionHex": "d8d9",
+      "mnemonic": "fcomp",
+      "operands": "st(1)"
+    },
+    {
+      "siteRva": "0x15e908",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e90a",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e90d",
+      "instructionHex": "7a15",
+      "mnemonic": "jp",
+      "operands": "0x15e924"
+    },
+    {
+      "siteRva": "0x15e90f",
+      "instructionHex": "d8542410",
+      "mnemonic": "fcom",
+      "operands": "dword ptr [esp + 0x10]"
+    },
+    {
+      "siteRva": "0x15e913",
+      "instructionHex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "siteRva": "0x15e915",
+      "instructionHex": "f6c405",
+      "mnemonic": "test",
+      "operands": "ah, 5"
+    },
+    {
+      "siteRva": "0x15e918",
+      "instructionHex": "7a0a",
+      "mnemonic": "jp",
+      "operands": "0x15e924"
+    },
+    {
+      "siteRva": "0x15e91a",
+      "instructionHex": "d95c2410",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x10]"
+    },
+    {
+      "siteRva": "0x15e91e",
+      "instructionHex": "897c2414",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x14], edi"
+    },
+    {
+      "siteRva": "0x15e922",
+      "instructionHex": "eb02",
+      "mnemonic": "jmp",
+      "operands": "0x15e926"
+    },
+    {
+      "siteRva": "0x15e924",
+      "instructionHex": "ddd8",
+      "mnemonic": "fstp",
+      "operands": "st(0)"
+    },
+    {
+      "siteRva": "0x15e926",
+      "instructionHex": "8b442418",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x18]"
+    },
+    {
+      "siteRva": "0x15e92a",
+      "instructionHex": "47",
+      "mnemonic": "inc",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15e92b",
+      "instructionHex": "83c354",
+      "mnemonic": "add",
+      "operands": "ebx, 0x54"
+    },
+    {
+      "siteRva": "0x15e92e",
+      "instructionHex": "3bf8",
+      "mnemonic": "cmp",
+      "operands": "edi, eax"
+    },
+    {
+      "siteRva": "0x15e930",
+      "instructionHex": "7c9f",
+      "mnemonic": "jl",
+      "operands": "0x15e8d1"
+    },
+    {
+      "siteRva": "0x15e932",
+      "instructionHex": "8b442414",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x14]"
+    },
+    {
+      "siteRva": "0x15e936",
+      "instructionHex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "siteRva": "0x15e937",
+      "instructionHex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15e938",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15e939",
+      "instructionHex": "5d",
+      "mnemonic": "pop",
+      "operands": "ebp"
+    },
+    {
+      "siteRva": "0x15e93a",
+      "instructionHex": "83c40c",
+      "mnemonic": "add",
+      "operands": "esp, 0xc"
+    },
+    {
+      "siteRva": "0x15e93d",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x15e93e",
+      "instructionHex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "siteRva": "0x15e93f",
+      "instructionHex": "8bc6",
+      "mnemonic": "mov",
+      "operands": "eax, esi"
+    },
+    {
+      "siteRva": "0x15e941",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "siteRva": "0x15e942",
+      "instructionHex": "5d",
+      "mnemonic": "pop",
+      "operands": "ebp"
+    },
+    {
+      "siteRva": "0x15e943",
+      "instructionHex": "83c40c",
+      "mnemonic": "add",
+      "operands": "esp, 0xc"
+    },
+    {
+      "siteRva": "0x15e946",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x194920",
+      "instructionHex": "33c0",
+      "mnemonic": "xor",
+      "operands": "eax, eax"
+    },
+    {
+      "siteRva": "0x194922",
+      "instructionHex": "81c1ac010000",
+      "mnemonic": "add",
+      "operands": "ecx, 0x1ac"
+    },
+    {
+      "siteRva": "0x194928",
+      "instructionHex": "803903",
+      "mnemonic": "cmp",
+      "operands": "byte ptr [ecx], 3"
+    },
+    {
+      "siteRva": "0x19492b",
+      "instructionHex": "740f",
+      "mnemonic": "je",
+      "operands": "0x19493c"
+    },
+    {
+      "siteRva": "0x19492d",
+      "instructionHex": "40",
+      "mnemonic": "inc",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x19492e",
+      "instructionHex": "81c178030000",
+      "mnemonic": "add",
+      "operands": "ecx, 0x378"
+    },
+    {
+      "siteRva": "0x194934",
+      "instructionHex": "83f814",
+      "mnemonic": "cmp",
+      "operands": "eax, 0x14"
+    },
+    {
+      "siteRva": "0x194937",
+      "instructionHex": "7cef",
+      "mnemonic": "jl",
+      "operands": "0x194928"
+    },
+    {
+      "siteRva": "0x194939",
+      "instructionHex": "33c0",
+      "mnemonic": "xor",
+      "operands": "eax, eax"
+    },
+    {
+      "siteRva": "0x19493b",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x19493c",
+      "instructionHex": "b801000000",
+      "mnemonic": "mov",
+      "operands": "eax, 1"
+    },
+    {
+      "siteRva": "0x194941",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "siteRva": "0x1ac084",
+      "instructionHex": "393590b62e36",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [0x362eb690], esi"
+    },
+    {
+      "siteRva": "0x1ac08a",
+      "instructionHex": "750d",
+      "mnemonic": "jne",
+      "operands": "0x1ac099"
+    },
+    {
+      "siteRva": "0x1ac08c",
+      "instructionHex": "68dc8b2336",
+      "mnemonic": "push",
+      "operands": "0x36238bdc"
+    },
+    {
+      "siteRva": "0x1ac091",
+      "instructionHex": "e84afaffff",
+      "mnemonic": "call",
+      "operands": "0x1abae0"
+    },
+    {
+      "siteRva": "0x1ac096",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "siteRva": "0x1ac099",
+      "instructionHex": "8b43e8",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ebx - 0x18]"
+    },
+    {
+      "siteRva": "0x1ac09c",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x1ac09d",
+      "instructionHex": "e89e3de7ff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x1ac0a2",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "siteRva": "0x1ac0a5",
+      "instructionHex": "894540",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x40], eax"
+    },
+    {
+      "siteRva": "0x1ac0a8",
+      "instructionHex": "8b0d90b62e36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362eb690]"
+    },
+    {
+      "siteRva": "0x1ac0ae",
+      "instructionHex": "8d4540",
+      "mnemonic": "lea",
+      "operands": "eax, [ebp + 0x40]"
+    },
+    {
+      "siteRva": "0x1ac0b1",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x1ac0b2",
+      "instructionHex": "89b520020000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x220], esi"
+    },
+    {
+      "siteRva": "0x1ac0b8",
+      "instructionHex": "e893b9faff",
+      "mnemonic": "call",
+      "operands": "0x157a50"
+    },
+    {
+      "siteRva": "0x1ac0bd",
+      "instructionHex": "8b4d40",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ebp + 0x40]"
+    },
+    {
+      "siteRva": "0x1ac0c0",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "siteRva": "0x1ac0c1",
+      "instructionHex": "c78520020000ffffffff",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x220], 0xffffffff"
+    },
+    {
+      "siteRva": "0x1ac0cb",
+      "instructionHex": "e8d03ce7ff",
+      "mnemonic": "call",
+      "operands": "0x1fda0"
+    },
+    {
+      "siteRva": "0x1ac0d0",
+      "instructionHex": "8b0d90b62e36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362eb690]"
+    },
+    {
+      "siteRva": "0x1ac0d6",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "siteRva": "0x1ac0d9",
+      "instructionHex": "8d53b8",
+      "mnemonic": "lea",
+      "operands": "edx, [ebx - 0x48]"
+    },
+    {
+      "siteRva": "0x1ac0dc",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "siteRva": "0x1ac0dd",
+      "instructionHex": "e87ec0faff",
+      "mnemonic": "call",
+      "operands": "0x158160"
+    },
+    {
+      "siteRva": "0x1ac0e2",
+      "instructionHex": "393588b62e36",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [0x362eb688], esi"
+    },
+    {
+      "siteRva": "0x1ac0e8",
+      "instructionHex": "89359c023736",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x3637029c], esi"
+    },
+    {
+      "siteRva": "0x1ac20f",
+      "instructionHex": "c7454c00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x4c], 0"
+    },
+    {
+      "siteRva": "0x1ac216",
+      "instructionHex": "c7455000000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x50], 0"
+    },
+    {
+      "siteRva": "0x1ac21d",
+      "instructionHex": "c7455400000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x54], 0"
+    },
+    {
+      "siteRva": "0x1ac224",
+      "instructionHex": "c7455800000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x58], 0"
+    },
+    {
+      "siteRva": "0x1ac22b",
+      "instructionHex": "c7455c00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x5c], 0"
+    },
+    {
+      "siteRva": "0x1ac232",
+      "instructionHex": "c7456000000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x60], 0"
+    },
+    {
+      "siteRva": "0x1ac239",
+      "instructionHex": "e92e040000",
+      "mnemonic": "jmp",
+      "operands": "0x1ac66c"
+    },
+    {
+      "siteRva": "0x1ac269",
+      "instructionHex": "39359c023736",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [0x3637029c], esi"
+    },
+    {
+      "siteRva": "0x1ac26f",
+      "instructionHex": "0f85f7030000",
+      "mnemonic": "jne",
+      "operands": "0x1ac66c"
+    },
+    {
+      "siteRva": "0x1ac275",
+      "instructionHex": "8b93f8feffff",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ebx - 0x108]"
+    },
+    {
+      "siteRva": "0x1ac27b",
+      "instructionHex": "8b8328ffffff",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ebx - 0xd8]"
+    },
+    {
+      "siteRva": "0x1ac281",
+      "instructionHex": "8b8b58ffffff",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ebx - 0xa8]"
+    },
+    {
+      "siteRva": "0x1ac287",
+      "instructionHex": "89554c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x4c], edx"
+    },
+    {
+      "siteRva": "0x1ac28a",
+      "instructionHex": "8b5388",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ebx - 0x78]"
+    },
+    {
+      "siteRva": "0x1ac28d",
+      "instructionHex": "894550",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x50], eax"
+    },
+    {
+      "siteRva": "0x1ac290",
+      "instructionHex": "8b43b8",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ebx - 0x48]"
+    },
+    {
+      "siteRva": "0x1ac293",
+      "instructionHex": "894d54",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x54], ecx"
+    },
+    {
+      "siteRva": "0x1ac296",
+      "instructionHex": "8b4be8",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ebx - 0x18]"
+    },
+    {
+      "siteRva": "0x1ac299",
+      "instructionHex": "895558",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x58], edx"
+    },
+    {
+      "siteRva": "0x1ac29c",
+      "instructionHex": "89455c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x5c], eax"
+    },
+    {
+      "siteRva": "0x1ac29f",
+      "instructionHex": "894d60",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x60], ecx"
+    },
+    {
+      "siteRva": "0x1ac2a2",
+      "instructionHex": "c7059c02373601000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x3637029c], 1"
+    },
+    {
+      "siteRva": "0x1ac2ac",
+      "instructionHex": "e9bb030000",
+      "mnemonic": "jmp",
+      "operands": "0x1ac66c"
+    },
+    {
+      "siteRva": "0x1ac2b1",
+      "instructionHex": "8b4388",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ebx - 0x78]"
+    },
+    {
+      "siteRva": "0x1ac2b4",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x1ac2b5",
+      "instructionHex": "e8863be7ff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x1ac2ba",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "siteRva": "0x1ac2bd",
+      "instructionHex": "894538",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x38], eax"
+    },
+    {
+      "siteRva": "0x1ac2c0",
+      "instructionHex": "68ea8b2336",
+      "mnemonic": "push",
+      "operands": "0x36238bea"
+    },
+    {
+      "siteRva": "0x1ac2c5",
+      "instructionHex": "8d4d38",
+      "mnemonic": "lea",
+      "operands": "ecx, [ebp + 0x38]"
+    },
+    {
+      "siteRva": "0x1ac2c8",
+      "instructionHex": "c7852002000002000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x220], 2"
+    },
+    {
+      "siteRva": "0x1ac2d2",
+      "instructionHex": "e8793ce7ff",
+      "mnemonic": "call",
+      "operands": "0x1ff50"
+    },
+    {
+      "siteRva": "0x1ac2d7",
+      "instructionHex": "8b5538",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ebp + 0x38]"
+    },
+    {
+      "siteRva": "0x1ac2da",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "siteRva": "0x1ac2db",
+      "instructionHex": "8bf0",
+      "mnemonic": "mov",
+      "operands": "esi, eax"
+    },
+    {
+      "siteRva": "0x1ac2dd",
+      "instructionHex": "c78520020000ffffffff",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x220], 0xffffffff"
+    },
+    {
+      "siteRva": "0x1ac2e7",
+      "instructionHex": "e8b43ae7ff",
+      "mnemonic": "call",
+      "operands": "0x1fda0"
+    },
+    {
+      "siteRva": "0x1ac2ec",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "siteRva": "0x1ac2ef",
+      "instructionHex": "85f6",
+      "mnemonic": "test",
+      "operands": "esi, esi"
+    },
+    {
+      "siteRva": "0x1ac2f1",
+      "instructionHex": "743d",
+      "mnemonic": "je",
+      "operands": "0x1ac330"
+    },
+    {
+      "siteRva": "0x1ac2f3",
+      "instructionHex": "8b4388",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ebx - 0x78]"
+    },
+    {
+      "siteRva": "0x1ac2f6",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x1ac2f7",
+      "instructionHex": "e8443be7ff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x1ac2fc",
+      "instructionHex": "89453c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x3c], eax"
+    },
+    {
+      "siteRva": "0x1ac2ff",
+      "instructionHex": "8d453c",
+      "mnemonic": "lea",
+      "operands": "eax, [ebp + 0x3c]"
+    },
+    {
+      "siteRva": "0x1ac302",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x1ac303",
+      "instructionHex": "c7852002000003000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x220], 3"
+    },
+    {
+      "siteRva": "0x1ac30d",
+      "instructionHex": "e82e07fcff",
+      "mnemonic": "call",
+      "operands": "0x16ca40"
+    },
+    {
+      "siteRva": "0x1ac312",
+      "instructionHex": "8b4d3c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ebp + 0x3c]"
+    },
+    {
+      "siteRva": "0x1ac315",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "siteRva": "0x1ac316",
+      "instructionHex": "898580000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x80], eax"
+    },
+    {
+      "siteRva": "0x1ac31c",
+      "instructionHex": "c78520020000ffffffff",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x220], 0xffffffff"
+    },
+    {
+      "siteRva": "0x1ac326",
+      "instructionHex": "e8753ae7ff",
+      "mnemonic": "call",
+      "operands": "0x1fda0"
+    },
+    {
+      "siteRva": "0x1ac32b",
+      "instructionHex": "83c40c",
+      "mnemonic": "add",
+      "operands": "esp, 0xc"
+    },
+    {
+      "siteRva": "0x1ac32e",
+      "instructionHex": "eb0a",
+      "mnemonic": "jmp",
+      "operands": "0x1ac33a"
+    },
+    {
+      "siteRva": "0x1ac330",
+      "instructionHex": "c78580000000ffffffff",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x80], 0xffffffff"
+    },
+    {
+      "siteRva": "0x1ac33a",
+      "instructionHex": "8b43e8",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ebx - 0x18]"
+    },
+    {
+      "siteRva": "0x1ac33d",
+      "instructionHex": "8b1590b62e36",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [0x362eb690]"
+    },
+    {
+      "siteRva": "0x1ac343",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "siteRva": "0x1ac344",
+      "instructionHex": "896574",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp + 0x74], esp"
+    },
+    {
+      "siteRva": "0x1ac347",
+      "instructionHex": "8bf4",
+      "mnemonic": "mov",
+      "operands": "esi, esp"
+    },
+    {
+      "siteRva": "0x1ac349",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x1ac34a",
+      "instructionHex": "899370ffffff",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebx - 0x90], edx"
+    },
+    {
+      "siteRva": "0x1ac350",
+      "instructionHex": "e8eb3ae7ff",
+      "mnemonic": "call",
+      "operands": "0x1fe40"
+    },
+    {
+      "siteRva": "0x1ac355",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "siteRva": "0x1ac358",
+      "instructionHex": "8906",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi], eax"
+    },
+    {
+      "siteRva": "0x1ac35a",
+      "instructionHex": "e871e3faff",
+      "mnemonic": "call",
+      "operands": "0x15a6d0"
+    },
+    {
+      "siteRva": "0x1ac35f",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "siteRva": "0x1ac362",
+      "instructionHex": "6aff",
+      "mnemonic": "push",
+      "operands": "-1"
+    },
+    {
+      "siteRva": "0x1ac364",
+      "instructionHex": "a390b62e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb690], eax"
+    },
+    {
+      "siteRva": "0x1ac369",
+      "instructionHex": "8b8b70ffffff",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ebx - 0x90]"
+    },
+    {
+      "siteRva": "0x1ac36f",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x1ac370",
+      "instructionHex": "e84bd8faff",
+      "mnemonic": "call",
+      "operands": "0x159bc0"
+    },
+    {
+      "siteRva": "0x1ac375",
+      "instructionHex": "8b0d90b62e36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362eb690]"
+    },
+    {
+      "siteRva": "0x1ac37b",
+      "instructionHex": "8d43b8",
+      "mnemonic": "lea",
+      "operands": "eax, [ebx - 0x48]"
+    },
+    {
+      "siteRva": "0x1ac37e",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "siteRva": "0x1ac37f",
+      "instructionHex": "e8dcbdfaff",
+      "mnemonic": "call",
+      "operands": "0x158160"
+    },
+    {
+      "siteRva": "0x1ac384",
+      "instructionHex": "8b8d80000000",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ebp + 0x80]"
+    },
+    {
+      "siteRva": "0x1ac38a",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "siteRva": "0x1ac38b",
+      "instructionHex": "8b0d90b62e36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362eb690]"
+    },
+    {
+      "siteRva": "0x1ac391",
+      "instructionHex": "e8bab5faff",
+      "mnemonic": "call",
+      "operands": "0x157950"
+    },
+    {
+      "siteRva": "0x1ac396",
+      "instructionHex": "a188b62e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb688]"
+    },
+    {
+      "siteRva": "0x1ac39b",
+      "instructionHex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    }
+  ],
+  "liveExports": [
+    {
+      "rva": "0x194920",
+      "names": ["?IsGamePlaying@FieldInfo@@QAEHXZ"]
+    },
+    {
+      "rva": "0x15a320",
+      "names": ["??0CModelInstance@@QAE@XZ"]
+    },
+    {
+      "rva": "0x157950",
+      "names": ["?SetParentBone@CModelInstance@@QAEXJ@Z"]
+    },
+    {
+      "rva": "0x157960",
+      "names": ["?SetOffsetPos@CModelInstance@@QAEXV?$Vector@M$02@@@Z"]
+    },
+    {
+      "rva": "0x1579b0",
+      "names": ["?StretchModel@CModelInstance@@QAEXAAV?$Vector@M$02@@@Z"]
+    },
+    {
+      "rva": "0x158160",
+      "names": ["?SetOffset@CModelInstance@@QAEXQAM@Z"]
+    },
+    {
+      "rva": "0x159bc0",
+      "names": ["?AddChild@CModelInstance@@QAEXPAV1@J@Z"]
+    },
+    {
+      "rva": "0x15e690",
+      "names": ["?RM_SetObjectPlacement@@YAXAAVCModelInstance@@ABV?$Matrix@M$02$02@@ABV?$Vector@M$02@@@Z"]
+    },
+    {
+      "rva": "0x43ea0",
+      "names": ["?Sin@@YAMM@Z"]
+    },
+    {
+      "rva": "0x43f10",
+      "names": ["?Cos@@YAMM@Z"]
+    }
+  ],
+  "constants": [
+    {
+      "meaning": "angle-half",
+      "rva": "0x21a8e0",
+      "bytes": 4,
+      "hex": "0000003f"
+    },
+    {
+      "meaning": "mesh-tenfold",
+      "rva": "0x222c80",
+      "bytes": 4,
+      "hex": "00002041"
+    },
+    {
+      "meaning": "animate-mesh-declaration",
+      "rva": "0x21f52c",
+      "bytes": 38,
+      "hex": "20202020202020202020207573657220494e44455820736b615f62416e696d6174654d657368"
+    }
+  ],
+  "contract": {
+    "runtimeMounted": false,
+    "fullNativePoseParity": false,
+    "livePlacementProven": false,
+    "liveSelectionProven": false,
+    "sourceEulerConversionProvided": false,
+    "nativeGlobalFPUStateProven": false,
+    "domain": {
+      "precisionBits": 24,
+      "roundingModes": ["nearestEven", "towardZero", "towardPositive", "towardNegative"],
+      "storedFiniteInputs": true,
+      "nameIDs": "Explicit numeric 0..65534; -1 parent sentinel. Native global name registry assignment is an input. IDs/ordinals outside u16-lossless range excluded.",
+      "selectedLODs": "Explicit snapshot; selectors are independent callable reference. Chosen LOD0 is not evidence of the live selector result.",
+      "modelTransforms": "Explicit stored position XYZ, rotation WXYZ, stretch XYZ after model setters; never inferred from GLB nodes.",
+      "dynamicContext": "Explicit ska_bAnimateMesh gate, render mode, root placement, per-model own animation sets/queues and callbacks."
+    },
+    "cache": {
+      "modelOrder": "Preorder of admitted source children, dummy model0 then root1",
+      "boneOrder": "Dummy bone0 then each model selected SKEL serialized order",
+      "siblingOrder": "Reverse admitted source child order in firstChild/nextSibling links",
+      "rootParent": "Root parent ID must be -1; named-root path dereferences dummy model pointer and is excluded",
+      "unnamedAttachment": "parent ID -1 selects parent firstBone only when parent boneCount>0",
+      "namedAttachment": "Requires animateMesh, parent skeleton, selected parent LOD and own parent FindBoneInLOD; failed model popped, entire subtree omitted",
+      "sourceBoneParent": "-1 uses model parentBoneIndex; otherwise own FindBoneInLOD ordinal + model firstBone, with missing -1 deliberately not checked",
+      "restCopy": "Raw pXYZ/qWXYZ/offsetLength copied; shared source absolute flag cleared, no normalization",
+      "mirrored": "XOR of each stretch axis <0 and parent RenModel+88 flag",
+      "meshes": "Native bone allocation precedes mesh loop; bone-only projection is valid with explicit meshes:[] but excludes native mesh-cache completeness",
+      "meshFilter": "Selected meshLOD -1 skipped; when worldMode and source selectedLOD flags&2 skip",
+      "weights": "Own model selected SKEL only; absent ID or absent selected SKEL writes -1, referencing own model fallback, no ancestor/global name search",
+      "morphs": "Ordered source morph IDs, initial factor and temporaryFactor raw +0",
+      "surfaces": "Source surface ordinal joins carried as input metadata; BuildHierarchy does not construct surfaces"
+    },
+    "selectors": {
+      "stretchDistance": "Raw bitwise all +1 bypass; otherwise stored(distance/max(X,max(Y,Z))) with first-axis tie preference, finite nonzero maximum required",
+      "skeleton": "Strict min threshold greater than distance; threshold=store(add(mul(lodMul,maxDistance),lodAdd)), initialBest bits0x7f61b1e6",
+      "mesh": "Same strict minimum; raw maxDistance when option absent, mul(lodMul,maxDistance) when option scan true, mul(maxDistance,10) otherwise; threshold compared before selected best f32 store; no lodAdd",
+      "meshOption": "Unresolved virtual+8 return selects object;194920 returns true if any of20 source bytes at +1ac+i*378 equals3; supplied perLOD results"
+    },
+    "animationJoin": {
+      "callerSites": ["0x167523", "0x167536", "0x167541", "0x167549"],
+      "rangeLookupSites": ["0x162ed6", "0x162ee0", "0x162eee"],
+      "rangeResetSites": ["0x1636e7", "0x163700", "0x16377d", "0x1637a4", "0x163a16"],
+      "scope": "Each cache model1..N-1 uses its own animation set collection and queue. Envelopes resolve on own selected SKEL then firstBone; final list/reset loops only own firstBone/boneCount. No ancestor sets or queue inheritance."
+    },
+    "placementBarrier": {
+      "constructorDefaults": "offset position +0, WXYZ [1,0,0,0], stretch[1,1,1]; may be overwritten by SMC parsing",
+      "smcBlocks": "Root/child reductions call SetOffset; a default reduction supplies six zeros. Child reduction AddChild(-1), then SetOffset, then SetParentBone. Full token grammar recognition is not claimed by these bounded blocks.",
+      "euler": "SetOffset158160 invokes15b710 for Euler input; six43ea0/43f10 results, fmod reductions/table/FSIN. No Math.sin/cos substitution or zero-offset constructor bypass proven.",
+      "directRootPlacement": "15e690 copies explicit rotation9+position3 into native affine12; world placement producer/camera/context remains external"
+    },
+    "sourceDependencies": ["R31 ordinary pins cover BuildHierarchy166d20, dummy166c20, cache1673f0, SKEL read/hash and rendering caller", "R30 sampling pins cover model-local queue and ordered envelope arithmetic"],
+    "excluded": ["Allocation failures and native pointer alias mutation during construction", "Global string registry runtime IDs, nonfinite inputs, ID/index truncation", "Whole SMC parser grammar and gameplay equipment replacement policy", "Native global FPU observation, CRT fmod/FSIN equality, live callbacks and placement", "Complete renderer, browser acceptance or deployed native pose parity"]
+  },
+  "mathematicalWitnesses": {
+    "nearestEven": {
+      "cache": {
+        "models": [
+          null,
+          {
+            "componentKey": "body",
+            "sourceSmc": null,
+            "parentModelIndex": 0,
+            "parentBoneIndex": 0,
+            "parentBoneID": -1,
+            "firstBone": 1,
+            "boneCount": 2,
+            "offsetPosition": ["0x00000000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x3f800000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 0,
+            "meshCount": 1,
+            "firstChildIndex": 3,
+            "nextSiblingIndex": -1,
+            "mirrored": false
+          },
+          {
+            "componentKey": "a",
+            "sourceSmc": null,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 2,
+            "parentBoneID": 2,
+            "firstBone": 3,
+            "boneCount": 1,
+            "offsetPosition": ["0x3f800000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x40000000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 1,
+            "meshCount": 1,
+            "firstChildIndex": -1,
+            "nextSiblingIndex": -1,
+            "mirrored": false
+          },
+          {
+            "componentKey": "b",
+            "sourceSmc": null,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 1,
+            "parentBoneID": 1,
+            "firstBone": 4,
+            "boneCount": 1,
+            "offsetPosition": ["0x00000000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x3f800000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 2,
+            "meshCount": 1,
+            "firstChildIndex": -1,
+            "nextSiblingIndex": 2,
+            "mirrored": false
+          }
+        ],
+        "bones": [
+          {
+            "componentKey": "body",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "1",
+            "id": 1,
+            "sourceParentID": -1,
+            "parentIndex": 0,
+            "modelIndex": 1,
+            "position": ["0x00000000", "0x00000000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "body",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 1,
+            "name": "2",
+            "id": 2,
+            "sourceParentID": 1,
+            "parentIndex": 1,
+            "modelIndex": 1,
+            "position": ["0x00000000", "0x3f800000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "a",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "2",
+            "id": 2,
+            "sourceParentID": -1,
+            "parentIndex": 2,
+            "modelIndex": 2,
+            "position": ["0x3f800000", "0x00000000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "b",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "3",
+            "id": 3,
+            "sourceParentID": -1,
+            "parentIndex": 1,
+            "modelIndex": 3,
+            "position": ["0x00000000", "0x00000000", "0x3f800000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          }
+        ],
+        "meshes": [
+          {
+            "componentKey": "body",
+            "modelIndex": 1,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "body.mesh",
+            "meshLOD": 0,
+            "firstWeight": 0,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          },
+          {
+            "componentKey": "a",
+            "modelIndex": 2,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "a.mesh",
+            "meshLOD": 0,
+            "firstWeight": 2,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          },
+          {
+            "componentKey": "b",
+            "modelIndex": 3,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "b.mesh",
+            "meshLOD": 0,
+            "firstWeight": 4,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          }
+        ],
+        "weights": [
+          {
+            "meshIndex": 0,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": 2,
+            "fallbackModelIndex": 1
+          },
+          {
+            "meshIndex": 0,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 1
+          },
+          {
+            "meshIndex": 1,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": 3,
+            "fallbackModelIndex": 2
+          },
+          {
+            "meshIndex": 1,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 2
+          },
+          {
+            "meshIndex": 2,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": -1,
+            "fallbackModelIndex": 3
+          },
+          {
+            "meshIndex": 2,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 3
+          }
+        ],
+        "morphs": [],
+        "componentModels": {
+          "body": 1,
+          "a": 2,
+          "b": 3
+        },
+        "admissionJournal": [
+          {
+            "componentKey": "body",
+            "admitted": true,
+            "modelIndex": 1,
+            "parentModelIndex": 0,
+            "parentBoneIndex": 0
+          },
+          {
+            "componentKey": "a",
+            "admitted": true,
+            "modelIndex": 2,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 2
+          },
+          {
+            "componentKey": "b",
+            "admitted": true,
+            "modelIndex": 3,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 1
+          }
+        ],
+        "rootModelIndex": 1,
+        "dummyBoneIndex": 0,
+        "selectedLODsObserved": false,
+        "animationOrder": [
+          {
+            "modelIndex": 1,
+            "componentKey": "body",
+            "firstBone": 1,
+            "boneCount": 2,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          },
+          {
+            "modelIndex": 2,
+            "componentKey": "a",
+            "firstBone": 3,
+            "boneCount": 1,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          },
+          {
+            "modelIndex": 3,
+            "componentKey": "b",
+            "firstBone": 4,
+            "boneCount": 1,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          }
+        ]
+      },
+      "positionPreBind": [
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x40000000", "0x00000000", "0x00000000", "0x40800000", "0x00000000", "0x3f800000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x3f800000"]
+      ],
+      "stretchedDistance": "0x3eaaaaac",
+      "skeletonLOD": 1,
+      "meshLOD": 0,
+      "subnormalThreshold": {
+        "meshLOD": 0,
+        "skeletonLOD": -1
+      }
+    },
+    "towardZero": {
+      "cache": {
+        "models": [
+          null,
+          {
+            "componentKey": "body",
+            "sourceSmc": null,
+            "parentModelIndex": 0,
+            "parentBoneIndex": 0,
+            "parentBoneID": -1,
+            "firstBone": 1,
+            "boneCount": 2,
+            "offsetPosition": ["0x00000000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x3f800000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 0,
+            "meshCount": 1,
+            "firstChildIndex": 3,
+            "nextSiblingIndex": -1,
+            "mirrored": false
+          },
+          {
+            "componentKey": "a",
+            "sourceSmc": null,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 2,
+            "parentBoneID": 2,
+            "firstBone": 3,
+            "boneCount": 1,
+            "offsetPosition": ["0x3f800000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x40000000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 1,
+            "meshCount": 1,
+            "firstChildIndex": -1,
+            "nextSiblingIndex": -1,
+            "mirrored": false
+          },
+          {
+            "componentKey": "b",
+            "sourceSmc": null,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 1,
+            "parentBoneID": 1,
+            "firstBone": 4,
+            "boneCount": 1,
+            "offsetPosition": ["0x00000000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x3f800000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 2,
+            "meshCount": 1,
+            "firstChildIndex": -1,
+            "nextSiblingIndex": 2,
+            "mirrored": false
+          }
+        ],
+        "bones": [
+          {
+            "componentKey": "body",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "1",
+            "id": 1,
+            "sourceParentID": -1,
+            "parentIndex": 0,
+            "modelIndex": 1,
+            "position": ["0x00000000", "0x00000000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "body",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 1,
+            "name": "2",
+            "id": 2,
+            "sourceParentID": 1,
+            "parentIndex": 1,
+            "modelIndex": 1,
+            "position": ["0x00000000", "0x3f800000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "a",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "2",
+            "id": 2,
+            "sourceParentID": -1,
+            "parentIndex": 2,
+            "modelIndex": 2,
+            "position": ["0x3f800000", "0x00000000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "b",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "3",
+            "id": 3,
+            "sourceParentID": -1,
+            "parentIndex": 1,
+            "modelIndex": 3,
+            "position": ["0x00000000", "0x00000000", "0x3f800000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          }
+        ],
+        "meshes": [
+          {
+            "componentKey": "body",
+            "modelIndex": 1,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "body.mesh",
+            "meshLOD": 0,
+            "firstWeight": 0,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          },
+          {
+            "componentKey": "a",
+            "modelIndex": 2,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "a.mesh",
+            "meshLOD": 0,
+            "firstWeight": 2,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          },
+          {
+            "componentKey": "b",
+            "modelIndex": 3,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "b.mesh",
+            "meshLOD": 0,
+            "firstWeight": 4,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          }
+        ],
+        "weights": [
+          {
+            "meshIndex": 0,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": 2,
+            "fallbackModelIndex": 1
+          },
+          {
+            "meshIndex": 0,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 1
+          },
+          {
+            "meshIndex": 1,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": 3,
+            "fallbackModelIndex": 2
+          },
+          {
+            "meshIndex": 1,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 2
+          },
+          {
+            "meshIndex": 2,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": -1,
+            "fallbackModelIndex": 3
+          },
+          {
+            "meshIndex": 2,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 3
+          }
+        ],
+        "morphs": [],
+        "componentModels": {
+          "body": 1,
+          "a": 2,
+          "b": 3
+        },
+        "admissionJournal": [
+          {
+            "componentKey": "body",
+            "admitted": true,
+            "modelIndex": 1,
+            "parentModelIndex": 0,
+            "parentBoneIndex": 0
+          },
+          {
+            "componentKey": "a",
+            "admitted": true,
+            "modelIndex": 2,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 2
+          },
+          {
+            "componentKey": "b",
+            "admitted": true,
+            "modelIndex": 3,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 1
+          }
+        ],
+        "rootModelIndex": 1,
+        "dummyBoneIndex": 0,
+        "selectedLODsObserved": false,
+        "animationOrder": [
+          {
+            "modelIndex": 1,
+            "componentKey": "body",
+            "firstBone": 1,
+            "boneCount": 2,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          },
+          {
+            "modelIndex": 2,
+            "componentKey": "a",
+            "firstBone": 3,
+            "boneCount": 1,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          },
+          {
+            "modelIndex": 3,
+            "componentKey": "b",
+            "firstBone": 4,
+            "boneCount": 1,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          }
+        ]
+      },
+      "positionPreBind": [
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x40000000", "0x00000000", "0x00000000", "0x40800000", "0x00000000", "0x3f800000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x3f800000"]
+      ],
+      "stretchedDistance": "0x3eaaaaac",
+      "skeletonLOD": 1,
+      "meshLOD": 0,
+      "subnormalThreshold": {
+        "meshLOD": 0,
+        "skeletonLOD": -1
+      }
+    },
+    "towardPositive": {
+      "cache": {
+        "models": [
+          null,
+          {
+            "componentKey": "body",
+            "sourceSmc": null,
+            "parentModelIndex": 0,
+            "parentBoneIndex": 0,
+            "parentBoneID": -1,
+            "firstBone": 1,
+            "boneCount": 2,
+            "offsetPosition": ["0x00000000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x3f800000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 0,
+            "meshCount": 1,
+            "firstChildIndex": 3,
+            "nextSiblingIndex": -1,
+            "mirrored": false
+          },
+          {
+            "componentKey": "a",
+            "sourceSmc": null,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 2,
+            "parentBoneID": 2,
+            "firstBone": 3,
+            "boneCount": 1,
+            "offsetPosition": ["0x3f800000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x40000000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 1,
+            "meshCount": 1,
+            "firstChildIndex": -1,
+            "nextSiblingIndex": -1,
+            "mirrored": false
+          },
+          {
+            "componentKey": "b",
+            "sourceSmc": null,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 1,
+            "parentBoneID": 1,
+            "firstBone": 4,
+            "boneCount": 1,
+            "offsetPosition": ["0x00000000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x3f800000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 2,
+            "meshCount": 1,
+            "firstChildIndex": -1,
+            "nextSiblingIndex": 2,
+            "mirrored": false
+          }
+        ],
+        "bones": [
+          {
+            "componentKey": "body",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "1",
+            "id": 1,
+            "sourceParentID": -1,
+            "parentIndex": 0,
+            "modelIndex": 1,
+            "position": ["0x00000000", "0x00000000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "body",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 1,
+            "name": "2",
+            "id": 2,
+            "sourceParentID": 1,
+            "parentIndex": 1,
+            "modelIndex": 1,
+            "position": ["0x00000000", "0x3f800000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "a",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "2",
+            "id": 2,
+            "sourceParentID": -1,
+            "parentIndex": 2,
+            "modelIndex": 2,
+            "position": ["0x3f800000", "0x00000000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "b",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "3",
+            "id": 3,
+            "sourceParentID": -1,
+            "parentIndex": 1,
+            "modelIndex": 3,
+            "position": ["0x00000000", "0x00000000", "0x3f800000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          }
+        ],
+        "meshes": [
+          {
+            "componentKey": "body",
+            "modelIndex": 1,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "body.mesh",
+            "meshLOD": 0,
+            "firstWeight": 0,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          },
+          {
+            "componentKey": "a",
+            "modelIndex": 2,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "a.mesh",
+            "meshLOD": 0,
+            "firstWeight": 2,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          },
+          {
+            "componentKey": "b",
+            "modelIndex": 3,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "b.mesh",
+            "meshLOD": 0,
+            "firstWeight": 4,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          }
+        ],
+        "weights": [
+          {
+            "meshIndex": 0,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": 2,
+            "fallbackModelIndex": 1
+          },
+          {
+            "meshIndex": 0,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 1
+          },
+          {
+            "meshIndex": 1,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": 3,
+            "fallbackModelIndex": 2
+          },
+          {
+            "meshIndex": 1,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 2
+          },
+          {
+            "meshIndex": 2,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": -1,
+            "fallbackModelIndex": 3
+          },
+          {
+            "meshIndex": 2,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 3
+          }
+        ],
+        "morphs": [],
+        "componentModels": {
+          "body": 1,
+          "a": 2,
+          "b": 3
+        },
+        "admissionJournal": [
+          {
+            "componentKey": "body",
+            "admitted": true,
+            "modelIndex": 1,
+            "parentModelIndex": 0,
+            "parentBoneIndex": 0
+          },
+          {
+            "componentKey": "a",
+            "admitted": true,
+            "modelIndex": 2,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 2
+          },
+          {
+            "componentKey": "b",
+            "admitted": true,
+            "modelIndex": 3,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 1
+          }
+        ],
+        "rootModelIndex": 1,
+        "dummyBoneIndex": 0,
+        "selectedLODsObserved": false,
+        "animationOrder": [
+          {
+            "modelIndex": 1,
+            "componentKey": "body",
+            "firstBone": 1,
+            "boneCount": 2,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          },
+          {
+            "modelIndex": 2,
+            "componentKey": "a",
+            "firstBone": 3,
+            "boneCount": 1,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          },
+          {
+            "modelIndex": 3,
+            "componentKey": "b",
+            "firstBone": 4,
+            "boneCount": 1,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          }
+        ]
+      },
+      "positionPreBind": [
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x40000000", "0x00000000", "0x00000000", "0x40800000", "0x00000000", "0x3f800000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x3f800000"]
+      ],
+      "stretchedDistance": "0x3eaaaaac",
+      "skeletonLOD": 1,
+      "meshLOD": 0,
+      "subnormalThreshold": {
+        "meshLOD": 0,
+        "skeletonLOD": 0
+      }
+    },
+    "towardNegative": {
+      "cache": {
+        "models": [
+          null,
+          {
+            "componentKey": "body",
+            "sourceSmc": null,
+            "parentModelIndex": 0,
+            "parentBoneIndex": 0,
+            "parentBoneID": -1,
+            "firstBone": 1,
+            "boneCount": 2,
+            "offsetPosition": ["0x00000000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x3f800000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 0,
+            "meshCount": 1,
+            "firstChildIndex": 3,
+            "nextSiblingIndex": -1,
+            "mirrored": false
+          },
+          {
+            "componentKey": "a",
+            "sourceSmc": null,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 2,
+            "parentBoneID": 2,
+            "firstBone": 3,
+            "boneCount": 1,
+            "offsetPosition": ["0x3f800000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x40000000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 1,
+            "meshCount": 1,
+            "firstChildIndex": -1,
+            "nextSiblingIndex": -1,
+            "mirrored": false
+          },
+          {
+            "componentKey": "b",
+            "sourceSmc": null,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 1,
+            "parentBoneID": 1,
+            "firstBone": 4,
+            "boneCount": 1,
+            "offsetPosition": ["0x00000000", "0x00000000", "0x00000000"],
+            "offsetRotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "stretch": ["0x3f800000", "0x3f800000", "0x3f800000"],
+            "skeletonLOD": 0,
+            "firstMesh": 2,
+            "meshCount": 1,
+            "firstChildIndex": -1,
+            "nextSiblingIndex": 2,
+            "mirrored": false
+          }
+        ],
+        "bones": [
+          {
+            "componentKey": "body",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "1",
+            "id": 1,
+            "sourceParentID": -1,
+            "parentIndex": 0,
+            "modelIndex": 1,
+            "position": ["0x00000000", "0x00000000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "body",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 1,
+            "name": "2",
+            "id": 2,
+            "sourceParentID": 1,
+            "parentIndex": 1,
+            "modelIndex": 1,
+            "position": ["0x00000000", "0x3f800000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "a",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "2",
+            "id": 2,
+            "sourceParentID": -1,
+            "parentIndex": 2,
+            "modelIndex": 2,
+            "position": ["0x3f800000", "0x00000000", "0x00000000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          },
+          {
+            "componentKey": "b",
+            "sourceSkeleton": null,
+            "sourceOrdinal": 0,
+            "name": "3",
+            "id": 3,
+            "sourceParentID": -1,
+            "parentIndex": 1,
+            "modelIndex": 3,
+            "position": ["0x00000000", "0x00000000", "0x3f800000"],
+            "rotation": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000"],
+            "absolute": ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+            "offsetLength": "0x00000000",
+            "sourceAbsoluteFlag": 0
+          }
+        ],
+        "meshes": [
+          {
+            "componentKey": "body",
+            "modelIndex": 1,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "body.mesh",
+            "meshLOD": 0,
+            "firstWeight": 0,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          },
+          {
+            "componentKey": "a",
+            "modelIndex": 2,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "a.mesh",
+            "meshLOD": 0,
+            "firstWeight": 2,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          },
+          {
+            "componentKey": "b",
+            "modelIndex": 3,
+            "sourceMesh": null,
+            "sourceMeshOrdinal": 0,
+            "sourceMeshKey": "b.mesh",
+            "meshLOD": 0,
+            "firstWeight": 4,
+            "weightCount": 2,
+            "firstMorph": 0,
+            "morphCount": 0,
+            "surfaceSourceIndices": [0]
+          }
+        ],
+        "weights": [
+          {
+            "meshIndex": 0,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": 2,
+            "fallbackModelIndex": 1
+          },
+          {
+            "meshIndex": 0,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 1
+          },
+          {
+            "meshIndex": 1,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": 3,
+            "fallbackModelIndex": 2
+          },
+          {
+            "meshIndex": 1,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 2
+          },
+          {
+            "meshIndex": 2,
+            "sourceOrdinal": 0,
+            "id": 2,
+            "boneIndex": -1,
+            "fallbackModelIndex": 3
+          },
+          {
+            "meshIndex": 2,
+            "sourceOrdinal": 1,
+            "id": 99,
+            "boneIndex": -1,
+            "fallbackModelIndex": 3
+          }
+        ],
+        "morphs": [],
+        "componentModels": {
+          "body": 1,
+          "a": 2,
+          "b": 3
+        },
+        "admissionJournal": [
+          {
+            "componentKey": "body",
+            "admitted": true,
+            "modelIndex": 1,
+            "parentModelIndex": 0,
+            "parentBoneIndex": 0
+          },
+          {
+            "componentKey": "a",
+            "admitted": true,
+            "modelIndex": 2,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 2
+          },
+          {
+            "componentKey": "b",
+            "admitted": true,
+            "modelIndex": 3,
+            "parentModelIndex": 1,
+            "parentBoneIndex": 1
+          }
+        ],
+        "rootModelIndex": 1,
+        "dummyBoneIndex": 0,
+        "selectedLODsObserved": false,
+        "animationOrder": [
+          {
+            "modelIndex": 1,
+            "componentKey": "body",
+            "firstBone": 1,
+            "boneCount": 2,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          },
+          {
+            "modelIndex": 2,
+            "componentKey": "a",
+            "firstBone": 3,
+            "boneCount": 1,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          },
+          {
+            "modelIndex": 3,
+            "componentKey": "b",
+            "firstBone": 4,
+            "boneCount": 1,
+            "lookupScope": "own-selected-skeleton-lod",
+            "animationScope": "own-model-sets-and-queue"
+          }
+        ]
+      },
+      "positionPreBind": [
+        ["0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000", "0x00000000", "0x00000000", "0x00000000", "0x3f800000", "0x00000000"],
+        ["0x3f800000", "0x80000000", "0x80000000", "0x80000000", "0x80000000", "0x3f800000", "0x80000000", "0x80000000", "0x80000000", "0x80000000", "0x3f800000", "0x80000000"],
+        ["0x3f800000", "0x80000000", "0x80000000", "0x80000000", "0x80000000", "0x3f800000", "0x80000000", "0x3f800000", "0x80000000", "0x80000000", "0x3f800000", "0x80000000"],
+        ["0x40000000", "0x80000000", "0x80000000", "0x40800000", "0x80000000", "0x3f800000", "0x80000000", "0x3f800000", "0x80000000", "0x80000000", "0x3f800000", "0x80000000"],
+        ["0x3f800000", "0x80000000", "0x80000000", "0x80000000", "0x80000000", "0x3f800000", "0x80000000", "0x80000000", "0x80000000", "0x80000000", "0x3f800000", "0x3f800000"]
+      ],
+      "stretchedDistance": "0x3eaaaaac",
+      "skeletonLOD": 1,
+      "meshLOD": 0,
+      "subnormalThreshold": {
+        "meshLOD": 0,
+        "skeletonLOD": -1
+      }
+    }
+  }
+}
+

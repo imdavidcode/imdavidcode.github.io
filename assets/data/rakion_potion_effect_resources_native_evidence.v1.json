@@ -1,0 +1,1473 @@
+{
+  "schema": "rakion-potion-effect-resources-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_potion_effect_resources_native.py",
+  "build": 1026,
+  "source": "app/Bin/entitiesmp.dll + engine.dll; original Classes.xfs and ModelsSV.xfs",
+  "method": "Pure-static original section/data decoding, reviewed byte pins, live import/export joins and exact archive extraction.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sourceSha256": {
+    "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+  },
+  "decodedCodeSha256": {
+    "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "dataSection": {
+    "rva": "0x37e000",
+    "nativeDecodedBytes": 86016,
+    "consumedBytes": 26671,
+    "huffmanRebuilds": 4,
+    "sha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4"
+  },
+  "sourcePins": [
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x37ffe8",
+      "bytes": 48,
+      "sha256": "778773a408ae875fe12f7ca3601479b310cdd5293d218e3b41ccf7b11b18618b",
+      "meaning": "live BasicEffect class descriptor and component ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x37fe98",
+      "bytes": 336,
+      "sha256": "71b7f69a7ce476ddce367a9b3d2e87344c7143da28149152847a15d53fcc0623",
+      "meaning": "BasicEffect state table; initial state1 maps177a0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38da98",
+      "bytes": 48,
+      "sha256": "fff05e40c41a3568228ff6329e70a211f655e0045d1a722b04e593a02851e41d",
+      "meaning": "live Player class descriptor; components3a8500 count27"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x28296f",
+      "bytes": 180,
+      "sha256": "4333d06767a4980510ce7b4509d9767bb3ab15aa650ebded40b7f5b1d3c7da53",
+      "meaning": "six component constructors, type and ID to filename and owned record"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x282a40",
+      "bytes": 91,
+      "sha256": "d7de4ab6ab15cba4ae4b341f92d08c110eae4c819295fe9777f1ce14cde8ac16",
+      "meaning": "BasicEffect class constructor and base registration"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29e26d",
+      "bytes": 30,
+      "sha256": "1f9efcb73f46641b3445e9c55f38ed9d90efcb29bb41f8dfcd9e7a3e13b336e2",
+      "meaning": "Player component19104 is type3 BasicEffect.ecl"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b8424",
+      "bytes": 256,
+      "sha256": "ebbf82117adee626ebb0c7cabeb76cc6c4ca8ba23fe69198b6f39e287f56b1d2",
+      "meaning": "six component EFNM filenames"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b78b8",
+      "bytes": 44,
+      "sha256": "3d178ec83af08a6ec64a542d5da50f5a13b8c4fbdc21dd3fd293ef1fa4a00c93",
+      "meaning": "Steam model literal filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b99c4",
+      "bytes": 33,
+      "sha256": "609735d5ac01ccff82942c180a33712674b711e7dff4dbce1b73f105be6f8aa8",
+      "meaning": "BasicEffect component filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b82c8",
+      "bytes": 292,
+      "sha256": "5f66c8d812bb736e79c559878442c944e753cb59d248ecc4010495af3e1b4a4d",
+      "meaning": "BasicEffect virtual table, constructor identity and Update consumer"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x188e0",
+      "bytes": 89,
+      "sha256": "0a83c3a7770462eb27ab5e656d39db3f49c7f7a9ff476782c00c787020c1cc50",
+      "meaning": "BasicEffect allocator calls concrete constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1a000",
+      "bytes": 195,
+      "sha256": "aa86c749087b01982ada68a5114c71adc002d9314f4d5e75a633eb7da13a8e79",
+      "meaning": "constructor installs BasicEffect virtual table and protected variant storage"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d956",
+      "bytes": 12,
+      "sha256": "7844d9c23fcb2e138859bb93a2693bac9e7d8187c1bdfd3523649c7e6a023599",
+      "meaning": "HandleEvent and handler-lookup import thunks"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d980",
+      "bytes": 6,
+      "sha256": "9055cc86353e5b2920b3972ffc9426b0b49713e2f6208db7fdd478df8a40b788",
+      "meaning": "OnInitialize import thunk"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x134f0",
+      "bytes": 156,
+      "sha256": "46d3c0ce8c838268c4a79de7dc0cbdf0c84746153f6ffc21f8b79c0b9ec94b1c",
+      "meaning": "ESpawnEffect constructor code2590000 and defaults"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x164791",
+      "bytes": 1261,
+      "sha256": "d05a1d3fbdfc7785870898b31bda04fc4f1f1d61eb3c74070147b78f8e49034d",
+      "meaning": "potion event constructs effect types, scales, owner, variants and CreateEntity/Initialize calls"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x177a0",
+      "bytes": 327,
+      "sha256": "d7b20dfa3be3c05d0f6211cc0afa5694bfaa34f711a3c6e21fc762b6b65805b1",
+      "meaning": "spawn event fields copied to BasicEffect; bounded1..90 switch"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x17ba5",
+      "bytes": 55,
+      "sha256": "192b1a5229e89b728a423bb86f60b1b39de70d3181e912df5efed7d886c001d1",
+      "meaning": "selected setup-call branches83..90"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x17d88",
+      "bytes": 32,
+      "sha256": "8c32e334ae15a0a3f45f163f654f225094d9f515d35c67e13acb8c1d6fbc0905",
+      "meaning": "exact type83..90 dispatch entries"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x125e0",
+      "bytes": 400,
+      "sha256": "b8af8eec140ae2a5a233a3e35253e7c625f54c45610f9fed7d641e3a3287bb15",
+      "meaning": "Fear Steam CP Chaos resource setup bodies"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x14f00",
+      "bytes": 240,
+      "sha256": "653d9489cae7d853f51189dcf82ced6cdb7d0a9f2f88f80eb6b815a267f4ce7d",
+      "meaning": "HP AP Scouter resource setup bodies and explicit color words"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x11c50",
+      "bytes": 34,
+      "sha256": "04bf760c61fc5b71551858cbef25c5b446c4350ab226e00e43174eb80e2932f2",
+      "meaning": "initial vector copied to model object+84"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x150b0",
+      "bytes": 474,
+      "sha256": "79fcbb72b2190b92f7ded497eb6755c48c6d1e872a693f3b432a37a18fe1b339",
+      "meaning": "default effect fields and vectors"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x17db0",
+      "bytes": 281,
+      "sha256": "a9bec425d9ee75460344171b6fbe27cf22d7302798f304f87450fd6d7dd19609",
+      "meaning": "Update entry and type83 follow-position branch"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x17ec9",
+      "bytes": 118,
+      "sha256": "10759c088076dce8dd5ac807371f7cbef7f815bda0173da574f65aa688f47dbd",
+      "meaning": "type83 Pelvis and84 Spine_Middle position consumers"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x185cf",
+      "bytes": 192,
+      "sha256": "84338cc1e05f580b772f55bcbda1b909fa182c2d972cce9ab5ae17c7965238ef",
+      "meaning": "type85..90 bone-follow and placement consumers"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b828c",
+      "bytes": 60,
+      "sha256": "fdb75b3217fedfc239d323e0de619b0e386c578129a00665bfc87c27a1f734f0",
+      "meaning": "exact bone-name strings"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x71c0",
+      "bytes": 56,
+      "sha256": "e1f34c001c8740d522de1008a9290fabe1c914a9165ef7f9ea84f64690d6c216",
+      "meaning": "component constructor copies type ID flags and EFNM-skipped filename"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x121310",
+      "bytes": 52,
+      "sha256": "a57b4845dc1669bec2f9a984982735863337900a97f559e94385bdbe0185c398",
+      "meaning": "CreateEntity resolves component type3 and passes class to world"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xc46cd",
+      "bytes": 18,
+      "sha256": "849d6abda5102564f9be6cd17c999ea987881c79d3be924595df78c7450aeed2",
+      "meaning": "world creates through selected EntityClass"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12a8d0",
+      "bytes": 34,
+      "sha256": "36b3ebf624a53659d976ad5fb8fa98bca69d3f699dcde402ded7e4726e050b89",
+      "meaning": "EntityClass calls DLL+30 ctor, stores owner class, invokes defaults"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12b3a0",
+      "bytes": 8,
+      "sha256": "f7506f2395015309533ced8cedd29cf99ff3e5aadd8da026bc46bea09d20f07f",
+      "meaning": "component lookup forwards through class+20"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12acc0",
+      "bytes": 96,
+      "sha256": "317fb602ae7b7e0d5d2f383a970e2c43c54f609097f32a3bb9326bb8a06b8ef2",
+      "meaning": "component ID type count and24-byte stride lookup"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12e210",
+      "bytes": 62,
+      "sha256": "88e23fa4438110e197c41b0c07d0fc010a56bb1b9f11c1df961b8857657e815f",
+      "meaning": "component obtain forwards to typed resource loader"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12e0c0",
+      "bytes": 328,
+      "sha256": "2ae259de900e4b24aca7c977009423af918ac919c4ce8e0986f80ce87e9fa42f",
+      "meaning": "resource loader uses filename+0c and stores loaded resource+14; zero flags exclude substitutions"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x128030",
+      "bytes": 48,
+      "sha256": "c3115067e2e95031cda4472bb88e3274c404d108e9ab79218c98cd4993bd5195",
+      "meaning": "SetModel component lookup type2 and model SetData"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120810",
+      "bytes": 40,
+      "sha256": "0791031849b474a9f204a9bd9ce1b4591aa2cf848d1c4d6b9ce2726c76250ab6",
+      "meaning": "SetModelMainTexture component lookup type1"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120050",
+      "bytes": 16,
+      "sha256": "98188e1a2976cd4861d9836ca742635c0a4860d2be8be10c5c6b992b81f4046f",
+      "meaning": "SetModelColor stores supplied packed color word"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x127f60",
+      "bytes": 203,
+      "sha256": "eb27254e7fd41de2678648117129bc7e42e2b15b107deb9f04d9bb1148d2950a",
+      "meaning": "SetModel(filename) forwards filename into model loader"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1690",
+      "bytes": 32,
+      "sha256": "aec54b14e6e8a312fe80098142db0a9a19f7cbd9ce1fe094275d9063f3574b03",
+      "meaning": "CTFileName constructor retains supplied literal string"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x5f10",
+      "bytes": 4,
+      "sha256": "087a4a4a1d3591c4f4697b2aeda95e2b286c2de3930f398f72f4d12404d5c677",
+      "meaning": "GetModelObject returns entity+7c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xb1510",
+      "bytes": 59,
+      "sha256": "37e89a3842c9bb1ef88e35074c49531de3815ca508c3178800a0bb9a5c0cad08",
+      "meaning": "StretchModel receives vector and writes model+84"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x126ac0",
+      "bytes": 8,
+      "sha256": "59a3ece8ccd71650e04eaafddf90c4c6693fc802e3534a5839f706a47936b580",
+      "meaning": "Initialize invokes Initialize_internal with original event"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x11fd60",
+      "bytes": 22,
+      "sha256": "fdc53dcc1bb3a0c033447748ca764a634380f2804e46d274eb5cd3936b3491d9",
+      "meaning": "Initialize_internal calls virtual OnInitialize"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x126920",
+      "bytes": 231,
+      "sha256": "d70c58b4f2e8f194dfaa32639149a710c571fb7a3759edb831f295df894e67f0",
+      "meaning": "CRational OnInitialize installs state1 and invokes HandleEvent"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x124ae0",
+      "bytes": 86,
+      "sha256": "6b4563e8944390650ac4893b581844565d4221977549c16807c2beca44eb7869",
+      "meaning": "HandleEvent passes current state and event to handler lookup then selected function"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x11ffc0",
+      "bytes": 8,
+      "sha256": "da618bea3987921c12832449fa08c88fc5f768e970112d599d6e42f07e3ec337",
+      "meaning": "Entity handler lookup forwards through class+78"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12b390",
+      "bytes": 8,
+      "sha256": "63c1d5af84934cdb802ab3f54de9c22e956fccd40da0ed97212cae109f970483",
+      "meaning": "class handler lookup forwards through DLL+20"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12af80",
+      "bytes": 82,
+      "sha256": "abfad156a2b0d81dd5a72295b50609099fc5df092db490ff956a0a6f9b161e51",
+      "meaning": "DLL state handler lookup count/array16byte stride/function+8"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x21643c",
+      "bytes": 4,
+      "sha256": "88b7222207efdb4d40090a21e307ea18c8d83f48a6e920c96af71db299bf41ea",
+      "meaning": "base CEntity Update virtual slot identity"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x10cc20",
+      "bytes": 115,
+      "sha256": "d7d26a8d5f0fb6f761a941df4d650cba4ef62c0a1fb1eeba06714ac78823fa6c",
+      "meaning": "session UpdateAllEntities invokes entity virtual+11c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x17be2",
+      "bytes": 92,
+      "meaning": "selected setup completion starts state3 with EBegin",
+      "sha256": "03e388706db9960ba88747c364ad3595dbd69910dfbe043452835577d3dd59fe"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x13d20",
+      "bytes": 285,
+      "meaning": "AdjustShadingParameters leaves color unchanged when fade fields zero and always returns false",
+      "sha256": "714e9f3ebb8ef35ba7f7500cf6f88d306b554a723858451e1800202ce81b9cc5"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d962",
+      "bytes": 6,
+      "meaning": "BasicEffect Destroy virtual target forwards to named engine Destroy",
+      "sha256": "b22232975079c5311bbf75dbaf4f5768044ea03b49d885f9eca6809fe78e74d9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x17f33",
+      "bytes": 75,
+      "meaning": "Fear copies owner bone position with fixed orientation before action query",
+      "sha256": "a1d6137e337bc629d652db7ab931561b96d10616760151cda8cd51e7b248ee00"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x216378",
+      "bytes": 4,
+      "meaning": "base CEntity Destroy virtual slot joins the live name",
+      "sha256": "2d01e51a35d2832f3f208b32979cebb348267db27fbd323d79797bcef8535168"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x216400",
+      "bytes": 4,
+      "meaning": "base CEntity AdjustShadingParameters virtual slot joins the live name",
+      "sha256": "324cc5e75eba393b8252a16ad31c246187001dca7af3f73fbfb1777743857a85"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12db70",
+      "bytes": 1,
+      "meaning": "base default-properties method does not overwrite effect defaults",
+      "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x121c00",
+      "bytes": 203,
+      "meaning": "InitAsModel creates a CModelObject and stores entity+7c",
+      "sha256": "021a1e2c855b6bbc521b1cccca3de27326fec564acc41f72ac1727801bfd8e3b"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xb26c0",
+      "bytes": 215,
+      "meaning": "CModelObject constructor sets white color, unit stretch and constructs animation objects",
+      "sha256": "8f0640aae2fbef9d04d19bc78c01ddbb2d78aa00a6890c02ecf90b8801be6e1b"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120060",
+      "bytes": 10,
+      "meaning": "GetModelColor reads the same model+98 set by SetModelColor",
+      "sha256": "18b5b04661270659e6394024f20079c8328be1fe09495a74f40b1721e9002e19"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xb4550",
+      "bytes": 24,
+      "meaning": "Model SetData forwards resource to inherited animation SetData",
+      "sha256": "e0f8a638a211bddd441626f9ae9f4d135e7803a55353681877a31cce52f3f923"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1c9a0",
+      "bytes": 36,
+      "meaning": "animation constructor starts current and last sequence at -1",
+      "sha256": "afffec2f88b75420df9c8406f9872d52f549f3bea629a458c33edb7a2c6a51ac"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1223e0",
+      "bytes": 24,
+      "meaning": "SetTimerAfter adds delay to the current simulation tick and calls SetTimerAt",
+      "sha256": "fd52bde391a8741d7b6bdfd72a6b81a45281b07567ca7b1a29a2473d383f4d83"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x5e070",
+      "bytes": 210,
+      "meaning": "named ColorToHSV extracts R/G/B in high-to-low byte order",
+      "sha256": "a36437f894f6d6fd01b938f71033c40193b90a14e1b23dc6b85dd658b528453c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xb9e31",
+      "bytes": 25,
+      "meaning": "SetupModelRendering multiplies model+98 packed color into render-model color",
+      "sha256": "b0c129247e07cfc4ae2ca88e6f0f5483c9763b4b1a9fefc024a3a5c409b4f117"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x114a81",
+      "bytes": 80,
+      "meaning": "model renderer gates shadow allowance on virtual+e0 and reads low byte as alpha",
+      "sha256": "56c389840bfd6e88bb6c3ba0e32c828718aea5beee36f15e7379e35044cf8369"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x114c44",
+      "bytes": 110,
+      "meaning": "false shadow allowance skips AddSimpleShadow and RenderShadow paths",
+      "sha256": "8505b013d897a2fb7ce0c26dead2fe507bb1d136d8e0a6595db71716b0fb16f5"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12770",
+      "bytes": 3252,
+      "sha256": "e1dc6cb2c9efc5bfb42606c11175a047b34834d70b70959737b52e9440489c98",
+      "meaning": "Complete BasicEffect states3..16: nested call/waits/return; +234 chooses exactly one +128 wait, zero +12c/+130 skip fade, +218 only extends longer lifetime, EReturn unsets timer and reaches Destroy state4."
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1d540",
+      "bytes": 51,
+      "sha256": "a9b6ea9465951a0df59a2470956f4b7aecf6c0a49d208502bd9788add7ed3680",
+      "meaning": "CAnimObject::SetData stores data and starts animation0 for nonnull data."
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1d170",
+      "bytes": 31,
+      "sha256": "12a1d3a6da9e6e0bc704d2e88a0a8b39d60bb1d0c52ccce6dfaf313de02e388e",
+      "meaning": "StartAnim calls selection helper and stores flags2."
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1d130",
+      "bytes": 52,
+      "sha256": "027875b2df2f3d6b0451c3360611781645f3c31af03e3094ba51dcc124295829",
+      "meaning": "Animation selection bounds current index, sets start tick when index changes, stores current/last indices."
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1cc80",
+      "bytes": 76,
+      "sha256": "bcc5d75b29c86dbde0bebf27c5ec7cd06b3ce0794938cd2371d5e852c01267f0",
+      "meaning": "ClipFrame tests flags bit2: positive sequence count wraps unsigned frame with DIV remainder; nonloop branch clamps."
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1e710",
+      "bytes": 11,
+      "sha256": "da5d063d3bde1ed10453ed72b83d86bdf5966bc388194cb1a7d8c209983f0c07",
+      "meaning": "MarkChanged stores current tick only at object+0; distinct from animation start at+4."
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x8f3b0",
+      "bytes": 12,
+      "meaning": "CTextureObject constructor calls CAnimObject constructor",
+      "sha256": "676ed7d1eb4d7b3200305320ab0ae1519b5b1467b27a55decd1a447a802f6c4a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x6ee0",
+      "bytes": 33,
+      "meaning": "ESpawnEffect owner assignment stores supplied entity and updates reference counts",
+      "sha256": "4e481ab1c276ab1a613325f287f8308e5551a65722a87dc540b9911f4635dcbf"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x13cef0",
+      "bytes": 163,
+      "meaning": "live CPlayer GetBonePositionAbs forwards to model instance; null instance returns zero",
+      "sha256": "10ed0fe9b22821f917f1ec22fe7c3d92062abbcce2be4e19b5e56302f1a4f46f"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x123420",
+      "bytes": 145,
+      "meaning": "live CEntity GetBonePositionAbs forwards to same model-instance method",
+      "sha256": "191b0f314e74281e53eec6f70843735379fbc4344b189fb87f26d6a8036b9cdb"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x158ce0",
+      "bytes": 113,
+      "meaning": "named model-instance GetBonePositionAbs resolves bone name and absolute position",
+      "sha256": "3a5f49ba8cfa116f0629888062406f705f0d2576a23a4029dd4d7ef30f42a4f2"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x130710",
+      "bytes": 38,
+      "sha256": "ef7c0ed24e800c2ecbeff30211387ab36dfe128fba8246de20c1040109cf1fc5",
+      "meaning": "live EUsePotion constructor supplies event code01910025"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1637fa",
+      "bytes": 19,
+      "sha256": "b48ba9740bd6d2994e682fde4aa6d54d4f2b16331eb031bafa5ee389b67df7d3",
+      "meaning": "player event-code subtraction and bounded dispatch table"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x164d34",
+      "bytes": 4,
+      "sha256": "0df5254a973b3333bc02931ea62c09ae8641d6e5ddeb33d6046cbf44d7d40a54",
+      "meaning": "EUsePotion event dispatch target164791"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x164d50",
+      "bytes": 32,
+      "sha256": "9a9dac430e851a75aea7a29ca1dbc87d110a851f08fa715631c67ca04a8794f6",
+      "meaning": "type0 through7 dispatch entries in the inspected potion handler"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": 2830440,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?Jump@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x124a40"
+    },
+    {
+      "iatRva": 2830452,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "??0EBegin@@QAE@XZ",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x19cff0"
+    },
+    {
+      "iatRva": 2830456,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?SetTimerAfter@CRationalEntity@@QAEXM@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x1223e0"
+    },
+    {
+      "iatRva": 2830460,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?PlaySoundA@CEntity@@QAEXAAVCSoundObject@@JJH@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x120f30"
+    },
+    {
+      "iatRva": 2830472,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?Return@CRationalEntity@@QAEXJABVCEntityEvent@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x124aa0"
+    },
+    {
+      "iatRva": 2830476,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "??0EReturn@@QAE@XZ",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x19cfa0"
+    },
+    {
+      "iatRva": 2830488,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?Call@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x1268a0"
+    },
+    {
+      "iatRva": 2830492,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?SetTimerAt@CRationalEntity@@QAEXM@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x122360"
+    },
+    {
+      "iatRva": 2830808,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?HandleEvent@CRationalEntity@@UAEHABVCEntityEvent@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x124ae0"
+    },
+    {
+      "iatRva": 2830812,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?HandlerForStateAndEvent@CEntity@@UAEP81@AEHABVCEntityEvent@@@ZJJ@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x11ffc0"
+    },
+    {
+      "iatRva": 2830816,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?Destroy@CEntity@@UAEXH@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x128940"
+    },
+    {
+      "iatRva": 2830836,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?OnInitialize@CRationalEntity@@UAEXABVCEntityEvent@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x126920"
+    },
+    {
+      "iatRva": 2831144,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?Initialize@CEntity@@QAEXABVCEntityEvent@@H@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x126a10"
+    },
+    {
+      "iatRva": 2831152,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?CreateEntity@CEntity@@QAEPAV1@ABVCPlacement3D@@JKH@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x121310"
+    },
+    {
+      "iatRva": 2831172,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?IsDerivedFromClass@@YAHPAVCEntity@@PAVCDLLEntityClass@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x11f970"
+    },
+    {
+      "iatRva": 2831196,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "??0CEntityComponent@@QAE@W4EntityComponentType@@KKPAD@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x71c0"
+    },
+    {
+      "iatRva": 2831252,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?SetDefaultProperties@CEntity@@UAEXXZ",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x12db70"
+    },
+    {
+      "iatRva": 2831260,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?GetModelObject@CEntity@@QAEPAVCModelObject@@XZ",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x5f10"
+    },
+    {
+      "iatRva": 2831268,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?SetModelMainTexture@CEntity@@QAEXJ@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x120810"
+    },
+    {
+      "iatRva": 2831272,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?SetModel@CEntity@@QAEXJ@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x128030"
+    },
+    {
+      "iatRva": 2831488,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?InitAsModel@CEntity@@QAEXXZ",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x121c00"
+    },
+    {
+      "iatRva": 2831508,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?FindEntitiesInRange@CEntity@@QAEXABV?$AABBox@M$02@@AAV?$CDynamicContainer@VCEntity@@@@H@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x1275f0"
+    },
+    {
+      "iatRva": 2831532,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?SetPlacement@CEntity@@QAEXABVCPlacement3D@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x121a00"
+    },
+    {
+      "iatRva": 2831544,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?SetModel@CEntity@@QAEXABVCTFileName@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x127f60"
+    },
+    {
+      "iatRva": 2831548,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "??0CTFileName@@QAE@PBD@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x1690"
+    },
+    {
+      "iatRva": 2831560,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?GetModelColor@CEntity@@QBEKXZ",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x120060"
+    },
+    {
+      "iatRva": 2831576,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?SetModelColor@CEntity@@QAEXK@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x120050"
+    },
+    {
+      "iatRva": 2831596,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?StretchModel@CModelObject@@QAEXABV?$Vector@M$02@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0xb1510"
+    },
+    {
+      "iatRva": 2831640,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?GetBonePositionAbs@CEntity@@QAE?AV?$Vector@M$02@@VCTString@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x123420"
+    },
+    {
+      "iatRva": 2830388,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?GetModelInstance@CEntity@@QAEPAVCModelInstance@@XZ",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x5f20"
+    },
+    {
+      "iatRva": 2833172,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?GetBonePositionAbs@CModelInstance@@QAE?AV?$Vector@M$02@@VCTString@@@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x158ce0"
+    },
+    {
+      "iatRva": 2830568,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?AddReference@CEntity@@QAEXXZ",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x6020"
+    },
+    {
+      "iatRva": 2830564,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?RemReference@CEntity@@QAEXXZ",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x6030"
+    },
+    {
+      "iatRva": 2831636,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "??0CPlacement3D@@QAE@ABV?$Vector@M$02@@0@Z",
+      "nativeWrapperRequested": false,
+      "engineExportRva": "0x2b60"
+    }
+  ],
+  "components": [
+    {
+      "id": 154022,
+      "type": 2,
+      "classArrayIndex": 42,
+      "constructorRva": "0x28296f",
+      "nameRva": "0x2b84ec",
+      "path": "ModelsSV\\effects\\hpcharge\\hpcharge.mdl"
+    },
+    {
+      "id": 154023,
+      "type": 1,
+      "classArrayIndex": 43,
+      "constructorRva": "0x28298d",
+      "nameRva": "0x2b84c0",
+      "path": "ModelsSV\\effects\\hpcharge\\charge.tex"
+    },
+    {
+      "id": 154024,
+      "type": 2,
+      "classArrayIndex": 44,
+      "constructorRva": "0x2829ab",
+      "nameRva": "0x2b849c",
+      "path": "ModelsSV\\effects\\fear\\fear.mdl"
+    },
+    {
+      "id": 154025,
+      "type": 1,
+      "classArrayIndex": 45,
+      "constructorRva": "0x2829c9",
+      "nameRva": "0x2b8478",
+      "path": "ModelsSV\\effects\\fear\\fear.tex"
+    },
+    {
+      "id": 154026,
+      "type": 1,
+      "classArrayIndex": 46,
+      "constructorRva": "0x2829e7",
+      "nameRva": "0x2b8450",
+      "path": "ModelsSV\\effects\\steam\\steam.tex"
+    },
+    {
+      "id": 154027,
+      "type": 1,
+      "classArrayIndex": 47,
+      "constructorRva": "0x282a05",
+      "nameRva": "0x2b8424",
+      "path": "ModelsSV\\effects\\chaoscharge\\chaos.tex"
+    }
+  ],
+  "effectMappings": [
+    {
+      "effectId": 83,
+      "setupRva": "0x14f00",
+      "model": "ModelsSV\\effects\\hpcharge\\hpcharge.mdl",
+      "mainTexture": "ModelsSV\\effects\\hpcharge\\charge.tex",
+      "modelColorU32": "0xfa0a0096",
+      "modelColorRgbaBytes": [
+        250,
+        10,
+        0,
+        150
+      ],
+      "explicitModelColorOverride": true,
+      "eventScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "followOwnerBone": "Pelvis",
+      "placementAnglesDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scheduledTimerSeconds": 0.5,
+      "fadeSeconds": 0.0,
+      "finishDelaySeconds": 0.0,
+      "modelAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      },
+      "textureAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      }
+    },
+    {
+      "effectId": 84,
+      "setupRva": "0x125e0",
+      "model": "ModelsSV\\effects\\fear\\fear.mdl",
+      "mainTexture": "ModelsSV\\effects\\fear\\fear.tex",
+      "modelColorU32": "0xffffffff",
+      "modelColorRgbaBytes": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "explicitModelColorOverride": false,
+      "eventScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "followOwnerBone": "Spine_Middle",
+      "placementAnglesDegrees": [
+        0,
+        90,
+        0
+      ],
+      "scheduledTimerSeconds": 0.5,
+      "fadeSeconds": 0.0,
+      "finishDelaySeconds": 0.0,
+      "modelAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      },
+      "textureAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      }
+    },
+    {
+      "effectId": 85,
+      "setupRva": "0x12630",
+      "model": "ModelsSV\\mdl\\volcano_fire\\infire.mdl",
+      "mainTexture": "ModelsSV\\effects\\steam\\steam.tex",
+      "modelColorU32": "0xffffffff",
+      "modelColorRgbaBytes": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "explicitModelColorOverride": false,
+      "eventScale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "followOwnerBone": "L_UpperArm",
+      "placementAnglesDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scheduledTimerSeconds": 0.5,
+      "fadeSeconds": 0.0,
+      "finishDelaySeconds": 0.0,
+      "modelAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      },
+      "textureAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      }
+    },
+    {
+      "effectId": 86,
+      "setupRva": "0x12630",
+      "model": "ModelsSV\\mdl\\volcano_fire\\infire.mdl",
+      "mainTexture": "ModelsSV\\effects\\steam\\steam.tex",
+      "modelColorU32": "0xffffffff",
+      "modelColorRgbaBytes": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "explicitModelColorOverride": false,
+      "eventScale": [
+        0.5,
+        0.5,
+        0.5
+      ],
+      "followOwnerBone": "R_UpperArm",
+      "placementAnglesDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scheduledTimerSeconds": 0.5,
+      "fadeSeconds": 0.0,
+      "finishDelaySeconds": 0.0,
+      "modelAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      },
+      "textureAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      }
+    },
+    {
+      "effectId": 87,
+      "setupRva": "0x14f50",
+      "model": "ModelsSV\\effects\\hpcharge\\hpcharge.mdl",
+      "mainTexture": "ModelsSV\\effects\\hpcharge\\charge.tex",
+      "modelColorU32": "0x4646ffff",
+      "modelColorRgbaBytes": [
+        70,
+        70,
+        255,
+        255
+      ],
+      "explicitModelColorOverride": true,
+      "eventScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "followOwnerBone": "Pelvis",
+      "placementAnglesDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scheduledTimerSeconds": 0.5,
+      "fadeSeconds": 0.0,
+      "finishDelaySeconds": 0.0,
+      "modelAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      },
+      "textureAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      }
+    },
+    {
+      "effectId": 88,
+      "setupRva": "0x14fa0",
+      "model": "ModelsSV\\effects\\fear\\fear.mdl",
+      "mainTexture": "ModelsSV\\effects\\fear\\fear.tex",
+      "modelColorU32": "0x00fa00fa",
+      "modelColorRgbaBytes": [
+        0,
+        250,
+        0,
+        250
+      ],
+      "explicitModelColorOverride": true,
+      "eventScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "followOwnerBone": "Spine_Middle",
+      "placementAnglesDegrees": [
+        0,
+        90,
+        0
+      ],
+      "scheduledTimerSeconds": 0.5,
+      "fadeSeconds": 0.0,
+      "finishDelaySeconds": 0.0,
+      "modelAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      },
+      "textureAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      }
+    },
+    {
+      "effectId": 89,
+      "setupRva": "0x126d0",
+      "model": "ModelsSV\\effects\\hpcharge\\hpcharge.mdl",
+      "mainTexture": "ModelsSV\\effects\\hpcharge\\charge.tex",
+      "modelColorU32": "0xffffffff",
+      "modelColorRgbaBytes": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "explicitModelColorOverride": false,
+      "eventScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "followOwnerBone": "Pelvis",
+      "placementAnglesDegrees": [
+        0,
+        0,
+        0
+      ],
+      "scheduledTimerSeconds": 0.5,
+      "fadeSeconds": 0.0,
+      "finishDelaySeconds": 0.0,
+      "modelAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      },
+      "textureAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      }
+    },
+    {
+      "effectId": 90,
+      "setupRva": "0x12720",
+      "model": "ModelsSV\\effects\\fear\\fear.mdl",
+      "mainTexture": "ModelsSV\\effects\\chaoscharge\\chaos.tex",
+      "modelColorU32": "0xffffffff",
+      "modelColorRgbaBytes": [
+        255,
+        255,
+        255,
+        255
+      ],
+      "explicitModelColorOverride": false,
+      "eventScale": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "followOwnerBone": "Spine_Middle",
+      "placementAnglesDegrees": [
+        0,
+        90,
+        0
+      ],
+      "scheduledTimerSeconds": 0.5,
+      "fadeSeconds": 0.0,
+      "finishDelaySeconds": 0.0,
+      "modelAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      },
+      "textureAnimation": {
+        "sequence": 0,
+        "flags": 2,
+        "loop": true
+      }
+    }
+  ],
+  "archives": [
+    {
+      "archive": "Classes.xfs",
+      "sha256": "c6d498010bcf1d5dbcf2d22cfb591258dc2883b48331f5f991458c1372a29007",
+      "version": 257,
+      "entryCount": 271,
+      "selected": [
+        {
+          "name": "classes\\basiceffect.ecl",
+          "bytes": 53,
+          "sha256": "8b0e325494f46b236316f9c69eff349bd7d5a52aaa355020f88dc9399a2bdd47",
+          "prefixHex": "5061636b6167653a2054464e"
+        }
+      ]
+    },
+    {
+      "archive": "ModelsSV.xfs",
+      "sha256": "1e7e9b494ece3c7f3daf9ea1d7d7cb80dc3294d50cdef9f2c051813fc0022578",
+      "version": 257,
+      "entryCount": 6078,
+      "selected": [
+        {
+          "name": "modelssv\\effects\\chaoscharge\\chaos.tex",
+          "bytes": 589952,
+          "sha256": "31a0fbdcc3627103db616acfa85a8d18ebe555927936a3355de3677d592629ca",
+          "prefixHex": "545645520400000054444154"
+        },
+        {
+          "name": "modelssv\\effects\\fear\\fear.mdl",
+          "bytes": 2280,
+          "sha256": "fadeca29786d75fff511302dce66a7ba70821edef33ca4b4ac002273468ac4ef",
+          "prefixHex": "4d4441545630313010000000"
+        },
+        {
+          "name": "modelssv\\effects\\fear\\fear.tex",
+          "bytes": 589952,
+          "sha256": "c40ac1539c8454fd11918dc3ee4d20200509fdff2aa765b77bb573175a977ea2",
+          "prefixHex": "545645520400000054444154"
+        },
+        {
+          "name": "modelssv\\effects\\hpcharge\\charge.tex",
+          "bytes": 409792,
+          "sha256": "feb00da0b920870dad5b834f23238766bbd14d3980de22cd27c55e1aa8a3b53b",
+          "prefixHex": "545645520400000054444154"
+        },
+        {
+          "name": "modelssv\\effects\\hpcharge\\hpcharge.mdl",
+          "bytes": 11308,
+          "sha256": "75bfe155c9baf8a10339b28e9ce54f5f9c5bad1388db89bee48c2f3773e23f81",
+          "prefixHex": "4d4441545630313010000000"
+        },
+        {
+          "name": "modelssv\\effects\\steam\\steam.tex",
+          "bytes": 917652,
+          "sha256": "83802e8ac63caa11a49f1c60116b0453b74d68784edd00ec86e60a32428fcdd9",
+          "prefixHex": "545645520400000054444154"
+        },
+        {
+          "name": "modelssv\\mdl\\volcano_fire\\infire.mdl",
+          "bytes": 1740,
+          "sha256": "a4f7011bdd799e4f46d8138f558884f79ef93005a6c829d70b995fa93c8fb7fa",
+          "prefixHex": "4d4441545630313011000000"
+        }
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "potion-effect-resource-selection",
+      "status": "proven",
+      "scope": "Player EUsePotion types0..7 construct BasicEffect types83..90 through component19104; exact selected model/texture components join original Classes/ModelsSV entries. Steam creates one85/86 pair per inspected invocation.",
+      "effectIds": [
+        83,
+        84,
+        85,
+        86,
+        87,
+        88,
+        89,
+        90
+      ],
+      "originalResourceFiles": 7
+    },
+    {
+      "id": "potion-effect-scale-and-bone-placement",
+      "status": "proven",
+      "scope": "ESpawnEffect vector+24 becomes model stretch+84. Update copies the named owner bone world position and fixed angles into effect SetPlacement. This establishes position following, not inherited bone rotation.",
+      "boneOrientationInherited": false,
+      "boneWorldPositionCopiedEachUpdate": true
+    },
+    {
+      "id": "potion-effect-timer-and-finish",
+      "status": "proven",
+      "scope": "The selected initialized path has +128=.5 and +12c/+130/+218/+234=0. State3 calls the subroutine; exactly one SetTimerAfter(.5) wait is followed by EReturn, UnsetTimer, state4 and named Destroy(0). This is simulation timer scheduling, not exact wall-clock/render-frame lifetime.",
+      "scheduledTimerSeconds": 0.5,
+      "scriptedFadeSeconds": 0,
+      "extraFinishDelaySeconds": 0,
+      "defaultFields": {
+        "0x12c": 0,
+        "0x130": 0,
+        "0x134": 0,
+        "0x168": 0,
+        "0x218": 0,
+        "0x234": 0
+      },
+      "normalStatePath": [
+        "3",
+        "5",
+        "a",
+        "b:timer wait",
+        "c",
+        "d",
+        "10",
+        "13",
+        "16",
+        "3:EReturn",
+        "4:Destroy(0)"
+      ]
+    },
+    {
+      "id": "potion-effect-animation-defaults",
+      "status": "proven",
+      "scope": "New model and main texture animation objects start at current=-1. Resource SetData calls StartAnim(0), sets current/last0, simulation start tick and flags2. ClipFrame uses unsigned modulo for positive sequence length when bit2 is set.",
+      "modelSequence": 0,
+      "textureSequence": 0,
+      "loopFlag": 2,
+      "assetSequenceTimingInSeparateAssetDecoder": true
+    },
+    {
+      "id": "potion-effect-model-color-and-shadow-hook",
+      "status": "proven",
+      "scope": "InitAsModel constructs default model colorFFFFFFFF; only HP/AP/Scouter override it. Native color words are RRGGBBAA; the renderer consumes the low byte as alpha. BasicEffect shading hook returnsfalse; its default fade fields leave color unchanged and the reviewed model renderer excludes its shadow paths on this return.",
+      "packedColorFormat": "RRGGBBAA",
+      "defaultColorU32": "0xffffffff",
+      "modelShadowAllowance": false,
+      "fullFinalLightingAndBlendPresentationProven": false
+    }
+  ],
+  "summary": {
+    "total": 5,
+    "proven": 5,
+    "notReproduced": 0
+  },
+  "limitations": [
+    "No original instruction is executed or emulated. Successful normal resource construction and finite positive sequence sizes are the inspected path.",
+    "The EUsePotion mapping does not equate effect IDs83–90 with item stats[3] compatibility values or infer inventory/economy rules.",
+    "No periodic Steam respawn is established: the inspected use invocation creates one pair; the separate30-second player flag is not the lifetime of either BasicEffect.",
+    "Owner death, world teardown, network delivery, external events and simulation/render scheduling can affect observation; full ownership destruction and exact visible wall-clock lifetime are not established.",
+    "No skeletal orientation parenting, camera billboard behavior, material blend factors, full lighting, fog, depth state or exact final presentation is inferred from these resource/lifetime/color claims.",
+    "MDL/TEX geometry, surface flags and sequence timings require their separate bounded asset decoder; full dynamic package selection and CRT startup are outside this proof.",
+    "Fear target selection, collision query, impulse and damage are a separate proof, not inferred from this resource contract."
+  ]
+}

@@ -1,0 +1,384 @@
+{
+  "schema": "rakion-inventory-layout-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_inventory_layout_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Pure-static original PE section/import decoding, bounded byte-range checks, live exports and original XFS language.",
+  "summary": {
+    "total": 5,
+    "proven": 5,
+    "notReproduced": 0
+  },
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "rakion.bin": {
+      "path": "app/Bin/rakion.bin",
+      "sha256": "3d2e2a837c827865b12c6687d59ba3f31f6875aa2bc5ea9f37a3fc488dfedb2d"
+    },
+    "entitiesmp.dll": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+    },
+    "engine.dll": {
+      "path": "app/Bin/engine.dll",
+      "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "DataSetup.xfs": {
+      "path": "app/DataSetup.xfs",
+      "sha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16"
+    },
+    "msvcr71.dll": {
+      "path": "app/Bin/msvcr71.dll",
+      "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe"
+    },
+    "uitoolkit.dll": {
+      "path": "app/Bin/uitoolkit.dll",
+      "sha256": "63547f8a150c7e1f53c35d17508686e4311e323a7a370fca951b6c3497de16fd"
+    }
+  },
+  "decodedExeSha256": "0d9608264e609316ef3f8638a9fd1723e0ed3cb2a2101eb50b4532d494f5128a",
+  "nativePins": [
+    {
+      "module": "rakion.bin",
+      "rva": "0x4f812",
+      "size": 196,
+      "sha256": "bb3564fc4d74c06f1a9ecb19a6b4472a4d7e2eba1cb4037d0e638273b8fc8322",
+      "meaning": "actual Box constructor call and owner+a24 assignment"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x88e0",
+      "size": 177,
+      "sha256": "6c5804a98919d65116a4da4f743cd47847d7a9d68bfd7b378b42396da9d43a4b",
+      "meaning": "widget initialization calls8310/84b0 and reads AccountInfo+74 enabled count"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x8310",
+      "size": 258,
+      "sha256": "5a719eb877dbf1bfeea475914ad25bc40a432744d2bf6618256947bb07ab10d0",
+      "meaning": "four page allocation loop and both explicit layout branches"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x8412",
+      "size": 151,
+      "sha256": "2347b7fd8f2f8dc9deef6846fb9e4ae950a2b750c16fd61977e5c80471df9d7c",
+      "meaning": "120 account-slot loop, divide30, recordstride40, global slot id and append"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3e000",
+      "size": 291,
+      "sha256": "c3a937799e619110a88d1d8b186f2447b6a9f188e6961e385e9b129d5c60561d",
+      "meaning": "13-argument grid constructor, cell/gap fields and column/row divisions"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3e470",
+      "size": 192,
+      "sha256": "f22ff2158036396c02168b71b26185e5907896aebe6dccc937fd545b26c6aefb",
+      "meaning": "grid mode1 places rows/columns with native SetPos and SetSize"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3e9b0",
+      "size": 17,
+      "sha256": "c6b1b36bb28e914030d3d42270aeb6478eb787c66b1a6b4b803fe146d749e1b1",
+      "meaning": "grid insertion mode2 bypass selector"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3eaae",
+      "size": 63,
+      "sha256": "4c76031b9459762bb461706add153fc40a49a4b3dfcab47edd5f8f94ce8c17e1",
+      "meaning": "mode1 appends slot into page+180 indexed array and increments count"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4deb0",
+      "size": 31,
+      "sha256": "679c3942626bfbc7e51a5fb791ec4485053a8f70c47b37c4240eadc73aa429c7",
+      "meaning": "owner+a24 -> page+22c -> slot+180 lookup used by purchase callback"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x77670",
+      "size": 65,
+      "sha256": "b1ef59b698faac6ca4168c60c7af750cdff9e33296d8d7f9a9e5bce60c6dbe9c",
+      "meaning": "response global slot -> quotient/remainder30 ->4deb0 and itemId write"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x81a0",
+      "size": 137,
+      "sha256": "2161139137bfad54eb9b97f91222a88a34a9be7cccf8f88c19c4921a83c6f715",
+      "meaning": "enabled-count and selected-page Show/Hide gate for four pages"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x8230",
+      "size": 224,
+      "sha256": "0a151244df3e3608f794e65d989bd287ef0881df87cc8f22bbb22277a0b41110",
+      "meaning": "events13f..142 jump table selects pages0..3"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x84b0",
+      "size": 1064,
+      "sha256": "4756e31f4be36621b5454e9f11b58fe23393a2c65abcdca2dcc74f16a069ca69",
+      "meaning": "four tab IDs, original language378 plus literal suffix and label assignment"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xd1c4c",
+      "size": 16,
+      "sha256": "74253d5aa64f50d56e1e46d6b0a2dca286eff79f6d91fa7e881359a4334c84f9",
+      "meaning": "literal suffix4/3/2/1 with NUL terminators"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xd89ec",
+      "size": 4,
+      "sha256": "b8b383e87e9981958755e9778b17e61b24336be6cc6a640223a6715cf1cf37d2",
+      "meaning": "page virtual SetText method"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xd8a08",
+      "size": 8,
+      "sha256": "59d6e3a04bd02985593cb0c3fd28d1f04fafe966c5fa4a3fbb1afa6da79dfdcb",
+      "meaning": "page virtual Show/Hide methods"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xbfb6a",
+      "size": 12,
+      "sha256": "7bf4660dde8cd1a1889c0cff943c2e6b9b1670e35520b86a5cb370f561ce7da7",
+      "meaning": "Show/Hide thunks"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xbfb94",
+      "size": 6,
+      "sha256": "b702ff858035a7caed79f7442557c952712c8c9a5504d60da70af884da47cbae",
+      "meaning": "SetText thunk"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4ded0",
+      "size": 62,
+      "sha256": "eccbd9f05ef4bb137062cfded71a031fe3c882b99b8ae2b654888c74df4dc8fd",
+      "meaning": "page selection/count update helpers call same Show/Hide function81a0"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x37680",
+      "size": 179,
+      "sha256": "343abeb101af434cc40cf730f43e330e98bf5a5dc0843a60e5d3102c7645d5cb",
+      "meaning": "tab constructor establishes vtable d81b0"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xd81e4",
+      "size": 4,
+      "sha256": "be89fbfec836bfbb96785c32bc8e9b9d1bfbfbf35f18e85c57cf54f8ee991938",
+      "meaning": "tab SetText vtable entry"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xd8200",
+      "size": 8,
+      "sha256": "59d6e3a04bd02985593cb0c3fd28d1f04fafe966c5fa4a3fbb1afa6da79dfdcb",
+      "meaning": "tab Show/Hide vtable entries"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xbfc90",
+      "size": 6,
+      "sha256": "218853c669ceabf001ed320d277d73767e2e24ed144c08a2d570cb4afdcc0efe",
+      "meaning": "tab SetText thunk to named csButton::SetText"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0xd054c",
+      "module": "engine.dll",
+      "name": "?GetAccountInfo@IScavengerWorldNet@@QAEPAUAccountInfo_s@@XZ",
+      "exportRva": "0x194dd0"
+    },
+    {
+      "iatRva": "0xd08b4",
+      "module": "entitiesmp.dll",
+      "name": "?GetLanguageStr@@YA?AVCTString@@K@Z",
+      "exportRva": "0x1e5980"
+    },
+    {
+      "iatRva": "0xd0514",
+      "module": "engine.dll",
+      "name": "??HCTString@@QBE?AV0@ABV0@@Z",
+      "exportRva": "0x20a70"
+    },
+    {
+      "iatRva": "0xd04ec",
+      "module": "engine.dll",
+      "name": "??BCTString@@QBEPBDXZ",
+      "exportRva": "0x10d0"
+    },
+    {
+      "iatRva": "0xd0508",
+      "module": "engine.dll",
+      "name": "??0CTString@@QAE@PBD@Z",
+      "exportRva": "0x1050"
+    },
+    {
+      "iatRva": "0xd10b8",
+      "module": "uitoolkit.dll",
+      "name": "?SetPos@csComponent@@QAEXJJ@Z",
+      "exportRva": "0x1ba50"
+    },
+    {
+      "iatRva": "0xd10bc",
+      "module": "uitoolkit.dll",
+      "name": "?SetSize@csComponent@@QAEXJJ@Z",
+      "exportRva": "0x1ba90"
+    },
+    {
+      "iatRva": "0xd10f4",
+      "module": "uitoolkit.dll",
+      "name": "?SetText@csComponent@@UAEXPBD@Z",
+      "exportRva": "0x1da10"
+    },
+    {
+      "iatRva": "0xd110c",
+      "module": "uitoolkit.dll",
+      "name": "?Show@csComponent@@UAEX_N@Z",
+      "exportRva": "0x1f2f0"
+    },
+    {
+      "iatRva": "0xd1110",
+      "module": "uitoolkit.dll",
+      "name": "?Hide@csComponent@@UAEXXZ",
+      "exportRva": "0x1f330"
+    },
+    {
+      "iatRva": "0xd1048",
+      "module": "uitoolkit.dll",
+      "name": "?SetText@csButton@@UAEXPBD@Z",
+      "exportRva": "0x1cb50"
+    }
+  ],
+  "dependentShopEvidence": {
+    "generator": "tools/verify_shop_native.py",
+    "sha256": "302e6b8a57dbe28f346f6a2c76c7045f940e83fda512898a08b350945f11ddf1",
+    "claimIds": [
+      "shop.currency-selection",
+      "shop.power-user-gate",
+      "shop.insufficient-funds",
+      "shop.purchase-request",
+      "shop.purchase-response-header",
+      "shop.purchase-response-balances"
+    ]
+  },
+  "language": {
+    "id": 378,
+    "text": "Box",
+    "sha256": "4aba25138fae5f64767bbcb2db45cd447320a683becbfcdfb19dff351f844909"
+  },
+  "layout": [
+    {
+      "mode": "normal",
+      "cell": [
+        56,
+        56
+      ],
+      "gap": [
+        10,
+        16
+      ],
+      "nominalGridSize": [
+        330,
+        432
+      ],
+      "columns": 5,
+      "rows": 6,
+      "slotsPerPage": 30
+    },
+    {
+      "mode": "alternate",
+      "cell": [
+        45,
+        45
+      ],
+      "gap": [
+        4,
+        13
+      ],
+      "nominalGridSize": [
+        245,
+        348
+      ],
+      "columns": 5,
+      "rows": 6,
+      "slotsPerPage": 30
+    }
+  ],
+  "accountMapping": {
+    "recordStart": "0x78",
+    "recordStride": 40,
+    "allocatedUiSlots": 120,
+    "allocatedPages": 4,
+    "slotToPage": "floor(S/30)",
+    "slotWithinPage": "S%30",
+    "enabledPageCount": "AccountInfo byte+0x74",
+    "labels": [
+      "Box1",
+      "Box2",
+      "Box3",
+      "Box4"
+    ]
+  },
+  "claims": [
+    {
+      "id": "inventory.box-constructor",
+      "claim": "The actual shop/inventory Box constructor at RVA 0x4f8c1 creates widget 0x88e0, stores it at owner+a24, and calls 0x8310 to allocate four page widgets.",
+      "status": "proven",
+      "fidelity": "source-backed"
+    },
+    {
+      "id": "inventory.account-slot-pages",
+      "claim": "The RVA 0x8310 constructor iterates all 120 account records at +0x78+40*S without a category test, assigns each UI object global slot S, and appends it to page floor(S/30). These are account slot pages, not category-filtered page groups.",
+      "status": "proven",
+      "fidelity": "source-backed"
+    },
+    {
+      "id": "inventory.box-page-geometry",
+      "claim": "Normal and alternate native grid constructor arguments and SetPos/SetSize consumers establish five columns by six rows: 30 visible cells per Box page.",
+      "status": "proven",
+      "fidelity": "source-backed"
+    },
+    {
+      "id": "inventory.page-labels-and-visibility",
+      "claim": "Native Box1..Box4 labels use original language 378 plus literal suffixes 1..4. Events 0x13f..0x142 select page indices 0..3; AccountInfo byte+0x74 sets the enabled-page count. The selected enabled page is shown and other pages hidden; pages at or beyond that count are hidden.",
+      "status": "proven",
+      "fidelity": "source-backed"
+    },
+    {
+      "id": "inventory.purchase-slot-ui-mapping",
+      "claim": "The reviewed purchase callback resolves server slot S through the same owner+a24 page array using floor(S/30), S%30, then updates that UI slot item ID.",
+      "status": "proven",
+      "fidelity": "source-backed"
+    }
+  ],
+  "limitations": [
+    "This establishes visible page geometry and allocated UI/account-record mapping, not original server capacity policy or the allowed/default values of AccountInfo+74.",
+    "No category-based filtering occurs in the pinned 120-record constructor. Purchase eligibility, category9 exceptions, protected record semantics, stack/duplicate policy, ownership and equipment rules remain separate.",
+    "The browser currently aggregates owned quantities by unique item ID and uses dynamic pages. Changing its display to 30 cells does not make that data model identical to native 120 individually addressed records.",
+    "Both layout branches are pinned; the mode-selection helper is not semantically named here. Original window scale, exact full presentation and complete trading UI are outside this proof.",
+    "This proof does not establish complete inventory parity or authorize clamping browser-owned items to 120 records."
+  ]
+}

@@ -1,0 +1,1 @@
+import{n as e}from"./rakionAlphaNotice-BoCpifFM.js";export{e as showAlphaNotice};

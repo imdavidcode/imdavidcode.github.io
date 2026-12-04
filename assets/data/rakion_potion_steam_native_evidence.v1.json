@@ -1,0 +1,244 @@
+{
+  "schema": "rakion-potion-steam-native-evidence",
+  "schemaVersion": 1,
+  "sourceBuild": 1026,
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "generator": "tools/verify_potion_steam_native.py",
+  "dll": {
+    "path": "app/Bin/entitiesmp.dll",
+    "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "bytes": 1684480
+  },
+  "codeSection": {
+    "rva": "0x1000",
+    "bytes": 2826240,
+    "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+  },
+  "rdataSection": {
+    "rva": "0x2B3000",
+    "bytes": 831488,
+    "sha256": "8d3bd8ca9e04751b30187caf4d3391b2084941d754c7816635e8762659d5eeda",
+    "storedInClear": true
+  },
+  "summary": {
+    "total": 3,
+    "proven": 3,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion.steam-player-inflictor-consumer",
+      "claim": "The live CPlayer::ReceiveDamage(CEntity*,DamageInfo*) uses the first argument as inflictor. It starts a local factor at1; only a non-null inflictor of the exact live CPlayer_DLLClass is passed to the protected-u32 equality helper with object+2c40 and expected value1. Equality selects float32 bits3fa66666 (1.2999999523162842). This is the same protected object written by the reproduced Steam-use handler and cleared by its elapsed>30000ms/StartRound paths.",
+      "status": "proven"
+    },
+    {
+      "id": "potion.steam-player-lane-preparation",
+      "claim": "Both zero-extended u16 DamageInfo words+2 and+4 are multiplied in x87 by a common defense-derived factor, then the Steam factor, then the target form factor, before separate float32 stores. The defense-derived value starts with (100-Defense())*double0.01, is stored as float32, and can receive a further float32 multiplier1.0019999742507935 under a session field gate. The target form factor is0.5 when the protected value at target+2ad4 equals1, otherwise1. No integer truncation occurs in this bounded preparation.",
+      "status": "proven"
+    },
+    {
+      "id": "potion.steam-player-admitted-event-transfer",
+      "claim": "On the admitted path at153318, the prepared float32 lane bit patterns become EPlayerDamage fields+10/+14 and survive its copy constructor into named ApplyReceiveDamage. Earlier admission branches can return; the guard branch at15330a passes the original DamageInfo to14fea0 instead. This proves a player damage consumer, not that every hit or guard loses exactly30% more final HP/AP.",
+      "status": "proven"
+    }
+  ],
+  "nativePins": [
+    {
+      "rva": "0x152da0",
+      "bytes": 273,
+      "sha256": "6d69489d79c68e0396c676c584eb5406897c6653930e758936767f6b968557fc",
+      "meaning": "ReceiveDamage frame, inflictor class and exact protected Steam state equality"
+    },
+    {
+      "rva": "0xf3050",
+      "bytes": 49,
+      "sha256": "e28e8daba91d0d1238be75d48c3dec548a968321e4c1c9d7a9fb33a2f0cd63c9",
+      "meaning": "u32 equality helper reads object+4 handle and compares against pointed-to u32"
+    },
+    {
+      "rva": "0x86c0",
+      "bytes": 200,
+      "sha256": "d7e5facacb49dffb1113a660c3748704d6bfb86425c1191d7b60d1c7b1833990",
+      "meaning": "protected dword reader, normal XOR path and exceptional fill-with-one path, ret12"
+    },
+    {
+      "rva": "0x152eb1",
+      "bytes": 243,
+      "sha256": "a67d238cae5fb43ed158d37b620f90b09e9a6fec781f2c303a7e7b892ed9295e",
+      "meaning": "two unsigned16 lanes, common defense factor, Steam factor, target form factor, float32 stores"
+    },
+    {
+      "rva": "0x152fa4",
+      "bytes": 884,
+      "sha256": "8d295ae9f2a575ca28a46d3beaee19dafd5bc198fbdd5a8a52ca02727ac1b742",
+      "meaning": "admission branches and original DamageInfo guard dispatch precede the admitted event path"
+    },
+    {
+      "rva": "0x153318",
+      "bytes": 209,
+      "sha256": "18c9abda9389d681a41c44c2938991d67a373faf9f0a73d3316a1355ee4680d5",
+      "meaning": "scaled float32 lanes copied to EPlayerDamage then passed to ApplyReceiveDamage"
+    },
+    {
+      "rva": "0x166140",
+      "bytes": 96,
+      "sha256": "1c9ab3c374ec006376c993fc2b926a2f82fc4095e5acb359e8e79699760ef29e",
+      "meaning": "EPlayerDamage copy preserves both prepared lane bit patterns at+10/+14"
+    }
+  ],
+  "constants": [
+    {
+      "rva": "0x2b4c30",
+      "bytes": "0000c842",
+      "value": 100.0
+    },
+    {
+      "rva": "0x2dd9c0",
+      "bytes": "7b14ae47e17a843f",
+      "value": 0.01
+    },
+    {
+      "rva": "0x2dd9b8",
+      "bytes": "8941803f",
+      "value": 1.0019999742507935
+    }
+  ],
+  "liveExports": [
+    {
+      "module": "entitiesmp.dll",
+      "name": "?ReceiveDamage@CPlayer@@UAEXPAVCEntity@@PBUDamageInfo@@@Z",
+      "liveExportRva": "0x152da0"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "name": "CPlayer_DLLClass",
+      "liveExportRva": "0x38da98"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "name": "?GetPlayerWeapons@CPlayer@@QAEPAVCPlayerWeapons@@XZ",
+      "liveExportRva": "0x1356d0"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "name": "?Defense@CPlayerWeapons@@QAEMXZ",
+      "liveExportRva": "0x178250"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "name": "??0EPlayerDamage@@QAE@ABV0@@Z",
+      "liveExportRva": "0x166140"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "name": "?ApplyReceiveDamage@CPlayer@@QAEXVEPlayerDamage@@HPAVCEntity@@@Z",
+      "liveExportRva": "0x150770"
+    }
+  ],
+  "enginePins": [
+    {
+      "rva": "0x75f0",
+      "bytes": "8b44240485c074128b40788b48203b4c24087506b801000000c333c0c3",
+      "meaning": "IsOfClass null guard and entity+78 -> +20 exact class descriptor equality"
+    }
+  ],
+  "engineCodeSha256": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d",
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b32d0",
+      "name": "?IsOfClass@@YAHPAVCEntity@@PAVCDLLEntityClass@@@Z",
+      "liveExportRva": "0x75f0"
+    },
+    {
+      "iatRva": "0x2b32d8",
+      "name": "?theEncryptMemory@Memory@Foundation@Xenesis2@@YAAAVxEncryptMemory@123@XZ",
+      "liveExportRva": "0x1986e0"
+    },
+    {
+      "iatRva": "0x2b30d0",
+      "name": "?enterCriticalSection@CriticalSection@@QAEXXZ",
+      "liveExportRva": "0x19f0"
+    },
+    {
+      "iatRva": "0x2b30d4",
+      "name": "?leaveCriticalSection@CriticalSection@@QAEXXZ",
+      "liveExportRva": "0x1a00"
+    }
+  ],
+  "protectedImportTableSha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148",
+  "reproducedPrerequisites": [
+    {
+      "id": "potion-steam-state",
+      "claim": "EUsePotion type 1 writes the Steam flag (this+0x2C40 property) = 1 and the start time into the property at this+0x2C4C",
+      "rva": "0x1649E8",
+      "bytes": "8d442410508d8e402c0000c744241401000000e8a04af5ffff1580422b358d4c2410518d8e4c2c000089442414e8d64cebff",
+      "bytesRva": "0x1649E8",
+      "immediate": "",
+      "constant": "flag +0x2C40, start time +0x2C4C",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1649E8",
+          "bytes": "8d442410508d8e402c0000c744241401000000e8a04af5ffff1580422b358d4c2410518d8e4c2c000089442414e8d64cebff",
+          "asm": "lea eax, [esp + 0x10]; push eax; lea ecx, [esi + 0x2c40]; mov dword ptr [esp + 0x14], 1; call 0x350b94a0; call dword ptr [0x352b4280]; lea ecx, [esp + 0x10]; push ecx; lea ecx, [esi + 0x2c4c]; mov dword ptr [esp + 0x14], eax; call 0x350196f0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-steam-duration",
+      "claim": "The player main loop clears the Steam flag once (now - start) exceeds 0x7530 ms (30 seconds)",
+      "rva": "0x1651D3",
+      "bytes": "ff1580422b358d964c2c000089442410528d44241450e8705d000083c4083d30750000761b8b96442c0000",
+      "bytesRva": "0x1651B5",
+      "immediate": "0x7530",
+      "constant": "0x7530 = 30000 ms",
+      "status": "proven",
+      "note": "matches the item text \"boost up 30% attack power in 30 seconds\"; the +30 % attack code path itself is not read from any CPlayer field in entitiesmp.dll",
+      "checks": [
+        {
+          "rva": "0x1651B5",
+          "bytes": "ff1580422b358d964c2c000089442410528d44241450e8705d000083c4083d30750000761b8b96442c0000",
+          "asm": "call dword ptr [0x352b4280]; lea edx, [esi + 0x2c4c]; mov dword ptr [esp + 0x10], eax; push edx; lea eax, [esp + 0x14]; push eax; call 0x3516af40; add esp, 8; cmp eax, 0x7530; jbe 0x351651f5; mov edx, dword ptr [esi + 0x2c44]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-startround-reset",
+      "claim": "CPlayer::StartRound writes 0 to the Steam (+0x2C44) and Scouter (+0x2C5C) flag properties",
+      "rva": "0x14A948",
+      "bytes": "8b85442c00008b35d8322b356a018d5424145250897c241cffd68bc8e807eaecff8b95",
+      "bytesRva": "0x14A948",
+      "immediate": "",
+      "constant": "edi = 0 stored to both flag properties",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x14A948",
+          "bytes": "8b85442c00008b35d8322b356a018d5424145250897c241cffd68bc8e807eaecff8b95",
+          "asm": "mov eax, dword ptr [ebp + 0x2c44]; mov esi, dword ptr [0x352b32d8]; push 1; lea edx, [esp + 0x14]; push edx; push eax; mov dword ptr [esp + 0x1c], edi; call esi; mov ecx, eax; call 0x35019370",
+          "ok": true
+        },
+        {
+          "rva": "0x14A969",
+          "bytes": "8b955c2c00006a018d4c24145152897c241cffd68bc8e8ece9ecff",
+          "asm": "mov edx, dword ptr [ebp + 0x2c5c]; push 1; lea ecx, [esp + 0x14]; push ecx; push edx; mov dword ptr [esp + 0x1c], edi; call esi; mov ecx, eax; call 0x35019370",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "consumer": {
+    "inflictorProtectedObject": "0x2c40",
+    "requiredDecodedValue": 1,
+    "multiplierFloat32": 1.2999999523162842,
+    "multiplierBits": "0x3fa66666",
+    "incomingUnsigned16Offsets": ["0x2", "0x4"],
+    "preparedEventFloat32Offsets": ["0x10", "0x14"]
+  },
+  "limitations": ["No NPC, objective, projectile-owner substitution or original server Steam consumer is established.", "This lane preparation is not a post-armor scalar multiplier and is not a final HP/AP outcome proof.", "All damage admission, guard processing, defense construction and session field meanings remain separate.", "The protected reader exceptional manager+34 path fills1; normal stored-value semantics require the normal path.", "No exact x87 control word/precision or cross-platform floating-point equivalence is established.", "No Web runtime behavior changes as part of this evidence."]
+}

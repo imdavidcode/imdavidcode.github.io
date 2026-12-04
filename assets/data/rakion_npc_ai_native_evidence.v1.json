@@ -1,0 +1,2129 @@
+{
+  "schema": "rakion.npc-ai-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_npc_ai_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "entitiesmp.dll code section decoded in memory with tools/static_pe_unpack.py; .rdata read in clear (vtable slots and constants); third section and protected IAT identities decoded statically (tools/verify_native_protected_imports.py); no code executed",
+  "dll": {
+    "path": "app/Bin/entitiesmp.dll",
+    "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "bytes": 1684480
+  },
+  "codeSection": {
+    "rva": "0x1000",
+    "bytes": 2826240,
+    "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+  },
+  "rdataSection": {
+    "rva": "0x2B3000",
+    "bytes": 831488,
+    "sha256": "8d3bd8ca9e04751b30187caf4d3391b2084941d754c7816635e8762659d5eeda",
+    "storedInClear": true
+  },
+  "thirdSection": {
+    "rva": "0x37E000",
+    "bytes": 86016,
+    "sha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4"
+  },
+  "summary": {
+    "total": 17,
+    "proven": 17,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "npc-sdp-branches",
+      "claim": "CNpcBase::SetSpeedsToDesiredPosition (0xEA660, vtable +0x1D0) with the enemy delta and a distance d (the attack loop passes CollisionDist): front = GetPlaneFrustumAngle(delta) > cos(1.5707963705062866); if front and d > inner (+0x57C) the speed/turn fields +0x5A0/+0x5A4 get speed A / turn A (+0x56C/+0x574) when d < outer (+0x580) and speed B / turn B (+0x570/+0x578) otherwise; else the speed is 0 and the turn is 0 when the frustum cosine >= cos(5 degrees), turn A when d < outer, turn B otherwise; finally the speed is forced to 0 when the move permission +0x634 is 0 or the hold flag +0x7F4 is 1",
+      "rva": "0x0EA6BB",
+      "bytes": "dd0568362c35d9ff33c9d9c1ded9dfe0f6c4417554d9442414d85c2408dfe0f6c4417545ddd8d9442414d85c2404dfe0f6c4057a1a8b866c0500008b96740500008986a00500008996a4050000eb56",
+      "bytesRva": "0x0EA686",
+      "immediate": "",
+      "constant": "front = cos > cos(90); A if d < outer, B if d >= outer; 0 at d <= inner or behind; dead band 5 degrees",
+      "status": "proven",
+      "note": "`test ah, 0x41; jne` after `fcomp inner` makes the front branch need d > inner; `test ah, 5; jp` after `fcomp outer` picks B for d >= outer.  The turn rates are Creatures.dat +0x3C / +0x4C (claim fix-nak-sdp-columns and the brutes / shooter / magic SDP claims copy them into +0x574 / +0x578).",
+      "checks": [
+        {
+          "rva": "0x0EA660",
+          "bytes": "83ec088b54240c568bf18b8e7c0500008b8680050000894c2408528bce89442408e8daf9ffff",
+          "asm": "sub esp, 8; mov edx, dword ptr [esp + 0xc]; push esi; mov esi, ecx; mov ecx, dword ptr [esi + 0x57c]; mov eax, dword ptr [esi + 0x580]; mov dword ptr [esp + 8], ecx; push edx; mov ecx, esi; mov dword ptr [esp + 8], eax; call 0x350ea060",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA686",
+          "bytes": "dd0568362c35d9ff33c9d9c1ded9dfe0f6c4417554d9442414d85c2408dfe0f6c4417545ddd8d9442414d85c2404dfe0f6c4057a1a8b866c0500008b96740500008986a00500008996a4050000eb56",
+          "asm": "fld qword ptr [0x352c3668]; fcos; xor ecx, ecx; fld st(1); fcompp; fnstsw ax; test ah, 0x41; jne 0x350ea6ef; fld dword ptr [esp + 0x14]; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 0x41; jne 0x350ea6ef; fstp st(0); fld dword ptr [esp + 0x14]; fcomp dword ptr [esp + 4]; fnstsw ax; test ah, 5; jp 0x350ea6d5; mov eax, dword ptr [esi + 0x56c]; mov edx, dword ptr [esi + 0x574]; mov dword ptr [esi + 0x5a0], eax; mov dword ptr [esi + 0x5a4], edx; jmp 0x350ea72b",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA6D5",
+          "bytes": "8b86700500008986a00500008b96780500008996a4050000eb3c",
+          "asm": "mov eax, dword ptr [esi + 0x570]; mov dword ptr [esi + 0x5a0], eax; mov edx, dword ptr [esi + 0x578]; mov dword ptr [esi + 0x5a4], edx; jmp 0x350ea72b",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA6EF",
+          "bytes": "dd0570292c35898ea0050000d9ffd9c9ded9dfe0f6c4057a1dd9442414d85c2404dfe0f6c4057aca8b86740500008986a4050000eb06898ea4050000",
+          "asm": "fld qword ptr [0x352c2970]; mov dword ptr [esi + 0x5a0], ecx; fcos; fxch st(1); fcompp; fnstsw ax; test ah, 5; jp 0x350ea725; fld dword ptr [esp + 0x14]; fcomp dword ptr [esp + 4]; fnstsw ax; test ah, 5; jp 0x350ea6e1; mov eax, dword ptr [esi + 0x574]; mov dword ptr [esi + 0x5a4], eax; jmp 0x350ea72b; mov dword ptr [esi + 0x5a4], ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA72B",
+          "bytes": "398e34060000740983bef4070000017506898ea00500005e83c408c20800",
+          "asm": "cmp dword ptr [esi + 0x634], ecx; je 0x350ea73c; cmp dword ptr [esi + 0x7f4], 1; jne 0x350ea742; mov dword ptr [esi + 0x5a0], ecx; pop esi; add esp, 8; ret 8",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352C3668",
+          "type": "f64",
+          "expectedBits": "0x3FF921FB60000000",
+          "foundBits": "0x3FF921FB60000000",
+          "found": 1.5707963705062866,
+          "ok": true
+        },
+        {
+          "va": "0x352C2970",
+          "type": "f64",
+          "expectedBits": "0x3FB6571855555556",
+          "foundBits": "0x3FB6571855555556",
+          "found": 0.08726646502812704,
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0EA660",
+          "expected": "?SetSpeedsToDesiredPosition@CNpcBase@@UAEXABV?$Vector@M$02@@M@Z",
+          "found": "?SetSpeedsToDesiredPosition@CNpcBase@@UAEXABV?$Vector@M$02@@M@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA060",
+          "expected": "?GetPlaneFrustumAngle@CNpcBase@@QAEMABV?$Vector@M$02@@@Z",
+          "found": "?GetPlaneFrustumAngle@CNpcBase@@QAEMABV?$Vector@M$02@@@Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-desired-movement",
+      "claim": "CNpcBase::SetDesiredMovement (0xEA750, vtable +0x1D8), the Serious Engine CEnemyBase rule: with a positive turn speed (+0x5A4) it takes the direction to m_vDesiredPosition (+0x590, (0,0,-1) when shorter than 1e-6), its relative heading (CMovableEntity::GetRelativeHeading) normalised to [-180, 180) with fmod, and sets the desired rotation to -turn when wanted < -turn*period (+0x59C), +turn when wanted > turn*period, otherwise wanted/period; MF_ROTATEH (2) when |rotation| > 1.  The desired translation is (0, 0, -speed +0x5A0) in the entity frame when speed > 0 (MF_MOVEZ, 1), else (0, 0, 0).  StopMoving (0xEAB50) zeroes +0x5A0/+0x5A4 and stops rotating and translating",
+      "rva": "0x0EA87C",
+      "bytes": "d986a4050000d88e9c050000d9c0d9e0d85c2408dfe0f6c441750cddd8d986a4050000d9e0eb21d9442408d8d9dfe0ddd8f6c4417508d986a4050000eb0ad9442408d8b69c050000",
+      "bytesRva": "0x0EA87C",
+      "immediate": "",
+      "constant": "rotation = clamp(wanted / period, -turn, +turn) deg/s; translation forward-only at speed",
+      "status": "proven",
+      "note": "The translation is along the entity's own forward axis, not toward the target: the NPC turns while it walks (a pursuit curve) and stands still while the target is behind it (SetSpeedsToDesiredPosition speed 0).",
+      "checks": [
+        {
+          "rva": "0x0EA759",
+          "bytes": "ff1508332b358d8e90050000",
+          "asm": "call dword ptr [0x352b3308]; lea ecx, [esi + 0x590]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA799",
+          "bytes": "d986a4050000d81d78442b35dfe0f6c4410f8553010000",
+          "asm": "fld dword ptr [esi + 0x5a4]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 0x41; jne 0x350ea903",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA7E4",
+          "bytes": "d9fadc15b8492b35dfe0f6c4057a26c7442420000080bf",
+          "asm": "fsqrt; fcom qword ptr [0x352b49b8]; fnstsw ax; test ah, 5; jp 0x350ea819; mov dword ptr [esp + 0x20], 0xbf800000",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA846",
+          "bytes": "ff15ac372b35d80588442b35dd0580442b35e88f681600d9542408d8057c442b35dd0580442b35e87a681600d82588442b35d95c2408",
+          "asm": "call dword ptr [0x352b37ac]; fadd dword ptr [0x352b4488]; fld qword ptr [0x352b4480]; call 0x352510ec; fst dword ptr [esp + 8]; fadd dword ptr [0x352b447c]; fld qword ptr [0x352b4480]; call 0x352510ec; fsub dword ptr [0x352b4488]; fstp dword ptr [esp + 8]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA87C",
+          "bytes": "d986a4050000d88e9c050000d9c0d9e0d85c2408dfe0f6c441750cddd8d986a4050000d9e0eb21d9442408d8d9dfe0ddd8f6c4417508d986a4050000eb0ad9442408d8b69c050000",
+          "asm": "fld dword ptr [esi + 0x5a4]; fmul dword ptr [esi + 0x59c]; fld st(0); fchs; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 0x41; jne 0x350ea8a3; fstp st(0); fld dword ptr [esi + 0x5a4]; fchs; jmp 0x350ea8c4; fld dword ptr [esp + 8]; fcomp st(1); fnstsw ax; fstp st(0); test ah, 0x41; jne 0x350ea8ba; fld dword ptr [esi + 0x5a4]; jmp 0x350ea8c4; fld dword ptr [esp + 8]; fdiv dword ptr [esi + 0x59c]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA8C4",
+          "bytes": "8d442418d954240850d95c241c8bcec744242000000000c744242400000000ff1500332b35d9442408d9e1d81d74442b35dfe0f6c441752cbf02000000eb25",
+          "asm": "lea eax, [esp + 0x18]; fst dword ptr [esp + 8]; push eax; fstp dword ptr [esp + 0x1c]; mov ecx, esi; mov dword ptr [esp + 0x20], 0; mov dword ptr [esp + 0x24], 0; call dword ptr [0x352b3300]; fld dword ptr [esp + 8]; fabs; fcomp dword ptr [0x352b4474]; fnstsw ax; test ah, 0x41; jne 0x350ea928; mov edi, 2; jmp 0x350ea928",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA928",
+          "bytes": "d90578442b358bced896a0050000d9542418dfe0f6c4057a26d95c241c8d542418d986a005000052d9e0d95c2424ff1518362b3583cf018bc75f5e83c41cc3",
+          "asm": "fld dword ptr [0x352b4478]; mov ecx, esi; fcom dword ptr [esi + 0x5a0]; fst dword ptr [esp + 0x18]; fnstsw ax; test ah, 5; jp 0x350ea967; fstp dword ptr [esp + 0x1c]; lea edx, [esp + 0x18]; fld dword ptr [esi + 0x5a0]; push edx; fchs; fstp dword ptr [esp + 0x24]; call dword ptr [0x352b3618]; or edi, 1; mov eax, edi; pop edi; pop esi; add esp, 0x1c; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA967",
+          "bytes": "8d442418d954241c50d95c2424ff1518362b35",
+          "asm": "lea eax, [esp + 0x18]; fst dword ptr [esp + 0x1c]; push eax; fstp dword ptr [esp + 0x24]; call dword ptr [0x352b3618]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EAB50",
+          "bytes": "568bf133c08986a00500008986a4050000e80aa8ffff8bce5ee932a8ffff",
+          "asm": "push esi; mov esi, ecx; xor eax, eax; mov dword ptr [esi + 0x5a0], eax; mov dword ptr [esi + 0x5a4], eax; call 0x350e5370; mov ecx, esi; pop esi; jmp 0x350e53a0",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4478",
+          "type": "f32",
+          "expectedBits": "0x00000000",
+          "foundBits": "0x00000000",
+          "found": 0.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B4474",
+          "type": "f32",
+          "expectedBits": "0x3F800000",
+          "foundBits": "0x3F800000",
+          "found": 1.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B4488",
+          "type": "f32",
+          "expectedBits": "0x43340000",
+          "foundBits": "0x43340000",
+          "found": 180.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B447C",
+          "type": "f32",
+          "expectedBits": "0x43B40000",
+          "foundBits": "0x43B40000",
+          "found": 360.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B4480",
+          "type": "f64",
+          "expectedBits": "0x4076800000000000",
+          "foundBits": "0x4076800000000000",
+          "found": 360.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B49B8",
+          "type": "f64",
+          "expectedBits": "0x3EB0C6F7A0B5ED8D",
+          "foundBits": "0x3EB0C6F7A0B5ED8D",
+          "found": 1e-06,
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0EA750",
+          "expected": "?SetDesiredMovement@CNpcBase@@UAEKXZ",
+          "found": "?SetDesiredMovement@CNpcBase@@UAEKXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x0EAB50",
+          "expected": "?StopMoving@CNpcBase@@QAEXXZ",
+          "found": "?StopMoving@CNpcBase@@QAEXXZ",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B3300",
+          "expected": "?SetDesiredRotation@CMovableEntity@@QAEXABV?$Vector@M$02@@@Z",
+          "found": "?SetDesiredRotation@CMovableEntity@@QAEXABV?$Vector@M$02@@@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3618",
+          "expected": "?SetDesiredTranslation@CMovableEntity@@QAEXABV?$Vector@M$02@@@Z",
+          "found": "?SetDesiredTranslation@CMovableEntity@@QAEXABV?$Vector@M$02@@@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B37AC",
+          "expected": "?GetRelativeHeading@CMovableEntity@@QAEMABV?$Vector@M$02@@@Z",
+          "found": "?GetRelativeHeading@CMovableEntity@@QAEMABV?$Vector@M$02@@@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3308",
+          "expected": "?GetPlacement@CEntity@@QBEABVCPlacement3D@@XZ",
+          "found": "?GetPlacement@CEntity@@QBEABVCPlacement3D@@XZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-move-frequency",
+      "claim": "CNpcBase::GetAttackMoveFrequency (0xDD650, vtable +0x1CC): 0.25 s when the distance argument <= outer (+0x580), 1.0 s otherwise; no Nak / Blazer / Golem vtable overrides it (claim npc-class-vtables)",
+      "rva": "0x0DD654",
+      "bytes": "d9442404d89980050000dfe0f6c4417509d90574442b35c20400d905484c2b35c20400",
+      "bytesRva": "0x0DD650",
+      "immediate": "",
+      "constant": "0.25 s (CalcDist <= outer) / 1.0 s",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0DD650",
+          "bytes": "d9442404d89980050000dfe0f6c4417509d90574442b35c20400d905484c2b35c20400",
+          "asm": "fld dword ptr [esp + 4]; fcomp dword ptr [ecx + 0x580]; fnstsw ax; test ah, 0x41; jne 0x350dd66a; fld dword ptr [0x352b4474]; ret 4; fld dword ptr [0x352b4c48]; ret 4",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4C48",
+          "type": "f32",
+          "expectedBits": "0x3E800000",
+          "foundBits": "0x3E800000",
+          "found": 0.25,
+          "ok": true
+        },
+        {
+          "va": "0x352B4474",
+          "type": "f32",
+          "expectedBits": "0x3F800000",
+          "foundBits": "0x3F800000",
+          "found": 1.0,
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0DD650",
+          "expected": "?GetAttackMoveFrequency@CNpcBase@@UAEMM@Z",
+          "found": "?GetAttackMoveFrequency@CNpcBase@@UAEMM@Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-perform-attack-loop",
+      "claim": "The attack loop of CNpcBase: PerformAttack (0xDE2D0) sets +0x5A8 = 1e9 and m_vDesiredPosition = GetEnemyPosition, then the loop body PerformAttack_03 (state 0x44D0037, 0xED890) returns when UpdateNpcDisappear or ShouldCeaseAttack holds, stores CalcDist(enemy) in +0x5A8, the period GetAttackMoveFrequency(CalcDist) in +0x59C, SetTimerAfter(period) and waits in PerformAttack_01 (0x44D0035, 0xED9A0).  On EBegin: when now > the attack timer (+0x5BC) it Calls the think (0x44D0039, overridden by every class); otherwise (unless HaveAdjustHeight) +0x634 = IsMoveForEnemy, +0x590 = GetEnemyPosition, delta = enemy - own position when +0x634 == 1 and +0x7F4 == 0 (else 0), SetSpeedsToDesiredPosition(delta, CollisionDist), SetDesiredMovement and MovementAnimation (unless frozen).  ETimer (0x50004) and EReturn (0x50002) jump back to the loop body (PerformAttack_02 0x44D0036); an EWatch (0x44F0001) re-targets.  So the steering is re-planned and the think polled once per period, and right after a failed think",
+      "rva": "0x0ED9EE",
+      "bytes": "a180302b358b08d9410cd89ebc050000dfe0f6c44175508d4c2404ff1594302b35506a016839004d046835004d048bcec744246800000000ff1598302b35",
+      "bytesRva": "0x0ED9EE",
+      "immediate": "",
+      "constant": "period loop: think when now > timer, else steer (CollisionDist), period by CalcDist",
+      "status": "proven",
+      "note": "Event codes are Serious Engine 1 BaseEvents (EReturn 0x50002, EBegin 0x50003, ETimer 0x50004, ETouch 0x50005).  The class thinks re-arm the timer to now + TickQuantum when their gate fails (fix-chase-timer-gate and the class claims), so the next poll is the next period start.",
+      "checks": [
+        {
+          "rva": "0x0ED8AB",
+          "bytes": "e800b8ffff85c08bce",
+          "asm": "call 0x350e90b0; test eax, eax; mov ecx, esi",
+          "ok": true
+        },
+        {
+          "rva": "0x0ED8CF",
+          "bytes": "e8fc78ffff85c08bce",
+          "asm": "call 0x350e51d0; test eax, eax; mov ecx, esi",
+          "ok": true
+        },
+        {
+          "rva": "0x0ED913",
+          "bytes": "8b866803000050e8b173ffffd95424048b4c2404d99ea80500008b06518bceff90cc010000d95424048b542404d99e9c050000528bceff1578302b358d4c240cff1574302b35506a006835004d046837004d048bcec744242c03000000",
+          "asm": "mov eax, dword ptr [esi + 0x368]; push eax; call 0x350e4cd0; fst dword ptr [esp + 4]; mov ecx, dword ptr [esp + 4]; fstp dword ptr [esi + 0x5a8]; mov eax, dword ptr [esi]; push ecx; mov ecx, esi; call dword ptr [eax + 0x1cc]; fst dword ptr [esp + 4]; mov edx, dword ptr [esp + 4]; fstp dword ptr [esi + 0x59c]; push edx; mov ecx, esi; call dword ptr [0x352b3078]; lea ecx, [esp + 0xc]; call dword ptr [0x352b3074]; push eax; push 0; push 0x44d0035; push 0x44d0037; mov ecx, esi; mov dword ptr [esp + 0x2c], 3",
+          "ok": true
+        },
+        {
+          "rva": "0x0ED9BB",
+          "bytes": "8b4c24608b41043d040005000f8fb50200000f845702000083e8160f84370200002decff04000f84eb010000480f85fc020000",
+          "asm": "mov ecx, dword ptr [esp + 0x60]; mov eax, dword ptr [ecx + 4]; cmp eax, 0x50004; jg 0x350edc82; je 0x350edc2a; sub eax, 0x16; je 0x350edc13; sub eax, 0x4ffec; je 0x350edbd2; dec eax; jne 0x350edcea",
+          "ok": true
+        },
+        {
+          "rva": "0x0ED9EE",
+          "bytes": "a180302b358b08d9410cd89ebc050000dfe0f6c44175508d4c2404ff1594302b35506a016839004d046835004d048bcec744246800000000ff1598302b35",
+          "asm": "mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; fld dword ptr [ecx + 0xc]; fcomp dword ptr [esi + 0x5bc]; fnstsw ax; test ah, 0x41; jne 0x350eda55; lea ecx, [esp + 4]; call dword ptr [0x352b3094]; push eax; push 1; push 0x44d0039; push 0x44d0035; mov ecx, esi; mov dword ptr [esp + 0x68], 0; call dword ptr [0x352b3098]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDA55",
+          "bytes": "8b168bceff924402000085c074508d4c240cff1594302b35506a01",
+          "asm": "mov edx, dword ptr [esi]; mov ecx, esi; call dword ptr [edx + 0x244]; test eax, eax; je 0x350edab3; lea ecx, [esp + 0xc]; call dword ptr [0x352b3094]; push eax; push 1",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDAB3",
+          "bytes": "578bcee8a5b8ffff8d4c24488986340600008b06518bceff90bc0100008b088dbe900500008bd7890a8b4804894a048b400889420883be34060000017548",
+          "asm": "push edi; mov ecx, esi; call 0x350e9360; lea ecx, [esp + 0x48]; mov dword ptr [esi + 0x634], eax; mov eax, dword ptr [esi]; push ecx; mov ecx, esi; call dword ptr [eax + 0x1bc]; mov ecx, dword ptr [eax]; lea edi, [esi + 0x590]; mov edx, edi; mov dword ptr [edx], ecx; mov ecx, dword ptr [eax + 4]; mov dword ptr [edx + 4], ecx; mov eax, dword ptr [eax + 8]; mov dword ptr [edx + 8], eax; cmp dword ptr [esi + 0x634], 1; jne 0x350edb39",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDAF1",
+          "bytes": "8b86f407000085c0753e8bceff1508332b35",
+          "asm": "mov eax, dword ptr [esi + 0x7f4]; test eax, eax; jne 0x350edb39; mov ecx, esi; call dword ptr [0x352b3308]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDB39",
+          "bytes": "c744243000000000c744243400000000c744243800000000",
+          "asm": "mov dword ptr [esp + 0x30], 0; mov dword ptr [esp + 0x34], 0; mov dword ptr [esp + 0x38], 0",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDB63",
+          "bytes": "8b8668030000894c2444508bce89542440e89771ffff518d542440d91c24528bceff97d00100008b068bceff90d8010000",
+          "asm": "mov eax, dword ptr [esi + 0x368]; mov dword ptr [esp + 0x44], ecx; push eax; mov ecx, esi; mov dword ptr [esp + 0x40], edx; call 0x350e4d10; push ecx; lea edx, [esp + 0x40]; fstp dword ptr [esp]; push edx; mov ecx, esi; call dword ptr [edi + 0x1d0]; mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x1d8]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDB94",
+          "bytes": "8d8ec43800008bf8e88fa1fdff85c075158b16578bceff92d40100008b068bceff903c020000",
+          "asm": "lea ecx, [esi + 0x38c4]; mov edi, eax; call 0x350c7d30; test eax, eax; jne 0x350edbba; mov edx, dword ptr [esi]; push edi; mov ecx, esi; call dword ptr [edx + 0x1d4]; mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x23c]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDBD2",
+          "bytes": "8bceff15a4302b358d4c2414ff156c302b35506a006836004d046835004d048bcec744246804000000",
+          "asm": "mov ecx, esi; call dword ptr [0x352b30a4]; lea ecx, [esp + 0x14]; call dword ptr [0x352b306c]; push eax; push 0; push 0x44d0036; push 0x44d0035; mov ecx, esi; mov dword ptr [esp + 0x68], 4",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDC82",
+          "bytes": "3d0500050074613d01004f04755a83c108ff1584342b35508bcee86f49ffff85c0742e",
+          "asm": "cmp eax, 0x50005; je 0x350edcea; cmp eax, 0x44f0001; jne 0x350edcea; add ecx, 8; call dword ptr [0x352b3484]; push eax; mov ecx, esi; call 0x350e2610; test eax, eax; je 0x350edcd3",
+          "ok": true
+        },
+        {
+          "rva": "0x0DE2EB",
+          "bytes": "8b068d4c240c518bcec786a8050000286b6e4eff90bc0100008b088d9690050000890a8b4804894a048b40088d4c2404894208ff156c302b35506a006837004d046834004d048bcec744243000000000",
+          "asm": "mov eax, dword ptr [esi]; lea ecx, [esp + 0xc]; push ecx; mov ecx, esi; mov dword ptr [esi + 0x5a8], 0x4e6e6b28; call dword ptr [eax + 0x1bc]; mov ecx, dword ptr [eax]; lea edx, [esi + 0x590]; mov dword ptr [edx], ecx; mov ecx, dword ptr [eax + 4]; mov dword ptr [edx + 4], ecx; mov eax, dword ptr [eax + 8]; lea ecx, [esp + 4]; mov dword ptr [edx + 8], eax; call dword ptr [0x352b306c]; push eax; push 0; push 0x44d0037; push 0x44d0034; mov ecx, esi; mov dword ptr [esp + 0x30], 0",
+          "ok": true
+        },
+        {
+          "rva": "0x0DE38F",
+          "bytes": "ff156c302b35506a006837004d046836004d048bcec744242400000000",
+          "asm": "call dword ptr [0x352b306c]; push eax; push 0; push 0x44d0037; push 0x44d0036; mov ecx, esi; mov dword ptr [esp + 0x24], 0",
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0DE2D0",
+          "expected": "?PerformAttack@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "found": "?PerformAttack@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0ED9A0",
+          "expected": "?H0x044d0035_PerformAttack_01@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "found": "?H0x044d0035_PerformAttack_01@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0DE370",
+          "expected": "?H0x044d0036_PerformAttack_02@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "found": "?H0x044d0036_PerformAttack_02@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0ED890",
+          "expected": "?H0x044d0037_PerformAttack_03@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "found": "?H0x044d0037_PerformAttack_03@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0E9360",
+          "expected": "?IsMoveForEnemy@CNpcBase@@QAEHXZ",
+          "found": "?IsMoveForEnemy@CNpcBase@@QAEHXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x0E4C20",
+          "expected": "?GetEnemyPosition@CNpcBase@@UAE?AV?$Vector@M$02@@XZ",
+          "found": "?GetEnemyPosition@CNpcBase@@UAE?AV?$Vector@M$02@@XZ",
+          "ok": true
+        },
+        {
+          "rva": "0x0E4CD0",
+          "expected": "?CalcDist@CNpcBase@@QAEMPAVCEntity@@@Z",
+          "found": "?CalcDist@CNpcBase@@QAEMPAVCEntity@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0E4D10",
+          "expected": "?CollisionDist@CNpcBase@@QAEMPAVCEntity@@@Z",
+          "found": "?CollisionDist@CNpcBase@@QAEMPAVCEntity@@@Z",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B3078",
+          "expected": "?SetTimerAfter@CRationalEntity@@QAEXM@Z",
+          "found": "?SetTimerAfter@CRationalEntity@@QAEXM@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3080",
+          "expected": "?_pTimer@@3PAVCTimer@@A",
+          "found": "?_pTimer@@3PAVCTimer@@A",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3098",
+          "expected": "?Call@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+          "found": "?Call@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3068",
+          "expected": "?Jump@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+          "found": "?Jump@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3094",
+          "expected": "??0EVoid@@QAE@XZ",
+          "found": "??0EVoid@@QAE@XZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3074",
+          "expected": "??0EBegin@@QAE@XZ",
+          "found": "??0EBegin@@QAE@XZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B30A4",
+          "expected": "?UnsetTimer@CRationalEntity@@QAEXXZ",
+          "found": "?UnsetTimer@CRationalEntity@@QAEXXZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3484",
+          "expected": "??BCEntityID@@QBEPAVCEntity@@XZ",
+          "found": "??BCEntityID@@QBEPAVCEntity@@XZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-nak-perform-attack",
+      "claim": "CNpcNakBase overrides PerformAttack (state 0x48C0011 for event 0x44D0034) with the same loop: body 0x11A1A0 (CalcDist -> +0x5A8, GetAttackMoveFrequency -> +0x59C, SetTimerAfter, wait state 0x48C0012) and wait handler 0x11AD20 (think 0x48C000C when now > timer, else IsMoveForEnemy's sector rule inline, SetSpeedsToDesiredPosition(delta, CollisionDist), SetDesiredMovement).  When the result has MF_MOVEZ and outer < CalcDist < far it replaces MF_MOVEZ by flag 4 before MovementAnimation",
+      "rva": "0x11B0FA",
+      "bytes": "8b86680300008b3e508bcee8339cfcff518d54242cd91c24528bceff97d00100008b068bceff90d80100008bc8f6c1015d5b742cd986a8050000d89e84050000dfe0f6c4057a19d986a8050000d89e80050000dfe0f6c441750683e1fe83c9048b16518bceff92d4010000",
+      "bytesRva": "0x11B0CD",
+      "immediate": "",
+      "constant": "Nak: same period loop; walk flag 4 while outer < CalcDist < far",
+      "status": "proven",
+      "note": "Combined with the Nak MovementAnimation (claim npc-movement-animation) the Nak plays Move inside that band and Move_Fast elsewhere while it translates.",
+      "checks": [
+        {
+          "rva": "0x11A223",
+          "bytes": "8b866803000050e8a1aafcffd95424048b4c2404d99ea80500008b06518bceff90cc010000d95424048b542404d99e9c050000528bceff1578302b358d4c240cff1574302b35506a006812008c046814008c048bcec744242c03000000",
+          "asm": "mov eax, dword ptr [esi + 0x368]; push eax; call 0x350e4cd0; fst dword ptr [esp + 4]; mov ecx, dword ptr [esp + 4]; fstp dword ptr [esi + 0x5a8]; mov eax, dword ptr [esi]; push ecx; mov ecx, esi; call dword ptr [eax + 0x1cc]; fst dword ptr [esp + 4]; mov edx, dword ptr [esp + 4]; fstp dword ptr [esi + 0x59c]; push edx; mov ecx, esi; call dword ptr [0x352b3078]; lea ecx, [esp + 0xc]; call dword ptr [0x352b3074]; push eax; push 0; push 0x48c0012; push 0x48c0014; mov ecx, esi; mov dword ptr [esp + 0x2c], 3",
+          "ok": true
+        },
+        {
+          "rva": "0x11ADCB",
+          "bytes": "a180302b358b08d9410cd89ebc050000dfe0f6c44175448d4c2470ff1594302b35506a01680c008c046812008c048bcec78424b400000001000000",
+          "asm": "mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; fld dword ptr [ecx + 0xc]; fcomp dword ptr [esi + 0x5bc]; fnstsw ax; test ah, 0x41; jne 0x3511ae26; lea ecx, [esp + 0x70]; call dword ptr [0x352b3094]; push eax; push 1; push 0x48c000c; push 0x48c0012; mov ecx, esi; mov dword ptr [esp + 0xb4], 1",
+          "ok": true
+        },
+        {
+          "rva": "0x11B0CD",
+          "bytes": "8b86680300008b3e508bcee8339cfcff518d54242cd91c24528bceff97d00100008b068bceff90d80100008bc8f6c1015d5b742cd986a8050000d89e84050000dfe0f6c4057a19d986a8050000d89e80050000dfe0f6c441750683e1fe83c9048b16518bceff92d4010000",
+          "asm": "mov eax, dword ptr [esi + 0x368]; mov edi, dword ptr [esi]; push eax; mov ecx, esi; call 0x350e4d10; push ecx; lea edx, [esp + 0x2c]; fstp dword ptr [esp]; push edx; mov ecx, esi; call dword ptr [edi + 0x1d0]; mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x1d8]; mov ecx, eax; test cl, 1; pop ebp; pop ebx; je 0x3511b12d; fld dword ptr [esi + 0x5a8]; fcomp dword ptr [esi + 0x584]; fnstsw ax; test ah, 5; jp 0x3511b12d; fld dword ptr [esi + 0x5a8]; fcomp dword ptr [esi + 0x580]; fnstsw ax; test ah, 0x41; jne 0x3511b12d; and ecx, 0xfffffffe; or ecx, 4; mov edx, dword ptr [esi]; push ecx; mov ecx, esi; call dword ptr [edx + 0x1d4]",
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x117D30",
+          "expected": "?SetDefaultProperties@CNpcNak1@@UAEXXZ",
+          "found": "?SetDefaultProperties@CNpcNak1@@UAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x118AD0",
+          "expected": "?SetDefaultProperties@CNpcNakBase@@UAEXXZ",
+          "found": "?SetDefaultProperties@CNpcNakBase@@UAEXXZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-class-vtables",
+      "claim": "Every vtable referenced from the Nak (0x117D30..0x11B890), Blazer (0x1111A0..0x114290) and Golem (0x106380..0x10A100) class code keeps CNpcBase's GetAttackMoveFrequency (0xDD650), SetSpeedsToDesiredPosition (0xEA660) and SetDesiredMovement (0xEA750) in slots +0x1CC/+0x1D0/+0x1D8; only the Nak replaces MovementAnimation (+0x1D4 -> 0x1191E0).  Slots +0x200/+0x204/+0x208 (WalkingAnim/RunningAnim/RotatingAnim) play Move / Move_Fast / Move (Nak), Moving x3 (Blazer) and Walk x3 (Golem); CNpcBase's are empty",
+      "rva": "0x2D7310",
+      "bytes": "50d60d3560a60e35e091113550a70e35",
+      "bytesRva": "0x2D730C",
+      "immediate": "",
+      "constant": "steering = CNpcBase for Nak, Blazer and Golem",
+      "status": "proven",
+      "note": "The five vtables of each family are identified by the constructor stores found by the range scans (each VA occurs only inside its family's code block).",
+      "checks": [
+        {
+          "rva": "0x2D0F9C",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "CNpcBase vtable +0x1CC..+0x1D8: 0xDD650, 0xEA660, 0xF0070, 0xEA750",
+          "ok": true
+        },
+        {
+          "rva": "0x2D0FD0",
+          "bytes": "e0d60d35f0d60d3500d70d35",
+          "asm": "CNpcBase vtable +0x200..+0x208: empty WalkingAnim/RunningAnim/RotatingAnim",
+          "ok": true
+        },
+        {
+          "rva": "0x2D730C",
+          "bytes": "50d60d3560a60e35e091113550a70e35",
+          "asm": "Nak vtable 0x2D7140 +0x1CC..+0x1D8: base, base, Nak MovementAnimation 0x1191E0, base",
+          "ok": true
+        },
+        {
+          "rva": "0x2D7340",
+          "bytes": "409111357091113510911135",
+          "asm": "Nak vtable 0x2D7140 +0x200..+0x208: Move 0x119140, Move_Fast 0x119170, Move 0x119110",
+          "ok": true
+        },
+        {
+          "rva": "0x2D755C",
+          "bytes": "50d60d3560a60e35e091113550a70e35",
+          "asm": "Nak vtable 0x2D7390 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D7590",
+          "bytes": "409111357091113510911135",
+          "asm": "Nak vtable 0x2D7390 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D77B4",
+          "bytes": "50d60d3560a60e35e091113550a70e35",
+          "asm": "Nak vtable 0x2D75E8 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D77E8",
+          "bytes": "409111357091113510911135",
+          "asm": "Nak vtable 0x2D75E8 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D7A0C",
+          "bytes": "50d60d3560a60e35e091113550a70e35",
+          "asm": "Nak vtable 0x2D7840 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D7A40",
+          "bytes": "409111357091113510911135",
+          "asm": "Nak vtable 0x2D7840 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D7C64",
+          "bytes": "50d60d3560a60e35e091113550a70e35",
+          "asm": "Nak vtable 0x2D7A98 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D7C98",
+          "bytes": "409111357091113510911135",
+          "asm": "Nak vtable 0x2D7A98 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D62BC",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Blazer vtable 0x2D60F0 +0x1CC..+0x1D8: all base",
+          "ok": true
+        },
+        {
+          "rva": "0x2D62F0",
+          "bytes": "e0291135102a1135b0291135",
+          "asm": "Blazer vtable 0x2D60F0 +0x200..+0x208: Moving x3",
+          "ok": true
+        },
+        {
+          "rva": "0x2D653C",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Blazer vtable 0x2D6370 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D6570",
+          "bytes": "e0291135102a1135b0291135",
+          "asm": "Blazer vtable 0x2D6370 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D67C4",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Blazer vtable 0x2D65F8 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D67F8",
+          "bytes": "e0291135102a1135b0291135",
+          "asm": "Blazer vtable 0x2D65F8 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D6A24",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Blazer vtable 0x2D6858 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D6A58",
+          "bytes": "e0291135102a1135b0291135",
+          "asm": "Blazer vtable 0x2D6858 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D6CBC",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Blazer vtable 0x2D6AF0 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D6CF0",
+          "bytes": "e0291135102a1135b0291135",
+          "asm": "Blazer vtable 0x2D6AF0 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D394C",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Golem vtable 0x2D3780 +0x1CC..+0x1D8: all base",
+          "ok": true
+        },
+        {
+          "rva": "0x2D3980",
+          "bytes": "407810357078103510781035",
+          "asm": "Golem vtable 0x2D3780 +0x200..+0x208: Walk x3",
+          "ok": true
+        },
+        {
+          "rva": "0x2D3B9C",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Golem vtable 0x2D39D0 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D3BD0",
+          "bytes": "407810357078103510781035",
+          "asm": "Golem vtable 0x2D39D0 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D3DFC",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Golem vtable 0x2D3C30 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D3E30",
+          "bytes": "407810357078103510781035",
+          "asm": "Golem vtable 0x2D3C30 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D405C",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Golem vtable 0x2D3E90 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D4090",
+          "bytes": "407810357078103510781035",
+          "asm": "Golem vtable 0x2D3E90 +0x200..+0x208",
+          "ok": true
+        },
+        {
+          "rva": "0x2D42BC",
+          "bytes": "50d60d3560a60e3570000f3550a70e35",
+          "asm": "Golem vtable 0x2D40F0 +0x1CC..+0x1D8",
+          "ok": true
+        },
+        {
+          "rva": "0x2D42F0",
+          "bytes": "407810357078103510781035",
+          "asm": "Golem vtable 0x2D40F0 +0x200..+0x208",
+          "ok": true
+        }
+      ],
+      "rangeScans": [
+        {
+          "description": "Nak vtable 0x2D7140 referenced from the Nak block",
+          "pattern": "40712d35",
+          "range": ["0x117D30", "0x11B890"],
+          "expectedRvas": ["0x117FD2"],
+          "foundRvas": ["0x117FD2"],
+          "ok": true
+        },
+        {
+          "description": "Nak vtable 0x2D7390",
+          "pattern": "90732d35",
+          "range": ["0x117D30", "0x11B890"],
+          "expectedRvas": ["0x117F7D", "0x11808A"],
+          "foundRvas": ["0x117F7D", "0x11808A"],
+          "ok": true
+        },
+        {
+          "description": "Nak vtable 0x2D75E8",
+          "pattern": "e8752d35",
+          "range": ["0x117D30", "0x11B890"],
+          "expectedRvas": ["0x11838D", "0x1183BA"],
+          "foundRvas": ["0x11838D", "0x1183BA"],
+          "ok": true
+        },
+        {
+          "description": "Nak vtable 0x2D7840",
+          "pattern": "40782d35",
+          "range": ["0x117D30", "0x11B890"],
+          "expectedRvas": ["0x1186BD", "0x1186EA"],
+          "foundRvas": ["0x1186BD", "0x1186EA"],
+          "ok": true
+        },
+        {
+          "description": "Nak vtable 0x2D7A98",
+          "pattern": "987a2d35",
+          "range": ["0x117D30", "0x11B890"],
+          "expectedRvas": ["0x1189ED", "0x118A1A"],
+          "foundRvas": ["0x1189ED", "0x118A1A"],
+          "ok": true
+        },
+        {
+          "description": "Blazer vtable 0x2D60F0",
+          "pattern": "f0602d35",
+          "range": ["0x1111A0", "0x114290"],
+          "expectedRvas": ["0x11144D", "0x11147A"],
+          "foundRvas": ["0x11144D", "0x11147A"],
+          "ok": true
+        },
+        {
+          "description": "Blazer vtable 0x2D6370",
+          "pattern": "70632d35",
+          "range": ["0x1111A0", "0x114290"],
+          "expectedRvas": ["0x1117DD", "0x111D4A"],
+          "foundRvas": ["0x1117DD", "0x111D4A"],
+          "ok": true
+        },
+        {
+          "description": "Blazer vtable 0x2D65F8",
+          "pattern": "f8652d35",
+          "range": ["0x1111A0", "0x114290"],
+          "expectedRvas": ["0x1120AD", "0x1120DA"],
+          "foundRvas": ["0x1120AD", "0x1120DA"],
+          "ok": true
+        },
+        {
+          "description": "Blazer vtable 0x2D6858",
+          "pattern": "58682d35",
+          "range": ["0x1111A0", "0x114290"],
+          "expectedRvas": ["0x11243D", "0x11246A"],
+          "foundRvas": ["0x11243D", "0x11246A"],
+          "ok": true
+        },
+        {
+          "description": "Blazer vtable 0x2D6AF0",
+          "pattern": "f06a2d35",
+          "range": ["0x1111A0", "0x114290"],
+          "expectedRvas": ["0x112874"],
+          "foundRvas": ["0x112874"],
+          "ok": true
+        },
+        {
+          "description": "Golem vtable 0x2D3780",
+          "pattern": "80372d35",
+          "range": ["0x106380", "0x10A100"],
+          "expectedRvas": ["0x1066F2"],
+          "foundRvas": ["0x1066F2"],
+          "ok": true
+        },
+        {
+          "description": "Golem vtable 0x2D39D0",
+          "pattern": "d0392d35",
+          "range": ["0x106380", "0x10A100"],
+          "expectedRvas": ["0x1065CD", "0x1067DA"],
+          "foundRvas": ["0x1065CD", "0x1067DA"],
+          "ok": true
+        },
+        {
+          "description": "Golem vtable 0x2D3C30",
+          "pattern": "303c2d35",
+          "range": ["0x106380", "0x10A100"],
+          "expectedRvas": ["0x106ADD", "0x106B0A"],
+          "foundRvas": ["0x106ADD", "0x106B0A"],
+          "ok": true
+        },
+        {
+          "description": "Golem vtable 0x2D3E90",
+          "pattern": "903e2d35",
+          "range": ["0x106380", "0x10A100"],
+          "expectedRvas": ["0x106E0D", "0x106E3A"],
+          "foundRvas": ["0x106E0D", "0x106E3A"],
+          "ok": true
+        },
+        {
+          "description": "Golem vtable 0x2D40F0",
+          "pattern": "f0402d35",
+          "range": ["0x106380", "0x10A100"],
+          "expectedRvas": ["0x10713D", "0x10716A"],
+          "foundRvas": ["0x10713D", "0x10716A"],
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x117D30",
+          "expected": "?SetDefaultProperties@CNpcNak1@@UAEXXZ",
+          "found": "?SetDefaultProperties@CNpcNak1@@UAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x11B890",
+          "expected": "?SetDefaultProperties@CNpcPanzer1@@UAEXXZ",
+          "found": "?SetDefaultProperties@CNpcPanzer1@@UAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x1111A0",
+          "expected": "?SetDefaultProperties@CNpcBlazer1@@UAEXXZ",
+          "found": "?SetDefaultProperties@CNpcBlazer1@@UAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x114290",
+          "expected": "?SetDefaultProperties@CNpcMasterGolem@@UAEXXZ",
+          "found": "?SetDefaultProperties@CNpcMasterGolem@@UAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x106380",
+          "expected": "?SetDefaultProperties@CNpcGolem1@@UAEXXZ",
+          "found": "?SetDefaultProperties@CNpcGolem1@@UAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x10A100",
+          "expected": "?SetDefaultProperties@CNpcGolemStoneDebris@@UAEXXZ",
+          "found": "?SetDefaultProperties@CNpcGolemStoneDebris@@UAEXXZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-movement-animation",
+      "claim": "MovementAnimation: the Nak's (0x1191E0) plays RunningAnim (+0x204) for MF_MOVEZ, else RotatingAnim (+0x208) for MF_ROTATEH, else WalkingAnim (+0x200) for flag 4, else Idle00; CNpcBase's (0xF0070, used by Blazer and Golem) plays RunningAnim for MF_MOVEZ, RotatingAnim for MF_ROTATEH, else Idle00.  The Nak walk functions push Move (0x119110, 0x119140) and Move_Fast (0x119170); the Blazer's push Moving and the Golem's Walk",
+      "rva": "0x1191FA",
+      "bytes": "53568bf1ff15b4352b3585c08b5c240c7408538bcee8f68dfcfff6c301740f8b068bceff90040200005e5bc20400f6c302740f8b168bceff92080200005e5bc20400f6c304740f8b068bceff90000200005e5bc204006a0b518bcc89642414687c0b2d35ff1530302b358bcee8df38fdff5e5bc20400",
+      "bytesRva": "0x1191E0",
+      "immediate": "",
+      "constant": "Nak: MOVE_Z -> Move_Fast, ROTATE_H -> Move, flag 4 -> Move, else Idle00; Blazer Moving; Golem Walk",
+      "status": "proven",
+      "note": "Turning in place therefore plays the walk clip of each family, not the idle pose.",
+      "checks": [
+        {
+          "rva": "0x1191E0",
+          "bytes": "53568bf1ff15b4352b3585c08b5c240c7408538bcee8f68dfcfff6c301740f8b068bceff90040200005e5bc20400f6c302740f8b168bceff92080200005e5bc20400f6c304740f8b068bceff90000200005e5bc204006a0b518bcc89642414687c0b2d35ff1530302b358bcee8df38fdff5e5bc20400",
+          "asm": "push ebx; push esi; mov esi, ecx; call dword ptr [0x352b35b4]; test eax, eax; mov ebx, dword ptr [esp + 0xc]; je 0x351191fa; push ebx; mov ecx, esi; call 0x350e1ff0; test bl, 1; je 0x3511920e; mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x204]; pop esi; pop ebx; ret 4; test bl, 2; je 0x35119222; mov edx, dword ptr [esi]; mov ecx, esi; call dword ptr [edx + 0x208]; pop esi; pop ebx; ret 4; test bl, 4; je 0x35119236; mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x200]; pop esi; pop ebx; ret 4; push 0xb; push ecx; mov ecx, esp; mov dword ptr [esp + 0x14], esp; push 0x352d0b7c; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350ecb30; pop esi; pop ebx; ret 4",
+          "ok": true
+        },
+        {
+          "rva": "0x0F008A",
+          "bytes": "f6c301740f8b068bceff90040200005e5bc20400f6c302740f8b168bceff92080200005e5bc204006a0b518bcc89642414687c0b2d35ff1530302b358bce",
+          "asm": "test bl, 1; je 0x350f009e; mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x204]; pop esi; pop ebx; ret 4; test bl, 2; je 0x350f00b2; mov edx, dword ptr [esi]; mov ecx, esi; call dword ptr [edx + 0x208]; pop esi; pop ebx; ret 4; push 0xb; push ecx; mov ecx, esp; mov dword ptr [esp + 0x14], esp; push 0x352d0b7c; call dword ptr [0x352b3030]; mov ecx, esi",
+          "ok": true
+        },
+        {
+          "rva": "0x119110",
+          "bytes": "51566a0b518bf18bcc8964240c68e0502d35ff1530302b358bcee8013afdff5e59c3",
+          "asm": "push ecx; push esi; push 0xb; push ecx; mov esi, ecx; mov ecx, esp; mov dword ptr [esp + 0xc], esp; push 0x352d50e0; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350ecb30; pop esi; pop ecx; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x119140",
+          "bytes": "51566a0b518bf18bcc8964240c68e0502d35ff1530302b358bcee8d139fdff5e59c3",
+          "asm": "push ecx; push esi; push 0xb; push ecx; mov esi, ecx; mov ecx, esp; mov dword ptr [esp + 0xc], esp; push 0x352d50e0; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350ecb30; pop esi; pop ecx; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x119170",
+          "bytes": "51566a0b518bf18bcc8964240c68807d2d35ff1530302b358bcee8a139fdff5e59c3",
+          "asm": "push ecx; push esi; push 0xb; push ecx; mov esi, ecx; mov ecx, esp; mov dword ptr [esp + 0xc], esp; push 0x352d7d80; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350ecb30; pop esi; pop ecx; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x1129B0",
+          "bytes": "51566a0b518bf18bcc8964240c68686d2d35ff1530302b358bcee861a1fdff5e59c3",
+          "asm": "push ecx; push esi; push 0xb; push ecx; mov esi, ecx; mov ecx, esp; mov dword ptr [esp + 0xc], esp; push 0x352d6d68; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350ecb30; pop esi; pop ecx; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x107810",
+          "bytes": "51566a0b518bf18bcc8964240c68b8cf2b35ff1530302b358bcee80153feff5e59c3",
+          "asm": "push ecx; push esi; push 0xb; push ecx; mov esi, ecx; mov ecx, esp; mov dword ptr [esp + 0xc], esp; push 0x352bcfb8; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350ecb30; pop esi; pop ecx; ret",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352D50E0",
+          "type": "cstr",
+          "expected": "Move",
+          "found": "Move",
+          "ok": true
+        },
+        {
+          "va": "0x352D7D80",
+          "type": "cstr",
+          "expected": "Move_Fast",
+          "found": "Move_Fast",
+          "ok": true
+        },
+        {
+          "va": "0x352D6D68",
+          "type": "cstr",
+          "expected": "Moving",
+          "found": "Moving",
+          "ok": true
+        },
+        {
+          "va": "0x352BCFB8",
+          "type": "cstr",
+          "expected": "Walk",
+          "found": "Walk",
+          "ok": true
+        },
+        {
+          "va": "0x352D0B7C",
+          "type": "cstr",
+          "expected": "Idle00",
+          "found": "Idle00",
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0F0070",
+          "expected": "?MovementAnimation@CNpcBase@@UAEXK@Z",
+          "found": "?MovementAnimation@CNpcBase@@UAEXK@Z",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B35B4",
+          "expected": "?IsLocalEntity@CEntity@@QAEHXZ",
+          "found": "?IsLocalEntity@CEntity@@QAEHXZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3030",
+          "expected": "??0CTString@@QAE@PBD@Z",
+          "found": "??0CTString@@QAE@PBD@Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-gate-cones",
+      "claim": "The class thinks gate with CanAttackEnemy(enemy, Cos(angle)) (0xEAC10 = IsInPlaneFrustum && IsVisibleCheckAll; inside when the plane frustum cosine >= Cos(angle), `test ah, 1`): Nak 0x11A0BC pushes 20.0 (after CollisionDist < +0x3994, strict), Blazer 0x1133FC 20.0 (CollisionDist <= far +0x584), Golem inner 0x10820C 30.0 (<= inner), outer / dead zone 0x10832B 30.0 (<= outer) and far 0x10842F 5.0 (<= far).  GetPlaneFrustumAngle projects on the plane of +0x180 and uses the negated third rotation column (the forward axis)",
+      "rva": "0x11A0BC",
+      "bytes": "e86cacfcffd89e94390000dfe0f6c4050f8a98000000578bbe68030000680000a041ff15a0362b35d91c24578bcee83e0bfdff",
+      "bytesRva": "0x11A09F",
+      "immediate": "",
+      "constant": "cones: Nak 20, Blazer 20, Golem 30 / 30 / 5 degrees",
+      "status": "proven",
+      "note": "IsInFrustum (0xE5000, the watcher's 3D variant) ends with the same `test ah, 1` comparison.",
+      "checks": [
+        {
+          "rva": "0x11A09F",
+          "bytes": "e86cacfcffd89e94390000dfe0f6c4050f8a98000000578bbe68030000680000a041ff15a0362b35d91c24578bcee83e0bfdff",
+          "asm": "call 0x350e4d10; fcomp dword ptr [esi + 0x3994]; fnstsw ax; test ah, 5; jp 0x3511a14d; push edi; mov edi, dword ptr [esi + 0x368]; push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x1133DF",
+          "bytes": "e82c19fdffd89e84050000dfe0f6c4410f8a8d000000578bbe68030000680000a041ff15a0362b35d91c24578bcee8fe77fdff",
+          "asm": "call 0x350e4d10; fcomp dword ptr [esi + 0x584]; fnstsw ax; test ah, 0x41; jp 0x35113482; push edi; mov edi, dword ptr [esi + 0x368]; push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x1081EF",
+          "bytes": "e81ccbfdffd89e7c050000dfe0f6c4410f8a8d000000578bbe68030000680000f041ff15a0362b35d91c24578bcee8ee29feff",
+          "asm": "call 0x350e4d10; fcomp dword ptr [esi + 0x57c]; fnstsw ax; test ah, 0x41; jp 0x35108292; push edi; mov edi, dword ptr [esi + 0x368]; push 0x41f00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x108312",
+          "bytes": "e8f9c9fdffd89e80050000dfe0f6c4417a71578bbe68030000680000f041ff15a0362b35d91c24578bcee8cf28feff",
+          "asm": "call 0x350e4d10; fcomp dword ptr [esi + 0x580]; fnstsw ax; test ah, 0x41; jp 0x35108395; push edi; mov edi, dword ptr [esi + 0x368]; push 0x41f00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x108412",
+          "bytes": "e8f9c8fdffd89e84050000dfe0f6c4410f8a8d000000578bbe68030000680000a040ff15a0362b35d91c24578bcee8cb27feff",
+          "asm": "call 0x350e4d10; fcomp dword ptr [esi + 0x584]; fnstsw ax; test ah, 0x41; jp 0x351084b5; push edi; mov edi, dword ptr [esi + 0x368]; push 0x40a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x0EAC10",
+          "bytes": "8b44240856578b7c240c50578bf1e8edf5ffff85c0740d578bcee8e176ffff5f5ec208005f33c05ec20800",
+          "asm": "mov eax, dword ptr [esp + 8]; push esi; push edi; mov edi, dword ptr [esp + 0xc]; push eax; push edi; mov esi, ecx; call 0x350ea210; test eax, eax; je 0x350eac34; push edi; mov ecx, esi; call 0x350e2310; pop edi; pop esi; ret 8; pop edi; xor eax, eax; pop esi; ret 8",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA3B0",
+          "bytes": "d85c242cdfe0ddd8f6c401750bb80100000083c424c2080033c083c424",
+          "asm": "fcomp dword ptr [esp + 0x2c]; fnstsw ax; fstp st(0); test ah, 1; jne 0x350ea3c8; mov eax, 1; add esp, 0x24; ret 8; xor eax, eax; add esp, 0x24",
+          "ok": true
+        },
+        {
+          "rva": "0x0E510A",
+          "bytes": "d85c2430dfe05ef6c401750bb80100000083c424c2080033c083c424",
+          "asm": "fcomp dword ptr [esp + 0x30]; fnstsw ax; pop esi; test ah, 1; jne 0x350e5121; mov eax, 1; add esp, 0x24; ret 8; xor eax, eax; add esp, 0x24",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA06B",
+          "bytes": "8dbe800100008d5424148bc7e884efffff68000040408d442424508bceff1538332b358bc8",
+          "asm": "lea edi, [esi + 0x180]; lea edx, [esp + 0x14]; mov eax, edi; call 0x350e9000; push 0x40400000; lea eax, [esp + 0x24]; push eax; mov ecx, esi; call dword ptr [0x352b3338]; mov ecx, eax",
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0EAC10",
+          "expected": "?CanAttackEnemy@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "found": "?CanAttackEnemy@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA210",
+          "expected": "?IsInPlaneFrustum@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "found": "?IsInPlaneFrustum@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0E5000",
+          "expected": "?IsInFrustum@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "found": "?IsInFrustum@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0E2310",
+          "expected": "?IsVisibleCheckAll@CNpcBase@@QAEHPAVCEntity@@@Z",
+          "found": "?IsVisibleCheckAll@CNpcBase@@QAEHPAVCEntity@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA060",
+          "expected": "?GetPlaneFrustumAngle@CNpcBase@@QAEMABV?$Vector@M$02@@@Z",
+          "found": "?GetPlaneFrustumAngle@CNpcBase@@QAEMABV?$Vector@M$02@@@Z",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B36A0",
+          "expected": "?Cos@@YAMM@Z",
+          "found": "?Cos@@YAMM@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3338",
+          "expected": "?GetRotationMatrix@CEntity@@QBEABV?$Matrix@M$02$02@@XZ",
+          "found": "?GetRotationMatrix@CEntity@@QBEABV?$Matrix@M$02$02@@XZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-cell-gate-cones",
+      "claim": "The other Cell classes gate their attacks (and the shooters their stand-and-aim holds) with the same CanAttackEnemy(enemy, Cos(angle)) call: Panzer think 0x11E23C 20.0 (lash and stab); Taurus 0x126D5B 30.0 (Attack_01) and 0x126DF6 20.0 (Attack_02 charge); IceWind think 0x10C83C 20.0 and hold 0x10D6AD 20.0; Dragon near 0xFE7AC 5.0 and far 0xFE8CF 5.0; CrossBow kick 0xFB49C 20.0 and shot 0xFB5BF 20.0; CrossBow2 hold 0xF89C7 20.0; LongBow shot 0x1105EC 20.0 and hold 0x1108A7 20.0; SoulCannon melee 0x12377C 30.0, dead zone 0x12389B 30.0 and cannon 0x1249B1 60.0",
+      "rva": "0x11E23C",
+      "bytes": "680000a041ff15a0362b35d91c24578bcee8bec9fcff",
+      "bytesRva": "0x11E23C",
+      "immediate": "",
+      "constant": "cones: Panzer 20, Taurus 30 / 20, IceWind 20 (+hold 20), Dragon 5 / 5, CrossBow 20 / 20 (+CrossBow2 hold 20), LongBow 20 (+hold 20), SoulCannon 30 / 30 / 60",
+      "status": "proven",
+      "note": "The sites, their states and the branch each one guards were decoded by brutes-panzer-think / brutes-taurus-think, fix-icewind-think / fix-icewind-hold, fix-dragon-think-near / -far, crossbow-kick-gate / crossbow-shot-gate / blackcrossbow-hold, longbow-gate / longbow-hold and soulcannon-melee-gate / -deadzone-gate / -fire-gate; this claim re-reads the bytes of each call from this decode.  Which registry creature runs which class is the registry's mapping (fix-class-map, fix-blazer23-shares-think, docs/SUMMON-BRUTES.md, docs/SUMMON-SHOOTERS.md).",
+      "checks": [
+        {
+          "rva": "0x11E23C",
+          "bytes": "680000a041ff15a0362b35d91c24578bcee8bec9fcff",
+          "asm": "CNpcPanzer think 0x11E1C0 (lash and stab): push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x126D5B",
+          "bytes": "680000f041ff15a0362b35d91c24578bcee89f3efcff",
+          "asm": "CNpcTaurus think 0x126C30 Attack_01 (close_attack): push 0x41f00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x126DF6",
+          "bytes": "680000a041ff15a0362b35d91c24578bcee8043efcff",
+          "asm": "CNpcTaurus think 0x126C30 Attack_02 (charge): push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x10C83C",
+          "bytes": "680000a041ff15a0362b35d91c24578bcee8bee3fdff",
+          "asm": "CNpcIceWindBase think 0x10C7C0 (attack_01): push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x10D6AD",
+          "bytes": "680000a041ff15a0362b35d91c24578bcee84dd5fdff",
+          "asm": "CNpcIceWindBase AttackEnemy loop 0x10D500 (hold): push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x0FE7AC",
+          "bytes": "680000a040ff15a0362b35d91c24578bcee84ec4feff",
+          "asm": "CNpcDragonBase think 0xFE730 (shoot_flame_near): push 0x40a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x0FE8CF",
+          "bytes": "680000a040ff15a0362b35d91c24578bcee82bc3feff",
+          "asm": "CNpcDragonBase far think 0xFE890 (shoot_flame_sky): push 0x40a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB49C",
+          "bytes": "680000a041ff15a0362b35d91c24578bcee85ef7feff",
+          "asm": "CNpcCrossBowBase FireOrHit state 0x48E0014 (kick): push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB5BF",
+          "bytes": "680000a041ff15a0362b35d91c24578bcee83bf6feff",
+          "asm": "CNpcCrossBowBase state 0x48E001C (shot): push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x0F89C7",
+          "bytes": "680000a041ff15a0362b35d91c24578bcee83322ffff",
+          "asm": "CNpcCrossBow2 AttackEnemy loop state 0x4770001 (hold): push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x1105EC",
+          "bytes": "680000a041ff15a0362b35d91c24578bcee80ea6fdff",
+          "asm": "CNpcLongBowBase state 0x492000B (shot): push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x1108A7",
+          "bytes": "680000a041ff15a0362b35d91c24578bcee853a3fdff",
+          "asm": "CNpcLongBowBase AttackEnemy loop state 0x4920011 (hold): push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x12377C",
+          "bytes": "680000f041ff15a0362b35d91c24578bcee87e74fcff",
+          "asm": "CNpcSoulCannonBase FireOrHit state 0x4910009 (melee): push 0x41f00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x12389B",
+          "bytes": "680000f041ff15a0362b35d91c24578bcee85f73fcff",
+          "asm": "CNpcSoulCannonBase state 0x4910013 (dead zone): push 0x41f00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x1249B1",
+          "bytes": "6800007042ff15a0362b35d91c24578bcee84962fcff",
+          "asm": "CNpcSoulCannonBase state 0x4910011 (cannon): push 0x42700000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10",
+          "ok": true
+        },
+        {
+          "rva": "0x0EAC10",
+          "bytes": "8b44240856578b7c240c50578bf1e8edf5ffff85c0740d578bcee8e176ffff5f5ec208005f33c05ec20800",
+          "asm": "mov eax, dword ptr [esp + 8]; push esi; push edi; mov edi, dword ptr [esp + 0xc]; push eax; push edi; mov esi, ecx; call 0x350ea210; test eax, eax; je 0x350eac34; push edi; mov ecx, esi; call 0x350e2310; pop edi; pop esi; ret 8; pop edi; xor eax, eax; pop esi; ret 8",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA3B0",
+          "bytes": "d85c242cdfe0ddd8f6c401750bb80100000083c424c2080033c083c424",
+          "asm": "fcomp dword ptr [esp + 0x2c]; fnstsw ax; fstp st(0); test ah, 1; jne 0x350ea3c8; mov eax, 1; add esp, 0x24; ret 8; xor eax, eax; add esp, 0x24",
+          "ok": true
+        },
+        {
+          "rva": "0x0E510A",
+          "bytes": "d85c2430dfe05ef6c401750bb80100000083c424c2080033c083c424",
+          "asm": "fcomp dword ptr [esp + 0x30]; fnstsw ax; pop esi; test ah, 1; jne 0x350e5121; mov eax, 1; add esp, 0x24; ret 8; xor eax, eax; add esp, 0x24",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA06B",
+          "bytes": "8dbe800100008d5424148bc7e884efffff68000040408d442424508bceff1538332b358bc8",
+          "asm": "lea edi, [esi + 0x180]; lea edx, [esp + 0x14]; mov eax, edi; call 0x350e9000; push 0x40400000; lea eax, [esp + 0x24]; push eax; mov ecx, esi; call dword ptr [0x352b3338]; mov ecx, eax",
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0EAC10",
+          "expected": "?CanAttackEnemy@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "found": "?CanAttackEnemy@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B36A0",
+          "expected": "?Cos@@YAMM@Z",
+          "found": "?Cos@@YAMM@Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-watcher-init",
+      "claim": "CNpcBase::CreateNpcWatcher (0xE3CD0) initialises the watcher with the Creatures.dat level row +0x54 (`fld [edx + eax + 0x54]`, row = GetNpcData + GetLevel*0xA0) and mode byte 0; CNpcWatcher::Main (0x12B900) stores it in +0x130 and replaces it by 10.0 when <= 0.1 and by 179.0 when >= 179.0, the mode in +0x134 and GetInitialValue (+3e38 for mode 0) in +0x12C",
+      "rva": "0x0E3D52",
+      "bytes": "8bcee8dd8effff8bce8bd0e8c48effff8d0480c1e005d94402546a008d4c240cd95c2418518bcec644242000e893e3ffff8bc8",
+      "bytesRva": "0x0E3D3C",
+      "immediate": "",
+      "constant": "view angle = Creatures.dat +0x54, clamped (<= 0.1 -> 10, >= 179 -> 179)",
+      "status": "proven",
+      "note": "FindClosestPlayerInSector passes Cos(+0x130) to IsInFrustum, so the value is the HALF angle of the view cone (Nak/Blazer 100, Golem 160 at level 1: wider than a hemisphere).",
+      "checks": [
+        {
+          "rva": "0x0E3D3C",
+          "bytes": "8bcee8dd8effff8bce8bd0e8c48effff8d0480c1e005d94402546a008d4c240cd95c2418518bcec644242000e893e3ffff8bc8",
+          "asm": "mov ecx, esi; call 0x350dcc20; mov ecx, esi; mov edx, eax; call 0x350dcc10; lea eax, [eax + eax*4]; shl eax, 5; fld dword ptr [edx + eax + 0x54]; push 0; lea ecx, [esp + 0xc]; fstp dword ptr [esp + 0x18]; push ecx; mov ecx, esi; mov byte ptr [esp + 0x20], 0; call 0x350e2100; mov ecx, eax",
+          "ok": true
+        },
+        {
+          "rva": "0x12B946",
+          "bytes": "8b470c8986300100000fb64f10898e340100008bcee850fcffffd99e2c010000d98630010000d81dcc492b35dfe0f6c4417a0cc7863001000000002041eb1dd98630010000d81d64a92d35dfe0f6c401750ac7863001000000003343",
+          "asm": "mov eax, dword ptr [edi + 0xc]; mov dword ptr [esi + 0x130], eax; movzx ecx, byte ptr [edi + 0x10]; mov dword ptr [esi + 0x134], ecx; mov ecx, esi; call 0x3512b5b0; fstp dword ptr [esi + 0x12c]; fld dword ptr [esi + 0x130]; fcomp dword ptr [0x352b49cc]; fnstsw ax; test ah, 0x41; jp 0x3512b985; mov dword ptr [esi + 0x130], 0x41200000; jmp 0x3512b9a2; fld dword ptr [esi + 0x130]; fcomp dword ptr [0x352da964]; fnstsw ax; test ah, 1; jne 0x3512b9a2; mov dword ptr [esi + 0x130], 0x43330000",
+          "ok": true
+        },
+        {
+          "rva": "0x12B5B0",
+          "bytes": "8b813401000083f8037715ff2485d8b51235d90574612b35c3d90578612b35c3d90578442b35c3",
+          "asm": "mov eax, dword ptr [ecx + 0x134]; cmp eax, 3; ja 0x3512b5d0; jmp dword ptr [eax*4 + 0x3512b5d8]; fld dword ptr [0x352b6174]; ret; fld dword ptr [0x352b6178]; ret; fld dword ptr [0x352b4478]; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x12B5D8",
+          "bytes": "c2b51235c9b51235c9b51235c2b51235",
+          "asm": "jump table of GetInitialValue: mode 0 -> 0x3512B5C2 (+3e38), 1/2 -> 0x3512B5C9 (-3e38), 3 -> +3e38",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B49CC",
+          "type": "f32",
+          "expectedBits": "0x3DCCCCCD",
+          "foundBits": "0x3DCCCCCD",
+          "found": 0.10000000149011612,
+          "ok": true
+        },
+        {
+          "va": "0x352DA964",
+          "type": "f32",
+          "expectedBits": "0x43330000",
+          "foundBits": "0x43330000",
+          "found": 179.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B6174",
+          "type": "f32",
+          "expectedBits": "0x7F61B1E6",
+          "foundBits": "0x7F61B1E6",
+          "found": 3.0000000054977558e+38,
+          "ok": true
+        },
+        {
+          "va": "0x352B6178",
+          "type": "f32",
+          "expectedBits": "0xFF61B1E6",
+          "foundBits": "0xFF61B1E6",
+          "found": -3.0000000054977558e+38,
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0E3CD0",
+          "expected": "?CreateNpcWatcher@CNpcBase@@UAEXXZ",
+          "found": "?CreateNpcWatcher@CNpcBase@@UAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x12B900",
+          "expected": "?Main@CNpcWatcher@@QAEHABVCEntityEvent@@@Z",
+          "found": "?Main@CNpcWatcher@@QAEHABVCEntityEvent@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x12B5B0",
+          "expected": "?GetInitialValue@CNpcWatcher@@QAEMXZ",
+          "found": "?GetInitialValue@CNpcWatcher@@QAEMXZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-watcher-scan",
+      "claim": "CNpcWatcher::FindClosestPlayerInSector (0x12BEB0, mode 0): no home sector (+0x3758) -> nothing; otherwise for every entity of that sector: render type 9/10, a Player or a CNpcBase, not the owner nor its master (+0x620), IsInFrustum(Cos(+0x130)), IsVisibleCheckAll, CalcDist <= far (+0x584), alive (flag 8), not invisible (0x1000), and the smallest CalcDist wins (evaluate mode 0: best > value).  +0x12C = that distance or -1.0",
+      "rva": "0x12C00F",
+      "bytes": "8bcbe89ef5ffff8b8884050000894c2424568bcfe8bc8cfbffd85c2424dfe0f6c4410f84b7000000",
+      "bytesRva": "0x12BFFB",
+      "immediate": "",
+      "constant": "candidates: far range, view cone, visible, alive; closest CalcDist",
+      "status": "proven",
+      "note": "NPC candidates also need IsEnemy and a different master; the sector walk is not modelled by the web (no runtime BSP sectors).",
+      "checks": [
+        {
+          "rva": "0x12BF07",
+          "bytes": "8bcb89742410e89ef6ffffd95c240c8bbb200100008b87583700003bc67516",
+          "asm": "mov ecx, ebx; mov dword ptr [esp + 0x10], esi; call 0x3512b5b0; fstp dword ptr [esp + 0xc]; mov edi, dword ptr [ebx + 0x120]; mov eax, dword ptr [edi + 0x3758]; cmp eax, esi; jne 0x3512bf3c",
+          "ok": true
+        },
+        {
+          "rva": "0x12BF73",
+          "bytes": "ff1578332b3583f809740983f80a0f85530100006830a62b3556ff1590342b3583c40885c075176818a6383556ff1544332b3583c40885c00f8429010000",
+          "asm": "call dword ptr [0x352b3378]; cmp eax, 9; je 0x3512bf87; cmp eax, 0xa; jne 0x3512c0da; push 0x352ba630; push esi; call dword ptr [0x352b3490]; add esp, 8; test eax, eax; jne 0x3512bfb1; push 0x3538a618; push esi; call dword ptr [0x352b3344]; add esp, 8; test eax, eax; je 0x3512c0da",
+          "ok": true
+        },
+        {
+          "rva": "0x12BFB1",
+          "bytes": "3bf70f84210100003bb7200600000f84150100008b93300100008bc25089542424ff15a0362b35d91c24568bcfe81d90fbff85c00f84ef000000568bcfe81d63fbff85c00f84df000000",
+          "asm": "cmp esi, edi; je 0x3512c0da; cmp esi, dword ptr [edi + 0x620]; je 0x3512c0da; mov edx, dword ptr [ebx + 0x130]; mov eax, edx; push eax; mov dword ptr [esp + 0x24], edx; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push esi; mov ecx, edi; call 0x350e5000; test eax, eax; je 0x3512c0da; push esi; mov ecx, edi; call 0x350e2310; test eax, eax; je 0x3512c0da",
+          "ok": true
+        },
+        {
+          "rva": "0x12BFFB",
+          "bytes": "8bcbe89ef5ffff8b8884050000894c2424568bcfe8bc8cfbffd85c2424dfe0f6c4410f84b7000000",
+          "asm": "mov ecx, ebx; call 0x3512b5a0; mov ecx, dword ptr [eax + 0x584]; mov dword ptr [esp + 0x24], ecx; push esi; mov ecx, edi; call 0x350e4cd0; fcomp dword ptr [esp + 0x24]; fnstsw ax; test ah, 0x41; je 0x3512c0da",
+          "ok": true
+        },
+        {
+          "rva": "0x12C093",
+          "bytes": "8bceff1514332b35a808743b8bceff1514332b35f6c410752e56578bcbe87bedffffd95c241c8b44241c8b4c241050518bcbe816edffff85c0740c8b54241c8954241089742414",
+          "asm": "mov ecx, esi; call dword ptr [0x352b3314]; test al, 8; je 0x3512c0da; mov ecx, esi; call dword ptr [0x352b3314]; test ah, 0x10; jne 0x3512c0da; push esi; push edi; mov ecx, ebx; call 0x3512ae30; fstp dword ptr [esp + 0x1c]; mov eax, dword ptr [esp + 0x1c]; mov ecx, dword ptr [esp + 0x10]; push eax; push ecx; mov ecx, ebx; call 0x3512ade0; test eax, eax; je 0x3512c0da; mov edx, dword ptr [esp + 0x1c]; mov dword ptr [esp + 0x10], edx; mov dword ptr [esp + 0x14], esi",
+          "ok": true
+        },
+        {
+          "rva": "0x12C0F4",
+          "bytes": "8b44241485c07508d90570442b35eb04d94424108b4c2428d99b2c010000",
+          "asm": "mov eax, dword ptr [esp + 0x14]; test eax, eax; jne 0x3512c104; fld dword ptr [0x352b4470]; jmp 0x3512c108; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esp + 0x28]; fstp dword ptr [ebx + 0x12c]",
+          "ok": true
+        },
+        {
+          "rva": "0x12ADE0",
+          "bytes": "8b813401000083f803772dff248520ae1235d9442404d85c2408dfe0f6c4417517b801000000c20800d9442404d85c2408dfe0f6c4057be933c0c20800",
+          "asm": "mov eax, dword ptr [ecx + 0x134]; cmp eax, 3; ja 0x3512ae18; jmp dword ptr [eax*4 + 0x3512ae20]; fld dword ptr [esp + 4]; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 0x41; jne 0x3512ae18; mov eax, 1; ret 8; fld dword ptr [esp + 4]; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 5; jnp 0x3512ae01; xor eax, eax; ret 8",
+          "ok": true
+        },
+        {
+          "rva": "0x12AE20",
+          "bytes": "f2ad123509ae123509ae1235f2ad1235",
+          "asm": "jump table of evaluate: mode 0 -> 0x3512ADF2 (a > b), 1/2 -> 0x3512AE09 (a < b), 3 -> a > b",
+          "ok": true
+        },
+        {
+          "rva": "0x12AE30",
+          "bytes": "568b74240885f6743b8b44240c85c074338b913401000083fa037728ff249580ae1235508bcee8759efbff5ec20800",
+          "asm": "push esi; mov esi, dword ptr [esp + 8]; test esi, esi; je 0x3512ae74; mov eax, dword ptr [esp + 0xc]; test eax, eax; je 0x3512ae74; mov edx, dword ptr [ecx + 0x134]; cmp edx, 3; ja 0x3512ae74; jmp dword ptr [edx*4 + 0x3512ae80]; push eax; mov ecx, esi; call 0x350e4cd0; pop esi; ret 8",
+          "ok": true
+        },
+        {
+          "rva": "0x12AE80",
+          "bytes": "53ae123553ae12355fae12355fae1235",
+          "asm": "jump table of GetEntityPropertyValue: modes 0/1 -> 0x3512AE53 (CalcDist), 2/3 -> 0x3512AE5F (entity info +4)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352BA630",
+          "type": "cstr",
+          "expected": "Player",
+          "found": "Player",
+          "ok": true
+        },
+        {
+          "va": "0x352B4470",
+          "type": "f32",
+          "expectedBits": "0xBF800000",
+          "foundBits": "0xBF800000",
+          "found": -1.0,
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x12BEB0",
+          "expected": "?FindClosestPlayerInSector@CNpcWatcher@@QAEPAVCEntity@@H@Z",
+          "found": "?FindClosestPlayerInSector@CNpcWatcher@@QAEPAVCEntity@@H@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x12ADE0",
+          "expected": "?evaluate@CNpcWatcher@@QAEHMM@Z",
+          "found": "?evaluate@CNpcWatcher@@QAEHMM@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x12AE30",
+          "expected": "?GetEntityPropertyValue@CNpcWatcher@@QAEMPAVCNpcBase@@PAVCEntity@@@Z",
+          "found": "?GetEntityPropertyValue@CNpcWatcher@@QAEMPAVCNpcBase@@PAVCEntity@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0E5000",
+          "expected": "?IsInFrustum@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "found": "?IsInFrustum@CNpcBase@@QAEHPAVCEntity@@M@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0E2310",
+          "expected": "?IsVisibleCheckAll@CNpcBase@@QAEHPAVCEntity@@@Z",
+          "found": "?IsVisibleCheckAll@CNpcBase@@QAEHPAVCEntity@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0E4CD0",
+          "expected": "?CalcDist@CNpcBase@@QAEMPAVCEntity@@@Z",
+          "found": "?CalcDist@CNpcBase@@QAEMPAVCEntity@@@Z",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B3378",
+          "expected": "?GetRenderType@CEntity@@QAE?AW4RenderType@1@XZ",
+          "found": "?GetRenderType@CEntity@@QAE?AW4RenderType@1@XZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3490",
+          "expected": "?IsOfClass@@YAHPAVCEntity@@PBD@Z",
+          "found": "?IsOfClass@@YAHPAVCEntity@@PBD@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3344",
+          "expected": "?IsDerivedFromClass@@YAHPAVCEntity@@PAVCDLLEntityClass@@@Z",
+          "found": "?IsDerivedFromClass@@YAHPAVCEntity@@PAVCDLLEntityClass@@@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B36A0",
+          "expected": "?Cos@@YAMM@Z",
+          "found": "?Cos@@YAMM@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3314",
+          "expected": "?GetFlags@CEntity@@QBEKXZ",
+          "found": "?GetFlags@CEntity@@QBEKXZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-watcher-retarget",
+      "claim": "CNpcWatcher::Watch (0x12C130) uses FindClosestPlayerInWorld when the owner has no home sector, the LongBow / IceWind variants otherwise the per-sector scan; it sends EStop when the closest distance crosses the owner's far range (+0x584) outward and EStart inward; a found entity becomes the target (EWatch) when the owner has none or when it is strictly closer than the current enemy (evaluate(dist(current), dist(found)) = current > found).  The watcher loop (Active_03 0x12C300) calls Watch and waits +0x128 seconds",
+      "rva": "0x12C2D0",
+      "bytes": "85ff7443538b9e20010000558bab680300003bef742f85ed8bce57742353e873ebffff51d91c2455538bcee866ebffff518bced91c24e80bebffff85c0740657e821f5ffff5d5b8bcee8a8f5ffff",
+      "bytesRva": "0x12C29A",
+      "immediate": "",
+      "constant": "retarget only to a strictly closer enemy; EStop/EStart at the far range",
+      "status": "proven",
+      "note": "InitializeAttack (claim npc-give-up) stops the watcher while the attack loop runs.",
+      "checks": [
+        {
+          "rva": "0x12C14B",
+          "bytes": "8b862c010000578944240ce845f4ffff8b885837000085c98bce7476",
+          "asm": "mov eax, dword ptr [esi + 0x12c]; push edi; mov dword ptr [esp + 0xc], eax; call 0x3512b5a0; mov ecx, dword ptr [eax + 0x3758]; test ecx, ecx; mov ecx, esi; je 0x3512c1dd",
+          "ok": true
+        },
+        {
+          "rva": "0x12C1DD",
+          "bytes": "e84ef8ffff8bf8",
+          "asm": "call 0x3512ba30; mov edi, eax",
+          "ok": true
+        },
+        {
+          "rva": "0x12C1E4",
+          "bytes": "8bcee8b5f3ffffd944240c8b8884050000894c2408d85c2408dfe0f6c4057a45d9862c010000d85c2408dfe0f6c4017534",
+          "asm": "mov ecx, esi; call 0x3512b5a0; fld dword ptr [esp + 0xc]; mov ecx, dword ptr [eax + 0x584]; mov dword ptr [esp + 8], ecx; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 5; jp 0x3512c249; fld dword ptr [esi + 0x12c]; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 1; jne 0x3512c249",
+          "ok": true
+        },
+        {
+          "rva": "0x12C249",
+          "bytes": "d944240cd85c2408dfe0f6c4017542d9862c010000d85c2408dfe0f6c4057a31",
+          "asm": "fld dword ptr [esp + 0xc]; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 1; jne 0x3512c29a; fld dword ptr [esi + 0x12c]; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 5; jp 0x3512c29a",
+          "ok": true
+        },
+        {
+          "rva": "0x12C29A",
+          "bytes": "85ff7443538b9e20010000558bab680300003bef742f85ed8bce57742353e873ebffff51d91c2455538bcee866ebffff518bced91c24e80bebffff85c0740657e821f5ffff5d5b8bcee8a8f5ffff",
+          "asm": "test edi, edi; je 0x3512c2e1; push ebx; mov ebx, dword ptr [esi + 0x120]; push ebp; mov ebp, dword ptr [ebx + 0x368]; cmp ebp, edi; je 0x3512c2df; test ebp, ebp; mov ecx, esi; push edi; je 0x3512c2da; push ebx; call 0x3512ae30; push ecx; fstp dword ptr [esp]; push ebp; push ebx; mov ecx, esi; call 0x3512ae30; push ecx; mov ecx, esi; fstp dword ptr [esp]; call 0x3512ade0; test eax, eax; je 0x3512c2df; push edi; call 0x3512b800; pop ebp; pop ebx; mov ecx, esi; call 0x3512b890",
+          "ok": true
+        },
+        {
+          "rva": "0x12C31B",
+          "bytes": "e810feffff8b8628010000508bceff1578302b358d4c2404ff1574302b35506a006803004f046805004f048bcec744242401000000",
+          "asm": "call 0x3512c130; mov eax, dword ptr [esi + 0x128]; push eax; mov ecx, esi; call dword ptr [0x352b3078]; lea ecx, [esp + 4]; call dword ptr [0x352b3074]; push eax; push 0; push 0x44f0003; push 0x44f0005; mov ecx, esi; mov dword ptr [esp + 0x24], 1",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352D5F90",
+          "type": "cstr",
+          "expected": "NpcLongBowBase",
+          "found": "NpcLongBowBase",
+          "ok": true
+        },
+        {
+          "va": "0x352D08D4",
+          "type": "cstr",
+          "expected": "NpcIceWindBase",
+          "found": "NpcIceWindBase",
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x12C130",
+          "expected": "?Watch@CNpcWatcher@@QAEXXZ",
+          "found": "?Watch@CNpcWatcher@@QAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x12C300",
+          "expected": "?H0x044f0005_Active_03@CNpcWatcher@@QAEHABVCEntityEvent@@@Z",
+          "found": "?H0x044f0005_Active_03@CNpcWatcher@@QAEHABVCEntityEvent@@@Z",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B3078",
+          "expected": "?SetTimerAfter@CRationalEntity@@QAEXM@Z",
+          "found": "?SetTimerAfter@CRationalEntity@@QAEXM@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3074",
+          "expected": "??0EBegin@@QAE@XZ",
+          "found": "??0EBegin@@QAE@XZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-watcher-delays",
+      "claim": "CNpcWatcher::SetWatchDelays (0x12B890): delay (+0x128) = 0.2 when the closest distance (+0x12C) <= the owner's inner range (+0x57C), else 2*FRnd(); then, when the closest distance < 0 (nothing found, -1.0), 2*FRnd() + 1.0",
+      "rva": "0x12B8AB",
+      "bytes": "568bf1e808fdffffd9862c010000d8987c050000dfe0f6c4417a0cc78628010000cdcc4c3eeb108bceff15d4322b35dcc0d99e28010000d9862c010000d81d78442b35dfe0f6c4057a168bceff15d4322b35dcc0d80574442b35d99e280100005ec3",
+      "bytesRva": "0x12B890",
+      "immediate": "",
+      "constant": "0.2 s / 2*FRnd() / 1 + 2*FRnd()",
+      "status": "proven",
+      "note": "`fadd st(0), st(0)` doubles the FRnd draw; the tick quantum is not added.",
+      "checks": [
+        {
+          "rva": "0x12B890",
+          "bytes": "568bf1e808fdffffd9862c010000d8987c050000dfe0f6c4417a0cc78628010000cdcc4c3eeb108bceff15d4322b35dcc0d99e28010000d9862c010000d81d78442b35dfe0f6c4057a168bceff15d4322b35dcc0d80574442b35d99e280100005ec3",
+          "asm": "push esi; mov esi, ecx; call 0x3512b5a0; fld dword ptr [esi + 0x12c]; fcomp dword ptr [eax + 0x57c]; fnstsw ax; test ah, 0x41; jp 0x3512b8b7; mov dword ptr [esi + 0x128], 0x3e4ccccd; jmp 0x3512b8c7; mov ecx, esi; call dword ptr [0x352b32d4]; fadd st(0), st(0); fstp dword ptr [esi + 0x128]; fld dword ptr [esi + 0x12c]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 5; jp 0x3512b8f0; mov ecx, esi; call dword ptr [0x352b32d4]; fadd st(0), st(0); fadd dword ptr [0x352b4474]; fstp dword ptr [esi + 0x128]; pop esi; ret",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4474",
+          "type": "f32",
+          "expectedBits": "0x3F800000",
+          "foundBits": "0x3F800000",
+          "found": 1.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B4478",
+          "type": "f32",
+          "expectedBits": "0x00000000",
+          "foundBits": "0x00000000",
+          "found": 0.0,
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x12B890",
+          "expected": "?SetWatchDelays@CNpcWatcher@@QAEXXZ",
+          "found": "?SetWatchDelays@CNpcWatcher@@QAEXXZ",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B32D4",
+          "expected": "?FRnd@CEntity@@QAEMXZ",
+          "found": "?FRnd@CEntity@@QAEMXZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-give-up",
+      "claim": "ShouldCeaseAttack (0xE51D0): with no valid prior target, the attack is abandoned when there is no enemy, the enemy is not alive (flag 8) or now > +0x5E8 + +0x5CC.  InitializeAttack (0xE9D10, AttackEnemy's entry) stops the watcher and stores now in +0x5E8; CNpcBase::SetDefaultProperties writes +0x5CC = 10.0 (eax = 0x41200000, also the default outer range) and the defaults inner 2, cooldown 2, speeds 3 / 4, far cooldown 3, turn rates 250 / 220, far 50",
+      "rva": "0x0E51FB",
+      "bytes": "568bf1e8d8d3ffff85c075318b8e6803000085c9742bff1514332b35a8087421d986e8050000a180302b35d886cc0500008b08d8590cdfe0f6c4057b0433c05ec3b8010000005ec3",
+      "bytesRva": "0x0E51D0",
+      "immediate": "",
+      "constant": "give up 10 s after the attack sequence started",
+      "status": "proven",
+      "note": "No Nak / Blazer / Golem code writes +0x5CC (scan of the class blocks in this file's mode claim range); the class bodies overwrite the speed/range defaults from Creatures.dat.",
+      "checks": [
+        {
+          "rva": "0x0E51D0",
+          "bytes": "568bf1e8d8d3ffff85c075318b8e6803000085c9742bff1514332b35a8087421d986e8050000a180302b35d886cc0500008b08d8590cdfe0f6c4057b0433c05ec3b8010000005ec3",
+          "asm": "push esi; mov esi, ecx; call 0x350e25b0; test eax, eax; jne 0x350e520d; mov ecx, dword ptr [esi + 0x368]; test ecx, ecx; je 0x350e5211; call dword ptr [0x352b3314]; test al, 8; je 0x350e5211; fld dword ptr [esi + 0x5e8]; mov eax, dword ptr [0x352b3080]; fadd dword ptr [esi + 0x5cc]; mov ecx, dword ptr [eax]; fcomp dword ptr [ecx + 0xc]; fnstsw ax; test ah, 5; jnp 0x350e5211; xor eax, eax; pop esi; ret; mov eax, 1; pop esi; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x0E35AF",
+          "bytes": "ba00004040b900000040898e7c050000898e8805000089966c05000089968c0500008d8e90050000b8000020418bd7897c2410897c2414c7867005000000008040c7867405000000007a43c7867805000000005c43898680050000",
+          "asm": "mov edx, 0x40400000; mov ecx, 0x40000000; mov dword ptr [esi + 0x57c], ecx; mov dword ptr [esi + 0x588], ecx; mov dword ptr [esi + 0x56c], edx; mov dword ptr [esi + 0x58c], edx; lea ecx, [esi + 0x590]; mov eax, 0x41200000; mov edx, edi; mov dword ptr [esp + 0x10], edi; mov dword ptr [esp + 0x14], edi; mov dword ptr [esi + 0x570], 0x40800000; mov dword ptr [esi + 0x574], 0x437a0000; mov dword ptr [esi + 0x578], 0x435c0000; mov dword ptr [esi + 0x580], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x0E3625",
+          "bytes": "8986cc050000",
+          "asm": "mov dword ptr [esi + 0x5cc], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x0E9D2B",
+          "bytes": "ff15b4352b3585c074558bcee8b4b7ffffe8bf83ffff85c07435",
+          "asm": "call dword ptr [0x352b35b4]; test eax, eax; je 0x350e9d8a; mov ecx, esi; call 0x350e54f0; call 0x350e2100; test eax, eax; je 0x350e9d7a",
+          "ok": true
+        },
+        {
+          "rva": "0x0E9D7A",
+          "bytes": "a180302b358b088b510c8996e8050000",
+          "asm": "mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; mov edx, dword ptr [ecx + 0xc]; mov dword ptr [esi + 0x5e8], edx",
+          "ok": true
+        }
+      ],
+      "rangeScans": [
+        {
+          "description": "`[reg + 0x5CC]` displacement inside the Nak class block",
+          "pattern": "cc050000",
+          "range": ["0x117D30", "0x11B890"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "inside the Blazer class block",
+          "pattern": "cc050000",
+          "range": ["0x1111A0", "0x114290"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "inside the Golem class block",
+          "pattern": "cc050000",
+          "range": ["0x106380", "0x10A100"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0E51D0",
+          "expected": "?ShouldCeaseAttack@CNpcBase@@QAEHXZ",
+          "found": "?ShouldCeaseAttack@CNpcBase@@QAEHXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x0E9D10",
+          "expected": "?InitializeAttack@CNpcBase@@QAEXXZ",
+          "found": "?InitializeAttack@CNpcBase@@QAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x0E34D0",
+          "expected": "?SetDefaultProperties@CNpcBase@@UAEXXZ",
+          "found": "?SetDefaultProperties@CNpcBase@@UAEXXZ",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B3314",
+          "expected": "?GetFlags@CEntity@@QBEKXZ",
+          "found": "?GetFlags@CEntity@@QBEKXZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3080",
+          "expected": "?_pTimer@@3PAVCTimer@@A",
+          "found": "?_pTimer@@3PAVCTimer@@A",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B35B4",
+          "expected": "?IsLocalEntity@CEntity@@QAEHXZ",
+          "found": "?IsLocalEntity@CEntity@@QAEHXZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-sector-confinement",
+      "claim": "IsMoveForEnemy (0xE9360): 0 when the enemy is invalid or the NPC is frozen (+0x38C8); otherwise the point one collision Z length ahead along the heading must lie in the home sector (+0x3758) - or its own eye and that point share a sector while the enemy's eye is in the home sector.  SetSector (0xE1790) stores the sector of the eye in +0x3758 and is called once by LocalEntityMain (0xEE824)",
+      "rva": "0x0E94D7",
+      "bytes": "8b3d603a2b358d542444528bceffd78bd8399e58370000743e",
+      "bytesRva": "0x0E94C6",
+      "immediate": "",
+      "constant": "NPCs only walk inside the sector they were spawned in",
+      "status": "proven",
+      "note": "Not modelled by the web (no BSP sectors at runtime): documented as an adaptation in docs/NPC-AI-NATIVE.md.",
+      "checks": [
+        {
+          "rva": "0x0E9366",
+          "bytes": "8b866803000050e84e91ffff85c074238b8ec83800006a018d4424185051ff15d8322b358bc8e82ff3f1ff8b44241485c07407",
+          "asm": "mov eax, dword ptr [esi + 0x368]; push eax; call 0x350e24c0; test eax, eax; je 0x350e9399; mov ecx, dword ptr [esi + 0x38c8]; push 1; lea eax, [esp + 0x18]; push eax; push ecx; call dword ptr [0x352b32d8]; mov ecx, eax; call 0x350086c0; mov eax, dword ptr [esp + 0x14]; test eax, eax; je 0x350e93a0",
+          "ok": true
+        },
+        {
+          "rva": "0x0E93E6",
+          "bytes": "d944242cd805f8c92b35",
+          "asm": "fld dword ptr [esp + 0x2c]; fadd dword ptr [0x352bc9f8]",
+          "ok": true
+        },
+        {
+          "rva": "0x0E941D",
+          "bytes": "e8ee8cffff",
+          "asm": "call 0x350e2110",
+          "ok": true
+        },
+        {
+          "rva": "0x0E94C6",
+          "bytes": "8b3d603a2b358d542444528bceffd78bd8399e58370000743e",
+          "asm": "mov edi, dword ptr [0x352b3a60]; lea edx, [esp + 0x44]; push edx; mov ecx, esi; call edi; mov ebx, eax; cmp dword ptr [esi + 0x3758], ebx; je 0x350e951d",
+          "ok": true
+        },
+        {
+          "rva": "0x0E94DF",
+          "bytes": "8b8e680300008d44242050518bce33ede8bc39ffff8d542438528bceffd7894424108d442420508bceffd73b5c2410750d3986583700007505bd01000000",
+          "asm": "mov ecx, dword ptr [esi + 0x368]; lea eax, [esp + 0x20]; push eax; push ecx; mov ecx, esi; xor ebp, ebp; call 0x350dceb0; lea edx, [esp + 0x38]; push edx; mov ecx, esi; call edi; mov dword ptr [esp + 0x10], eax; lea eax, [esp + 0x20]; push eax; mov ecx, esi; call edi; cmp ebx, dword ptr [esp + 0x10]; jne 0x350e951d; cmp dword ptr [esi + 0x3758], eax; jne 0x350e951d; mov ebp, 1",
+          "ok": true
+        },
+        {
+          "rva": "0x0E1790",
+          "bytes": "83ec0c568d4424048bf15056e80fb7ffff8d4c2404518bceff15603a2b358986583700005e83c40cc3",
+          "asm": "sub esp, 0xc; push esi; lea eax, [esp + 4]; mov esi, ecx; push eax; push esi; call 0x350dceb0; lea ecx, [esp + 4]; push ecx; mov ecx, esi; call dword ptr [0x352b3a60]; mov dword ptr [esi + 0x3758], eax; pop esi; add esp, 0xc; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x0EE818",
+          "bytes": "8b068bceff909c0100008bcee8672fffff",
+          "asm": "mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x19c]; mov ecx, esi; call 0x350e1790",
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0E9360",
+          "expected": "?IsMoveForEnemy@CNpcBase@@QAEHXZ",
+          "found": "?IsMoveForEnemy@CNpcBase@@QAEHXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x0E1790",
+          "expected": "?SetSector@CNpcBase@@QAEXXZ",
+          "found": "?SetSector@CNpcBase@@QAEXXZ",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B3A60",
+          "expected": "?GetSectorFromPoint@CEntity@@QAEPAVCBrushSector@@ABV?$Vector@M$02@@@Z",
+          "found": "?GetSectorFromPoint@CEntity@@QAEPAVCBrushSector@@ABV?$Vector@M$02@@@Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-wounded-alarm",
+      "claim": "CNpcBase::Active_01 (0xF01D0): a damage event SetTarget()s its inflictor and calls WoundedNotify (0xE5400), which sends an ESound naming the current enemy to every entity in the box of half extent far (+0x584) around the NPC; an ESound-type event (0x16) is accepted when +0x5C4 is 0 and IsVisible(its target) and re-targets; an EWatch (0x44F0001) re-targets too",
+      "rva": "0x0E5458",
+      "bytes": "8b8e840500008b8668030000894c24048bce89442414ff1508332b35d900d86424048d542418528bced95c241cd9442408d800d95c2428d94004d8642408d95c2420d9442408d84004d95c242cd94008d8642408d95c2424d9442408d840088d44240c50d95c2434ff15d8362b35",
+      "bytesRva": "0x0E5458",
+      "immediate": "",
+      "constant": "retaliation + alarm within the far-range box",
+      "status": "proven",
+      "note": "The damage event's code (0x50010 in this build) is inferred from its handler (SetTarget(inflictor) + WoundedNotify + ENpcBaseDamage): reconstructed.",
+      "checks": [
+        {
+          "rva": "0x0E5458",
+          "bytes": "8b8e840500008b8668030000894c24048bce89442414ff1508332b35d900d86424048d542418528bced95c241cd9442408d800d95c2428d94004d8642408d95c2420d9442408d84004d95c242cd94008d8642408d95c2424d9442408d840088d44240c50d95c2434ff15d8362b35",
+          "asm": "mov ecx, dword ptr [esi + 0x584]; mov eax, dword ptr [esi + 0x368]; mov dword ptr [esp + 4], ecx; mov ecx, esi; mov dword ptr [esp + 0x14], eax; call dword ptr [0x352b3308]; fld dword ptr [eax]; fsub dword ptr [esp + 4]; lea edx, [esp + 0x18]; push edx; mov ecx, esi; fstp dword ptr [esp + 0x1c]; fld dword ptr [esp + 8]; fadd dword ptr [eax]; fstp dword ptr [esp + 0x28]; fld dword ptr [eax + 4]; fsub dword ptr [esp + 8]; fstp dword ptr [esp + 0x20]; fld dword ptr [esp + 8]; fadd dword ptr [eax + 4]; fstp dword ptr [esp + 0x2c]; fld dword ptr [eax + 8]; fsub dword ptr [esp + 8]; fstp dword ptr [esp + 0x24]; fld dword ptr [esp + 8]; fadd dword ptr [eax + 8]; lea eax, [esp + 0xc]; push eax; fstp dword ptr [esp + 0x34]; call dword ptr [0x352b36d8]",
+          "ok": true
+        },
+        {
+          "rva": "0x0F0274",
+          "bytes": "8b86c405000085c00f85330700008b470c508bcee8c31fffff85c00f84200700008b7f0c578bcee87023ffff85c0",
+          "asm": "mov eax, dword ptr [esi + 0x5c4]; test eax, eax; jne 0x350f09b5; mov eax, dword ptr [edi + 0xc]; push eax; mov ecx, esi; call 0x350e2250; test eax, eax; je 0x350f09b5; mov edi, dword ptr [edi + 0xc]; push edi; mov ecx, esi; call 0x350e2610; test eax, eax",
+          "ok": true
+        },
+        {
+          "rva": "0x0F0378",
+          "bytes": "8b7f088b4f1c8b152c302b358d44240c50518b0a81c1d4110000ff1500362b358b44240c508bcee86c22ffff8bcee85550ffff",
+          "asm": "mov edi, dword ptr [edi + 8]; mov ecx, dword ptr [edi + 0x1c]; mov edx, dword ptr [0x352b302c]; lea eax, [esp + 0xc]; push eax; push ecx; mov ecx, dword ptr [edx]; add ecx, 0x11d4; call dword ptr [0x352b3600]; mov eax, dword ptr [esp + 0xc]; push eax; mov ecx, esi; call 0x350e2610; mov ecx, esi; call 0x350e5400",
+          "ok": true
+        },
+        {
+          "rva": "0x0F0915",
+          "bytes": "8d4f08ff1584342b35508bcee8ea1cffff85c0",
+          "asm": "lea ecx, [edi + 8]; call dword ptr [0x352b3484]; push eax; mov ecx, esi; call 0x350e2610; test eax, eax",
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0F01D0",
+          "expected": "?H0x044d0059_Active_01@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "found": "?H0x044d0059_Active_01@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0E5400",
+          "expected": "?WoundedNotify@CNpcBase@@QAEXXZ",
+          "found": "?WoundedNotify@CNpcBase@@QAEXXZ",
+          "ok": true
+        },
+        {
+          "rva": "0x0E2610",
+          "expected": "?SetTarget@CNpcBase@@QAEHPAVCEntity@@@Z",
+          "found": "?SetTarget@CNpcBase@@QAEHPAVCEntity@@@Z",
+          "ok": true
+        },
+        {
+          "rva": "0x0E2250",
+          "expected": "?IsVisible@CNpcBase@@QAEHPAVCEntity@@@Z",
+          "found": "?IsVisible@CNpcBase@@QAEHPAVCEntity@@@Z",
+          "ok": true
+        }
+      ],
+      "iat": [
+        {
+          "iatRva": "0x2B36D8",
+          "expected": "?SendEventInRange@CEntity@@QAEXABVCEntityEvent@@ABV?$AABBox@M$02@@@Z",
+          "found": "?SendEventInRange@CEntity@@QAEXABVCEntityEvent@@ABV?$AABBox@M$02@@@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3308",
+          "expected": "?GetPlacement@CEntity@@QBEABVCPlacement3D@@XZ",
+          "found": "?GetPlacement@CEntity@@QBEABVCPlacement3D@@XZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-mode-independent",
+      "claim": "The spawn mode +0xFC (2 = summoned Cell) is read by no instruction of the attack loop (0xED820..0xEE230, 0xDE1B0..0xDE3F0, 0xE2A60..0xE2B10), the steering / frustum / CanAttackEnemy functions (0xEA060..0xEAC80), GetAttackMoveFrequency, IsMoveForEnemy, CalcDist/CollisionDist/IsInFrustum (0xE4C20..0xE5220) or MovementAnimation; inside the Nak, Blazer and Golem class blocks its only uses are the `cmp [esi+0xFC], 2` of the four SetDefaultProperties bodies of each family (the level source of a summoned Cell)",
+      "rva": "0x0ED9EE",
+      "bytes": "a180302b358b08d9410cd89ebc050000dfe0f6c44175508d4c2404ff1594302b35506a016839004d046835004d048bcec744246800000000ff1598302b35",
+      "bytesRva": "0x0ED9EE",
+      "immediate": "",
+      "constant": "Stage enemies and Cells share the think, steering and cadence code",
+      "status": "proven",
+      "note": "The scans look for the little-endian displacement 0xFC; 0x112A5F is the rel32 of a `je` (0f84 fc000000) in a Blazer function, not a field access.",
+      "checks": [
+        {
+          "rva": "0x0ED9BB",
+          "bytes": "8b4c24608b41043d040005000f8fb50200000f845702000083e8160f84370200002decff04000f84eb010000480f85fc020000",
+          "asm": "mov ecx, dword ptr [esp + 0x60]; mov eax, dword ptr [ecx + 4]; cmp eax, 0x50004; jg 0x350edc82; je 0x350edc2a; sub eax, 0x16; je 0x350edc13; sub eax, 0x4ffec; je 0x350edbd2; dec eax; jne 0x350edcea",
+          "ok": true
+        },
+        {
+          "rva": "0x0ED9EE",
+          "bytes": "a180302b358b08d9410cd89ebc050000dfe0f6c44175508d4c2404ff1594302b35506a016839004d046835004d048bcec744246800000000ff1598302b35",
+          "asm": "mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; fld dword ptr [ecx + 0xc]; fcomp dword ptr [esi + 0x5bc]; fnstsw ax; test ah, 0x41; jne 0x350eda55; lea ecx, [esp + 4]; call dword ptr [0x352b3094]; push eax; push 1; push 0x44d0039; push 0x44d0035; mov ecx, esi; mov dword ptr [esp + 0x68], 0; call dword ptr [0x352b3098]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDA55",
+          "bytes": "8b168bceff924402000085c074508d4c240cff1594302b35506a01",
+          "asm": "mov edx, dword ptr [esi]; mov ecx, esi; call dword ptr [edx + 0x244]; test eax, eax; je 0x350edab3; lea ecx, [esp + 0xc]; call dword ptr [0x352b3094]; push eax; push 1",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDAB3",
+          "bytes": "578bcee8a5b8ffff8d4c24488986340600008b06518bceff90bc0100008b088dbe900500008bd7890a8b4804894a048b400889420883be34060000017548",
+          "asm": "push edi; mov ecx, esi; call 0x350e9360; lea ecx, [esp + 0x48]; mov dword ptr [esi + 0x634], eax; mov eax, dword ptr [esi]; push ecx; mov ecx, esi; call dword ptr [eax + 0x1bc]; mov ecx, dword ptr [eax]; lea edi, [esi + 0x590]; mov edx, edi; mov dword ptr [edx], ecx; mov ecx, dword ptr [eax + 4]; mov dword ptr [edx + 4], ecx; mov eax, dword ptr [eax + 8]; mov dword ptr [edx + 8], eax; cmp dword ptr [esi + 0x634], 1; jne 0x350edb39",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDAF1",
+          "bytes": "8b86f407000085c0753e8bceff1508332b35",
+          "asm": "mov eax, dword ptr [esi + 0x7f4]; test eax, eax; jne 0x350edb39; mov ecx, esi; call dword ptr [0x352b3308]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDB39",
+          "bytes": "c744243000000000c744243400000000c744243800000000",
+          "asm": "mov dword ptr [esp + 0x30], 0; mov dword ptr [esp + 0x34], 0; mov dword ptr [esp + 0x38], 0",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDB63",
+          "bytes": "8b8668030000894c2444508bce89542440e89771ffff518d542440d91c24528bceff97d00100008b068bceff90d8010000",
+          "asm": "mov eax, dword ptr [esi + 0x368]; mov dword ptr [esp + 0x44], ecx; push eax; mov ecx, esi; mov dword ptr [esp + 0x40], edx; call 0x350e4d10; push ecx; lea edx, [esp + 0x40]; fstp dword ptr [esp]; push edx; mov ecx, esi; call dword ptr [edi + 0x1d0]; mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x1d8]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDB94",
+          "bytes": "8d8ec43800008bf8e88fa1fdff85c075158b16578bceff92d40100008b068bceff903c020000",
+          "asm": "lea ecx, [esi + 0x38c4]; mov edi, eax; call 0x350c7d30; test eax, eax; jne 0x350edbba; mov edx, dword ptr [esi]; push edi; mov ecx, esi; call dword ptr [edx + 0x1d4]; mov eax, dword ptr [esi]; mov ecx, esi; call dword ptr [eax + 0x23c]",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDBD2",
+          "bytes": "8bceff15a4302b358d4c2414ff156c302b35506a006836004d046835004d048bcec744246804000000",
+          "asm": "mov ecx, esi; call dword ptr [0x352b30a4]; lea ecx, [esp + 0x14]; call dword ptr [0x352b306c]; push eax; push 0; push 0x44d0036; push 0x44d0035; mov ecx, esi; mov dword ptr [esp + 0x68], 4",
+          "ok": true
+        },
+        {
+          "rva": "0x0EDC82",
+          "bytes": "3d0500050074613d01004f04755a83c108ff1584342b35508bcee86f49ffff85c0742e",
+          "asm": "cmp eax, 0x50005; je 0x350edcea; cmp eax, 0x44f0001; jne 0x350edcea; add ecx, 8; call dword ptr [0x352b3484]; push eax; mov ecx, esi; call 0x350e2610; test eax, eax; je 0x350edcd3",
+          "ok": true
+        }
+      ],
+      "rangeScans": [
+        {
+          "description": "attack loop 0xED820..0xEE230",
+          "pattern": "fc000000",
+          "range": ["0x0ED820", "0x0EE230"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "PerformAttack / AttackEnemy states 0xDE1B0..0xDE3F0",
+          "pattern": "fc000000",
+          "range": ["0x0DE1B0", "0x0DE3F0"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "AttackEnemy_03 0xE2A60..0xE2B10",
+          "pattern": "fc000000",
+          "range": ["0x0E2A60", "0x0E2B10"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "steering 0xEA060..0xEAC80",
+          "pattern": "fc000000",
+          "range": ["0x0EA060", "0x0EAC80"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "GetAttackMoveFrequency",
+          "pattern": "fc000000",
+          "range": ["0x0DD650", "0x0DD680"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "IsMoveForEnemy",
+          "pattern": "fc000000",
+          "range": ["0x0E9360", "0x0E9530"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "distances and frustum 0xE4C20..0xE5220",
+          "pattern": "fc000000",
+          "range": ["0x0E4C20", "0x0E5220"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "MovementAnimation",
+          "pattern": "fc000000",
+          "range": ["0x0F0070", "0x0F00E0"],
+          "expectedRvas": [],
+          "foundRvas": [],
+          "ok": true
+        },
+        {
+          "description": "Golem class block",
+          "pattern": "fc000000",
+          "range": ["0x106380", "0x10A100"],
+          "expectedRvas": ["0x1063B1", "0x1068C4", "0x106BF4", "0x106F24"],
+          "foundRvas": ["0x1063B1", "0x1068C4", "0x106BF4", "0x106F24"],
+          "ok": true
+        },
+        {
+          "description": "Blazer class block",
+          "pattern": "fc000000",
+          "range": ["0x1111A0", "0x114290"],
+          "expectedRvas": ["0x1111D5", "0x111565", "0x111E35", "0x1121C5", "0x112A5F"],
+          "foundRvas": ["0x1111D5", "0x111565", "0x111E35", "0x1121C5", "0x112A5F"],
+          "ok": true
+        },
+        {
+          "description": "Nak class block",
+          "pattern": "fc000000",
+          "range": ["0x117D30", "0x11B890"],
+          "expectedRvas": ["0x117D65", "0x118175", "0x1184A5", "0x1187D5"],
+          "foundRvas": ["0x117D65", "0x118175", "0x1184A5", "0x1187D5"],
+          "ok": true
+        }
+      ],
+      "exports": [
+        {
+          "rva": "0x0ED9A0",
+          "expected": "?H0x044d0035_PerformAttack_01@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "found": "?H0x044d0035_PerformAttack_01@CNpcBase@@QAEHABVCEntityEvent@@@Z",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

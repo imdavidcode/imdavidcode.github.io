@@ -1,0 +1,237 @@
+{
+  "schema": "rakion-potion-use-gate-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_potion_use_gate_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Fresh pure-static PE section/import recovery and original live exports; independently reviewed control flow.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "rakion.bin": {
+      "path": "app/Bin/rakion.bin",
+      "sha256": "3d2e2a837c827865b12c6687d59ba3f31f6875aa2bc5ea9f37a3fc488dfedb2d"
+    },
+    "entitiesmp.dll": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+    },
+    "engine.dll": {
+      "path": "app/Bin/engine.dll",
+      "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "DataSetup.xfs": {
+      "path": "app/DataSetup.xfs",
+      "sha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16"
+    },
+    "msvcr71.dll": {
+      "path": "app/Bin/msvcr71.dll",
+      "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe"
+    },
+    "uitoolkit.dll": {
+      "path": "app/Bin/uitoolkit.dll",
+      "sha256": "63547f8a150c7e1f53c35d17508686e4311e323a7a370fca951b6c3497de16fd"
+    }
+  },
+  "decodedExeSha256": "0d9608264e609316ef3f8638a9fd1723e0ed3cb2a2101eb50b4532d494f5128a",
+  "nativePins": [
+    {
+      "module": "rakion.bin",
+      "rva": "0x27b30",
+      "size": 303,
+      "sha256": "30bfa5b9eda2ec42cc017a880ba2b0b59105a801643ec6b5ad416d27837fce80",
+      "meaning": "six-slot constructor, zero attempt timestamp and return-this"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x6021a",
+      "size": 65,
+      "sha256": "8de4295b40840a4ecc8d021ec170b06d376803bb935dfd0ce451e503762064c2",
+      "meaning": "actual constructor result stored at parent+dd8"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x5e2a0",
+      "size": 492,
+      "sha256": "e2c9f3c2fe9e1c653c0e2e61b23480e0e8e8eaeed1606e53468dd807c590d482",
+      "meaning": "local identity, round and component-state gates, then six input slots"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x25e30",
+      "size": 122,
+      "sha256": "7526d9a927522f5bb8cb610c343491c13eca6893303f84abc9835f791fbc42e4",
+      "meaning": "unsigned500ms admission, stamp before slot, linked-slot dispatch"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x258d0",
+      "size": 742,
+      "sha256": "d17b9259eb1b977686266a68f678b6351e1008d16dc980a3e34aa2731100d21a",
+      "meaning": "item availability before named checkPotion and conditional usePotion calls"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xd5774",
+      "size": 22,
+      "sha256": "0486e73b53b690757348cf2832a9c7759c0e0b761df089588a023d2aa5f250fe",
+      "meaning": "original checkPotion and usePotion strings"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x27fe0",
+      "size": 28,
+      "sha256": "cd462e86bd3043c82bab1cea0557c9dd25e5b1a3c699f00e8ca1d87b980b20ce",
+      "meaning": "check wrapper forwards name and returns result low byte"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x27e20",
+      "size": 23,
+      "sha256": "d9c67910d623ba573fe971f140b389b63d814173c94867985474be8be12bc840",
+      "meaning": "use wrapper forwards name"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xd58e0",
+      "size": 8,
+      "sha256": "59d6e3a04bd02985593cb0c3fd28d1f04fafe966c5fa4a3fbb1afa6da79dfdcb",
+      "meaning": "owner vtable Show/Hide targets"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xbfb6a",
+      "size": 12,
+      "sha256": "7bf4660dde8cd1a1889c0cff943c2e6b9b1670e35520b86a5cb370f561ce7da7",
+      "meaning": "Show/Hide named-import thunks"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0xd11fc",
+      "module": "winmm.dll",
+      "name": "timeGetTime",
+      "liveExportRva": null,
+      "liveExportChecked": false
+    },
+    {
+      "iatRva": "0xd039c",
+      "module": "engine.dll",
+      "name": "?GetLocalPlayer@FieldInfo@@QAEPAVCEntity@@XZ",
+      "liveExportRva": "0x194950",
+      "liveExportChecked": true
+    },
+    {
+      "iatRva": "0xd06a8",
+      "module": "engine.dll",
+      "name": "?GetRoundState@FieldInfo@@QAE?AW4ERoundState@@XZ",
+      "liveExportRva": "0x6fb0",
+      "liveExportChecked": true
+    },
+    {
+      "iatRva": "0xd0ec0",
+      "module": "uitoolkit.dll",
+      "name": "?GetState@csComponent@@QAEHH@Z",
+      "liveExportRva": "0x19a70",
+      "liveExportChecked": true
+    },
+    {
+      "iatRva": "0xd110c",
+      "module": "uitoolkit.dll",
+      "name": "?Show@csComponent@@UAEX_N@Z",
+      "liveExportRva": "0x1f2f0",
+      "liveExportChecked": true
+    },
+    {
+      "iatRva": "0xd1110",
+      "module": "uitoolkit.dll",
+      "name": "?Hide@csComponent@@UAEXXZ",
+      "liveExportRva": "0x1f330",
+      "liveExportChecked": true
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "proven": 3,
+    "notReproduced": 0
+  },
+  "rules": {
+    "minimumIntervalMilliseconds": 500,
+    "initialTimestamp": 0,
+    "timestampOffset": "0x1c0",
+    "clock": "WINMM.timeGetTime",
+    "elapsed": "(now - lastAttempt) modulo 2^32",
+    "boundary": "admit elapsed >= 500",
+    "scope": "one owner shared by six slots",
+    "stampBeforeSlotEligibility": true,
+    "rejectedAttemptRefreshesTimestamp": false
+  },
+  "claims": [
+    {
+      "id": "potion.use-owner-and-input",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Constructor0x27b30 initializes six slot pointers and timestamp+1c0=0; its actual caller stores the object at parent+dd8. Caller0x5e2a0 requires a local-player identity, roundState==1 and GetState(1)!=0, then dispatches input masks0x1000..0x20000 in slot order0..5 to this same owner."
+    },
+    {
+      "id": "potion.use-attempt-interval",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "At0x25e30, named timeGetTime supplies a u32 millisecond value. Unsigned subtraction and JB reject elapsed<500 without updating the timestamp. On admission, owner+1c0 is stamped before any slot dereference or consumer call. The interval is shared by all six slots and admits equality500, including u32 wrap."
+    },
+    {
+      "id": "potion.use-attempt-before-eligibility",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The admitted dispatch reaches0x258d0, whose empty item, protected availability and named checkPotion/usePotion branches occur after the timestamp store. Empty or rejected downstream attempts therefore still spend this interval. A nonzero selected-slot link scans matching slots; this does not prove a universal single-item consumption or stacking rule."
+    }
+  ],
+  "arithmeticExamples": [
+    {
+      "now": 499,
+      "last": 0,
+      "admitted": false,
+      "lastAttemptMilliseconds": 0
+    },
+    {
+      "now": 500,
+      "last": 0,
+      "admitted": true,
+      "lastAttemptMilliseconds": 500
+    },
+    {
+      "now": 1499,
+      "last": 1000,
+      "admitted": false,
+      "lastAttemptMilliseconds": 1000
+    },
+    {
+      "now": 1500,
+      "last": 1000,
+      "admitted": true,
+      "lastAttemptMilliseconds": 1500
+    },
+    {
+      "now": 483,
+      "last": 4294967280,
+      "admitted": false,
+      "lastAttemptMilliseconds": 4294967280
+    },
+    {
+      "now": 484,
+      "last": 4294967280,
+      "admitted": true,
+      "lastAttemptMilliseconds": 484
+    }
+  ],
+  "limitations": [
+    "timeGetTime is joined by its decoded original import name; no Windows library is loaded or executed and its system implementation is not inspected.",
+    "The clock origin in a browser is a platform adaptation. Frame-delta accumulation is not the original millisecond clock.",
+    "The six input masks are traced to slot dispatches, not a complete key-repeat/held-key policy or every native input mode.",
+    "A caller above0x5e2a0 excludes FieldInfo byte+1a3==6; that mode meaning and the complete caller graph are not proved here.",
+    "The local-player lookup is not a proved dead/HP gate. Protected child fields and Lua runtime internals remain separate.",
+    "Linked-slot dispatch, storage, stacking, profile persistence and network item consumption are not certified by the attempt interval."
+  ]
+}

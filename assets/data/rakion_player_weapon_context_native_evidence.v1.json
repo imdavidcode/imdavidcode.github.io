@@ -1,0 +1,4196 @@
+{
+  "schema": "rakion-player-weapon-context-native-evidence",
+  "schemaVersion": 1,
+  "sourceBuild": 1026,
+  "generator": "tools/verify_player_weapon_context_native.py",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "entitiesmp": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "decodedCodeSha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+    },
+    "engine": {
+      "path": "app/Bin/engine.dll",
+      "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+      "decodedCodeSha256": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    }
+  },
+  "prerequisite": {
+    "generator": "tools/verify_player_damage_lanes_native.py",
+    "sha256": "09ef983192d3f24b6edc960372695b3d6d2275d7169c99599a78018997c17557",
+    "claims": 6,
+    "pins": 66
+  },
+  "nativePins": [
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x22788d",
+      "bytes": 6,
+      "sha256": "30992981796b917df6f6b71e309be315df29478dba524f17a16e1c89ec2e8340",
+      "meaning": "Loader retains imported strncpy in EDI for fixed-size string copies"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x177aa0",
+      "bytes": 111,
+      "sha256": "ff61e61da1c760bb98b08a996eb3518455c8c3b9eece41bb2350fc93ab18062a",
+      "meaning": "LoadLua original zero sentinel and empty-string rejection before file loading"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x177cfb",
+      "bytes": 66,
+      "sha256": "ab394e4398bcf154055574e6940142cf5a9c65b9ce7b673389bf25ed463b2db6",
+      "meaning": "LoadLua early failure complete cleanup, false return and ret4"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x227dea",
+      "bytes": 209,
+      "sha256": "c7c372948d2128758663084a054a31953827672bff1696cd5e78ab1a2cccaf65",
+      "meaning": "four sequential native cstrings: third script copies to local ItemInfo+638"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x22b3a0",
+      "bytes": 86,
+      "sha256": "80771f53b673e275ac434dfa56e22204408d6329571cc40b3735c16056947a20",
+      "meaning": "native cstring reader consumes bytes including null and ret4"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x222f1b",
+      "bytes": 42,
+      "sha256": "aa0004c55aab783f61a53599259c89387911d517c4b6239bc76fbe7d99920726",
+      "meaning": "ItemInfo copy preserves65 dwords at source and destination+638"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1dd730",
+      "bytes": 6,
+      "sha256": "240acd5c439d097a55f493e28cf8628cc06190873388207ad67829a9e497e467",
+      "meaning": "named GetItemSetupData returns constant item data object"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x227770",
+      "bytes": 99,
+      "sha256": "bf9ea9472bca66db7774fc6b2975956a3952467c8c44ebc289ab4ce7c0decfd2",
+      "meaning": "named GetItemInfo finds the u16 item ID and returns node+10, or null"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x227804",
+      "bytes": 4,
+      "sha256": "658f7e0b150f74be9aba73a00c4a23d7575a6c05d7b399a5b1bfd1e8e44f3c39",
+      "meaning": "ItemInfo initializer retains its object receiver in EBP"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x227e9c",
+      "bytes": 78,
+      "sha256": "8aefd357d35f6e6a09d542f1bbf32e6d52a7be3bc4615f35ad82aa349564d636",
+      "meaning": "three pending pushes account for record ID+2c read; local ItemInfo pair reaches insertion on same object"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x228c10",
+      "bytes": 191,
+      "sha256": "c4fb6a749fb280d67e73b9e7fa7092cfd881b9b7abbfd839a0a9707fa70843dc",
+      "meaning": "map insertion wrapper forwards the pair through successful insertion branch228a30"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x228a30",
+      "bytes": 222,
+      "sha256": "c1482e245a5db5094f389364b128a68dfbdbb9ce744c9c503afa2a969b0283c6",
+      "meaning": "successful map insertion passes the original pair to node allocation226a20 and links returned node"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x226a20",
+      "bytes": 143,
+      "sha256": "352bd20e2d32bb60deeb1fa433a4735cafa4b2fd11bb955b9c1a91194cb5c22a",
+      "meaning": "successful node allocation copies pair key into+0c and ItemInfo into+10 via222ca0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x222ca0",
+      "bytes": 36,
+      "sha256": "36e6e14759bcba3b241c03daac16ef90c20c3285a7e146b94c1a183171938759",
+      "meaning": "ItemInfo copy constructor establishes EBX destination and EBP source used by the pinned field copies"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x227863",
+      "bytes": 34,
+      "sha256": "6ca5441d9046d90b44013a09a992b486952236b6bf30ce010b93021ca5c7943f",
+      "meaning": "construct local ItemInfo at+78c and read this record u16 ID into canonical ESP+2c"
+    }
+  ],
+  "importJoins": [
+    {
+      "iatRva": "0x2b370c",
+      "name": "??0CTFileName@@QAE@ABVCTString@@@Z",
+      "liveExportRva": "0x16e0"
+    },
+    {
+      "iatRva": "0x2b3d54",
+      "name": "??8@YAHPBDABVCTString@@@Z",
+      "liveExportRva": "0x1ff20"
+    },
+    {
+      "iatRva": "0x2b36f8",
+      "name": "?Length@CTString@@QBEJXZ",
+      "liveExportRva": "0x1000"
+    },
+    {
+      "iatRva": "0x2b40f4",
+      "name": "strncpy",
+      "liveExportRva": null
+    }
+  ],
+  "equipment": {
+    "path": "datasetup/items.dat",
+    "sha256": "57cbab82c3eaf2ff7789a674d8e60121f0ccf5923d0da8f37fbedc86a0297372",
+    "bytes": 222825,
+    "exactEOF": true,
+    "itemCount": 915,
+    "wearableCount": 650,
+    "scriptedWearableCount": 40,
+    "ordinaryWearableCount": 610,
+    "scriptFieldIndex": 2,
+    "scripts": [
+      {
+        "path": "scripts/item/aquahelmet.lua",
+        "sha256": "57c049c6328e6c8dca26d68707a501a6e6c00e32d313617f1a33ba4c9817d804",
+        "bytes": 307,
+        "DamageConfig": {
+          "DefenseMin": 2,
+          "DefenseMax": 4
+        },
+        "categoryId": 0,
+        "itemIds": [1041, 2041, 3041, 4041, 5041]
+      },
+      {
+        "path": "scripts/item/aquawrist.lua",
+        "sha256": "c72e1184b7ce5e3e2b00ae06a2100c2858633daf9e30da8036849bc47d2321ad",
+        "bytes": 536,
+        "DamageConfig": {
+          "AttackMin": 2,
+          "AttackMax": 4
+        },
+        "categoryId": 3,
+        "itemIds": [1341, 2341, 3341, 4341, 5341]
+      },
+      {
+        "path": "scripts/item/cursehelmet.lua",
+        "sha256": "a6013f9161f2162d9e8083ea27a4269e6ab4c20be08d1e1267eaa18995e243b6",
+        "bytes": 310,
+        "DamageConfig": {
+          "DefenseMin": 2,
+          "DefenseMax": 4
+        },
+        "categoryId": 0,
+        "itemIds": [1043, 2043, 3043, 4043, 5043]
+      },
+      {
+        "path": "scripts/item/cursewrist.lua",
+        "sha256": "7c9b38e01250582baf9450f70b4396f6e50e87a28fd598fbbe647549e73e059d",
+        "bytes": 533,
+        "DamageConfig": {
+          "AttackMin": 2,
+          "AttackMax": 4
+        },
+        "categoryId": 3,
+        "itemIds": [1343, 2343, 3343, 4343, 5343]
+      },
+      {
+        "path": "scripts/item/meteohelmet.lua",
+        "sha256": "a26a78e18f0207f7d528aa6c3300d72221f4a8c4491a6c3be47ebf138e0ebfae",
+        "bytes": 309,
+        "DamageConfig": {
+          "DefenseMin": 2,
+          "DefenseMax": 4
+        },
+        "categoryId": 0,
+        "itemIds": [1040, 2040, 3040, 4040, 5040]
+      },
+      {
+        "path": "scripts/item/meteowrist.lua",
+        "sha256": "da9b88ad0069c42a0cca976e49ec7fb5a93c22833148ed1dc9b2c2b13af0f347",
+        "bytes": 533,
+        "DamageConfig": {
+          "AttackMin": 2,
+          "AttackMax": 4
+        },
+        "categoryId": 3,
+        "itemIds": [1340, 2340, 3340, 4340, 5340]
+      },
+      {
+        "path": "scripts/item/violentgalehelmet.lua",
+        "sha256": "2f7fc5662bf3f856b8e4377ba39c064728f40e42cdff3686d0baebab37b13770",
+        "bytes": 319,
+        "DamageConfig": {
+          "DefenseMin": 2,
+          "DefenseMax": 4
+        },
+        "categoryId": 0,
+        "itemIds": [1042, 2042, 3042, 4042, 5042]
+      },
+      {
+        "path": "scripts/item/violentgalewrist.lua",
+        "sha256": "dd54d62a0d1653bc4c65646bb72989eb5debe4fcce2276d4353cf83efdc281f9",
+        "bytes": 165,
+        "DamageConfig": {
+          "AttackMin": 2,
+          "AttackMax": 4
+        },
+        "categoryId": 3,
+        "itemIds": [1342, 2342, 3342, 4342, 5342]
+      }
+    ],
+    "wearableIdentity": [
+      {
+        "id": 1001,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1002,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1004,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1005,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1008,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1009,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1010,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1011,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1012,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1013,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1015,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1016,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1017,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1018,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1019,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1024,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1030,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1040,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "Scripts/item/meteohelmet.lua"
+      },
+      {
+        "id": 1041,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "Scripts/item/aquahelmet.lua"
+      },
+      {
+        "id": 1042,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "Scripts/item/violentgalehelmet.lua"
+      },
+      {
+        "id": 1043,
+        "categoryId": 0,
+        "characters": ["swordman"],
+        "script": "Scripts/item/cursehelmet.lua"
+      },
+      {
+        "id": 1101,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1104,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1105,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1108,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1109,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1110,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1111,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1112,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1113,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1115,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1116,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1117,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1118,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1119,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1124,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1130,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1140,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1141,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1142,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1143,
+        "categoryId": 1,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1201,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1204,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1208,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1209,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1210,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1211,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1212,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1213,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1215,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1216,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1217,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1218,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1219,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1224,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1230,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1240,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1241,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1242,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1243,
+        "categoryId": 2,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1301,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1304,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1308,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1309,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1310,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1311,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1312,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1313,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1315,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1316,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1317,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1318,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1319,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1324,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1330,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1340,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "Scripts/item/meteowrist.lua"
+      },
+      {
+        "id": 1341,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "Scripts/item/aquawrist.lua"
+      },
+      {
+        "id": 1342,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "Scripts/item/violentgalewrist.lua"
+      },
+      {
+        "id": 1343,
+        "categoryId": 3,
+        "characters": ["swordman"],
+        "script": "Scripts/item/cursewrist.lua"
+      },
+      {
+        "id": 1401,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1402,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1403,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1404,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1405,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1408,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1409,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1410,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1411,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1412,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1413,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1414,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1415,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1416,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1418,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1419,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1420,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1422,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1423,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1424,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1425,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1426,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1430,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1433,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1434,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1435,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1436,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1437,
+        "categoryId": 4,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1501,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1504,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1508,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1509,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1510,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1511,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1512,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1513,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1514,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1515,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1518,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1519,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1520,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1523,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1524,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1525,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1526,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1530,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1533,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1534,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1535,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1536,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 1537,
+        "categoryId": 5,
+        "characters": ["swordman"],
+        "script": "0"
+      },
+      {
+        "id": 2001,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2002,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2004,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2005,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2008,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2009,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2010,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2011,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2012,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2013,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2015,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2016,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2017,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2018,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2019,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2024,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2030,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2040,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "Scripts/item/meteohelmet.lua"
+      },
+      {
+        "id": 2041,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "Scripts/item/aquahelmet.lua"
+      },
+      {
+        "id": 2042,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "Scripts/item/violentgalehelmet.lua"
+      },
+      {
+        "id": 2043,
+        "categoryId": 0,
+        "characters": ["archer"],
+        "script": "Scripts/item/cursehelmet.lua"
+      },
+      {
+        "id": 2101,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2104,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2105,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2108,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2109,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2110,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2111,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2112,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2113,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2115,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2116,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2117,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2118,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2119,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2124,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2130,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2140,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2141,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2142,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2143,
+        "categoryId": 1,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2201,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2204,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2208,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2209,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2210,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2211,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2212,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2213,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2215,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2216,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2217,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2218,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2219,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2224,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2230,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2240,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2241,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2242,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2243,
+        "categoryId": 2,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2301,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2304,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2308,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2309,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2310,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2311,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2312,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2313,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2315,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2316,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2317,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2318,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2319,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2324,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2330,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2340,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "Scripts/item/meteowrist.lua"
+      },
+      {
+        "id": 2341,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "Scripts/item/aquawrist.lua"
+      },
+      {
+        "id": 2342,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "Scripts/item/violentgalewrist.lua"
+      },
+      {
+        "id": 2343,
+        "categoryId": 3,
+        "characters": ["archer"],
+        "script": "Scripts/item/cursewrist.lua"
+      },
+      {
+        "id": 2401,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2404,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2408,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2409,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2410,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2411,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2412,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2413,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2414,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2415,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2418,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2419,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2420,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2423,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2424,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2425,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2426,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2430,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2433,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2434,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2435,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2436,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2437,
+        "categoryId": 4,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2501,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2502,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2503,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2504,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2505,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2508,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2509,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2510,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2511,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2512,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2513,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2514,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2515,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2516,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2518,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2519,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2520,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2522,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2523,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2524,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2525,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2526,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2530,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2533,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2534,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2535,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2536,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 2537,
+        "categoryId": 5,
+        "characters": ["archer"],
+        "script": "0"
+      },
+      {
+        "id": 3001,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3002,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3004,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3005,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3008,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3009,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3010,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3011,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3012,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3013,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3015,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3016,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3017,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3018,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3019,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3024,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3030,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3040,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "Scripts/item/meteohelmet.lua"
+      },
+      {
+        "id": 3041,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "Scripts/item/aquahelmet.lua"
+      },
+      {
+        "id": 3042,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "Scripts/item/violentgalehelmet.lua"
+      },
+      {
+        "id": 3043,
+        "categoryId": 0,
+        "characters": ["blacksmith"],
+        "script": "Scripts/item/cursehelmet.lua"
+      },
+      {
+        "id": 3101,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3104,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3105,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3108,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3109,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3110,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3111,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3112,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3113,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3115,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3116,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3117,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3118,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3119,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3124,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3130,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3140,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3141,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3142,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3143,
+        "categoryId": 1,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3201,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3204,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3208,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3209,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3210,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3211,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3212,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3213,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3215,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3216,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3217,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3218,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3219,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3224,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3230,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3240,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3241,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3242,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3243,
+        "categoryId": 2,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3301,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3304,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3308,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3309,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3310,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3311,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3312,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3313,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3315,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3316,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3317,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3318,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3319,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3324,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3330,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3340,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "Scripts/item/meteowrist.lua"
+      },
+      {
+        "id": 3341,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "Scripts/item/aquawrist.lua"
+      },
+      {
+        "id": 3342,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "Scripts/item/violentgalewrist.lua"
+      },
+      {
+        "id": 3343,
+        "categoryId": 3,
+        "characters": ["blacksmith"],
+        "script": "Scripts/item/cursewrist.lua"
+      },
+      {
+        "id": 3401,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3402,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3403,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3404,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3405,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3408,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3409,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3410,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3411,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3412,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3413,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3414,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3415,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3416,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3418,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3419,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3420,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3422,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3423,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3424,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3425,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3426,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3430,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3433,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3434,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3435,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3436,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3437,
+        "categoryId": 4,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3501,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3504,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3508,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3509,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3510,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3511,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3512,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3513,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3514,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3515,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3518,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3519,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3520,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3523,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3524,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3525,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3526,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3530,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3533,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3534,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3535,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3536,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 3537,
+        "categoryId": 5,
+        "characters": ["blacksmith"],
+        "script": "0"
+      },
+      {
+        "id": 4001,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4002,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4004,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4005,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4008,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4009,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4010,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4011,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4012,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4013,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4015,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4016,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4017,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4018,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4019,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4024,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4030,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4040,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "Scripts/item/meteohelmet.lua"
+      },
+      {
+        "id": 4041,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "Scripts/item/aquahelmet.lua"
+      },
+      {
+        "id": 4042,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "Scripts/item/violentgalehelmet.lua"
+      },
+      {
+        "id": 4043,
+        "categoryId": 0,
+        "characters": ["mage"],
+        "script": "Scripts/item/cursehelmet.lua"
+      },
+      {
+        "id": 4101,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4104,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4105,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4108,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4109,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4110,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4111,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4112,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4113,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4115,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4116,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4117,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4118,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4119,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4124,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4130,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4140,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4141,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4142,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4143,
+        "categoryId": 1,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4201,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4204,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4208,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4209,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4210,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4211,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4212,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4213,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4215,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4216,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4217,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4218,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4219,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4224,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4230,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4240,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4241,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4242,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4243,
+        "categoryId": 2,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4301,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4304,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4308,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4309,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4310,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4311,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4312,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4313,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4315,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4316,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4317,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4318,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4319,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4324,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4330,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4340,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "Scripts/item/meteowrist.lua"
+      },
+      {
+        "id": 4341,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "Scripts/item/aquawrist.lua"
+      },
+      {
+        "id": 4342,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "Scripts/item/violentgalewrist.lua"
+      },
+      {
+        "id": 4343,
+        "categoryId": 3,
+        "characters": ["mage"],
+        "script": "Scripts/item/cursewrist.lua"
+      },
+      {
+        "id": 4401,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4402,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4403,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4404,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4405,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4408,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4409,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4410,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4411,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4412,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4413,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4414,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4415,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4416,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4418,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4419,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4420,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4422,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4423,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4424,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4425,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4426,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4430,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4433,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4434,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4435,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4436,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4437,
+        "categoryId": 4,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4501,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4504,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4508,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4509,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4510,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4511,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4512,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4513,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4514,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4515,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4518,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4519,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4520,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4523,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4524,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4525,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4526,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4530,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4533,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4534,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4535,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4536,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 4537,
+        "categoryId": 5,
+        "characters": ["mage"],
+        "script": "0"
+      },
+      {
+        "id": 5001,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5002,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5004,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5005,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5008,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5009,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5010,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5011,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5012,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5013,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5015,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5016,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5017,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5018,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5019,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5024,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5030,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5040,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "Scripts/item/meteohelmet.lua"
+      },
+      {
+        "id": 5041,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "Scripts/item/aquahelmet.lua"
+      },
+      {
+        "id": 5042,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "Scripts/item/violentgalehelmet.lua"
+      },
+      {
+        "id": 5043,
+        "categoryId": 0,
+        "characters": ["ninja"],
+        "script": "Scripts/item/cursehelmet.lua"
+      },
+      {
+        "id": 5101,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5104,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5105,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5108,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5109,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5110,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5111,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5112,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5113,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5115,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5116,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5117,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5118,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5119,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5124,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5130,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5140,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5141,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5142,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5143,
+        "categoryId": 1,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5201,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5204,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5208,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5209,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5210,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5211,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5212,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5213,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5215,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5216,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5217,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5218,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5219,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5224,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5230,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5240,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5241,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5242,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5243,
+        "categoryId": 2,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5301,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5304,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5308,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5309,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5310,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5311,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5312,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5313,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5315,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5316,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5317,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5318,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5319,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5324,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5330,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5340,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "Scripts/item/meteowrist.lua"
+      },
+      {
+        "id": 5341,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "Scripts/item/aquawrist.lua"
+      },
+      {
+        "id": 5342,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "Scripts/item/violentgalewrist.lua"
+      },
+      {
+        "id": 5343,
+        "categoryId": 3,
+        "characters": ["ninja"],
+        "script": "Scripts/item/cursewrist.lua"
+      },
+      {
+        "id": 5401,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5402,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5403,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5404,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5405,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5408,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5409,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5410,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5411,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5412,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5413,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5414,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5415,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5416,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5418,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5419,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5420,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5422,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5423,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5424,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5425,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5426,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5430,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5433,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5434,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5435,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5436,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5437,
+        "categoryId": 4,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5501,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5504,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5508,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5509,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5510,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5511,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5512,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5513,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5514,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5515,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5518,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5519,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5520,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5523,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5524,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5525,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5526,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5530,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5533,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5534,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5535,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5536,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      },
+      {
+        "id": 5537,
+        "categoryId": 5,
+        "characters": ["ninja"],
+        "script": "0"
+      }
+    ]
+  },
+  "claims": [
+    {
+      "id": "player.weapon-item-script-identity",
+      "status": "proven",
+      "claim": "After numeric and byte tails, four native cstrings are read in order. The third copies to local ItemInfo+0x638: canonical local base0x78c, destination ESP+0xdcc with two pending pushes gives0xdcc-8-0x78c=0x638. ItemInfo copy preserves65 dwords there; source-pinned insertion/allocation/GetItemInfo joins preserve the item key and value. The inherited ItemProperty reads the equipped ID at characterInfo+0x4c+40*slot and this script field."
+    },
+    {
+      "id": "player.weapon-no-script-null-effect",
+      "status": "proven",
+      "claim": "LoadLua compares its filename to literal0 and checks original string length. Either sentinel or empty string reaches a false return before script loading. The inherited thirteen-slot loader stores null on false, so those slots contribute no Defense. The supported effect factory creates Trail for index0 and Emitter for index3."
+    },
+    {
+      "id": "player.weapon-original-wearable-ranges",
+      "status": "proven",
+      "claim": "All915 original Items.dat records parse to exactEOF. Exactly40 category0..5 rows carry a nonempty/nonzero script:20 category0 helmet rows declare DefenseMin2/DefenseMax4 and20 category3 wrist rows declare AttackMin2/AttackMax4. Every script is extracted from original Scripts.xfs; other wearable rows use the no-script sentinel. Inherited effect defaults, Lua readers, virtuals and range arithmetic remain freshly checked. These are literal source declarations and activation prerequisites, not a full Lua execution proof."
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "proven": 3,
+    "notReproduced": 0
+  },
+  "limits": ["No original code or Lua script executed.", "No complete active effect lifecycle or Chaos ChangeMode reactivation proof.", "Web six-slot category mapping is an explicit host adapter; no full13-slot wire model.", "Global original rand sequence and loader error behavior are not reproduced.", "Raw melee rows omit scripted outgoing Attack; source wrist scripts must bypass the mount.", "Passive ownership and projectile inflictor routes are not added by this proof."]
+}

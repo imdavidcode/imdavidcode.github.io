@@ -1,0 +1,1112 @@
+{
+  "schema": "rakion-potion-consumption-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_potion_consumption_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Fresh pure-static PE section/import recovery and live export joins; reviewed control flow.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "rakion.bin": {
+      "path": "app/Bin/rakion.bin",
+      "sha256": "3d2e2a837c827865b12c6687d59ba3f31f6875aa2bc5ea9f37a3fc488dfedb2d"
+    },
+    "entitiesmp.dll": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+    },
+    "engine.dll": {
+      "path": "app/Bin/engine.dll",
+      "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "DataSetup.xfs": {
+      "path": "app/DataSetup.xfs",
+      "sha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16"
+    },
+    "msvcr71.dll": {
+      "path": "app/Bin/msvcr71.dll",
+      "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe"
+    },
+    "uitoolkit.dll": {
+      "path": "app/Bin/uitoolkit.dll",
+      "sha256": "63547f8a150c7e1f53c35d17508686e4311e323a7a370fca951b6c3497de16fd"
+    }
+  },
+  "decodedExeSha256": "0d9608264e609316ef3f8638a9fd1723e0ed3cb2a2101eb50b4532d494f5128a",
+  "prerequisites": [
+    {
+      "schema": "rakion-inventory-settlement-native-evidence",
+      "sha256": "4be786aaf22ee3ea4e754dd08d3fd3e8d3d219863be261b6ca635b86a290472f",
+      "claims": 3,
+      "pins": 28
+    },
+    {
+      "schema": "rakion-potion-use-gate-native-evidence",
+      "sha256": "3fa91fd783d07d64b8bb92471a2738cffbfc8ee5a58fd8eb1b937510363fa60a",
+      "claims": 3,
+      "pins": 10
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "proven": 6,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion.slot-footprint-and-identity",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "For category12, the first serialized u16 is protected ItemInfo+608. Assignment264a0 uses its low16 as a contiguous slot footprint: the anchor child gets the item record and a zero link; the following width-1 children get that record and a pointer to the anchor. Initialization scans equipment records in ascending wire-slot order starting13 and skips width-1 following records after an anchor. Explicit empty assignment clears the old footprint. This is physical slot identity, not aggregation by itemId."
+    },
+    {
+      "id": "potion.linked-slot-redirection",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "After the inherited500ms admission,25e30 directly dispatches an unlinked selected child. Otherwise it scans six child pointers and dispatches a child only when selectedChild[0] equals that pointer, passing the anchor index. The consumer rejects nonzero own links. This redirects a linked key to its anchor; it is not a scan for equal itemIds or equal link values."
+    },
+    {
+      "id": "potion.local-use-one-unit",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "When consumer258d0 passes its empty/protected-flag/link gates and named checkPotion returns true, it invokes named usePotion, sends FieldGamePotion(anchorIndex+13,itemId), then immediately decrements one u32 unit using27f10 in child+bc, worldNet+3268+2d4+40*anchorIndex and the record pointer worldNet+368c at+2d4+40*anchorIndex. No response wait or usePotion success result controls those decrements. If the child count becomes zero, protected unavailable+94 is set1; nonzero child+d4 also sets that flag. This post-use update block retains itemId and links, while25bc0 can refresh unavailable from count==0. The three stores are local client state, not proved server state."
+    },
+    {
+      "id": "potion.field-use-request",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The derived world-net vtable+134 and named live export SendFieldGamePotion join the consumer to a five-byte plaintext request: opcode0x6e u16, physical slot u8, itemId u16. There is no quantity field. Opcode0x6e maps to the default return in the inspected receive dispatcher; this does not exclude updates through other opcodes or other server channels."
+    },
+    {
+      "id": "potion.box-merge-request",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "In the inspected Box drag branch, both distinct records must resolve to category12 and compare equal on low16 protected ItemInfo+62c, the fourth serialized u16 stats[3]. Equality of itemId is not required by this branch and the comparison does not reduce modulo1000. All84 original category12 rows form28 compatibility groups:1..14 and1001..1014, each with three pack variants. The latter groups have the original purchase Power User flag. The world-net wrapper rejects an already-pending operation, records source/destination slot bytes, and calls named SendInventoryStackPotion. Its four-byte plaintext request is opcode0x73 u16, source slot u8, destination slot u8."
+    },
+    {
+      "id": "potion.box-merge-acknowledgement",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The opcode0x73 receive chain reads only payload byte0 as status and reaches callback782e0 through the registered world-net vtable+264. Status0 in UI states0x19/0x1a/0x1b reads the pending source AccountInfo count at+88+40*S, adds it to destination+88+40*D, then clears source itemId at+78+40*S, the low byte of protected field+7c+40*S, and the full protected dword fields+88/+94+40*S. For the first field only the temporary low byte is zeroed before the dword write; its upper three bytes retain the previous source-count bits and are not assigned a semantic meaning here. Destination itemId is retained. Counts are computed locally after the status response; the response reader supplies no replacement counts. ADD has no saturation in this helper."
+    }
+  ],
+  "nativePins": [
+    {
+      "module": "rakion.bin",
+      "rva": "0x27640",
+      "size": 159,
+      "sha256": "bbfa53c925b336151a0e9fc0abb621b778da231e189e39778f8f14dd7c8fd7fd",
+      "meaning": "slot initialization frame preserves owner in EBP and binds protected memory before allocation loop"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x26090",
+      "size": 286,
+      "sha256": "fcda8d1e210b7289d1e512433afcc126148202757f401d6c46978893b510823a",
+      "meaning": "child constructor initializes null link and flags, returns its own pointer, ret12"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x227ade",
+      "size": 199,
+      "sha256": "c86ef545511a7715694b85971c778606399976fa548be19bdc13a5bf1ca9807b",
+      "meaning": "category12 eight-u16 framing, four protected fields: stats0/1/2/3 to+608/+614/+620/+62c"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x222ebf",
+      "size": 92,
+      "sha256": "3dc0ef53ad910a69e367e7abca083f92c315137d9bd05db6b6274e98eac77c00",
+      "meaning": "ItemInfo copy preserves all four protected u16 fields"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x276df",
+      "size": 214,
+      "sha256": "c6d894a3e380aa8988a1deb9641b379fc4fe1359b2fe7d62167912ba702849d0",
+      "meaning": "each slot allocates its own d8-byte child and stores its pointer"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x27833",
+      "size": 30,
+      "sha256": "8e88805d26c3ee5f5084650d7c3c78071c6d991fec1081728cb334265365ff75",
+      "meaning": "constructor allocation loop creates six consecutive child pointers"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x27851",
+      "size": 692,
+      "sha256": "0c39d679bb1616edf873dff1be8342e8644fe1d64fa822f50d253c31b6bdc169",
+      "meaning": "initial equipment scan in ascending wire slots13.., skips width-1 slots after each nonempty anchor"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x264a0",
+      "size": 561,
+      "sha256": "bfc1b1363edf2cbb5df97ac990240b65819e3596a868c164bb4ed0b99eabbc0b",
+      "meaning": "record assignment uses stats0 width and aliases consecutive child links to anchor; explicit empty assignment clears footprint"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x25ed0",
+      "size": 175,
+      "sha256": "9d6be1211e24c3db82f68b9394daf529f7e7d9650e7783bdcab525eb4ea22664",
+      "meaning": "child assignment stores anchor link and copies item record to+ac"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x1f510",
+      "size": 179,
+      "sha256": "7ca713463217777b19e636d352649664b1ddd5735a7eee5053900763e97d94ee",
+      "meaning": "record copy preserves raw itemId and three protected fields, ret4"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x25bc0",
+      "size": 126,
+      "sha256": "7788a87c025491cac9df7d04231abcb93190d1b51a6a6d5024662efc49859394",
+      "meaning": "refresh derives unavailable flag from zero remaining count for eligible anchor"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x27f10",
+      "size": 70,
+      "sha256": "c80fd6bc596c92a09171e610666d84bef6d9c7fac4bc42dd88cecc0a972aa641",
+      "meaning": "protected count operator reads u32, decrements once, writes u32 with no saturation"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x6980",
+      "size": 34,
+      "sha256": "df1d3b0ceae964e72038b4b40089b3d1b8e7b05f92018af820eff606301c85b7",
+      "meaning": "protected count getter returns full dword"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x28000",
+      "size": 43,
+      "sha256": "b271378d8b6c6bff5434922b0722d0eb9ff423eac441a7b4851b14548e4c3949",
+      "meaning": "availability setter forwards supplied dword, ret4"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xddd3c",
+      "size": 4,
+      "sha256": "0cf205c123e0023bdb2a77fcd2683ed85de3e5030a5418cf348417d4374d50e5",
+      "meaning": "derived world-net vtable+134 resolves FieldGamePotion thunk"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xbf796",
+      "size": 6,
+      "sha256": "4e2d1ae391dad94d8977491dc88d8e38476eca1aff9f1a70c593ba710055e2eb",
+      "meaning": "FieldGamePotion thunk tail-jumps to original named import"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xddc14",
+      "size": 4,
+      "sha256": "dc7a2777bc23d29dc63126434f8e4c280b61dabf23454f44cdc9ed8e66e8e408",
+      "meaning": "derived world-net vtable+0c resolves equipment snapshot getter"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x72b20",
+      "size": 7,
+      "sha256": "5b383eaea958b49dc80ae51250dda00980c27bf739b5e56a9071bca555770053",
+      "meaning": "equipment snapshot getter returns world-net+3268"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x192760",
+      "size": 88,
+      "sha256": "2d68a2582e968dc2247ef0350c095273587b19d34c8a31fd94dce8c443577037",
+      "meaning": "named FieldGamePotion emits five bytes: u16 opcode6e,u8 slot,u16 itemId"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x50891",
+      "size": 146,
+      "sha256": "17f1dbda537949d4b64f0f4165ffeb5a5877443ae14ce96f8837d27086b03cbc",
+      "meaning": "two distinct category12 records and equal protected+62c required in this merge branch; source then destination wire slots"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x50e50",
+      "size": 94,
+      "sha256": "276e8c5d560a27fe8417749e538d027ea1e7e381dd711351df11045f60f5cb7d",
+      "meaning": "merge comparator checks equality of low16 protected values"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xddcd0",
+      "size": 4,
+      "sha256": "e6b48955128e4b46c6c65710f1222ac188bd04185f49243cde1b0b7b8c7a613e",
+      "meaning": "world-net vtable+c8 maps StackPotion wrapper"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x763b0",
+      "size": 61,
+      "sha256": "aa3a92f099a3259b7ab4f1713ef912720d3fa3cd790ccdb938bd453269032a46",
+      "meaning": "idle gate, pending source/destination bytes, StackPotion named import"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x72410",
+      "size": 7,
+      "sha256": "d5b8b641fd2ac4c05d89a446ce8d9ed0ff8bf6fe0b0845f2f24934c255a30be1",
+      "meaning": "pending flag getter"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x723f0",
+      "size": 27,
+      "sha256": "2066329cd56a8b99d8e2a34b9072dcf263520ffd0f817bad5276c9bf5e7be1a3",
+      "meaning": "pending flag setter records timer field"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x191b40",
+      "size": 86,
+      "sha256": "31bcecfe3a139aeb87bb8b5c574fe2606365316f278d2763b9bfdd9b58facbf4",
+      "meaning": "named StackPotion emits four bytes: u16 opcode73,u8 source,u8 destination"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x197a38",
+      "size": 4,
+      "sha256": "21b87105ec386ec8ed42ba8d4063680a0325da3ec1e2881761ac95cf20e2cbc1",
+      "meaning": "opcode73 table entry maps19771b"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x19771b",
+      "size": 14,
+      "sha256": "2c67c63300a49963b7fa780671b654c00e46c4213a5f880c43f9b6b32dd6a012",
+      "meaning": "opcode73 dispatch passes payload to194080"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x194080",
+      "size": 30,
+      "sha256": "769b091f78c76eaaf8f9ad98666f95ef93a5a6d1f46c234375fc83f1d344cad1",
+      "meaning": "StackPotion response reads only status byte and dispatches registered receiver vtable+264"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xdde6c",
+      "size": 4,
+      "sha256": "7d84c722f810f10dacd5088ad159d5a5d4ed327a4bb93ffa17d6dce35f5db92d",
+      "meaning": "derived vtable+264 maps StackPotion response782e0"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x782e0",
+      "size": 715,
+      "sha256": "7b6e2eb9820f748ace6dff1c58f20375ef9e354234fe0cdc6662bf92047081b4",
+      "meaning": "status0 and UI19/1a/1b merge source count into destination, clear source ID, first field low byte and two full dword fields"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x7f4b0",
+      "size": 79,
+      "sha256": "7d57d0a00610558e3142c4097f725ff3d7aded1920199caecd2dd81c8a4cb375",
+      "meaning": "protected dword ADD helper, no saturation and ret4"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x73a60",
+      "size": 42,
+      "sha256": "18ff24dbcc9fd4ed09864dee5e82255260c549bc7786a2cbf4abbcdc61410551",
+      "meaning": "response helper clears pending flags then optional tail call to UI"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x6f8a0",
+      "size": 44,
+      "sha256": "9c26a8e1a0fb1d9b01d6d1f20694eaf27f9a6b272a9ffd39c361640c4da91144",
+      "meaning": "pending UI cleanup has no caller argument removal, preserves response frame"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x197a24",
+      "size": 4,
+      "sha256": "fe3620f6a78684c53c1f6ccdd296af015cb44090574355fc1f5e2186d9ab6a05",
+      "meaning": "opcode6e maps dispatcher default return rather than per-use response"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x197868",
+      "size": 1,
+      "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "meaning": "default dispatcher return"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x281c0",
+      "size": 35,
+      "sha256": "c0b1131b21b528b1367a577bbba00ac08327a0613d663ff790d980bdce7c423c",
+      "meaning": "child record getter passes child+ac to copy constructor, ret4"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x21090",
+      "size": 110,
+      "sha256": "309584ea980ac598fd02bc0cedbcf513a314285457a932127cee42ef6c172855",
+      "meaning": "record copy constructor preserves raw itemId and returns destination, ret4"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0xd00c4",
+      "module": "engine.dll",
+      "name": "?SendFieldGamePotion@IScavengerWorldNet@@UAEXEG@Z",
+      "liveExportRva": "0x192760",
+      "liveExportChecked": true
+    },
+    {
+      "iatRva": "0xd0128",
+      "module": "engine.dll",
+      "name": "?SendInventoryStackPotion@IScavengerWorldNet@@UAEXEE@Z",
+      "liveExportRva": "0x191b40",
+      "liveExportChecked": true
+    }
+  ],
+  "itemFields": {
+    "stats[0]": "physical quick-slot footprint",
+    "stats[1]": "initial purchase pack count, inherited settlement proof",
+    "stats[2]": "not interpreted here",
+    "stats[3]": "Box merge compatibility value; broader effect semantics excluded"
+  },
+  "data": {
+    "path": "datasetup\\items.dat",
+    "bytes": 222825,
+    "sha256": "57cbab82c3eaf2ff7789a674d8e60121f0ccf5923d0da8f37fbedc86a0297372",
+    "exactEof": true,
+    "totalItems": 915,
+    "potionItems": 84,
+    "footprintCounts": {
+      "1": 36,
+      "2": 42,
+      "3": 6
+    },
+    "mergeCompatibilityCounts": {
+      "1": 3,
+      "2": 3,
+      "3": 3,
+      "4": 3,
+      "5": 3,
+      "6": 3,
+      "7": 3,
+      "8": 3,
+      "9": 3,
+      "10": 3,
+      "11": 3,
+      "12": 3,
+      "13": 3,
+      "14": 3,
+      "1001": 3,
+      "1002": 3,
+      "1003": 3,
+      "1004": 3,
+      "1005": 3,
+      "1006": 3,
+      "1007": 3,
+      "1008": 3,
+      "1009": 3,
+      "1010": 3,
+      "1011": 3,
+      "1012": 3,
+      "1013": 3,
+      "1014": 3
+    },
+    "potions": [
+      {
+        "id": 12000,
+        "name": "HP(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12001,
+        "name": "HP(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12002,
+        "name": "HP(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12003,
+        "name": "HP+1(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 9,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12004,
+        "name": "HP+1(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 9,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12005,
+        "name": "HP+1(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 9,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12006,
+        "name": "AP(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 6,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12007,
+        "name": "AP(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 6,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12008,
+        "name": "AP(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 6,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12010,
+        "name": "HP+1(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 10,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12011,
+        "name": "HP(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 2,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12012,
+        "name": "HP(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 2,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12013,
+        "name": "HP(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 2,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12014,
+        "name": "HP+1(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 10,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12015,
+        "name": "HP+1(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 10,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12016,
+        "name": "AP(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 7,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12017,
+        "name": "AP(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 7,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12018,
+        "name": "AP(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 7,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12020,
+        "name": "SteamPack(1EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 1,
+        "mergeCompatibilityValue": 3,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12021,
+        "name": "SteamPack(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 3,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12022,
+        "name": "SteamPack(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 3,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12030,
+        "name": "Fear(5EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 5,
+        "mergeCompatibilityValue": 4,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12031,
+        "name": "Fear(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 4,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12032,
+        "name": "Fear(100 EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 4,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12041,
+        "name": "Fear(5EA)",
+        "slotFootprint": 3,
+        "initialPackCount": 5,
+        "mergeCompatibilityValue": 5,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12042,
+        "name": "Fear(30EA)",
+        "slotFootprint": 3,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 5,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12043,
+        "name": "Fear(100 EA)",
+        "slotFootprint": 3,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 5,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12050,
+        "name": "Scouter(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 8,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12051,
+        "name": "Scouter(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 8,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12052,
+        "name": "Scouter(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 8,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12060,
+        "name": "AP+1(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 11,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12061,
+        "name": "AP+1(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 11,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12062,
+        "name": "AP+1(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 11,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12070,
+        "name": "AP+1(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 12,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12071,
+        "name": "AP+1(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 12,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12072,
+        "name": "AP+1(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 12,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12080,
+        "name": "Chaos+1(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 13,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12081,
+        "name": "Chaos+1(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 13,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12082,
+        "name": "Chaos+1(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 13,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12090,
+        "name": "CP(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 14,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12091,
+        "name": "CP(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 14,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12092,
+        "name": "CP(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 14,
+        "purchasePowerUserRequired": false
+      },
+      {
+        "id": 12200,
+        "name": "HP(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1001,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12201,
+        "name": "HP(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1001,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12202,
+        "name": "HP(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1001,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12203,
+        "name": "HP+1(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1009,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12204,
+        "name": "HP+1(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1009,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12205,
+        "name": "HP+1(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1009,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12206,
+        "name": "AP(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1006,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12207,
+        "name": "AP(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1006,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12208,
+        "name": "AP(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1006,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12210,
+        "name": "HP+1(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1010,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12211,
+        "name": "HP(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1002,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12212,
+        "name": "HP(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1002,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12213,
+        "name": "HP(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1002,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12214,
+        "name": "HP+1(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1010,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12215,
+        "name": "HP+1(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1010,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12216,
+        "name": "AP(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1007,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12217,
+        "name": "AP(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1007,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12218,
+        "name": "AP(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1007,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12220,
+        "name": "SteamPack(1EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 1,
+        "mergeCompatibilityValue": 1003,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12221,
+        "name": "SteamPack(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1003,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12222,
+        "name": "SteamPack(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1003,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12230,
+        "name": "Fear(5EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 5,
+        "mergeCompatibilityValue": 1004,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12231,
+        "name": "Fear(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1004,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12232,
+        "name": "Fear(100 EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1004,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12241,
+        "name": "Fear(5EA)",
+        "slotFootprint": 3,
+        "initialPackCount": 5,
+        "mergeCompatibilityValue": 1005,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12242,
+        "name": "Fear(30EA)",
+        "slotFootprint": 3,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1005,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12243,
+        "name": "Fear(100 EA)",
+        "slotFootprint": 3,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1005,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12250,
+        "name": "Scouter(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1008,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12251,
+        "name": "Scouter(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1008,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12252,
+        "name": "Scouter(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1008,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12260,
+        "name": "AP+1(10EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1011,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12261,
+        "name": "AP+1(30EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1011,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12262,
+        "name": "AP+1(100EA)",
+        "slotFootprint": 1,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1011,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12270,
+        "name": "AP+1(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1012,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12271,
+        "name": "AP+1(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1012,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12272,
+        "name": "AP+1(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1012,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12280,
+        "name": "Chaos+1(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1013,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12281,
+        "name": "Chaos+1(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1013,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12282,
+        "name": "Chaos+1(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1013,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12290,
+        "name": "CP(10EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 10,
+        "mergeCompatibilityValue": 1014,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12291,
+        "name": "CP(30EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 30,
+        "mergeCompatibilityValue": 1014,
+        "purchasePowerUserRequired": true
+      },
+      {
+        "id": 12292,
+        "name": "CP(100EA)",
+        "slotFootprint": 2,
+        "initialPackCount": 100,
+        "mergeCompatibilityValue": 1014,
+        "purchasePowerUserRequired": true
+      }
+    ]
+  },
+  "limitations": [
+    "All protected count/value semantics here require the normal protected-memory path. The inherited reader has a separate special flag that returns1.",
+    "The complete outer Box event dispatch and every native admission mode are not certified. The merge condition is scoped to the inspected branch.",
+    "The meaning and lifecycle of child+d4 and the first protected child availability flag remain separate; no universal per-life or death reset rule is claimed.",
+    "ItemInfo+62c is proved as merge compatibility, not a complete effect ID specification. Script execution internals and every Lua effect remain excluded.",
+    "There is no server implementation in this proof. Server validation, persistence, authoritative consumption, anti-cheat and responses on other channels remain unknown.",
+    "The signedness/domain of malformed counts, protocol length validation, overflow rejection, native slot bounds and arbitrary alias/corruption cases are not certified.",
+    "No automatic purchase aggregation, best-pack selection, stable unique-instance IDs or online Web inventory policy follows from these local native paths."
+  ]
+}

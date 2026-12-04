@@ -1,0 +1,481 @@
+{
+  "schema": "rakion-potion-fear-spatial-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_potion_fear_spatial_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Fresh original DLL/code/data/import/archive proof dependency plus bounded static byte/control-flow review.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sourceSha256": {
+    "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+  },
+  "decodedCodeSha256": {
+    "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "decodedDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+  "reactionProof": {
+    "generator": "tools/verify_potion_fear_reaction_native.py",
+    "sha256": "ae130e0ef9e899c4ea30a21d2dc1510741f8d06a56ecf3e978b4a9aa5c6eac7e",
+    "claims": 6,
+    "pins": 118
+  },
+  "nativePins": [
+    {
+      "bytes": 174,
+      "meaning": "IsInFront: both virtual placements, receiver minus source, transpose helper, strict localZ comparison",
+      "module": "entitiesmp",
+      "rva": "0xe4150",
+      "sha256": "b1a382464bb6c3e4be3735ed01fd6daf5df13e26f3637f8714c48dc57ac9eee2",
+      "source": "code"
+    },
+    {
+      "bytes": 6,
+      "meaning": "GetLerpedPlacement import thunk",
+      "module": "entitiesmp",
+      "rva": "0x24da8e",
+      "sha256": "ffa6a89139ba02718caacdced6e82d8dc135e71f14c779e9c3bd1567ca75cf42",
+      "source": "code"
+    },
+    {
+      "bytes": 58,
+      "meaning": "Named CPlayer constructor installs vtable2dda38",
+      "module": "entitiesmp",
+      "rva": "0x158db0",
+      "sha256": "dd8680ba9439ef8b4d89911dd71fde3a7ca6654998333881ac562cb661cf84d5",
+      "source": "code"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CPlayer virtual64 is the movable lerped placement thunk",
+      "module": "entitiesmp",
+      "rva": "0x2dda9c",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 272,
+      "meaning": "Named GetLerpedPlacement flags, interpolation selection and returned placement",
+      "module": "engine",
+      "rva": "0x19e390",
+      "sha256": "a6a0f09134f156381aa5fe57bfebc23988049ee430c9b53a5e3d52b60ebb4f2b",
+      "source": "code"
+    },
+    {
+      "bytes": 67,
+      "meaning": "LerpPlacement position components use old/current placement and fraction",
+      "module": "engine",
+      "rva": "0x518d0",
+      "sha256": "c67ec4da9297bd038b03b52b8fdb06854be0f2f24aa2a59642e90fe9ef90ace8",
+      "source": "code"
+    },
+    {
+      "bytes": 204,
+      "meaning": "Relative-position transpose and full vector multiplication including stored localZ",
+      "module": "engine",
+      "rva": "0x189850",
+      "sha256": "b781f5c7cbaeec3a2a8f90479a912a04a974be1b1b943b67795ce66fe5159311",
+      "source": "code"
+    },
+    {
+      "bytes": 210,
+      "meaning": "Native angle matrix: third column sinH*cosP, -sinP, cosH*cosP",
+      "module": "engine",
+      "rva": "0x443b0",
+      "sha256": "f8176cf37fc9fa84b3d847c227d62fa1f1e46073c957f37b31951e291f4a804f",
+      "source": "code"
+    },
+    {
+      "bytes": 4,
+      "meaning": "Native degrees-to-radians factor used by matrix constructor",
+      "module": "engine",
+      "rva": "0x215e54",
+      "sha256": "f9a3caf896d870d48527cae33ef20457ed504c174374500772bb36edf4e502a5",
+      "source": "rdata"
+    },
+    {
+      "bytes": 980,
+      "meaning": "UpdateSpatialRange: SKA all-frame bounds path and separate classification-radius writer",
+      "module": "engine",
+      "rva": "0x122b40",
+      "sha256": "ba7a8c8eb196edbb73cd441cc40b841cf7a512514322205c3f3ee70ced4740a8",
+      "source": "code"
+    },
+    {
+      "bytes": 70,
+      "meaning": "Named all-frame bbox getter reads model+9c/+a8",
+      "module": "engine",
+      "rva": "0x158000",
+      "sha256": "ba215ade4770b3ebad3738758696d6f17e7b5b1a59e573a77e1d8d8454386f3f",
+      "source": "code"
+    },
+    {
+      "bytes": 4,
+      "meaning": "Local Z strict comparison zero",
+      "module": "entitiesmp",
+      "rva": "0x2b4478",
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcNak1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d73f4",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcPanzer1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d807c",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcCrossBow1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d1974",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcBlazer1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d6154",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcGolem1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d3a34",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcSoulCannon1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d8fe4",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcLongBow1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d5684",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcTaurus1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d9d6c",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcIceWind1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d470c",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcDragon1 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d281c",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcNak3 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d78a4",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcPanzer2 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d82fc",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcPanzer3 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d8584",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcCrossBow2 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d1bfc",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcBlazer2 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d63d4",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcBlazer3 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d665c",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcGolem3 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d3ef4",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 4,
+      "meaning": "CNpcTaurus2 exact virtual64",
+      "module": "entitiesmp",
+      "rva": "0x2d9ffc",
+      "sha256": "482e1a9ad54ed52f46c0dcbfb351d44326b2d0cca2fc1cd6e466b59346665cdf",
+      "source": "rdata"
+    },
+    {
+      "bytes": 61,
+      "meaning": "BBox stretch multiplies each bound by absolute scale",
+      "module": "engine",
+      "rva": "0xd9890",
+      "sha256": "405cddd6f0a1436951072c034d6781a4d283e5477fab906a53a5a5cab5e09078",
+      "source": "code"
+    },
+    {
+      "bytes": 42,
+      "meaning": "Radius validation helper and false result",
+      "module": "engine",
+      "rva": "0x43dc0",
+      "sha256": "835073f74477cec46c055df4f3c9bd0d64b09661571a9790e38de3c1a30ae57b",
+      "source": "code"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b32a8",
+      "name": "?GetLerpedPlacement@CMovableEntity@@UAE?AVCPlacement3D@@XZ",
+      "liveExportRva": "0x19e390"
+    },
+    {
+      "iatRva": "0x2b352c",
+      "name": "?pwGetRelativePosition@@YA?AV?$Vector@M$02@@AAV1@AAV?$Matrix@M$02$02@@@Z",
+      "liveExportRva": "0x189850"
+    }
+  ],
+  "liveExports": [
+    {
+      "module": "entitiesmp",
+      "name": "??0CPlayer@@QAE@XZ",
+      "rva": "0x158db0"
+    },
+    {
+      "module": "engine",
+      "name": "?MakeRotationMatrixFast@@YAXAAV?$Matrix@M$02$02@@ABV?$Vector@M$02@@@Z",
+      "rva": "0x443b0"
+    },
+    {
+      "module": "engine",
+      "name": "?UpdateSpatialRange@CEntity@@QAEXXZ",
+      "rva": "0x122b40"
+    },
+    {
+      "module": "engine",
+      "name": "?GetAllFramesBBox@CModelInstance@@QAEXAAV?$AABBox@M$02@@@Z",
+      "rva": "0x158000"
+    }
+  ],
+  "concreteClasses": [
+    {
+      "class": "CNpcNak1",
+      "webKey": "nak",
+      "vtable": "0x2d7390",
+      "placementSlotRva": "0x2d73f4",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcPanzer1",
+      "webKey": "panzer",
+      "vtable": "0x2d8018",
+      "placementSlotRva": "0x2d807c",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcCrossBow1",
+      "webKey": "crossbow",
+      "vtable": "0x2d1910",
+      "placementSlotRva": "0x2d1974",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcBlazer1",
+      "webKey": "blazer",
+      "vtable": "0x2d60f0",
+      "placementSlotRva": "0x2d6154",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcGolem1",
+      "webKey": "golem",
+      "vtable": "0x2d39d0",
+      "placementSlotRva": "0x2d3a34",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcSoulCannon1",
+      "webKey": "soulcannon",
+      "vtable": "0x2d8f80",
+      "placementSlotRva": "0x2d8fe4",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcLongBow1",
+      "webKey": "longbow",
+      "vtable": "0x2d5620",
+      "placementSlotRva": "0x2d5684",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcTaurus1",
+      "webKey": "taurus",
+      "vtable": "0x2d9d08",
+      "placementSlotRva": "0x2d9d6c",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcIceWind1",
+      "webKey": "icewind",
+      "vtable": "0x2d46a8",
+      "placementSlotRva": "0x2d470c",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcDragon1",
+      "webKey": "dragon",
+      "vtable": "0x2d27b8",
+      "placementSlotRva": "0x2d281c",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcNak3",
+      "webKey": "bloodnak",
+      "vtable": "0x2d7840",
+      "placementSlotRva": "0x2d78a4",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcPanzer2",
+      "webKey": "blackpenzer",
+      "vtable": "0x2d8298",
+      "placementSlotRva": "0x2d82fc",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcPanzer3",
+      "webKey": "assaultpanzer",
+      "vtable": "0x2d8520",
+      "placementSlotRva": "0x2d8584",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcCrossBow2",
+      "webKey": "blackcrossbow",
+      "vtable": "0x2d1b98",
+      "placementSlotRva": "0x2d1bfc",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcBlazer2",
+      "webKey": "blackblazer",
+      "vtable": "0x2d6370",
+      "placementSlotRva": "0x2d63d4",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcBlazer3",
+      "webKey": "skyblazer",
+      "vtable": "0x2d65f8",
+      "placementSlotRva": "0x2d665c",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcGolem3",
+      "webKey": "irongolem",
+      "vtable": "0x2d3e90",
+      "placementSlotRva": "0x2d3ef4",
+      "placementThunkRva": "0x24da8e"
+    },
+    {
+      "class": "CNpcTaurus2",
+      "webKey": "blacktaurus",
+      "vtable": "0x2d9f98",
+      "placementSlotRva": "0x2d9ffc",
+      "placementThunkRva": "0x24da8e"
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "proven": 3,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion.fear-lerped-position-identity",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The eighteen original Cell ECL/descriptor/factory/vtable chains inherited from the fresh reaction proof all have virtual+64 pointing to thunk24da8e. The named CPlayer constructor installs vtable2dda38 with the same slot. This thunk imports the live CMovableEntity::GetLerpedPlacement19e390. Its returned position interpolates old placement+288 and current placement+3c using a flag/timer-dependent fraction; it is not universally the current root position."
+    },
+    {
+      "id": "potion.fear-receiver-local-front",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "CNpcBase::IsInFront gets inflictor and receiver virtual+64 placements, stores receiver-minus-inflictor components as float32, and passes that vector with receiver+54 to named pwGetRelativePosition189850. The helper transposes the row-major matrix and stores localZ=(dy*m12+dz*m22)+dx*m02 as float32; only localZ>0 is true. Native MakeRotationMatrixFast has third column [sin(heading)*cos(pitch), -sin(pitch), cos(heading)*cos(pitch)]. Thus upright yaw uses [sin(yaw),0,cos(yaw)] and a source in receiver local negativeZ is front. This closes the coordinate equation, not native interpolation timing or every placement writer."
+    },
+    {
+      "id": "potion.fear-classification-radius-origin",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Named CEntity::UpdateSpatialRange122b40 initializes entity+88 to-1 and leaves early for flag2. For SKA render9/10 it calls named GetAllFramesBBox158000, reads model bounds+9c/+a8 and stretches them by absolute model+90 components. A separate copied box gets virtual+ d8 classification stretch and is stored at entity+8c. The radius at+88 uses max(length(stretched minimum corner), length(stretched maximum corner)) from the pre-classification-stretch box; a false result from helper43dc0 replaces it with1. This is separate from entity+84 collision-sphere construction and does not prove that the classification cube encloses every sphere."
+    }
+  ],
+  "completeFearRuntimeParity": false,
+  "classificationCubeRedundant": false,
+  "limitations": [
+    "The range query still requires native zoning brush/sector membership and live entity links. An offline actor-list adapter does not reproduce that discovery.",
+    "The proof does not join authored all-frame bounds or all classification updates to current Web actors, and does not permit omitting classification as mathematically redundant.",
+    "Current Web positions in place of native GetLerpedPlacement results are an explicit interpolation adaptation. The provided pure helper requires supplied positions and matrix.",
+    "Native x87 FSIN/FCOS precision, exceptional values, process precision state and every entity matrix writer are not emulated or declared numerically identical.",
+    "Team-byte ownership, session-mode mapping, objective Golem masses, force integration, queued receiver events and complete recovery playback remain separate proofs."
+  ]
+}

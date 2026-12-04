@@ -1,0 +1,1 @@
+import{n as e}from"./rakionAlphaNotice-DXO-EoEI.js";export{e as showAlphaNotice};

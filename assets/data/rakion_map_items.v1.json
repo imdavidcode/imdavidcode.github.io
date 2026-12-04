@@ -1,0 +1,1400 @@
+{
+  "schema": "rakion.map-items",
+  "schemaVersion": 1,
+  "generator": "tools/verify_radar_mapitem_native.py",
+  "evidence": "public/assets/data/rakion_radar_mapitem_native_evidence.v1.json",
+  "units": "native Serious Engine metres (Three.js scene = native * scene scale); angles in degrees",
+  "rules": {
+    "pickup": "local passer (EPass) of an active item whose stat is below max; CP item AddCP(amount), health item AddHP(amount) (claims mapitem-pass-touch, mapitem-can-pick, mapitem-apply)",
+    "respawnSeconds": "per item 'Respawn Time' (claim mapitem-respawn-wait)",
+    "popInSeconds": 1.0,
+    "popInAlpha": "(int)(t * 240 + 5)",
+    "popInStretch": "stretch * t + 0.1",
+    "inactiveColor": "0xFFFFFF05",
+    "inactiveStretch": 0.1,
+    "sound": {
+      "clip": "SoundsSV/effects/ItemGet.wav",
+      "falloff": 30.0,
+      "hotSpot": 5.0,
+      "volume": 1.0,
+      "pitch": 1.0
+    },
+    "spin": {
+      "animation": "Rotation",
+      "degreesPerSecondAboutPlusY": 90.0,
+      "loopSeconds": 4.0
+    },
+    "collisionBox": {
+      "min": [-0.5, 0.0, -0.5],
+      "max": [0.5, 1.0, 0.5],
+      "source": "Cp_item.smc/Hp_item.smc"
+    },
+    "authority": "the room master arbitrates touches (claim mapitem-master-touch); the browser implements the offline single-player path only"
+  },
+  "worlds": {
+    "altar": {
+      "wld": "levelssv/altar/altar.wld",
+      "wldSha256": "6991dd76f3f8ea537b74a9efde779b6ca018353d174eee7ec0520e222ca7f404",
+      "script": "battle_204_altar.txt",
+      "items": [
+        {
+          "entityId": 824,
+          "itemId": 21,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 60.0,
+          "respawnSeconds": 30.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.0, 9.625, -69.75],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 825,
+          "itemId": 22,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 60.0,
+          "respawnSeconds": 30.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.0, 9.625, -92.25],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 826,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [47.5, 0.01, -80.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 827,
+          "itemId": 23,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.0, 0.01, -162.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 828,
+          "itemId": 24,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.0, 0.125, 0.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "cage": {
+      "wld": "levelssv/cage/cage.wld",
+      "wldSha256": "642499a3448daacf6a71ffc35cafb52c57a80d03e276497024b8ebe63398c68d",
+      "script": "battle_209_cage.txt",
+      "items": [
+        {
+          "entityId": 121,
+          "itemId": 4,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 25.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [16.5, 2.0, -42.5],
+          "angleDegrees": [-120.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 122,
+          "itemId": 5,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 25.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [25.5, 2.01, -15.5],
+          "angleDegrees": [45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 123,
+          "itemId": 6,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 30.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [41.5, 2.0, -22.5],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 124,
+          "itemId": 10,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 40.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [28.5, -1.99, 12.5],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 125,
+          "itemId": 7,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 30.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [28.5, 2.01, 27.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 126,
+          "itemId": 8,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 30.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [4.5, 2.0, 34.5],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 127,
+          "itemId": 9,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 40.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-34.5, 2.01, 34.5],
+          "angleDegrees": [45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 128,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 40.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-23.0, -1.99, -5.0],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 129,
+          "itemId": 2,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 30.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-34.5, 2.01, -13.5],
+          "angleDegrees": [45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 130,
+          "itemId": 3,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 25.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [2.5, 2.01, -21.5],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 503,
+          "itemId": 100,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-6.75, -7.99, 3.0],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "castle": {
+      "wld": "levelssv/castle/castle.wld",
+      "wldSha256": "acd7e8ac633a60fee42dc43a88fceea46a8de2153b387a54c137e46e9eafa7ac",
+      "script": "battle_206_castle.txt",
+      "items": [
+        {
+          "entityId": 228,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.5, 0.01, 0.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 307,
+          "itemId": 25,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 200.0,
+          "respawnSeconds": 20.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [63.375, 8.26, -15.375],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 310,
+          "itemId": 24,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 200.0,
+          "respawnSeconds": 20.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [68.625, 10.01, -25.25],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 400,
+          "itemId": 22,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 300.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [70.625, 8.01, -72.25],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 445,
+          "itemId": 30,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 60.0,
+          "respawnSeconds": 30.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [17.125, 3.7600002, -48.75],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 487,
+          "itemId": 26,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 200.0,
+          "respawnSeconds": 20.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-63.0, 8.26, 15.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 491,
+          "itemId": 23,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 200.0,
+          "respawnSeconds": 20.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-68.25, 9.885, 25.625],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 575,
+          "itemId": 21,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 300.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-69.625, 8.01, 72.875],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 611,
+          "itemId": 32,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 60.0,
+          "respawnSeconds": 30.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-16.875, 4.01, 49.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "covolt": {
+      "wld": "levelssv/covolt/covolt.wld",
+      "wldSha256": "54a06f76f0b25832bff1e4148e919906269df25439fef2981981c7808f27ef8f",
+      "script": "battle_205_covolt.txt",
+      "items": [
+        {
+          "entityId": 393,
+          "itemId": 21,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.125, -31.99, 13.125],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 394,
+          "itemId": 22,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.125, -31.99, -13.875],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 395,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.0, 24.009764, 0.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "draco": {
+      "wld": "levelssv/draco/draco.wld",
+      "wldSha256": "2a79bee19d997df758fe619434ade24fc010ce2e7d38d2cda4008714a370c8fb",
+      "script": "battle_202_draco.txt",
+      "items": [
+        {
+          "entityId": 1857,
+          "itemId": 21,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-159.875, 0.2757895, -186.875],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 1858,
+          "itemId": 22,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.125, 1.5432626, 5.125],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 1859,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-233.0, -29.99, 60.75],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "gravity": {
+      "wld": "levelssv/gravity/gravity.wld",
+      "wldSha256": "b4d8b91b3df2b99818099bd021fd98615b339bef90dc0f72c035ceb078429501",
+      "script": "battle_210_gravity.txt",
+      "items": [
+        {
+          "entityId": 79,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-14.0, -20.0, -5.875],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 80,
+          "itemId": 2,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [14.0, -20.0, 6.125],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 84,
+          "itemId": 13,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 250.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-10.0, 7.4099064, 24.75],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 338,
+          "itemId": 3,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 200.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-12.75, 5.01, 21.375],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 339,
+          "itemId": 4,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 200.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [12.375, 5.01, -21.625],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 340,
+          "itemId": 5,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 50.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [3.5, 17.01, 0.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 341,
+          "itemId": 6,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 50.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-3.5, 17.0, 0.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "icefield": {
+      "wld": "levelssv/icefield/icefield.wld",
+      "wldSha256": "074d0bfdb8bf5a240695643b334836ec7f9d6a6a78ef9391d7d6e08c3e76651e",
+      "script": "battle_200_icefield.txt",
+      "items": [
+        {
+          "entityId": 7180,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-112.875, 4.4347577, 49.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 7181,
+          "itemId": 3,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 150.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.5, 8.01, 0.375],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 7182,
+          "itemId": 2,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [36.0, 12.3274555, -86.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 7202,
+          "itemId": 31,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 250.0,
+          "respawnSeconds": 30.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [97.0, 6.3571362, -7.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 7203,
+          "itemId": 32,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 250.0,
+          "respawnSeconds": 30.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-5.875, 4.01, 86.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "lava": {
+      "wld": "levelssv/lava/lava.wld",
+      "wldSha256": "bb42b63c8f372954b1772e75a60edbf70d8b20d82212a61f46b59265d7f1945c",
+      "script": "battle_207_lava.txt",
+      "items": [
+        {
+          "entityId": 59,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 40.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-26.5, 3.01, 26.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 60,
+          "itemId": 2,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 40.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-26.5, 3.01, -26.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 61,
+          "itemId": 3,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 40.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [26.5, 3.01, -26.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 62,
+          "itemId": 4,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 40.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [26.5, 3.0, 26.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 63,
+          "itemId": 5,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.0, 3.01, 0.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "lava2": {
+      "wld": "levelssv/lava2/lava2.wld",
+      "wldSha256": "eaf3707fd440d6a783f88dd3d1cde260d93e0071c8b3e25e378ecca0f16ea142",
+      "script": "battle_208_lava2.txt",
+      "items": [
+        {
+          "entityId": 65,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [16.3125, 3.515625, 34.84375],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 66,
+          "itemId": 2,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 150.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-1.9375, 3.515625, -37.90625],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 67,
+          "itemId": 3,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-10.0, 2.51, 19.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 530,
+          "itemId": 10,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 250.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-1.8125, 3.51, -32.15625],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 531,
+          "itemId": 12,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 200.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-26.34375, 3.51, 1.71875],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "mammoth": {
+      "wld": "levelssv/mammoth/mammoth.wld",
+      "wldSha256": "be2284e925fff68a5982a0506793f2bafd52b636c5c0e832ef1e4f7ed8341438",
+      "script": "battle_211_mammoth.txt",
+      "items": [
+        {
+          "entityId": 134,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [39.0, 3.5316048, 10.75],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 135,
+          "itemId": 3,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 50.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-13.75, -4.021185, 9.0],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 136,
+          "itemId": 2,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-37.5, 2.9764006, -31.0],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 160,
+          "itemId": 10,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 250.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-2.6875, -1.8875, -2.875],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 161,
+          "itemId": 11,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 250.0,
+          "respawnSeconds": 40.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-6.0625, -1.89, 4.875],
+          "angleDegrees": [-45.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "snake": {
+      "wld": "levelssv/snake/snake.wld",
+      "wldSha256": "151a77445751d6b6f2465fb6e00f99b9ac1f1d6eb4fb3f42a1094c2b64b0ebf0",
+      "script": "battle_203_snake.txt",
+      "items": [
+        {
+          "entityId": 1126,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 60.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.0, 7.5, -51.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 1127,
+          "itemId": 21,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [26.0, 8.5, 45.5],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 1128,
+          "itemId": 22,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [-26.0, 8.51, 46.25],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 1134,
+          "itemId": 2,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 60.0,
+          "respawnSeconds": 30.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.0, 8.0, 0.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "stageh": {
+      "wld": "levelssv/stageh/stageh.wld",
+      "wldSha256": "b6a938639409ea2dd52b1215baac9f11fb95c06dab216d96aa956ea6e7fb9ccb",
+      "script": "stage_009.txt",
+      "items": [
+        {
+          "entityId": 348,
+          "itemId": 201,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 200.0,
+          "respawnSeconds": 20.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [18.5, -35.0, 49.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    },
+    "tomb": {
+      "wld": "levelssv/tomb/tomb.wld",
+      "wldSha256": "6a8c12c7c385b0fd9b0dfefa7f707d6798f7be2d5bbf4976017961876cceafff",
+      "script": "battle_201_tomb.txt",
+      "items": [
+        {
+          "entityId": 7608,
+          "itemId": 1,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 60.0,
+          "respawnSeconds": 30.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [28.0, 4.0, -42.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 7609,
+          "itemId": 2,
+          "type": "health",
+          "typeValue": 0,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [97.0, 4.0, -42.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 7610,
+          "itemId": 21,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.0, 0.0, 17.0],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        },
+        {
+          "entityId": 7611,
+          "itemId": 22,
+          "type": "cp",
+          "typeValue": 1,
+          "amount": 100.0,
+          "respawnSeconds": 50.0,
+          "stretch": [1.0, 1.0, 1.0],
+          "positionNative": [0.125, 10.01, -95.875],
+          "angleDegrees": [0.0, 0.0, 0.0],
+          "serializedState": {
+            "lastPickupTick": 0.0,
+            "active": 0,
+            "pending": 0,
+            "subId": 0,
+            "activatedAt": 0.0,
+            "flag394": 1
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,4863 @@
+{
+  "schemaVersion": 1,
+  "build": 1026,
+  "proof": "selected-player-session-clock-schedule",
+  "originalExecution": false,
+  "originalEmulation": false,
+  "runtimeMounted": false,
+  "nativeSchedulerProven": false,
+  "nativeFPUContextProven": false,
+  "fullNativeParity": false,
+  "originalHashes": {
+    "rakion.bin": "3d2e2a837c827865b12c6687d59ba3f31f6875aa2bc5ea9f37a3fc488dfedb2d",
+    "gamemp.dll": "169601feab5e0c8314bd0aa5aec27248b5d12e66d8803b986b0f04d8d62a2cda",
+    "engine.dll": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+    "entitiesmp.dll": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+  },
+  "decodedHashes": {
+    "exe": "0d9608264e609316ef3f8638a9fd1723e0ed3cb2a2101eb50b4532d494f5128a",
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "exeImportTableSha256": "24eedef7f493e10e91280a285c6edc3262e5ddfc6e3e3dc2d60d9e67bcc06cf5",
+  "predecessors": [
+    {
+      "path": "public/assets/data/rakion_player_session_startup_native_evidence.v1.json",
+      "sha256": "f00b19451d3a8c36ee6b29e469acb57e399ccd087ecc3a64689c835707b1aaf2"
+    },
+    {
+      "path": "public/assets/data/rakion_player_session_clock_native_evidence.v1.json",
+      "sha256": "9466a2e11299cf06fc26d0342bfe01fb29437c882297fce4644bfda622502edd"
+    },
+    {
+      "path": "public/assets/data/rakion_player_ponytail_math_native_evidence.v1.json",
+      "sha256": "076e0ff2bf2bf894afabc885514d606717a842cd97fa879113bff12017ef10ef"
+    }
+  ],
+  "predecessorGraphsRegenerated": false,
+  "summary": {
+    "claims": 5,
+    "proven": 5,
+    "functions": 7,
+    "instructions": 2219,
+    "sourcePins": 22,
+    "operandChecks": 197,
+    "liveExports": 7,
+    "namedImports": 8,
+    "callEffectBoundaries": 360
+  },
+  "pins": [
+    {
+      "module": "exe",
+      "rva": "0xc070",
+      "bytes": 222,
+      "sha256": "0ba8ff2b5b62eb0eb15ccc7933280bcbebbd76f5857a785cc9c1ea8390e895c9",
+      "meaning": "interval-gate"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf130",
+      "bytes": 930,
+      "sha256": "2af9926c5216653d90413d42c32fe5669bf25fe6c2b1596f34e165b845734835",
+      "meaning": "draw-then-network-dispatcher"
+    },
+    {
+      "module": "exe",
+      "rva": "0x125e0",
+      "bytes": 766,
+      "sha256": "f2d45626b91b1f5ec606bf8434d942d0f8386f92930433dc817968bd0bffd236",
+      "meaning": "message-pump-and-conditional-dispatch"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a120",
+      "bytes": 1147,
+      "sha256": "7b31e2601296be2db3db800aced8cfe89667e1eac2f8cef9156f6eee94dd0d77",
+      "meaning": "game-network-method"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x183f0",
+      "bytes": 3631,
+      "sha256": "f76d87c4cbf991a4433495c0adac2b70e8291ecb7d1703c748018b52e667fbf3",
+      "meaning": "game-draw-owner"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18360",
+      "bytes": 99,
+      "sha256": "9791098e18bf42abf063843387906c33e6816f43f4e46ccd5fea7ee633ffdd72",
+      "meaning": "game-create"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x17150",
+      "bytes": 49,
+      "sha256": "c4cd410ec57251c4ec9a2d4fd862babee279d3c886e68f52d4437a3240eb3d7c",
+      "meaning": "game-constructor-vfptr-prefix"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0xdf90",
+      "bytes": 1526,
+      "sha256": "7b9329b49d04cbe3280a5044b8bcceb4c8dcf380072c6a6c4f87a917b10d4a97",
+      "meaning": "game-second-slot-complete-normal-body"
+    },
+    {
+      "module": "exe",
+      "rva": "0xbcb3",
+      "bytes": 12,
+      "sha256": "cda42e053ad5ae1d349dc1b99c68b5c00edba5df5cab08ffae78f20a2a4a7613",
+      "meaning": "game-create-return-store"
+    },
+    {
+      "module": "engine",
+      "rva": "0xf5b80",
+      "bytes": 22,
+      "sha256": "5ef204a1c52e0d046c03aa7168a35a607e965728de9528c8c907972ebb2a1f38",
+      "meaning": "separate-startup-main-loop-call"
+    },
+    {
+      "module": "engine",
+      "rva": "0xf5960",
+      "bytes": 32,
+      "sha256": "e061f8b1a8be91ffc9f5ecee614a9cc64b68df0db2ecc836247e2befad8659e1",
+      "meaning": "join-session-live-entry"
+    },
+    {
+      "module": "entitiesmp",
+      "rva": "0x2ddb34",
+      "bytes": 4,
+      "sha256": "c131e21ea4458dd071311dab214bd74bc8556c84fb8fed3d55a28bf016f74ed7",
+      "meaning": "player-render-game-view-slot"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x29640",
+      "bytes": 4,
+      "sha256": "12a94b09c2088da6684d3b00471f8f4545e9aedf0528f9af5328fef1810d035b",
+      "meaning": "game-vtable-0x48",
+      "hex": "f0830110"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x29644",
+      "bytes": 4,
+      "sha256": "2dc7e095d37ae45dcdfd9145ff1ef162d1a4f25420054a0a4fb517b829ddec82",
+      "meaning": "game-vtable-0x4c",
+      "hex": "20a10110"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x29650",
+      "bytes": 4,
+      "sha256": "38a243c0ea781a5cc92cb8b77626157008d4cfd1c6ddaac4f9241376b4e48a2b",
+      "meaning": "game-vtable-0x58",
+      "hex": "90df0010"
+    },
+    {
+      "module": "exe",
+      "rva": "0xd1954",
+      "bytes": 4,
+      "sha256": "9d459b445179d46efc315fd7ef9a5c8185bd7f3e2860dc6d325ab1b85acf6a96",
+      "meaning": "interval-unsigned-correction",
+      "hex": "0000804f"
+    },
+    {
+      "module": "exe",
+      "rva": "0xd3380",
+      "bytes": 4,
+      "sha256": "0835a5c87ba00a93f8d84fb3bdf20866024a13fc710fc1225e3d67073543bba0",
+      "meaning": "interval-milliseconds-seconds",
+      "hex": "6f12833a"
+    },
+    {
+      "module": "exe",
+      "rva": "0xd178c",
+      "bytes": 4,
+      "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+      "meaning": "interval-reciprocal-one",
+      "hex": "0000803f"
+    },
+    {
+      "module": "exe",
+      "rva": "0xfc0fc",
+      "bytes": 4,
+      "sha256": "621293836cafba765c105b23559d2564fbca2932bc13ebfebe9a63b7f393c3cd",
+      "meaning": "serialized-active-rate-default",
+      "hex": "3c000000"
+    },
+    {
+      "module": "exe",
+      "rva": "0xfc100",
+      "bytes": 4,
+      "sha256": "075de2b906dbd7066da008cab735bee896370154603579a50122f9b88545bd45",
+      "meaning": "serialized-iconic-rate-default",
+      "hex": "0a000000"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x12f90",
+      "bytes": 1,
+      "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e",
+      "meaning": "game-hook-fc-noop-complete-normal-body-coverage"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x296f4",
+      "bytes": 4,
+      "sha256": "e700f187dab941a6f6b0303d1764191a7b3eec0f2b180f262b7c8d01b2bc8efd",
+      "hex": "902f0110",
+      "meaning": "current-CGame-serialized-hook-target"
+    }
+  ],
+  "cfg": [
+    {
+      "id": "interval-gate",
+      "module": "exe",
+      "entryRva": "0xc070",
+      "endRvaExclusive": "0xc14e",
+      "instructionCount": 68,
+      "instructionsSha256": "dee5a2ae147024f0c90be52ca0c9bb9846473df8ebf57a7b35c1f71768092e02"
+    },
+    {
+      "id": "draw-then-network-dispatcher",
+      "module": "exe",
+      "entryRva": "0xf130",
+      "endRvaExclusive": "0xf4d2",
+      "instructionCount": 254,
+      "instructionsSha256": "03be08dc01ee3cadac0bc2a23ed8a69f31056bbb73a658415acdfda5421542a2"
+    },
+    {
+      "id": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "entryRva": "0x125e0",
+      "endRvaExclusive": "0x128de",
+      "instructionCount": 237,
+      "instructionsSha256": "bc613a568784b4f03b7a9ad3ed66e09da8d0343adcb90e383e12d3cc5d903e25"
+    },
+    {
+      "id": "game-network-method",
+      "module": "gamemp",
+      "entryRva": "0x1a120",
+      "endRvaExclusive": "0x1a59b",
+      "instructionCount": 298,
+      "instructionsSha256": "f5ad4e1ffeb3f85fe1bb052bc81cecd971402eef5f15699641bccfe4f48d6f7a"
+    },
+    {
+      "id": "game-draw-owner",
+      "module": "gamemp",
+      "entryRva": "0x183f0",
+      "endRvaExclusive": "0x1921f",
+      "instructionCount": 964,
+      "instructionsSha256": "a398550e95cadd0bb61254debda8693ed397c1065532ed6ae940526cd03e9e91"
+    },
+    {
+      "id": "game-second-slot",
+      "module": "gamemp",
+      "entryRva": "0xdf90",
+      "endRvaExclusive": "0xe586",
+      "instructionCount": 397,
+      "instructionsSha256": "a589ff8ad654900a468757e6a44acbbf295949bf426dfcc3f72d970eeda86ff5"
+    },
+    {
+      "id": "game-hook-fc-noop",
+      "module": "gamemp",
+      "entryRva": "0x12f90",
+      "endRvaExclusive": "0x12f91",
+      "instructionCount": 1,
+      "instructionsSha256": "dccefef18ee4071662ba3538158772b52c0efefe474a790addffbce839c1f354"
+    }
+  ],
+  "operands": [
+    {
+      "module": "exe",
+      "rva": "0xf14b",
+      "hex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf14d",
+      "hex": "8b8e98010000",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi + 0x198]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf153",
+      "hex": "8b16",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esi]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf155",
+      "hex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf157",
+      "hex": "6a01",
+      "mnemonic": "push",
+      "operands": "1"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf159",
+      "hex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf15a",
+      "hex": "ff5048",
+      "mnemonic": "call",
+      "operands": "dword ptr [eax + 0x48]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf15d",
+      "hex": "8b8e98010000",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi + 0x198]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf163",
+      "hex": "8b16",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esi]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf165",
+      "hex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf167",
+      "hex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf168",
+      "hex": "ff5058",
+      "mnemonic": "call",
+      "operands": "dword ptr [eax + 0x58]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf44f",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf451",
+      "hex": "e8dafaffff",
+      "mnemonic": "call",
+      "operands": "0xef30"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf456",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf458",
+      "hex": "e823d9ffff",
+      "mnemonic": "call",
+      "operands": "0xcd80"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf45d",
+      "hex": "8b8690010000",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi + 0x190]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf463",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf464",
+      "hex": "ff15d4114d00",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x4d11d4]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf46a",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf46c",
+      "hex": "750d",
+      "mnemonic": "jne",
+      "operands": "0xf47b"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf46e",
+      "hex": "8b8e9c010000",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi + 0x19c]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf474",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf475",
+      "hex": "ff15c8064d00",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x4d06c8]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf47b",
+      "hex": "8b8e98010000",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi + 0x198]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf481",
+      "hex": "8b8190040000",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx + 0x490]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf487",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf489",
+      "hex": "7417",
+      "mnemonic": "je",
+      "operands": "0xf4a2"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf48b",
+      "hex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf48d",
+      "hex": "ff504c",
+      "mnemonic": "call",
+      "operands": "dword ptr [eax + 0x4c]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf490",
+      "hex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf491",
+      "hex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf492",
+      "hex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf493",
+      "hex": "8b4c240c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0xc]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf497",
+      "hex": "64890d00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], ecx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf49e",
+      "hex": "83c418",
+      "mnemonic": "add",
+      "operands": "esp, 0x18"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4a1",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4a2",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4a4",
+      "hex": "e897b3ffff",
+      "mnemonic": "call",
+      "operands": "0xa840"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4a9",
+      "hex": "8b0d50064d00",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x4d0650]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4af",
+      "hex": "8b09",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ecx]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4b1",
+      "hex": "ff151c044d00",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x4d041c]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4b7",
+      "hex": "8b4c2418",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x18]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4bb",
+      "hex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4bc",
+      "hex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4bd",
+      "hex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4be",
+      "hex": "64890d00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], ecx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4c5",
+      "hex": "83c418",
+      "mnemonic": "add",
+      "operands": "esp, 0x18"
+    },
+    {
+      "module": "exe",
+      "rva": "0xf4c8",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "exe",
+      "rva": "0x1269d",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0x1269f",
+      "hex": "e8cc99ffff",
+      "mnemonic": "call",
+      "operands": "0xc070"
+    },
+    {
+      "module": "exe",
+      "rva": "0x126a4",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0x126a6",
+      "hex": "7407",
+      "mnemonic": "je",
+      "operands": "0x126af"
+    },
+    {
+      "module": "exe",
+      "rva": "0x126a8",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0x126aa",
+      "hex": "e881caffff",
+      "mnemonic": "call",
+      "operands": "0xf130"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc070",
+      "hex": "a0ecee4f00",
+      "mnemonic": "mov",
+      "operands": "al, byte ptr [0x4feeec]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc075",
+      "hex": "83ec08",
+      "mnemonic": "sub",
+      "operands": "esp, 8"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc078",
+      "hex": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc079",
+      "hex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc07a",
+      "hex": "8b35fc114d00",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [0x4d11fc]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc080",
+      "hex": "bb01000000",
+      "mnemonic": "mov",
+      "operands": "ebx, 1"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc085",
+      "hex": "84c3",
+      "mnemonic": "test",
+      "operands": "bl, al"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc087",
+      "hex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc088",
+      "hex": "8bf9",
+      "mnemonic": "mov",
+      "operands": "edi, ecx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc08a",
+      "hex": "7520",
+      "mnemonic": "jne",
+      "operands": "0xc0ac"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc08c",
+      "hex": "091decee4f00",
+      "mnemonic": "or",
+      "operands": "dword ptr [0x4feeec], ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc092",
+      "hex": "ffd6",
+      "mnemonic": "call",
+      "operands": "esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc094",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc096",
+      "hex": "89442410",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x10], eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc09a",
+      "hex": "db442410",
+      "mnemonic": "fild",
+      "operands": "dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc09e",
+      "hex": "7d06",
+      "mnemonic": "jge",
+      "operands": "0xc0a6"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0a0",
+      "hex": "d80554194d00",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x4d1954]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0a6",
+      "hex": "d91de8ee4f00",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [0x4feee8]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0ac",
+      "hex": "ffd6",
+      "mnemonic": "call",
+      "operands": "esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0ae",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0b0",
+      "hex": "89442410",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x10], eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0b4",
+      "hex": "db442410",
+      "mnemonic": "fild",
+      "operands": "dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0b8",
+      "hex": "7d06",
+      "mnemonic": "jge",
+      "operands": "0xc0c0"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0ba",
+      "hex": "d80554194d00",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x4d1954]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0c0",
+      "hex": "d825e8ee4f00",
+      "mnemonic": "fsub",
+      "operands": "dword ptr [0x4feee8]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0c6",
+      "hex": "a1fcc04f00",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x4fc0fc]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0cb",
+      "hex": "3bc3",
+      "mnemonic": "cmp",
+      "operands": "eax, ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0cd",
+      "hex": "d80d80334d00",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [0x4d3380]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0d3",
+      "hex": "d95c2410",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0d7",
+      "hex": "7d07",
+      "mnemonic": "jge",
+      "operands": "0xc0e0"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0d9",
+      "hex": "8bc3",
+      "mnemonic": "mov",
+      "operands": "eax, ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0db",
+      "hex": "a3fcc04f00",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x4fc0fc], eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0e0",
+      "hex": "391d00c14f00",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [0x4fc100], ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0e6",
+      "hex": "7d06",
+      "mnemonic": "jge",
+      "operands": "0xc0ee"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0e8",
+      "hex": "891d00c14f00",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x4fc100], ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0ee",
+      "hex": "8944240c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0xc], eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0f2",
+      "hex": "8b8790010000",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [edi + 0x190]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0f8",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0f9",
+      "hex": "ff15d4114d00",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x4d11d4]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc0ff",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc101",
+      "hex": "740a",
+      "mnemonic": "je",
+      "operands": "0xc10d"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc103",
+      "hex": "8b0d00c14f00",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x4fc100]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc109",
+      "hex": "894c240c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0xc], ecx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc10d",
+      "hex": "db44240c",
+      "mnemonic": "fild",
+      "operands": "dword ptr [esp + 0xc]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc111",
+      "hex": "d83d8c174d00",
+      "mnemonic": "fdivr",
+      "operands": "dword ptr [0x4d178c]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc117",
+      "hex": "d85c2410",
+      "mnemonic": "fcomp",
+      "operands": "dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc11b",
+      "hex": "dfe0",
+      "mnemonic": "fnstsw",
+      "operands": "ax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc11d",
+      "hex": "f6c441",
+      "mnemonic": "test",
+      "operands": "ah, 0x41"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc120",
+      "hex": "7509",
+      "mnemonic": "jne",
+      "operands": "0xc12b"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc122",
+      "hex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc123",
+      "hex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc124",
+      "hex": "33c0",
+      "mnemonic": "xor",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc126",
+      "hex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc127",
+      "hex": "83c408",
+      "mnemonic": "add",
+      "operands": "esp, 8"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc12a",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "exe",
+      "rva": "0xc12b",
+      "hex": "ffd6",
+      "mnemonic": "call",
+      "operands": "esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc12d",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc12f",
+      "hex": "89442410",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x10], eax"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc133",
+      "hex": "db442410",
+      "mnemonic": "fild",
+      "operands": "dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc137",
+      "hex": "7d06",
+      "mnemonic": "jge",
+      "operands": "0xc13f"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc139",
+      "hex": "d80554194d00",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [0x4d1954]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc13f",
+      "hex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc140",
+      "hex": "d91de8ee4f00",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [0x4feee8]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc146",
+      "hex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc147",
+      "hex": "8bc3",
+      "mnemonic": "mov",
+      "operands": "eax, ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc149",
+      "hex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc14a",
+      "hex": "83c408",
+      "mnemonic": "add",
+      "operands": "esp, 8"
+    },
+    {
+      "module": "exe",
+      "rva": "0xc14d",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "exe",
+      "rva": "0xbcb3",
+      "hex": "ff15e4084d00",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x4d08e4]"
+    },
+    {
+      "module": "exe",
+      "rva": "0xbcb9",
+      "hex": "898698010000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x198], eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18375",
+      "hex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18376",
+      "hex": "68b0250000",
+      "mnemonic": "push",
+      "operands": "0x25b0"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1837b",
+      "hex": "e828940000",
+      "mnemonic": "call",
+      "operands": "0x217a8"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18380",
+      "hex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18383",
+      "hex": "890424",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp], eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18386",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18388",
+      "hex": "c744240c00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0xc], 0"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18390",
+      "hex": "741b",
+      "mnemonic": "je",
+      "operands": "0x183ad"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18392",
+      "hex": "8bc8",
+      "mnemonic": "mov",
+      "operands": "ecx, eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18394",
+      "hex": "e8b7edffff",
+      "mnemonic": "call",
+      "operands": "0x17150"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18399",
+      "hex": "a3ec6f0310",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x10036fec], eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1839e",
+      "hex": "8b4c2404",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 4]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x183a2",
+      "hex": "64890d00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], ecx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x183a9",
+      "hex": "83c410",
+      "mnemonic": "add",
+      "operands": "esp, 0x10"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x183ac",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1716b",
+      "hex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1716d",
+      "hex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1716e",
+      "hex": "8d4e40",
+      "mnemonic": "lea",
+      "operands": "ecx, [esi + 0x40]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x17171",
+      "hex": "89742410",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x10], esi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x17175",
+      "hex": "c706f8950210",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi], 0x100295f8"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a56f",
+      "hex": "33db",
+      "mnemonic": "xor",
+      "operands": "ebx, ebx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a571",
+      "hex": "399e90040000",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [esi + 0x490], ebx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a577",
+      "hex": "897dfc",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ebp - 4], edi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a57a",
+      "hex": "740e",
+      "mnemonic": "je",
+      "operands": "0x1a58a"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a57c",
+      "hex": "8b0de8630210",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x100263e8]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a582",
+      "hex": "8b09",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ecx]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a584",
+      "hex": "ff1574600210",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x10026074]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a58a",
+      "hex": "8b4df4",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ebp - 0xc]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a58d",
+      "hex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a58e",
+      "hex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a58f",
+      "hex": "64890d00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], ecx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a596",
+      "hex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a597",
+      "hex": "8be5",
+      "mnemonic": "mov",
+      "operands": "esp, ebp"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a599",
+      "hex": "5d",
+      "mnemonic": "pop",
+      "operands": "ebp"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1a59a",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18803",
+      "hex": "a160620310",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x10036260]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18808",
+      "hex": "33db",
+      "mnemonic": "xor",
+      "operands": "ebx, ebx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1880a",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1880c",
+      "hex": "7e51",
+      "mnemonic": "jle",
+      "operands": "0x1885f"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1880e",
+      "hex": "bea8720310",
+      "mnemonic": "mov",
+      "operands": "esi, 0x100372a8"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18813",
+      "hex": "85f6",
+      "mnemonic": "test",
+      "operands": "esi, esi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18815",
+      "hex": "743b",
+      "mnemonic": "je",
+      "operands": "0x18852"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18817",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18819",
+      "hex": "ff15e0630210",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x100263e0]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1881f",
+      "hex": "8b049d986a0310",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ebx*4 + 0x10036a98]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18826",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18828",
+      "hex": "741b",
+      "mnemonic": "je",
+      "operands": "0x18845"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1882a",
+      "hex": "8bc8",
+      "mnemonic": "mov",
+      "operands": "ecx, eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1882c",
+      "hex": "8b450c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ebp + 0xc]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1882f",
+      "hex": "8b11",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18831",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18832",
+      "hex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18833",
+      "hex": "c705c070031001000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x100370c0], 1"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1883d",
+      "hex": "ff92fc000000",
+      "mnemonic": "call",
+      "operands": "dword ptr [edx + 0xfc]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18843",
+      "hex": "eb0d",
+      "mnemonic": "jmp",
+      "operands": "0x18852"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18845",
+      "hex": "68ff000000",
+      "mnemonic": "push",
+      "operands": "0xff"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1884a",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1884c",
+      "hex": "ff15a0620210",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x100262a0]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18852",
+      "hex": "a160620310",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x10036260]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18857",
+      "hex": "43",
+      "mnemonic": "inc",
+      "operands": "ebx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x18858",
+      "hex": "83c65c",
+      "mnemonic": "add",
+      "operands": "esi, 0x5c"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1885b",
+      "hex": "3bd8",
+      "mnemonic": "cmp",
+      "operands": "ebx, eax"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x1885d",
+      "hex": "7cb4",
+      "mnemonic": "jl",
+      "operands": "0x18813"
+    },
+    {
+      "module": "engine",
+      "rva": "0xf5b80",
+      "hex": "e81b90ffff",
+      "mnemonic": "call",
+      "operands": "0xeeba0"
+    },
+    {
+      "module": "engine",
+      "rva": "0xf5b85",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "engine",
+      "rva": "0xf5b87",
+      "hex": "c705f4682a3601000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362a68f4], 1"
+    },
+    {
+      "module": "engine",
+      "rva": "0xf5b91",
+      "hex": "e81afdffff",
+      "mnemonic": "call",
+      "operands": "0xf58b0"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0xdfb1",
+      "hex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0xe2b3",
+      "hex": "8b16",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esi]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0xe2b5",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0xe2b7",
+      "hex": "ff92fc000000",
+      "mnemonic": "call",
+      "operands": "dword ptr [edx + 0xfc]"
+    },
+    {
+      "module": "gamemp",
+      "rva": "0x12f90",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    }
+  ],
+  "exports": [
+    {
+      "module": "gamemp",
+      "rva": "0x18360",
+      "name": "?GAME_Create@@YAPAVCGame@@XZ"
+    },
+    {
+      "module": "engine",
+      "rva": "0xf58b0",
+      "name": "?MainLoop@CNetworkLibrary@@QAEXXZ"
+    },
+    {
+      "module": "engine",
+      "rva": "0x977b0",
+      "name": "?SwapBuffers@CViewPort@@QAEXH@Z"
+    },
+    {
+      "module": "engine",
+      "rva": "0x2ba778",
+      "name": "?_pNetwork@@3PAVCNetworkLibrary@@A"
+    },
+    {
+      "module": "engine",
+      "rva": "0xf5960",
+      "name": "?JoinSession_t@CNetworkLibrary@@QAEXABVCNetworkSession@@JVCTFileName@@@Z"
+    },
+    {
+      "module": "entitiesmp",
+      "rva": "0x2dda38",
+      "name": "??_7CPlayer@@6B@"
+    },
+    {
+      "module": "entitiesmp",
+      "rva": "0x161810",
+      "name": "?RenderGameView@CPlayer@@UAEXPAVCDrawPort@@PAX@Z"
+    }
+  ],
+  "imports": [
+    {
+      "module": "exe",
+      "iatRva": "0xd08e4",
+      "identity": {
+        "module": "GameMP.dll",
+        "name": "?GAME_Create@@YAPAVCGame@@XZ",
+        "kind": 2,
+        "namedBindingProven": true
+      },
+      "targetModule": "gamemp",
+      "targetRva": "0x18360"
+    },
+    {
+      "module": "exe",
+      "iatRva": "0xd06c8",
+      "identity": {
+        "module": "Engine.dll",
+        "name": "?SwapBuffers@CViewPort@@QAEXH@Z",
+        "kind": 2,
+        "namedBindingProven": true
+      },
+      "targetModule": "engine",
+      "targetRva": "0x977b0"
+    },
+    {
+      "module": "exe",
+      "iatRva": "0xd0650",
+      "identity": {
+        "module": "Engine.dll",
+        "name": "?_pNetwork@@3PAVCNetworkLibrary@@A",
+        "kind": 2,
+        "namedBindingProven": true
+      },
+      "targetModule": "engine",
+      "targetRva": "0x2ba778"
+    },
+    {
+      "module": "exe",
+      "iatRva": "0xd041c",
+      "identity": {
+        "module": "Engine.dll",
+        "name": "?GameInactive@CNetworkLibrary@@QAEXXZ",
+        "kind": 2,
+        "namedBindingProven": true
+      },
+      "targetModule": "engine",
+      "targetRva": "0xeefe0"
+    },
+    {
+      "module": "exe",
+      "iatRva": "0xd11d4",
+      "identity": {
+        "module": "USER32.dll",
+        "name": "IsIconic",
+        "kind": 2,
+        "namedBindingProven": true
+      }
+    },
+    {
+      "module": "exe",
+      "iatRva": "0xd11fc",
+      "identity": {
+        "module": "WINMM.dll",
+        "name": "timeGetTime",
+        "kind": 2,
+        "namedBindingProven": true
+      }
+    },
+    {
+      "module": "gamemp",
+      "iatRva": "0x26074",
+      "identity": {
+        "module": "Engine.dll",
+        "name": "?MainLoop@CNetworkLibrary@@QAEXXZ",
+        "kind": "ordinary-pe-name",
+        "nativeWrapperRequested": false
+      },
+      "targetModule": "engine",
+      "targetRva": "0xf58b0"
+    },
+    {
+      "module": "gamemp",
+      "iatRva": "0x263e8",
+      "identity": {
+        "module": "Engine.dll",
+        "name": "?_pNetwork@@3PAVCNetworkLibrary@@A",
+        "kind": "ordinary-pe-name",
+        "nativeWrapperRequested": false
+      },
+      "targetModule": "engine",
+      "targetRva": "0x2ba778"
+    }
+  ],
+  "orderChecks": {
+    "normalReturnDominance": [
+      {
+        "earlierCallRva": "0xf15a",
+        "laterCallRva": "0xf48d"
+      },
+      {
+        "earlierCallRva": "0xf168",
+        "laterCallRva": "0xf48d"
+      }
+    ],
+    "optionalSwapBeforeActiveDispatch": true,
+    "conditionalEntityRenderSite": "0x1883d",
+    "directFpuControlInstructionsInSelectedBodies": [],
+    "absenceEstablishesProducerContext": false
+  },
+  "secondSlotChecks": {
+    "receiverDefinitionRva": "0xdfb1",
+    "allOwnESIWrites": [
+      {
+        "rva": "0xdfb1",
+        "hex": "8bf1",
+        "mnemonic": "mov",
+        "operands": "esi, ecx",
+        "canReachSelectedFCHook": true
+      },
+      {
+        "rva": "0xdfe8",
+        "hex": "5e",
+        "mnemonic": "pop",
+        "operands": "esi",
+        "canReachSelectedFCHook": false
+      },
+      {
+        "rva": "0xe2cf",
+        "hex": "8b742430",
+        "mnemonic": "mov",
+        "operands": "esi, dword ptr [esp + 0x30]",
+        "canReachSelectedFCHook": false
+      },
+      {
+        "rva": "0xe350",
+        "hex": "8bf0",
+        "mnemonic": "mov",
+        "operands": "esi, eax",
+        "canReachSelectedFCHook": false
+      },
+      {
+        "rva": "0xe357",
+        "hex": "83ee0e",
+        "mnemonic": "sub",
+        "operands": "esi, 0xe",
+        "canReachSelectedFCHook": false
+      },
+      {
+        "rva": "0xe4c7",
+        "hex": "03f0",
+        "mnemonic": "add",
+        "operands": "esi, eax",
+        "canReachSelectedFCHook": false
+      },
+      {
+        "rva": "0xe51e",
+        "hex": "2bf5",
+        "mnemonic": "sub",
+        "operands": "esi, ebp",
+        "canReachSelectedFCHook": false
+      },
+      {
+        "rva": "0xe575",
+        "hex": "5e",
+        "mnemonic": "pop",
+        "operands": "esi",
+        "canReachSelectedFCHook": false
+      }
+    ],
+    "definitionDominatesSelectedFCHook": true,
+    "requiresNormalCalleeSavedESIABI": true,
+    "foreignCallABIComplianceObserved": false,
+    "currentReceiverVfptrLifetimeProven": false,
+    "hookRva": "0xe2b7",
+    "slotOffset": "0xfc",
+    "currentCGameSlotRva": "0x296f4",
+    "currentCGameTargetVA": "0x10012f90",
+    "separateCPlayerSlotRva": "0x2ddb34",
+    "separateCPlayerTargetVA": "0x35161810",
+    "sameOffsetDoesNotEstablishSameClass": true,
+    "selectedHookCompleteNormalNoopRET": true,
+    "conditionalLeafPreservesIncomingPC_RC_Masks": true,
+    "selectedClassAndNormalInvocationAreConditions": true,
+    "incomingContextSupplied": false,
+    "isCPlayerRenderGameView": false,
+    "totalCallBoundaries": 47,
+    "otherOpenCallBoundaries": 46,
+    "allCallSitesRetainedAsConservativeEffectBoundaries": true
+  },
+  "callEffectBoundaries": [
+    {
+      "owner": "interval-gate",
+      "module": "exe",
+      "rva": "0xc092",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "interval-gate",
+      "module": "exe",
+      "rva": "0xc0ac",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "interval-gate",
+      "module": "exe",
+      "rva": "0xc0f9",
+      "hex": "ff15d4114d00",
+      "operands": "dword ptr [0x4d11d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "interval-gate",
+      "module": "exe",
+      "rva": "0xc12b",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf15a",
+      "hex": "ff5048",
+      "operands": "dword ptr [eax + 0x48]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf168",
+      "hex": "ff5058",
+      "operands": "dword ptr [eax + 0x58]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf16d",
+      "hex": "e82ec9ffff",
+      "operands": "0xbaa0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf174",
+      "hex": "e837c8ffff",
+      "operands": "0xb9b0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf17d",
+      "hex": "e82ec8ffff",
+      "operands": "0xb9b0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf184",
+      "hex": "e867c90700",
+      "operands": "0x8baf0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf189",
+      "hex": "e8e2290600",
+      "operands": "0x71b70",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf190",
+      "hex": "ff154c054d00",
+      "operands": "dword ptr [0x4d054c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf19e",
+      "hex": "e86db00200",
+      "operands": "0x3a210",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf1c3",
+      "hex": "e858b00200",
+      "operands": "0x3a220",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf1ca",
+      "hex": "ff1538044d00",
+      "operands": "dword ptr [0x4d0438]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf1dd",
+      "hex": "ff15f8044d00",
+      "operands": "dword ptr [0x4d04f8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf1eb",
+      "hex": "ff15fc114d00",
+      "operands": "dword ptr [0x4d11fc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf1fa",
+      "hex": "ff1518044d00",
+      "operands": "dword ptr [0x4d0418]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf228",
+      "hex": "ff15b4084d00",
+      "operands": "dword ptr [0x4d08b4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf23a",
+      "hex": "ff15ec044d00",
+      "operands": "dword ptr [0x4d04ec]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf248",
+      "hex": "ff15e4044d00",
+      "operands": "dword ptr [0x4d04e4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf25a",
+      "hex": "ff15f4044d00",
+      "operands": "dword ptr [0x4d04f4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf269",
+      "hex": "ff15d8044d00",
+      "operands": "dword ptr [0x4d04d8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf278",
+      "hex": "ff15d8044d00",
+      "operands": "dword ptr [0x4d04d8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf2c4",
+      "hex": "ff15b4084d00",
+      "operands": "dword ptr [0x4d08b4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf2d7",
+      "hex": "ff15ec044d00",
+      "operands": "dword ptr [0x4d04ec]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf2e5",
+      "hex": "ff15e4044d00",
+      "operands": "dword ptr [0x4d04e4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf2f8",
+      "hex": "ff15f4044d00",
+      "operands": "dword ptr [0x4d04f4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf306",
+      "hex": "ff15d8044d00",
+      "operands": "dword ptr [0x4d04d8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf315",
+      "hex": "ff15d8044d00",
+      "operands": "dword ptr [0x4d04d8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf361",
+      "hex": "ff15b4084d00",
+      "operands": "dword ptr [0x4d08b4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf374",
+      "hex": "ff15ec044d00",
+      "operands": "dword ptr [0x4d04ec]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf382",
+      "hex": "ff15e4044d00",
+      "operands": "dword ptr [0x4d04e4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf395",
+      "hex": "ff15f4044d00",
+      "operands": "dword ptr [0x4d04f4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf3a3",
+      "hex": "ff15d8044d00",
+      "operands": "dword ptr [0x4d04d8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf3b2",
+      "hex": "ff15d8044d00",
+      "operands": "dword ptr [0x4d04d8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf3de",
+      "hex": "e80de6ffff",
+      "operands": "0xd9f0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf3f5",
+      "hex": "ff15d8044d00",
+      "operands": "dword ptr [0x4d04d8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf3fc",
+      "hex": "e8efd40a00",
+      "operands": "0xbc8f0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf410",
+      "hex": "ffd7",
+      "operands": "edi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf42b",
+      "hex": "ff1594054d00",
+      "operands": "dword ptr [0x4d0594]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf438",
+      "hex": "ff15bc064d00",
+      "operands": "dword ptr [0x4d06bc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf43f",
+      "hex": "ffd7",
+      "operands": "edi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf451",
+      "hex": "e8dafaffff",
+      "operands": "0xef30",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf458",
+      "hex": "e823d9ffff",
+      "operands": "0xcd80",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf464",
+      "hex": "ff15d4114d00",
+      "operands": "dword ptr [0x4d11d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf475",
+      "hex": "ff15c8064d00",
+      "operands": "dword ptr [0x4d06c8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf48d",
+      "hex": "ff504c",
+      "operands": "dword ptr [eax + 0x4c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf4a4",
+      "hex": "e897b3ffff",
+      "operands": "0xa840",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf4b1",
+      "hex": "ff151c044d00",
+      "operands": "dword ptr [0x4d041c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "draw-then-network-dispatcher",
+      "module": "exe",
+      "rva": "0xf4cb",
+      "hex": "ff15ec0d4d00",
+      "operands": "dword ptr [0x4d0dec]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12610",
+      "hex": "ffd3",
+      "operands": "ebx",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12637",
+      "hex": "ff15b0114d00",
+      "operands": "dword ptr [0x4d11b0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12642",
+      "hex": "ff1540114d00",
+      "operands": "dword ptr [0x4d1140]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1264f",
+      "hex": "e88cc2ffff",
+      "operands": "0xe8e0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12672",
+      "hex": "ffd7",
+      "operands": "edi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1267e",
+      "hex": "ffd3",
+      "operands": "ebx",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12684",
+      "hex": "e8e7f40500",
+      "operands": "0x71b70",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12691",
+      "hex": "e8daf40500",
+      "operands": "0x71b70",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12698",
+      "hex": "e8938f0600",
+      "operands": "0x7b630",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1269f",
+      "hex": "e8cc99ffff",
+      "operands": "0xc070",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x126aa",
+      "hex": "e881caffff",
+      "operands": "0xf130",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x126b1",
+      "hex": "e87a7dffff",
+      "operands": "0xa430",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x126b8",
+      "hex": "e8e3fdffff",
+      "operands": "0x124a0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x126bd",
+      "hex": "ff157c034d00",
+      "operands": "dword ptr [0x4d037c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x126c5",
+      "hex": "e8e67effff",
+      "operands": "0xa5b0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x126f3",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x126f7",
+      "hex": "e8a4350000",
+      "operands": "0x15ca0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1270d",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12711",
+      "hex": "e88a160000",
+      "operands": "0x13da0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1271b",
+      "hex": "e853da0a00",
+      "operands": "0xc0173",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1274a",
+      "hex": "ffd7",
+      "operands": "edi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1275a",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1275e",
+      "hex": "e83d350000",
+      "operands": "0x15ca0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12774",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12778",
+      "hex": "e823160000",
+      "operands": "0x13da0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12782",
+      "hex": "e8ecd90a00",
+      "operands": "0xc0173",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1278e",
+      "hex": "e85da10a00",
+      "operands": "0xbc8f0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x127aa",
+      "hex": "e801b00a00",
+      "operands": "0xbd7b0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x127b1",
+      "hex": "e8caa60a00",
+      "operands": "0xbce80",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x127c3",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x127c7",
+      "hex": "e81440ffff",
+      "operands": "0x67e0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x127d6",
+      "hex": "e815a10a00",
+      "operands": "0xbc8f0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x127ed",
+      "hex": "e8beaf0a00",
+      "operands": "0xbd7b0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x127f4",
+      "hex": "e887a60a00",
+      "operands": "0xbce80",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1280e",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12812",
+      "hex": "e889150000",
+      "operands": "0x13da0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12817",
+      "hex": "ffd7",
+      "operands": "edi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1282a",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1282e",
+      "hex": "e86d150000",
+      "operands": "0x13da0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x1283f",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12843",
+      "hex": "e8983fffff",
+      "operands": "0x67e0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12848",
+      "hex": "ffd7",
+      "operands": "edi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12856",
+      "hex": "ff15ec0d4d00",
+      "operands": "dword ptr [0x4d0dec]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12871",
+      "hex": "ffd7",
+      "operands": "edi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12878",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12885",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12890",
+      "hex": "ffd7",
+      "operands": "edi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x12897",
+      "hex": "ffd7",
+      "operands": "edi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x128a7",
+      "hex": "ff15ec0d4d00",
+      "operands": "dword ptr [0x4d0dec]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x128ad",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x128bb",
+      "hex": "ff15e4054d00",
+      "operands": "dword ptr [0x4d05e4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "message-pump-and-conditional-dispatch",
+      "module": "exe",
+      "rva": "0x128c5",
+      "hex": "ff15ec0d4d00",
+      "operands": "dword ptr [0x4d0dec]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a158",
+      "hex": "ff1518650210",
+      "operands": "dword ptr [0x10026518]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a181",
+      "hex": "ff15b0620210",
+      "operands": "dword ptr [0x100262b0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a1a5",
+      "hex": "e8f6fdffff",
+      "operands": "0x19fa0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a1b7",
+      "hex": "ff9288000000",
+      "operands": "dword ptr [edx + 0x88]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a1c9",
+      "hex": "ff929c000000",
+      "operands": "dword ptr [edx + 0x9c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a1d7",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a1e8",
+      "hex": "ff1544610210",
+      "operands": "dword ptr [0x10026144]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a1fd",
+      "hex": "ff15c4620210",
+      "operands": "dword ptr [0x100262c4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a20b",
+      "hex": "ff15b8640210",
+      "operands": "dword ptr [0x100264b8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a21d",
+      "hex": "ff155c600210",
+      "operands": "dword ptr [0x1002605c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a22d",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a239",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a246",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a253",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a260",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a26c",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a285",
+      "hex": "ff1518650210",
+      "operands": "dword ptr [0x10026518]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a2aa",
+      "hex": "ff1560600210",
+      "operands": "dword ptr [0x10026060]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a2c1",
+      "hex": "ff1554610210",
+      "operands": "dword ptr [0x10026154]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a2d9",
+      "hex": "ff1508620210",
+      "operands": "dword ptr [0x10026208]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a2e8",
+      "hex": "ff9294000000",
+      "operands": "dword ptr [edx + 0x94]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a2f4",
+      "hex": "ff150c620210",
+      "operands": "dword ptr [0x1002620c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a303",
+      "hex": "e898fcffff",
+      "operands": "0x19fa0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a314",
+      "hex": "ff9298000000",
+      "operands": "dword ptr [edx + 0x98]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a320",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a352",
+      "hex": "ff1560600210",
+      "operands": "dword ptr [0x10026060]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a364",
+      "hex": "ff1510640210",
+      "operands": "dword ptr [0x10026410]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a376",
+      "hex": "ff15d0600210",
+      "operands": "dword ptr [0x100260d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a38d",
+      "hex": "ff1554610210",
+      "operands": "dword ptr [0x10026154]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a3a5",
+      "hex": "ff1508620210",
+      "operands": "dword ptr [0x10026208]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a3b4",
+      "hex": "ff9294000000",
+      "operands": "dword ptr [edx + 0x94]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a3c0",
+      "hex": "ff150c620210",
+      "operands": "dword ptr [0x1002620c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a3ef",
+      "hex": "ff1568600210",
+      "operands": "dword ptr [0x10026068]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a433",
+      "hex": "ff155c620210",
+      "operands": "dword ptr [0x1002625c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a43c",
+      "hex": "ff15d0620210",
+      "operands": "dword ptr [0x100262d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a455",
+      "hex": "ff156c600210",
+      "operands": "dword ptr [0x1002606c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a464",
+      "hex": "ff15dc620210",
+      "operands": "dword ptr [0x100262dc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a472",
+      "hex": "ff1568600210",
+      "operands": "dword ptr [0x10026068]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a47f",
+      "hex": "ff15f8620210",
+      "operands": "dword ptr [0x100262f8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a486",
+      "hex": "ff15e0620210",
+      "operands": "dword ptr [0x100262e0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a495",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a4ba",
+      "hex": "ff1518630210",
+      "operands": "dword ptr [0x10026318]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a4cc",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a4db",
+      "hex": "ff15b8640210",
+      "operands": "dword ptr [0x100264b8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a4f1",
+      "hex": "ff15ac640210",
+      "operands": "dword ptr [0x100264ac]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a4fd",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a50a",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a515",
+      "hex": "ff156c620210",
+      "operands": "dword ptr [0x1002626c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a530",
+      "hex": "ff156c620210",
+      "operands": "dword ptr [0x1002626c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a53e",
+      "hex": "ff15dc610210",
+      "operands": "dword ptr [0x100261dc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a54e",
+      "hex": "ff15fc620210",
+      "operands": "dword ptr [0x100262fc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-network-method",
+      "module": "gamemp",
+      "rva": "0x1a584",
+      "hex": "ff1574600210",
+      "operands": "dword ptr [0x10026074]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18425",
+      "hex": "ff157c610210",
+      "operands": "dword ptr [0x1002617c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18437",
+      "hex": "ff1580610210",
+      "operands": "dword ptr [0x10026180]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18449",
+      "hex": "ff1584610210",
+      "operands": "dword ptr [0x10026184]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1845b",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18478",
+      "hex": "ff1520640210",
+      "operands": "dword ptr [0x10026420]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18497",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x184ab",
+      "hex": "ff1588610210",
+      "operands": "dword ptr [0x10026188]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x184bb",
+      "hex": "ff15c8620210",
+      "operands": "dword ptr [0x100262c8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x184d1",
+      "hex": "ff1544620210",
+      "operands": "dword ptr [0x10026244]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x184e6",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x184f6",
+      "hex": "ff154c610210",
+      "operands": "dword ptr [0x1002614c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18503",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1850e",
+      "hex": "ff5004",
+      "operands": "dword ptr [eax + 4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18513",
+      "hex": "ff1598620210",
+      "operands": "dword ptr [0x10026298]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18533",
+      "hex": "ff5004",
+      "operands": "dword ptr [eax + 4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1853d",
+      "hex": "ff158c600210",
+      "operands": "dword ptr [0x1002608c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18559",
+      "hex": "ff5248",
+      "operands": "dword ptr [edx + 0x48]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1856b",
+      "hex": "ff1590600210",
+      "operands": "dword ptr [0x10026090]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1857b",
+      "hex": "ff1594600210",
+      "operands": "dword ptr [0x10026094]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18590",
+      "hex": "ff1598600210",
+      "operands": "dword ptr [0x10026098]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x185a0",
+      "hex": "ff1518630210",
+      "operands": "dword ptr [0x10026318]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x185b8",
+      "hex": "ff159c600210",
+      "operands": "dword ptr [0x1002609c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x185ca",
+      "hex": "ff15ac640210",
+      "operands": "dword ptr [0x100264ac]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x185dd",
+      "hex": "ff15a0600210",
+      "operands": "dword ptr [0x100260a0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x185e9",
+      "hex": "ff15a4600210",
+      "operands": "dword ptr [0x100260a4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x185f9",
+      "hex": "ff15fc620210",
+      "operands": "dword ptr [0x100262fc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1860c",
+      "hex": "ff15a8600210",
+      "operands": "dword ptr [0x100260a8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18619",
+      "hex": "ff15ac600210",
+      "operands": "dword ptr [0x100260ac]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18642",
+      "hex": "ff15f4620210",
+      "operands": "dword ptr [0x100262f4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18652",
+      "hex": "ff15a4620210",
+      "operands": "dword ptr [0x100262a4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18662",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18672",
+      "hex": "ff15b0600210",
+      "operands": "dword ptr [0x100260b0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18694",
+      "hex": "ff5204",
+      "operands": "dword ptr [edx + 4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18699",
+      "hex": "ff1554640210",
+      "operands": "dword ptr [0x10026454]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x186de",
+      "hex": "ff5004",
+      "operands": "dword ptr [eax + 4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x186ea",
+      "hex": "e87197ffff",
+      "operands": "0x11e60",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18703",
+      "hex": "ff15b4600210",
+      "operands": "dword ptr [0x100260b4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1875c",
+      "hex": "ff158c610210",
+      "operands": "dword ptr [0x1002618c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x187a5",
+      "hex": "ff5614",
+      "operands": "dword ptr [esi + 0x14]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x187e8",
+      "hex": "ff15b8600210",
+      "operands": "dword ptr [0x100260b8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x187f9",
+      "hex": "ff5228",
+      "operands": "dword ptr [edx + 0x28]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18800",
+      "hex": "ff502c",
+      "operands": "dword ptr [eax + 0x2c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18819",
+      "hex": "ff15e0630210",
+      "operands": "dword ptr [0x100263e0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1883d",
+      "hex": "ff92fc000000",
+      "operands": "dword ptr [edx + 0xfc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1884c",
+      "hex": "ff15a0620210",
+      "operands": "dword ptr [0x100262a0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18892",
+      "hex": "ff523c",
+      "operands": "dword ptr [edx + 0x3c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1889f",
+      "hex": "ff1598620210",
+      "operands": "dword ptr [0x10026298]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x188ac",
+      "hex": "ff159c620210",
+      "operands": "dword ptr [0x1002629c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x188fb",
+      "hex": "ff1500640210",
+      "operands": "dword ptr [0x10026400]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18908",
+      "hex": "ff15c0600210",
+      "operands": "dword ptr [0x100260c0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1893c",
+      "hex": "ff1534630210",
+      "operands": "dword ptr [0x10026334]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18951",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18960",
+      "hex": "ff15b8640210",
+      "operands": "dword ptr [0x100264b8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18974",
+      "hex": "ff15c4600210",
+      "operands": "dword ptr [0x100260c4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18983",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18990",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18999",
+      "hex": "ff156c620210",
+      "operands": "dword ptr [0x1002626c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x189a0",
+      "hex": "ff159c660210",
+      "operands": "dword ptr [0x1002669c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x189ac",
+      "hex": "ff1534630210",
+      "operands": "dword ptr [0x10026334]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x189c2",
+      "hex": "e81981ffff",
+      "operands": "0x10ae0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x189d2",
+      "hex": "ff15f4620210",
+      "operands": "dword ptr [0x100262f4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x189df",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x189ed",
+      "hex": "ff15d0620210",
+      "operands": "dword ptr [0x100262d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a06",
+      "hex": "ff15dc630210",
+      "operands": "dword ptr [0x100263dc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a17",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a29",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a43",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a54",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a5e",
+      "hex": "ff154c610210",
+      "operands": "dword ptr [0x1002614c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a6a",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a77",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a84",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18a91",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18aa9",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18ab4",
+      "hex": "ff1590600210",
+      "operands": "dword ptr [0x10026090]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18ac3",
+      "hex": "ff5204",
+      "operands": "dword ptr [edx + 4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18ac8",
+      "hex": "ff15a8620210",
+      "operands": "dword ptr [0x100262a8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18add",
+      "hex": "ff5204",
+      "operands": "dword ptr [edx + 4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18ae2",
+      "hex": "ff1598600210",
+      "operands": "dword ptr [0x10026098]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18aed",
+      "hex": "ff5004",
+      "operands": "dword ptr [eax + 4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18af2",
+      "hex": "ff1578620210",
+      "operands": "dword ptr [0x10026278]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b03",
+      "hex": "ff15c8600210",
+      "operands": "dword ptr [0x100260c8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b1a",
+      "hex": "ff15e0620210",
+      "operands": "dword ptr [0x100262e0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b4c",
+      "hex": "ff15ac600210",
+      "operands": "dword ptr [0x100260ac]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b59",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b69",
+      "hex": "ff1530630210",
+      "operands": "dword ptr [0x10026330]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b73",
+      "hex": "ff5238",
+      "operands": "dword ptr [edx + 0x38]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b7e",
+      "hex": "ff5038",
+      "operands": "dword ptr [eax + 0x38]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b85",
+      "hex": "ff5210",
+      "operands": "dword ptr [edx + 0x10]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b8f",
+      "hex": "ff5004",
+      "operands": "dword ptr [eax + 4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18b99",
+      "hex": "ff15cc600210",
+      "operands": "dword ptr [0x100260cc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18bb6",
+      "hex": "ff15a8620210",
+      "operands": "dword ptr [0x100262a8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18bc7",
+      "hex": "ff15d0620210",
+      "operands": "dword ptr [0x100262d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18bd9",
+      "hex": "ff15d0600210",
+      "operands": "dword ptr [0x100260d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18beb",
+      "hex": "ff15d4600210",
+      "operands": "dword ptr [0x100260d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18bf3",
+      "hex": "ff156c620210",
+      "operands": "dword ptr [0x1002626c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18c01",
+      "hex": "ff15f8620210",
+      "operands": "dword ptr [0x100262f8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18c0f",
+      "hex": "ff15dc630210",
+      "operands": "dword ptr [0x100263dc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18c25",
+      "hex": "ff15d8600210",
+      "operands": "dword ptr [0x100260d8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18c3b",
+      "hex": "ff15dc600210",
+      "operands": "dword ptr [0x100260dc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18c58",
+      "hex": "ff1510640210",
+      "operands": "dword ptr [0x10026410]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18c76",
+      "hex": "ff1580610210",
+      "operands": "dword ptr [0x10026180]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18c8c",
+      "hex": "ff1584610210",
+      "operands": "dword ptr [0x10026184]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18cb3",
+      "hex": "ff15b0620210",
+      "operands": "dword ptr [0x100262b0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18d0b",
+      "hex": "ff15c8620210",
+      "operands": "dword ptr [0x100262c8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18d28",
+      "hex": "ff152c630210",
+      "operands": "dword ptr [0x1002632c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18d51",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18d5c",
+      "hex": "e8428d0000",
+      "operands": "0x21aa3",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18d8c",
+      "hex": "ff15c4630210",
+      "operands": "dword ptr [0x100263c4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18da1",
+      "hex": "ff15b0620210",
+      "operands": "dword ptr [0x100262b0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18dc1",
+      "hex": "ff15cc620210",
+      "operands": "dword ptr [0x100262cc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18de0",
+      "hex": "ff15b0620210",
+      "operands": "dword ptr [0x100262b0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18e24",
+      "hex": "ff15cc620210",
+      "operands": "dword ptr [0x100262cc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18e31",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18e40",
+      "hex": "ff15f8620210",
+      "operands": "dword ptr [0x100262f8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18e4d",
+      "hex": "ff155c620210",
+      "operands": "dword ptr [0x1002625c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18e5b",
+      "hex": "ff15c8620210",
+      "operands": "dword ptr [0x100262c8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18e7a",
+      "hex": "ffd3",
+      "operands": "ebx",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18e87",
+      "hex": "ff15d0630210",
+      "operands": "dword ptr [0x100263d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18e9f",
+      "hex": "ff1598620210",
+      "operands": "dword ptr [0x10026298]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18eb1",
+      "hex": "e8528b0000",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18ebd",
+      "hex": "ff159c620210",
+      "operands": "dword ptr [0x1002629c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18ecf",
+      "hex": "e8348b0000",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18edf",
+      "hex": "ff15e0600210",
+      "operands": "dword ptr [0x100260e0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18eed",
+      "hex": "ff15e4600210",
+      "operands": "dword ptr [0x100260e4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f09",
+      "hex": "ffd3",
+      "operands": "ebx",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f16",
+      "hex": "ff15d4630210",
+      "operands": "dword ptr [0x100263d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f27",
+      "hex": "ff15d0630210",
+      "operands": "dword ptr [0x100263d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f37",
+      "hex": "ff15f8620210",
+      "operands": "dword ptr [0x100262f8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f44",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f5d",
+      "hex": "ff1598620210",
+      "operands": "dword ptr [0x10026298]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f6f",
+      "hex": "e8948a0000",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f7b",
+      "hex": "ff159c620210",
+      "operands": "dword ptr [0x1002629c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f8d",
+      "hex": "e8768a0000",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18f9d",
+      "hex": "ff1580620210",
+      "operands": "dword ptr [0x10026280]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18faa",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18fb6",
+      "hex": "e8c5ceffff",
+      "operands": "0x15e80",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18fd5",
+      "hex": "ff15b0620210",
+      "operands": "dword ptr [0x100262b0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18fe2",
+      "hex": "ff15e8600210",
+      "operands": "dword ptr [0x100260e8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x18ffe",
+      "hex": "ff92c8000000",
+      "operands": "dword ptr [edx + 0xc8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1900a",
+      "hex": "ff156c620210",
+      "operands": "dword ptr [0x1002626c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x19017",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x19023",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1902e",
+      "hex": "ffd6",
+      "operands": "esi",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x19085",
+      "hex": "e8061b0000",
+      "operands": "0x1ab90",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x19093",
+      "hex": "e8f81a0000",
+      "operands": "0x1ab90",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x190a4",
+      "hex": "e8971f0000",
+      "operands": "0x1b040",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x190c2",
+      "hex": "e8b9200000",
+      "operands": "0x1b180",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1914d",
+      "hex": "ff525c",
+      "operands": "dword ptr [edx + 0x5c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x19160",
+      "hex": "ff15d0620210",
+      "operands": "dword ptr [0x100262d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x19187",
+      "hex": "ff15dc630210",
+      "operands": "dword ptr [0x100263dc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x1919f",
+      "hex": "ffd3",
+      "operands": "ebx",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x191ac",
+      "hex": "ff15d0630210",
+      "operands": "dword ptr [0x100263d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x191cd",
+      "hex": "ff1580620210",
+      "operands": "dword ptr [0x10026280]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x191da",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x191e6",
+      "hex": "ff1578620210",
+      "operands": "dword ptr [0x10026278]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x191f3",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-draw-owner",
+      "module": "gamemp",
+      "rva": "0x19206",
+      "hex": "ff15a4620210",
+      "operands": "dword ptr [0x100262a4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xdfd1",
+      "hex": "ff15b0620210",
+      "operands": "dword ptr [0x100262b0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe067",
+      "hex": "ff15b0620210",
+      "operands": "dword ptr [0x100262b0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe12d",
+      "hex": "ff1560640210",
+      "operands": "dword ptr [0x10026460]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe13b",
+      "hex": "ff155c640210",
+      "operands": "dword ptr [0x1002645c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe199",
+      "hex": "ff1558640210",
+      "operands": "dword ptr [0x10026458]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe1b5",
+      "hex": "ff1554640210",
+      "operands": "dword ptr [0x10026454]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe1f0",
+      "hex": "ff15ac620210",
+      "operands": "dword ptr [0x100262ac]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe205",
+      "hex": "ff15e0630210",
+      "operands": "dword ptr [0x100263e0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe215",
+      "hex": "ff92e0000000",
+      "operands": "dword ptr [edx + 0xe0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe224",
+      "hex": "ff92e4000000",
+      "operands": "dword ptr [edx + 0xe4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe233",
+      "hex": "ff920c010000",
+      "operands": "dword ptr [edx + 0x10c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe23e",
+      "hex": "ff15a0620210",
+      "operands": "dword ptr [0x100262a0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe248",
+      "hex": "ff159c620210",
+      "operands": "dword ptr [0x1002629c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe256",
+      "hex": "ff1598620210",
+      "operands": "dword ptr [0x10026298]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe268",
+      "hex": "ff900c010000",
+      "operands": "dword ptr [eax + 0x10c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe27d",
+      "hex": "ff920c010000",
+      "operands": "dword ptr [edx + 0x10c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe2ae",
+      "hex": "e8edb60000",
+      "operands": "0x199a0",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe2b7",
+      "hex": "ff92fc000000",
+      "operands": "dword ptr [edx + 0xfc]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe2c9",
+      "hex": "ff900c010000",
+      "operands": "dword ptr [eax + 0x10c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe2dd",
+      "hex": "ff1590620210",
+      "operands": "dword ptr [0x10026290]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe2fe",
+      "hex": "e805370100",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe30b",
+      "hex": "e8f8360100",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe319",
+      "hex": "ff15b4620210",
+      "operands": "dword ptr [0x100262b4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe323",
+      "hex": "ff159c620210",
+      "operands": "dword ptr [0x1002629c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe337",
+      "hex": "e8cc360100",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe342",
+      "hex": "ff1598620210",
+      "operands": "dword ptr [0x10026298]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe35a",
+      "hex": "ff158c620210",
+      "operands": "dword ptr [0x1002628c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe366",
+      "hex": "ff1550640210",
+      "operands": "dword ptr [0x10026450]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe370",
+      "hex": "ff15d0620210",
+      "operands": "dword ptr [0x100262d0]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe390",
+      "hex": "ff15f8620210",
+      "operands": "dword ptr [0x100262f8]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe3a5",
+      "hex": "ff155c620210",
+      "operands": "dword ptr [0x1002625c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe3b9",
+      "hex": "ff15c4620210",
+      "operands": "dword ptr [0x100262c4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe3e4",
+      "hex": "ff1580620210",
+      "operands": "dword ptr [0x10026280]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe3f0",
+      "hex": "ff1550640210",
+      "operands": "dword ptr [0x10026450]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe403",
+      "hex": "e800360100",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe419",
+      "hex": "ff15d4620210",
+      "operands": "dword ptr [0x100262d4]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe440",
+      "hex": "e8c3350100",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe44f",
+      "hex": "ff156c620210",
+      "operands": "dword ptr [0x1002626c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe48c",
+      "hex": "ff1580620210",
+      "operands": "dword ptr [0x10026280]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe49e",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe4c2",
+      "hex": "e841350100",
+      "operands": "0x21a08",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe4e1",
+      "hex": "ff154c640210",
+      "operands": "dword ptr [0x1002644c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe50b",
+      "hex": "ff1580620210",
+      "operands": "dword ptr [0x10026280]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe528",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe53e",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe550",
+      "hex": "ff157c620210",
+      "operands": "dword ptr [0x1002627c]",
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "game-second-slot",
+      "module": "gamemp",
+      "rva": "0xe565",
+      "hex": "ff15a4620210",
+      "operands": "dword ptr [0x100262a4]",
+      "calleeEffectsClosed": false
+    }
+  ],
+  "contract": {
+    "scope": "Selected normal-return EXE/GameMP dispatch graph, conditional current vtable identities and a separate Engine startup call site; pure-static source evidence only.",
+    "order": [
+      "EXE interval helper returns nonzero",
+      "EXE dispatcher calls game slot+0x48",
+      "EXE dispatcher calls game slot+0x58",
+      "other unclosed helpers",
+      "IsIconic; optional SwapBuffers when zero",
+      "game+0x490 nonzero: call slot+0x4c",
+      "GameMP method checks own+0x490 nonzero",
+      "named Engine MainLoop"
+    ],
+    "receiverIdentity": "Each EXE game dispatch reloads object+0x198. Targets are conditional on the receiver retaining the inspected GameMP vtable at that call; same-object lifetime is not proved.",
+    "renderIdentity": "GameMP slot+0x48 is the inspected draw owner. Its conditional entity call+0xfc matches current exported CPlayer::RenderGameView only when the selected entity has the inspected CPlayer vfptr.",
+    "secondSlot": {
+      "entryRva": "0xdf90",
+      "endRvaExclusive": "0xe586",
+      "normalInstructions": 397,
+      "receiver": "entry CGame ECX retained in ESI@dfb1 under normal callee-saved ESI ABI",
+      "ownReceiverDefinitionDominatesHook": true,
+      "onlyOwnESIWriterReachingHook": "0xdfb1",
+      "hookReloads": [
+        "0xe2b3",
+        "0xe2b5"
+      ],
+      "hookCallRva": "0xe2b7",
+      "hookSlot": "0xfc",
+      "currentCGameVfptrVA": "0x100295f8",
+      "currentCGameSlotRva": "0x296f4",
+      "currentCGameHookVA": "0x10012f90",
+      "selectedHookHex": "c3",
+      "currentClassConditionalNormalHookPreservesIncomingPC_RC_Masks": true,
+      "sameOffsetSeparateCPlayerSlotRva": "0x2ddb34",
+      "sameOffsetSeparateCPlayerTargetVA": "0x35161810",
+      "isCPlayerRenderGameView": false,
+      "currentReceiverVfptrLifetimeProven": false,
+      "foreignCallABIComplianceObserved": false,
+      "hookSuppliesIncomingFPUContext": false,
+      "totalNormalCallBoundaries": 47,
+      "otherCallBoundariesWithOpenEffects": 46,
+      "allCallSitesRetainedAsConservativeEffectBoundaries": true,
+      "calleeEffectsClosed": false,
+      "exceptionUnwindingClosed": false
+    },
+    "intervalGate": {
+      "admission": "EXE call0x126aa occurs only after0xc070 returns nonzero.",
+      "formulaScope": "Selected source operands prove f32-stored milliseconds, reciprocal selected integer rate and fresh admitted timestamp store. No numerical or scheduling oracle is supplied.",
+      "serializedRateDefaults": [
+        60,
+        10
+      ],
+      "defaultsAreLiveRates": false,
+      "sameAsProducerUnsignedDelta": false
+    },
+    "startupBoundary": "Engine direct call0xf5b91 reaches named MainLoop on the separate JoinSession route; broader startup owner/state evidence is maintained separately.",
+    "fpuObservation": "No direct FPU control instructions in the selected normal-entry bodies; unclosed calls and earlier contexts prevent any producer PC/RC/mask inference. The predecessor render PC24 scope is not the producer context.",
+    "normalCallsAssumedToReturn": true,
+    "exceptionDispatchIncluded": false,
+    "calleeEffectsClosed": false,
+    "dynamicReceiverSelectionProven": false,
+    "producerPrecisionProven": false,
+    "producerRoundingProven": false,
+    "producerExceptionMasksProven": false,
+    "nativeFPUContextProven": false,
+    "universalTimerLastWriter": false,
+    "oncePerDisplayFrameProven": false,
+    "nativeSchedulerProven": false,
+    "originalExecution": false,
+    "originalEmulation": false,
+    "runtimeMounted": false,
+    "fullNativeParity": false,
+    "claims": [
+      {
+        "id": "CLOCK-SCHEDULE-01",
+        "statement": "Exact Game_Create, constructor vfptr, vtable slots and named Engine imports join conditional EXE/GameMP targets."
+      },
+      {
+        "id": "CLOCK-SCHEDULE-02",
+        "statement": "Both earlier game-slot calls dominate selected normal-return network-slot dispatch; optional SwapBuffers precedes the active check."
+      },
+      {
+        "id": "CLOCK-SCHEDULE-03",
+        "statement": "Interval-result, window, EXE active and GameMP active predicates remain distinct; inactive EXE route uses GameInactive."
+      },
+      {
+        "id": "CLOCK-SCHEDULE-04",
+        "statement": "The selected draw owner has a reachable conditional entity call whose inspected CPlayer vtable entry is named RenderGameView; renderer effects remain a boundary."
+      },
+      {
+        "id": "CLOCK-SCHEDULE-05",
+        "statement": "Separate startup MainLoop call and unclosed effects prevent universal display-cadence and producer FPU-context promotion."
+      }
+    ]
+  },
+  "limitations": [
+    "Only selected normal-entry intraprocedural graphs are traversed. Exception/unwind, callee effects, driver effects, threads and active receiver selection remain open.",
+    "Draw-owner coverage establishes site membership and conditional vtable identity; it does not close renderer behavior or prove one player/PT callback per dispatch.",
+    "Separate startup MainLoop invocation defeats a universal display-frame relationship. Broader JoinSession initialization is supplied by separate startup research.",
+    "No direct FPU control observed here is not an absence-of-writer proof. Producer PC, RC and masks remain explicit unknowns; callback PC24 cannot supply them.",
+    "Second-slot ESI receiver and one-byte current CGame hook are qualified only under normal callee-saved ABI/current-class conditions. Its 47 total calls, including that hook, remain conservative effect boundaries; 46 other call effects are open.",
+    "No original-client pixel, FPS, native trajectory, clock-provider or real scheduling oracle."
+  ]
+}

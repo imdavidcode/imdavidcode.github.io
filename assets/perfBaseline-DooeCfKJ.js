@@ -1,0 +1,1 @@
+var e=(()=>{try{return globalThis.localStorage?.getItem(`rakion.perfbase`)===`1`}catch{return!1}})();export{e as t};

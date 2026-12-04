@@ -1,0 +1,415 @@
+{
+  "schema": "rakion-inventory-capacity-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_inventory_capacity_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Pure-static original PE section/import recovery, live export joins and original XFS labels.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "summary": {
+    "total": 4,
+    "proven": 4,
+    "notReproduced": 0
+  },
+  "sources": {
+    "rakion.bin": {
+      "path": "app/Bin/rakion.bin",
+      "sha256": "3d2e2a837c827865b12c6687d59ba3f31f6875aa2bc5ea9f37a3fc488dfedb2d"
+    },
+    "entitiesmp.dll": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+    },
+    "engine.dll": {
+      "path": "app/Bin/engine.dll",
+      "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "DataSetup.xfs": {
+      "path": "app/DataSetup.xfs",
+      "sha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16"
+    },
+    "msvcr71.dll": {
+      "path": "app/Bin/msvcr71.dll",
+      "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe"
+    },
+    "uitoolkit.dll": {
+      "path": "app/Bin/uitoolkit.dll",
+      "sha256": "63547f8a150c7e1f53c35d17508686e4311e323a7a370fca951b6c3497de16fd"
+    }
+  },
+  "decodedExeSha256": "0d9608264e609316ef3f8638a9fd1723e0ed3cb2a2101eb50b4532d494f5128a",
+  "nativePins": [
+    {
+      "module": "engine.dll",
+      "rva": "0x195df0",
+      "size": 32,
+      "sha256": "e85b090b6a9199e9bc3d6fa8fac5629fea0513d1026184a122f32584d7d8af2e",
+      "meaning": "world-net base constructor creates AccountInfo at this+0c"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x194dd0",
+      "size": 4,
+      "sha256": "bf9a4d01d1b8c2260962ee739fe4b6a547d3450d9b40041673ef71f673ba9bf7",
+      "meaning": "named GetAccountInfo returns this+0c"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x19650",
+      "size": 103,
+      "sha256": "bf49d5e28955873ef73f25b4327a5f0947352875db2cf8a846fefea4508cea2e",
+      "meaning": "named AccountInfo constructor creates120 records at +78 with stride28, then six character records at +1338"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x1b3632",
+      "size": 98,
+      "sha256": "2e720259c09104bee8054021e8fa45778a709533ed2699dfc8f80af99933b71f",
+      "meaning": "vector constructor calls element constructor count times with the supplied stride; successful ret14"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x1b3b70",
+      "size": 76,
+      "sha256": "3e51935169d3426caef2ac65fb01077f19649822dda325e72ac147b230abeac2",
+      "meaning": "vector constructor SEH frame establishes normal EBP argument offsets and restores them"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x18500",
+      "size": 30,
+      "sha256": "08a025f1129c82595950bf23e7e732b3c6ba7fc2ca7725c5a275739fdfc22efe",
+      "meaning": "named AccountInfo destructor retains receiver in ESI"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x185e5",
+      "size": 22,
+      "sha256": "d6f0c92afb08fc93031c066e704e9f48b12735cadb5fb2ed4b611322ce8a7199",
+      "meaning": "destructor agrees on inventory base+78 count120 stride40"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x19789c",
+      "size": 8,
+      "sha256": "1fd9fecf78a802b7b1fe9dd5a337be6323a36d2322bc502d623f824626c971b3",
+      "meaning": "dispatcher entries0c and0d select prerequisite/deferred inventory handlers"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x197377",
+      "size": 106,
+      "sha256": "a1a8093f7bc2f923198d2612602456a68ee9b879bc9f11291b77ad1c4fb31a5c",
+      "meaning": "opcode0d payload is parsed now or buffered until prerequisite0c completes; both paths call196690"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x196690",
+      "size": 1611,
+      "sha256": "70c2caf8edb58a3d8e74fc6fc3b5a803a4c0828f0e541b55d7c33835c0e7c17d",
+      "meaning": "initial inventory handler: variable character/list prefix, page byte, 120 IDs/bytes/u32/u32, callback+16c"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xddd74",
+      "size": 4,
+      "sha256": "1f19eeb0e6bb9e79d426a34d4016d1c0807f6d1f68a6969453ea5c694ae6178b",
+      "meaning": "derived world-net vtable+16c points to7e6f0"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x7e6f0",
+      "size": 145,
+      "sha256": "73a9817d6211b7d3c913d80299b7b1d7c934f12fcc55515096b51210801bb605",
+      "meaning": "initial callback captures receiver and arguments, stores page byte at world-net+80 and copies120 records to+84"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x7e817",
+      "size": 7,
+      "sha256": "a01578412300bae12948ec601fce4873f0e6bccb99de3129ca9d9c1c15b765ff",
+      "meaning": "initial callback restores four saved registers and returns seven arguments"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x1f510",
+      "size": 179,
+      "sha256": "7ca713463217777b19e636d352649664b1ddd5735a7eee5053900763e97d94ee",
+      "meaning": "record assignment copies raw u16 ID and three protected objects, with complete ret4"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0xc560",
+      "size": 170,
+      "sha256": "b6277090467b9f76113d3d1259817644ceb0a6f7aa4f7542dee59a7518d8c0ac",
+      "meaning": "generic writer used by initial inventory parsing writes dword elements and removes three arguments"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x197934",
+      "size": 4,
+      "sha256": "1e19e6770857e2f9e8d86969be9136347e27b90b9d01793107dacfc4885d6918",
+      "meaning": "opcode32 dispatcher target197577"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x197577",
+      "size": 14,
+      "sha256": "9fa986d300c8461be4b3d2fc19a71c627a1b02dad12bdf2d9adf0a5eba81d783",
+      "meaning": "opcode32 forwards payload to1957c0"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x1957c0",
+      "size": 243,
+      "sha256": "4501abffb5807c78e12a58a2bc873ccd676ce8d34be0c13acc53c5621882792f",
+      "meaning": "BuyBag response header retains status/Gold/Cash/page count across unrelated tail handling and calls+1e8"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xdddf0",
+      "size": 4,
+      "sha256": "1e609727b293d35422612dd17baee4b11cada159df483ebdb054499434ffd88e",
+      "meaning": "derived world-net vtable+1e8 points to75220"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x75220",
+      "size": 207,
+      "sha256": "4745677191768661af546575eaa28a0b4a8917c93e382fe9cf3f41a70ffbbab1",
+      "meaning": "status dispatch and success branch update AccountInfo+64/+68/+74 then same UI page-count setter"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x753a0",
+      "size": 20,
+      "sha256": "98761c44788440a6555b4e478b70c9bcf70900103615c876a85b5be355237d31",
+      "meaning": "BuyBag callback status table maps status 0 to7526c"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xddcb0",
+      "size": 4,
+      "sha256": "c8a42c6b9b2849dcd3ea2300fcedb5ee7321ad343347d0e100190686fc3749a6",
+      "meaning": "derived world-net vtable+a8 maps751f0 BuyBag wrapper"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x751f0",
+      "size": 33,
+      "sha256": "0e0d44a5868d841af7d059c21c5324728fa01c3aee67a7b756685f8155f71222",
+      "meaning": "BuyBag wrapper sends only when pending-state guard allows and jumps to named importd0148"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x191880",
+      "size": 103,
+      "sha256": "354ed686e349423e4652d1cb08506da7d5c01cc70263b3fcd5a4992e7853aaec",
+      "meaning": "named BuyBag sender emits opcode32 plus optional-present byte and optional u16, not requested page count"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4d0b3",
+      "size": 217,
+      "sha256": "b5d1c3c7edfea084666dfa9ce46bc761f13019e1c024baed1421545b376ef1ef",
+      "meaning": "gift acceptance checks UI state then scans30 times enabled page count for first zero ID and sends that slot"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4da50",
+      "size": 30,
+      "sha256": "c9feffb95ea17d4d525cf5ac51b25f6673801b10e90f3aad64b3a6b3257919b5",
+      "meaning": "gift scan applies in UI states19/1a/1b"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xddebc",
+      "size": 4,
+      "sha256": "a723f001ac48877166dad977486ad78b95d2999cd63a48250bc8cb39c14c2573",
+      "meaning": "derived world-net vtable+2b4 points tobf760"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xbf760",
+      "size": 6,
+      "sha256": "e62751764eaa910286991d7d793a7d7673335f3d71cac2a645925edfd6979265",
+      "meaning": "gift acceptance thunk forwards to named SendPresentAccept importd00e8"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x192b40",
+      "size": 105,
+      "sha256": "4a4ddef74d5cd34bc9d0f9cd86cb79177a0b2299edb88e84c03580f96189a9b9",
+      "meaning": "SendPresentAccept writes opcode6c, gift identifier u32 and selected inventory slot u16"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x73a60",
+      "size": 42,
+      "sha256": "18ff24dbcc9fd4ed09864dee5e82255260c549bc7786a2cbf4abbcdc61410551",
+      "meaning": "response cleanup preserves caller arguments before the BuyBag status/page reads"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x6f8a0",
+      "size": 44,
+      "sha256": "9c26a8e1a0fb1d9b01d6d1f20694eaf27f9a6b272a9ffd39c361640c4da91144",
+      "meaning": "optional UI cleanup tail target returns without removing caller arguments"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3d360",
+      "size": 15,
+      "sha256": "dad5dcd21b0472edcdbc4b2cc895b76ff4f0f9c7afe211ac2cf00e11bbc52ca7",
+      "meaning": "initial character-copy helper saves its frame before the inventory callback reads page arguments"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3d613",
+      "size": 12,
+      "sha256": "76bc3b9c52aa9c4fb30c80efc3350dcc2ff816bea18f72f03de68e20dd388bd3",
+      "meaning": "initial character-copy helper restores frame and removes only its one pointer argument"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xddc10",
+      "size": 4,
+      "sha256": "c1b6721f904bacab5502b190a2119b8c8516c2cd569302143f56e6183117c47d",
+      "meaning": "world-net vtable+8 used inside gift sender resolves argument-free room pointer getter"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x72b30",
+      "size": 7,
+      "sha256": "324f2b9c5bf123ca83e19749a95cd23df2e575cadfa74287c4f608aec088a1be",
+      "meaning": "gift sender room pointer getter returns this+3694 without changing stack arguments"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0xd0148",
+      "module": "engine.dll",
+      "name": "?SendInventoryBuyBag@IScavengerWorldNet@@UAEXEG@Z",
+      "exportRva": "0x191880"
+    },
+    {
+      "iatRva": "0xd00e8",
+      "module": "engine.dll",
+      "name": "?SendPresentAccept@IScavengerWorldNet@@UAEXKG@Z",
+      "exportRva": "0x192b40"
+    }
+  ],
+  "liveExportJoins": [
+    {
+      "module": "engine.dll",
+      "name": "??0AccountInfo_s@@QAE@XZ",
+      "exportRva": "0x19650"
+    },
+    {
+      "module": "engine.dll",
+      "name": "??1AccountInfo_s@@QAE@XZ",
+      "exportRva": "0x18500"
+    }
+  ],
+  "dependencies": [
+    {
+      "schema": "rakion-inventory-settlement-native-evidence",
+      "sha256": "4be786aaf22ee3ea4e754dd08d3fd3e8d3d219863be261b6ca635b86a290472f",
+      "claimIds": [
+        "inventory.purchase-response-arrays",
+        "inventory.purchase-account-record-writes",
+        "inventory.potion-pack-initialization"
+      ]
+    },
+    {
+      "schema": "rakion-inventory-layout-native-evidence",
+      "sha256": "f8f709e9be79e97f1204208e77907b34c762c3f427bb210e83e3934af193bb66",
+      "claimIds": [
+        "inventory.box-constructor",
+        "inventory.account-slot-pages",
+        "inventory.box-page-geometry",
+        "inventory.page-labels-and-visibility",
+        "inventory.purchase-slot-ui-mapping"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "status": "proven",
+      "fidelity": "source-backed",
+      "id": "inventory-account-fixed-storage",
+      "claim": "AccountInfo contains 120 client inventory records beginning at +0x78, each 40 bytes. The native constructor and destructor agree on this fixed allocation; GetAccountInfo returns worldNet +0x0c.",
+      "storageRecords": 120,
+      "recordBytes": 40,
+      "accountRecordsOffset": "0x78",
+      "storageBytes": 4800,
+      "playerEntitledCapacityProven": false
+    },
+    {
+      "status": "proven",
+      "fidelity": "source-backed",
+      "id": "inventory-initial-enabled-pages",
+      "claim": "Opcode 0x0d initial inventory data, processed directly or after prerequisite 0x0c, supplies an enabled-page byte. After a variable prefix the parser consumes 120 item IDs, 120 opaque bytes and two 120-u32 arrays, independently of that page count. The callback copies all 120 records and stores the page byte at AccountInfo+0x74.",
+      "pageField": "0x74",
+      "segmentBytes": 1321,
+      "serializedArrayOrder": [
+        "u16[120]",
+        "u8[120]",
+        "u32[120]",
+        "u32[120]"
+      ],
+      "arrayRecordFields": [
+        "+0x00",
+        "+0x04 protected low byte",
+        "+0x10 protected dword",
+        "+0x1c protected dword"
+      ],
+      "defaultPageGrantProven": false
+    },
+    {
+      "status": "proven",
+      "fidelity": "source-backed",
+      "id": "inventory-expansion-response-pages",
+      "claim": "The named BuyBag sender emits opcode 0x32 with an optional field, without a requested page count. Its response header carries status, Gold, Cash and an enabled-page byte; status 0 updates AccountInfo+0x74 and the same Box Show/Hide page-count field recovered by the layout proof.",
+      "responseHeader": {
+        "status": 0,
+        "goldU32": 1,
+        "cashU32": 5,
+        "enabledPagesU8": 9
+      },
+      "nativePageClampProven": false,
+      "serverGrantAndPricePolicyProven": false
+    },
+    {
+      "status": "proven",
+      "fidelity": "source-backed",
+      "id": "inventory-gift-first-empty-slot",
+      "claim": "In UI states 0x19/0x1a/0x1b, gift acceptance searches ascending slot IDs below 30*enabledPages for raw item ID 0. It passes the first such slot to the named SendPresentAccept sender; when none exists it displays original language 748. This is a gift path, not a purchase guard.",
+      "slotsPerEnabledPage": 30,
+      "emptyRawItemId": 0,
+      "senderOpcode": "0x6c",
+      "slotEncoding": "u16",
+      "inventoryFullLanguageId": 748,
+      "purchaseGuardProven": false
+    }
+  ],
+  "language": {
+    "sha256": "4aba25138fae5f64767bbcb2db45cd447320a683becbfcdfb19dff351f844909",
+    "labels": {
+      "442": "Inventory is full.",
+      "728": "Completed to purchase expanding item for box. ",
+      "748": "Cannot give the gift due to lack of space of the inventory. Please try again after empty some of the space."
+    }
+  },
+  "limitations": [
+    "Fixed 120-record client storage is not proof of an unconditional 120-slot player grant. Starting entitlement, expansion maximum, prices, expiry and server validation remain unproved.",
+    "The initial variable character/list prefix and later response fields are not exposed as a full packet decoder. Inspector bounds and 0..4 page guards are defensive checks, not claimed native validation.",
+    "The page byte is supplied by response data. The pinned native assignment and gift scan do not clamp it to the four allocated pages; behavior for malformed server counts is not modeled.",
+    "The protected byte-field writes establish only the low byte; the other three bytes of their dword input are not defined by the byte store. Protected readers may return1 under the existing special manager flag.",
+    "No purchase free-slot guard is established by this proof. The inherited purchase response maps server status 4 to language 442, but original server slot selection and capacity checks remain unknown.",
+    "No item-ID aggregation, stacking rule, arbitrary Web page creation, inventory migration, opaque-field meaning or potion consumption rule follows from these capacity claims."
+  ]
+}

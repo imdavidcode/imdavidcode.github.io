@@ -1,0 +1,8983 @@
+{
+  "block_counts": {
+    "marker": 47,
+    "npcspawn": 11,
+    "playerlocation": 2,
+    "popupmessage": 8,
+    "stage": 1,
+    "switch": 15,
+    "trigger": 22
+  },
+  "destination": "room1_player01",
+  "goal": "timeattack",
+  "map": "LevelsSV\\StageH\\StageH.wld",
+  "mapid": 46,
+  "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+  "name": "New! Stage 46 - Sound of War (Level 7)",
+  "parser": {
+    "mode": "native-lenient",
+    "reference": "build-1026 entitiesmp.dll CLevelScriptor (LoadLevelFile 0x22c8a0, Parse 0x231c00, readproperty 0x22cc60, instanceentities 0x2313d0, InitQuestTrigger 0x2301b0)",
+    "repairs": [
+      {
+        "block_index": 43,
+        "class_key": "assaultpanzer",
+        "evidence": "decidenpcclass 0x22c6d0 lower-cases the class and compares it with 22 literals; any other spelling (including 'assultpanzer') returns 0xff",
+        "kind": "npc-class-alias",
+        "name": "room2_ns9",
+        "native_class_id": 255,
+        "native_result": "decidenpcclass returns 0xff for this spelling; the Web registry alias is an interpretation",
+        "source_class": "assultpanzer"
+      }
+    ]
+  },
+  "player": "player_1",
+  "runtime": {
+    "blocks": [
+      {
+        "fields": {
+          "comment": [
+            "Endless screams and pains of|warriors are stored in gigantic|monument called Sound of War."
+          ],
+          "goal": [
+            "timeattack"
+          ],
+          "map": [
+            "LevelsSV\\StageH\\StageH.wld"
+          ],
+          "mapid": [
+            "46"
+          ],
+          "minimap": [
+            "LevelsSV\\StageH\\StageH_Minimap.tex"
+          ],
+          "minimapcoordbr": [
+            "132.0, 100.0"
+          ],
+          "minimapcoordul": [
+            "-68.0, -100.0"
+          ],
+          "minimapscale": [
+            "32"
+          ],
+          "name": [
+            "New! Stage 46 - Sound of War (Level 7)"
+          ],
+          "objective": [
+            "---"
+          ],
+          "player_high_level": [
+            "34"
+          ],
+          "player_low_level": [
+            "23"
+          ],
+          "player_max_number": [
+            "2"
+          ],
+          "player_min_number": [
+            "1"
+          ],
+          "rankvar": [
+            "class = S | value = 180 | gold = 340 | exp = 736 | multi = 4.0",
+            "class = A | value = 220 | gold = 213 | exp = 460 | multi = 2.5",
+            "class = B | value = 270 | gold = 170 | exp = 368 | multi = 2.0",
+            "class = C | value = 330 | gold = 128 | exp = 276 | multi = 1.5",
+            "class = D | value = 390 | gold = 85 | exp = 184 | multi = 1.0"
+          ],
+          "thumbnail": [
+            "LevelsSV\\StageH\\StageH_Thumnail.tex"
+          ],
+          "time_limit": [
+            "390"
+          ],
+          "type": [
+            "Stage"
+          ]
+        },
+        "index": 0,
+        "source_type": "Stage",
+        "type": "stage"
+      },
+      {
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "You have to kill the Boss in the time given."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_1"
+          ]
+        },
+        "index": 1,
+        "source_type": "popupmessage",
+        "type": "popupmessage"
+      },
+      {
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "The front door is open.|Enter and kill the enemy bosses."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_2"
+          ]
+        },
+        "index": 2,
+        "source_type": "popupmessage",
+        "type": "popupmessage"
+      },
+      {
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "Enemy's reinforcements will keep arriving until the Boss is dead.|Kill the Boss as fast as possible."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_3"
+          ]
+        },
+        "index": 3,
+        "source_type": "popupmessage",
+        "type": "popupmessage"
+      },
+      {
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "You can get Chaos points from|enemies with blue force."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_4"
+          ]
+        },
+        "index": 4,
+        "source_type": "popupmessage",
+        "type": "popupmessage"
+      },
+      {
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "The enemy's reinforcements has arrived."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_5"
+          ]
+        },
+        "index": 5,
+        "source_type": "popupmessage",
+        "type": "popupmessage"
+      },
+      {
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "Stage clear!|You have destroyed the enemy's Boss."
+          ],
+          "messagestyle": [
+            "stage clear"
+          ],
+          "name": [
+            "Msg_6"
+          ]
+        },
+        "index": 6,
+        "source_type": "popupmessage",
+        "type": "popupmessage"
+      },
+      {
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "The enemy's reinforcements will disappear|if you kill the enemy bosses."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_7"
+          ]
+        },
+        "index": 7,
+        "source_type": "popupmessage",
+        "type": "popupmessage"
+      },
+      {
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "Caution!|The Boss has appeared!"
+          ],
+          "messagestyle": [
+            "warning"
+          ],
+          "name": [
+            "Msg_8"
+          ]
+        },
+        "index": 8,
+        "source_type": "popupmessage",
+        "type": "popupmessage"
+      },
+      {
+        "fields": {
+          "destination": [
+            "room1_player01"
+          ],
+          "name": [
+            "player_1"
+          ]
+        },
+        "index": 9,
+        "source_type": "playerlocation",
+        "type": "playerlocation"
+      },
+      {
+        "fields": {
+          "destination": [
+            "room1_player02"
+          ],
+          "name": [
+            "player_2"
+          ]
+        },
+        "index": 10,
+        "source_type": "playerlocation",
+        "type": "playerlocation"
+      },
+      {
+        "fields": {
+          "condition": [
+            "start"
+          ],
+          "delaytime": [
+            "3"
+          ],
+          "linkswitch": [
+            "room2_enter"
+          ],
+          "linktrigger": [
+            "Msg_1"
+          ],
+          "name": [
+            "start"
+          ]
+        },
+        "index": 11,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "entered"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "msg_3,door0_close,door00_close"
+          ],
+          "message": [
+            ""
+          ],
+          "name": [
+            "room2_enter"
+          ],
+          "target": [
+            "room2"
+          ]
+        },
+        "index": 12,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "20"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t3"
+          ],
+          "name": [
+            "room2_s1"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 13,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "30"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t4"
+          ],
+          "name": [
+            "room2_s2"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 14,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "30"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t5"
+          ],
+          "name": [
+            "room2_s3"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 15,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "40"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t6"
+          ],
+          "name": [
+            "room2_s4"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 16,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "40"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t7"
+          ],
+          "name": [
+            "room2_s5"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 17,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "40"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t8"
+          ],
+          "name": [
+            "room2_s6"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 18,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt1"
+          ],
+          "name": [
+            "room2_ks1"
+          ],
+          "number": [
+            "4"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 19,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks2"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 20,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks3"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 21,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks4"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 22,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks5"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 23,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks6"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 24,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks7"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 25,
+        "source_type": "Switch",
+        "type": "switch"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "3"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "msg_8,room2_t2"
+          ],
+          "name": [
+            "room2_t1"
+          ],
+          "target": [
+            "room2_ns1"
+          ]
+        },
+        "index": 26,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "5"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s1,room2_ks1"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t2"
+          ],
+          "target": [
+            "room2_ns2,room2_ns3"
+          ]
+        },
+        "index": 27,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s2,room2_ks2"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t3"
+          ],
+          "target": [
+            "room2_ns4"
+          ]
+        },
+        "index": 28,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s3,room2_ks3"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t4"
+          ],
+          "target": [
+            "room2_ns5,room2_ns6"
+          ]
+        },
+        "index": 29,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s4,room2_ks4"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t5"
+          ],
+          "target": [
+            "room2_ns7"
+          ]
+        },
+        "index": 30,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s5,room2_ks5"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t6"
+          ],
+          "target": [
+            "room2_ns8"
+          ]
+        },
+        "index": 31,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s6,room2_ks6"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t7"
+          ],
+          "target": [
+            "room2_ns9"
+          ]
+        },
+        "index": 32,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_ks7"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t8"
+          ],
+          "target": [
+            "room2_ns10,room2_ns11"
+          ]
+        },
+        "index": 33,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "destroy"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "win"
+          ],
+          "name": [
+            "room2_kt1"
+          ],
+          "target": [
+            "room2"
+          ]
+        },
+        "index": 34,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "chaos": [
+            "6"
+          ],
+          "class": [
+            "dragon"
+          ],
+          "destination": [
+            "room2_m1,room2_m3,room2_m5,room2_m7"
+          ],
+          "level": [
+            "60"
+          ],
+          "name": [
+            "room2_ns1"
+          ],
+          "npcname": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ],
+          "varset": [
+            "marked as boss,no move"
+          ]
+        },
+        "index": 35,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "class": [
+            "bloodnak"
+          ],
+          "destination": [
+            "room2_m22,room2_m23,room2_m24,room2_m25,room2_m26,room2_m27,room2_m28,room2_m29"
+          ],
+          "level": [
+            "15"
+          ],
+          "name": [
+            "room2_ns2"
+          ],
+          "npcname": [
+            "room2_npc1,room2_npc2,room2_np3,room2_npc4,room2_npc5,room2_npc6,room2_npc7,room2_npc8"
+          ]
+        },
+        "index": 36,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "chaos": [
+            "3"
+          ],
+          "class": [
+            "panzer"
+          ],
+          "destination": [
+            "room2_m21"
+          ],
+          "level": [
+            "15"
+          ],
+          "name": [
+            "room2_ns3"
+          ],
+          "npcname": [
+            "room2_npc9"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 37,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "chaos": [
+            "2"
+          ],
+          "class": [
+            "blazer"
+          ],
+          "destination": [
+            "room2_m9,room2_m10,room2_m11,room2_m12,room2_m13,room2_m14,room2_m15,room2_m16,room2_m17,room2_m18,room2_m19,room2_m20"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns4"
+          ],
+          "npcname": [
+            "room2_npc10,room2_npc11,room2_npc12,room2_npc13,room2_npc14,room2_npc15,room2_npc16,room2_npc17,room2_npc18,room2_npc19,room2_npc20,room2_npc21"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 38,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "chaos": [
+            "2"
+          ],
+          "class": [
+            "crossbow"
+          ],
+          "destination": [
+            "room2_m30,room2_m31,room2_m32,room2_m33"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns5"
+          ],
+          "npcname": [
+            "room2_npc22,room2_npc23,room2_npc24,room2_npc25"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 39,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "class": [
+            "panzer"
+          ],
+          "destination": [
+            "room2_m9,room2_m11,room2_m12,room2_m14,room2_m15,room2_m17,room2_m18,room2_m20"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns6"
+          ],
+          "npcname": [
+            "room2_npc26,room2_npc27,room2_npc28,room2_npc29,room2_npc30,room2_npc31,room2_npc32,room2_npc33"
+          ]
+        },
+        "index": 40,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "chaos": [
+            "3"
+          ],
+          "class": [
+            "golem"
+          ],
+          "destination": [
+            "room2_m2,room2_m4,room2_m6,room2_m8"
+          ],
+          "level": [
+            "20"
+          ],
+          "name": [
+            "room2_ns7"
+          ],
+          "npcname": [
+            "room2_npc34,room2_npc35,room2_npc36,room2_npc37"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 41,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "class": [
+            "crossbow"
+          ],
+          "destination": [
+            "room2_m22,room2_m23,room2_m24,room2_m25,room2_m26,room2_m27,room2_m28,room2_m29"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns8"
+          ],
+          "npcname": [
+            "room2_npc38,room2_npc39,room2_npc40,room2_npc41,room2_npc42,room2_npc43,room2_npc44,room2_npc45"
+          ]
+        },
+        "index": 42,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "class": [
+            "assultpanzer"
+          ],
+          "destination": [
+            "room2_m9,room2_m10,room2_m11,room2_m12,room2_m13,room2_m14,room2_m15,room2_m16,room2_m17,room2_m18,room2_m19,room2_m20"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns9"
+          ],
+          "npcname": [
+            "room2_npc46,room2_npc47,room2_npc48,room2_npc49,room2_npc50,room2_npc51,room2_npc52,room2_npc53,room2_npc54,room2_npc55,room2_npc56,room2_npc57"
+          ]
+        },
+        "index": 43,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "chaos": [
+            "3"
+          ],
+          "class": [
+            "longbow"
+          ],
+          "destination": [
+            "room2_m2,room2_m6"
+          ],
+          "level": [
+            "7"
+          ],
+          "name": [
+            "room2_ns10"
+          ],
+          "npcname": [
+            "room2_npc58,room2_npc59"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 44,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "chaos": [
+            "3"
+          ],
+          "class": [
+            "taurus"
+          ],
+          "destination": [
+            "room2_m4,room2_m8"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns11"
+          ],
+          "npcname": [
+            "room2_npc60,room2_npc61"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 45,
+        "source_type": "NpcSpawn",
+        "type": "npcspawn"
+      },
+      {
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way31"
+          ],
+          "position": [
+            "53.45,-14.03,36.28"
+          ]
+        },
+        "index": 46,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way21"
+          ],
+          "position": [
+            "53.45,-13.88,-36.34"
+          ]
+        },
+        "index": 47,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room1_player02"
+          ],
+          "position": [
+            "105.25,-9.99,-2.25"
+          ]
+        },
+        "index": 48,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room1_player01"
+          ],
+          "position": [
+            "105.22,-9.99,1.89"
+          ]
+        },
+        "index": 49,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "315.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way41"
+          ],
+          "position": [
+            "-21.50,-14.09,36.00"
+          ]
+        },
+        "index": 50,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "225.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way11"
+          ],
+          "position": [
+            "-21.50,-14.00,-36.13"
+          ]
+        },
+        "index": 51,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m21"
+          ],
+          "position": [
+            "16.13,-31.99,0.00"
+          ]
+        },
+        "index": 52,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m23"
+          ],
+          "position": [
+            "20.25,-31.99,-4.00"
+          ]
+        },
+        "index": 53,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m29"
+          ],
+          "position": [
+            "19.97,-31.99,4.14"
+          ]
+        },
+        "index": 54,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m27"
+          ],
+          "position": [
+            "12.25,-31.99,4.25"
+          ]
+        },
+        "index": 55,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m25"
+          ],
+          "position": [
+            "12.00,-31.99,-4.00"
+          ]
+        },
+        "index": 56,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "225.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way12"
+          ],
+          "position": [
+            "-24.00,-11.88,-38.75"
+          ]
+        },
+        "index": 57,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "225.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way13"
+          ],
+          "position": [
+            "-26.25,-10.13,-41.00"
+          ]
+        },
+        "index": 58,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way22"
+          ],
+          "position": [
+            "55.64,-12.03,-38.81"
+          ]
+        },
+        "index": 59,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way23"
+          ],
+          "position": [
+            "58.09,-10.06,-41.16"
+          ]
+        },
+        "index": 60,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way32"
+          ],
+          "position": [
+            "55.91,-12.08,38.67"
+          ]
+        },
+        "index": 61,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way33"
+          ],
+          "position": [
+            "58.44,-10.06,41.14"
+          ]
+        },
+        "index": 62,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "315.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way42"
+          ],
+          "position": [
+            "-23.77,-12.13,38.59"
+          ]
+        },
+        "index": 63,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "315.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way43"
+          ],
+          "position": [
+            "-26.02,-10.09,41.33"
+          ]
+        },
+        "index": 64,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m22"
+          ],
+          "position": [
+            "24.09,-31.99,0.06"
+          ]
+        },
+        "index": 65,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m28"
+          ],
+          "position": [
+            "16.03,-31.99,8.03"
+          ]
+        },
+        "index": 66,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-270.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m26"
+          ],
+          "position": [
+            "8.06,-31.99,-0.06"
+          ]
+        },
+        "index": 67,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m24"
+          ],
+          "position": [
+            "16.13,-31.99,-7.97"
+          ]
+        },
+        "index": 68,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m8"
+          ],
+          "position": [
+            "48.50,-31.99,30.88"
+          ]
+        },
+        "index": 69,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m7"
+          ],
+          "position": [
+            "16.03,-31.99,42.70"
+          ]
+        },
+        "index": 70,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-30.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m6"
+          ],
+          "position": [
+            "-16.19,-31.99,30.13"
+          ]
+        },
+        "index": 71,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m5"
+          ],
+          "position": [
+            "-23.50,-32.00,0.00"
+          ]
+        },
+        "index": 72,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m4"
+          ],
+          "position": [
+            "-15.78,-31.99,-30.20"
+          ]
+        },
+        "index": 73,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m3"
+          ],
+          "position": [
+            "16.13,-31.99,-43.50"
+          ]
+        },
+        "index": 74,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-225.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m2"
+          ],
+          "position": [
+            "48.13,-31.99,-30.38"
+          ]
+        },
+        "index": 75,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m1"
+          ],
+          "position": [
+            "61.25,-31.99,0.22"
+          ]
+        },
+        "index": 76,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m9"
+          ],
+          "position": [
+            "40.00,-31.99,-8.00"
+          ]
+        },
+        "index": 77,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m10"
+          ],
+          "position": [
+            "40.00,-31.99,0.00"
+          ]
+        },
+        "index": 78,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m11"
+          ],
+          "position": [
+            "40.00,-31.99,8.00"
+          ]
+        },
+        "index": 79,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m12"
+          ],
+          "position": [
+            "8.00,-31.99,-24.00"
+          ]
+        },
+        "index": 80,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m13"
+          ],
+          "position": [
+            "16.00,-31.99,-24.00"
+          ]
+        },
+        "index": 81,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m14"
+          ],
+          "position": [
+            "24.00,-31.99,-24.00"
+          ]
+        },
+        "index": 82,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m15"
+          ],
+          "position": [
+            "-8.00,-31.99,8.00"
+          ]
+        },
+        "index": 83,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-75.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m16"
+          ],
+          "position": [
+            "-8.00,-31.99,0.00"
+          ]
+        },
+        "index": 84,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m17"
+          ],
+          "position": [
+            "-8.00,-31.99,-8.00"
+          ]
+        },
+        "index": 85,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m18"
+          ],
+          "position": [
+            "24.00,-31.99,24.00"
+          ]
+        },
+        "index": 86,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m19"
+          ],
+          "position": [
+            "16.00,-31.99,24.00"
+          ]
+        },
+        "index": 87,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m20"
+          ],
+          "position": [
+            "8.00,-31.99,24.00"
+          ]
+        },
+        "index": 88,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m30"
+          ],
+          "position": [
+            "35.00,-31.99,-19.00"
+          ]
+        },
+        "index": 89,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m31"
+          ],
+          "position": [
+            "-3.00,-31.99,-19.00"
+          ]
+        },
+        "index": 90,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "-60.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m32"
+          ],
+          "position": [
+            "-3.00,-32.00,19.00"
+          ]
+        },
+        "index": 91,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m33"
+          ],
+          "position": [
+            "35.00,-31.99,19.00"
+          ]
+        },
+        "index": 92,
+        "source_type": "Marker",
+        "type": "marker"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "2"
+          ],
+          "execution": [
+            "win"
+          ],
+          "linktrigger": [
+            "Msg_6"
+          ],
+          "name": [
+            "win"
+          ]
+        },
+        "index": 93,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            "door0_open,door00_open,msg_2"
+          ],
+          "name": [
+            "Msg_1"
+          ],
+          "target": [
+            "Msg_1"
+          ]
+        },
+        "index": 94,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "Msg_2"
+          ],
+          "target": [
+            "Msg_2"
+          ]
+        },
+        "index": 95,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "3"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            "Msg_4"
+          ],
+          "name": [
+            "Msg_3"
+          ],
+          "target": [
+            "Msg_3"
+          ]
+        },
+        "index": 96,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            "room2_t1"
+          ],
+          "name": [
+            "Msg_4"
+          ],
+          "target": [
+            "Msg_4"
+          ]
+        },
+        "index": 97,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            "Msg_7"
+          ],
+          "name": [
+            "Msg_5"
+          ],
+          "target": [
+            "Msg_5"
+          ]
+        },
+        "index": 98,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "Msg_6"
+          ],
+          "target": [
+            "Msg_6"
+          ]
+        },
+        "index": 99,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "3"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "Msg_7"
+          ],
+          "target": [
+            "Msg_7"
+          ]
+        },
+        "index": 100,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "Msg_8"
+          ],
+          "target": [
+            "Msg_8"
+          ]
+        },
+        "index": 101,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "open door"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "door0_open"
+          ],
+          "target": [
+            "door0"
+          ]
+        },
+        "index": 102,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "close door"
+          ],
+          "name": [
+            "door0_close"
+          ],
+          "target": [
+            "door0"
+          ]
+        },
+        "index": 103,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "open door"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "door00_open"
+          ],
+          "target": [
+            "door00"
+          ]
+        },
+        "index": 104,
+        "source_type": "Trigger",
+        "type": "trigger"
+      },
+      {
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "close door"
+          ],
+          "name": [
+            "door00_close"
+          ],
+          "target": [
+            "door00"
+          ]
+        },
+        "index": 105,
+        "source_type": "Trigger",
+        "type": "trigger"
+      }
+    ],
+    "box_items": [],
+    "counts": {
+      "blocks": {
+        "marker": 47,
+        "npcspawn": 11,
+        "playerlocation": 2,
+        "popupmessage": 8,
+        "stage": 1,
+        "switch": 15,
+        "trigger": 22
+      },
+      "box_items": 0,
+      "inert_npc_spawns": 0,
+      "markers": 47,
+      "npc_classes": {
+        "assultpanzer": 12,
+        "blazer": 12,
+        "bloodnak": 8,
+        "crossbow": 12,
+        "dragon": 4,
+        "golem": 4,
+        "longbow": 2,
+        "panzer": 9,
+        "taurus": 2
+      },
+      "npc_instances": 65,
+      "npc_spawns": 11,
+      "player_locations": 2,
+      "popup_messages": 8,
+      "switches": 15,
+      "triggers": 22,
+      "warp_spawns": 0
+    },
+    "markers": [
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way31"
+          ],
+          "position": [
+            "53.45,-14.03,36.28"
+          ]
+        },
+        "index": 46,
+        "name": "room2_way31",
+        "position": [
+          53.45,
+          -14.03,
+          36.28
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          135.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way21"
+          ],
+          "position": [
+            "53.45,-13.88,-36.34"
+          ]
+        },
+        "index": 47,
+        "name": "room2_way21",
+        "position": [
+          53.45,
+          -13.88,
+          -36.34
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room1_player02"
+          ],
+          "position": [
+            "105.25,-9.99,-2.25"
+          ]
+        },
+        "index": 48,
+        "name": "room1_player02",
+        "position": [
+          105.25,
+          -9.99,
+          -2.25
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room1_player01"
+          ],
+          "position": [
+            "105.22,-9.99,1.89"
+          ]
+        },
+        "index": 49,
+        "name": "room1_player01",
+        "position": [
+          105.22,
+          -9.99,
+          1.89
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          315.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "315.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way41"
+          ],
+          "position": [
+            "-21.50,-14.09,36.00"
+          ]
+        },
+        "index": 50,
+        "name": "room2_way41",
+        "position": [
+          -21.5,
+          -14.09,
+          36.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          225.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "225.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way11"
+          ],
+          "position": [
+            "-21.50,-14.00,-36.13"
+          ]
+        },
+        "index": 51,
+        "name": "room2_way11",
+        "position": [
+          -21.5,
+          -14.0,
+          -36.13
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m21"
+          ],
+          "position": [
+            "16.13,-31.99,0.00"
+          ]
+        },
+        "index": 52,
+        "name": "room2_m21",
+        "position": [
+          16.13,
+          -31.99,
+          0.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -45.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m23"
+          ],
+          "position": [
+            "20.25,-31.99,-4.00"
+          ]
+        },
+        "index": 53,
+        "name": "room2_m23",
+        "position": [
+          20.25,
+          -31.99,
+          -4.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -135.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m29"
+          ],
+          "position": [
+            "19.97,-31.99,4.14"
+          ]
+        },
+        "index": 54,
+        "name": "room2_m29",
+        "position": [
+          19.97,
+          -31.99,
+          4.14
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          135.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m27"
+          ],
+          "position": [
+            "12.25,-31.99,4.25"
+          ]
+        },
+        "index": 55,
+        "name": "room2_m27",
+        "position": [
+          12.25,
+          -31.99,
+          4.25
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m25"
+          ],
+          "position": [
+            "12.00,-31.99,-4.00"
+          ]
+        },
+        "index": 56,
+        "name": "room2_m25",
+        "position": [
+          12.0,
+          -31.99,
+          -4.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          225.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "225.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way12"
+          ],
+          "position": [
+            "-24.00,-11.88,-38.75"
+          ]
+        },
+        "index": 57,
+        "name": "room2_way12",
+        "position": [
+          -24.0,
+          -11.88,
+          -38.75
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          225.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "225.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way13"
+          ],
+          "position": [
+            "-26.25,-10.13,-41.00"
+          ]
+        },
+        "index": 58,
+        "name": "room2_way13",
+        "position": [
+          -26.25,
+          -10.13,
+          -41.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          135.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way22"
+          ],
+          "position": [
+            "55.64,-12.03,-38.81"
+          ]
+        },
+        "index": 59,
+        "name": "room2_way22",
+        "position": [
+          55.64,
+          -12.03,
+          -38.81
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          135.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way23"
+          ],
+          "position": [
+            "58.09,-10.06,-41.16"
+          ]
+        },
+        "index": 60,
+        "name": "room2_way23",
+        "position": [
+          58.09,
+          -10.06,
+          -41.16
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way32"
+          ],
+          "position": [
+            "55.91,-12.08,38.67"
+          ]
+        },
+        "index": 61,
+        "name": "room2_way32",
+        "position": [
+          55.91,
+          -12.08,
+          38.67
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way33"
+          ],
+          "position": [
+            "58.44,-10.06,41.14"
+          ]
+        },
+        "index": 62,
+        "name": "room2_way33",
+        "position": [
+          58.44,
+          -10.06,
+          41.14
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          315.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "315.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way42"
+          ],
+          "position": [
+            "-23.77,-12.13,38.59"
+          ]
+        },
+        "index": 63,
+        "name": "room2_way42",
+        "position": [
+          -23.77,
+          -12.13,
+          38.59
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          315.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "315.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_way43"
+          ],
+          "position": [
+            "-26.02,-10.09,41.33"
+          ]
+        },
+        "index": 64,
+        "name": "room2_way43",
+        "position": [
+          -26.02,
+          -10.09,
+          41.33
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m22"
+          ],
+          "position": [
+            "24.09,-31.99,0.06"
+          ]
+        },
+        "index": 65,
+        "name": "room2_m22",
+        "position": [
+          24.09,
+          -31.99,
+          0.06
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -180.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m28"
+          ],
+          "position": [
+            "16.03,-31.99,8.03"
+          ]
+        },
+        "index": 66,
+        "name": "room2_m28",
+        "position": [
+          16.03,
+          -31.99,
+          8.03
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -270.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-270.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m26"
+          ],
+          "position": [
+            "8.06,-31.99,-0.06"
+          ]
+        },
+        "index": 67,
+        "name": "room2_m26",
+        "position": [
+          8.06,
+          -31.99,
+          -0.06
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m24"
+          ],
+          "position": [
+            "16.13,-31.99,-7.97"
+          ]
+        },
+        "index": 68,
+        "name": "room2_m24",
+        "position": [
+          16.13,
+          -31.99,
+          -7.97
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m8"
+          ],
+          "position": [
+            "48.50,-31.99,30.88"
+          ]
+        },
+        "index": 69,
+        "name": "room2_m8",
+        "position": [
+          48.5,
+          -31.99,
+          30.88
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m7"
+          ],
+          "position": [
+            "16.03,-31.99,42.70"
+          ]
+        },
+        "index": 70,
+        "name": "room2_m7",
+        "position": [
+          16.03,
+          -31.99,
+          42.7
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-30.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m6"
+          ],
+          "position": [
+            "-16.19,-31.99,30.13"
+          ]
+        },
+        "index": 71,
+        "name": "room2_m6",
+        "position": [
+          -16.19,
+          -31.99,
+          30.13
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m5"
+          ],
+          "position": [
+            "-23.50,-32.00,0.00"
+          ]
+        },
+        "index": 72,
+        "name": "room2_m5",
+        "position": [
+          -23.5,
+          -32.0,
+          0.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -135.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m4"
+          ],
+          "position": [
+            "-15.78,-31.99,-30.20"
+          ]
+        },
+        "index": 73,
+        "name": "room2_m4",
+        "position": [
+          -15.78,
+          -31.99,
+          -30.2
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -180.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m3"
+          ],
+          "position": [
+            "16.13,-31.99,-43.50"
+          ]
+        },
+        "index": 74,
+        "name": "room2_m3",
+        "position": [
+          16.13,
+          -31.99,
+          -43.5
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -225.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-225.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m2"
+          ],
+          "position": [
+            "48.13,-31.99,-30.38"
+          ]
+        },
+        "index": 75,
+        "name": "room2_m2",
+        "position": [
+          48.13,
+          -31.99,
+          -30.38
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m1"
+          ],
+          "position": [
+            "61.25,-31.99,0.22"
+          ]
+        },
+        "index": 76,
+        "name": "room2_m1",
+        "position": [
+          61.25,
+          -31.99,
+          0.22
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m9"
+          ],
+          "position": [
+            "40.00,-31.99,-8.00"
+          ]
+        },
+        "index": 77,
+        "name": "room2_m9",
+        "position": [
+          40.0,
+          -31.99,
+          -8.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m10"
+          ],
+          "position": [
+            "40.00,-31.99,0.00"
+          ]
+        },
+        "index": 78,
+        "name": "room2_m10",
+        "position": [
+          40.0,
+          -31.99,
+          0.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m11"
+          ],
+          "position": [
+            "40.00,-31.99,8.00"
+          ]
+        },
+        "index": 79,
+        "name": "room2_m11",
+        "position": [
+          40.0,
+          -31.99,
+          8.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m12"
+          ],
+          "position": [
+            "8.00,-31.99,-24.00"
+          ]
+        },
+        "index": 80,
+        "name": "room2_m12",
+        "position": [
+          8.0,
+          -31.99,
+          -24.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m13"
+          ],
+          "position": [
+            "16.00,-31.99,-24.00"
+          ]
+        },
+        "index": 81,
+        "name": "room2_m13",
+        "position": [
+          16.0,
+          -31.99,
+          -24.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "180.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m14"
+          ],
+          "position": [
+            "24.00,-31.99,-24.00"
+          ]
+        },
+        "index": 82,
+        "name": "room2_m14",
+        "position": [
+          24.0,
+          -31.99,
+          -24.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m15"
+          ],
+          "position": [
+            "-8.00,-31.99,8.00"
+          ]
+        },
+        "index": 83,
+        "name": "room2_m15",
+        "position": [
+          -8.0,
+          -31.99,
+          8.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -75.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-75.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m16"
+          ],
+          "position": [
+            "-8.00,-31.99,0.00"
+          ]
+        },
+        "index": 84,
+        "name": "room2_m16",
+        "position": [
+          -8.0,
+          -31.99,
+          0.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-90.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m17"
+          ],
+          "position": [
+            "-8.00,-31.99,-8.00"
+          ]
+        },
+        "index": 85,
+        "name": "room2_m17",
+        "position": [
+          -8.0,
+          -31.99,
+          -8.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m18"
+          ],
+          "position": [
+            "24.00,-31.99,24.00"
+          ]
+        },
+        "index": 86,
+        "name": "room2_m18",
+        "position": [
+          24.0,
+          -31.99,
+          24.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m19"
+          ],
+          "position": [
+            "16.00,-31.99,24.00"
+          ]
+        },
+        "index": 87,
+        "name": "room2_m19",
+        "position": [
+          16.0,
+          -31.99,
+          24.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "0.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m20"
+          ],
+          "position": [
+            "8.00,-31.99,24.00"
+          ]
+        },
+        "index": 88,
+        "name": "room2_m20",
+        "position": [
+          8.0,
+          -31.99,
+          24.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          135.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m30"
+          ],
+          "position": [
+            "35.00,-31.99,-19.00"
+          ]
+        },
+        "index": 89,
+        "name": "room2_m30",
+        "position": [
+          35.0,
+          -31.99,
+          -19.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -135.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-135.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m31"
+          ],
+          "position": [
+            "-3.00,-31.99,-19.00"
+          ]
+        },
+        "index": 90,
+        "name": "room2_m31",
+        "position": [
+          -3.0,
+          -31.99,
+          -19.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          -60.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "-60.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m32"
+          ],
+          "position": [
+            "-3.00,-32.00,19.00"
+          ]
+        },
+        "index": 91,
+        "name": "room2_m32",
+        "position": [
+          -3.0,
+          -32.0,
+          19.0
+        ],
+        "range": null
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "fields": {
+          "angle": [
+            "45.00,0.00,0.00"
+          ],
+          "name": [
+            "room2_m33"
+          ],
+          "position": [
+            "35.00,-31.99,19.00"
+          ]
+        },
+        "index": 92,
+        "name": "room2_m33",
+        "position": [
+          35.0,
+          -31.99,
+          19.0
+        ],
+        "range": null
+      }
+    ],
+    "npc_instances": [
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "class": "dragon",
+        "class_key": "dragon",
+        "destination": "room2_m1",
+        "index": 0,
+        "level": 60,
+        "marker_index": 76,
+        "name": "room2_npcb1",
+        "ordinal": 0,
+        "position": [
+          61.25,
+          -31.99,
+          0.22
+        ],
+        "spawn": "room2_ns1",
+        "spawn_index": 35
+      },
+      {
+        "angle": [
+          -180.0,
+          0.0,
+          0.0
+        ],
+        "class": "dragon",
+        "class_key": "dragon",
+        "destination": "room2_m3",
+        "index": 1,
+        "level": 60,
+        "marker_index": 74,
+        "name": "room2_npcb2",
+        "ordinal": 1,
+        "position": [
+          16.13,
+          -31.99,
+          -43.5
+        ],
+        "spawn": "room2_ns1",
+        "spawn_index": 35
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "dragon",
+        "class_key": "dragon",
+        "destination": "room2_m5",
+        "index": 2,
+        "level": 60,
+        "marker_index": 72,
+        "name": "room2_npcb3",
+        "ordinal": 2,
+        "position": [
+          -23.5,
+          -32.0,
+          0.0
+        ],
+        "spawn": "room2_ns1",
+        "spawn_index": 35
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "dragon",
+        "class_key": "dragon",
+        "destination": "room2_m7",
+        "index": 3,
+        "level": 60,
+        "marker_index": 70,
+        "name": "room2_npcb4",
+        "ordinal": 3,
+        "position": [
+          16.03,
+          -31.99,
+          42.7
+        ],
+        "spawn": "room2_ns1",
+        "spawn_index": 35
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "bloodnak",
+        "class_key": "bloodnak",
+        "destination": "room2_m22",
+        "index": 4,
+        "level": 15,
+        "marker_index": 65,
+        "name": "room2_npc1",
+        "ordinal": 0,
+        "position": [
+          24.09,
+          -31.99,
+          0.06
+        ],
+        "spawn": "room2_ns2",
+        "spawn_index": 36
+      },
+      {
+        "angle": [
+          -45.0,
+          0.0,
+          0.0
+        ],
+        "class": "bloodnak",
+        "class_key": "bloodnak",
+        "destination": "room2_m23",
+        "index": 5,
+        "level": 15,
+        "marker_index": 53,
+        "name": "room2_npc2",
+        "ordinal": 1,
+        "position": [
+          20.25,
+          -31.99,
+          -4.0
+        ],
+        "spawn": "room2_ns2",
+        "spawn_index": 36
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "bloodnak",
+        "class_key": "bloodnak",
+        "destination": "room2_m24",
+        "index": 6,
+        "level": 15,
+        "marker_index": 68,
+        "name": "room2_np3",
+        "ordinal": 2,
+        "position": [
+          16.13,
+          -31.99,
+          -7.97
+        ],
+        "spawn": "room2_ns2",
+        "spawn_index": 36
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "class": "bloodnak",
+        "class_key": "bloodnak",
+        "destination": "room2_m25",
+        "index": 7,
+        "level": 15,
+        "marker_index": 56,
+        "name": "room2_npc4",
+        "ordinal": 3,
+        "position": [
+          12.0,
+          -31.99,
+          -4.0
+        ],
+        "spawn": "room2_ns2",
+        "spawn_index": 36
+      },
+      {
+        "angle": [
+          -270.0,
+          0.0,
+          0.0
+        ],
+        "class": "bloodnak",
+        "class_key": "bloodnak",
+        "destination": "room2_m26",
+        "index": 8,
+        "level": 15,
+        "marker_index": 67,
+        "name": "room2_npc5",
+        "ordinal": 4,
+        "position": [
+          8.06,
+          -31.99,
+          -0.06
+        ],
+        "spawn": "room2_ns2",
+        "spawn_index": 36
+      },
+      {
+        "angle": [
+          135.0,
+          0.0,
+          0.0
+        ],
+        "class": "bloodnak",
+        "class_key": "bloodnak",
+        "destination": "room2_m27",
+        "index": 9,
+        "level": 15,
+        "marker_index": 55,
+        "name": "room2_npc6",
+        "ordinal": 5,
+        "position": [
+          12.25,
+          -31.99,
+          4.25
+        ],
+        "spawn": "room2_ns2",
+        "spawn_index": 36
+      },
+      {
+        "angle": [
+          -180.0,
+          0.0,
+          0.0
+        ],
+        "class": "bloodnak",
+        "class_key": "bloodnak",
+        "destination": "room2_m28",
+        "index": 10,
+        "level": 15,
+        "marker_index": 66,
+        "name": "room2_npc7",
+        "ordinal": 6,
+        "position": [
+          16.03,
+          -31.99,
+          8.03
+        ],
+        "spawn": "room2_ns2",
+        "spawn_index": 36
+      },
+      {
+        "angle": [
+          -135.0,
+          0.0,
+          0.0
+        ],
+        "class": "bloodnak",
+        "class_key": "bloodnak",
+        "destination": "room2_m29",
+        "index": 11,
+        "level": 15,
+        "marker_index": 54,
+        "name": "room2_npc8",
+        "ordinal": 7,
+        "position": [
+          19.97,
+          -31.99,
+          4.14
+        ],
+        "spawn": "room2_ns2",
+        "spawn_index": 36
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "panzer",
+        "class_key": "panzer",
+        "destination": "room2_m21",
+        "index": 12,
+        "level": 15,
+        "marker_index": 52,
+        "name": "room2_npc9",
+        "ordinal": 0,
+        "position": [
+          16.13,
+          -31.99,
+          0.0
+        ],
+        "spawn": "room2_ns3",
+        "spawn_index": 37
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m9",
+        "index": 13,
+        "level": 10,
+        "marker_index": 77,
+        "name": "room2_npc10",
+        "ordinal": 0,
+        "position": [
+          40.0,
+          -31.99,
+          -8.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m10",
+        "index": 14,
+        "level": 10,
+        "marker_index": 78,
+        "name": "room2_npc11",
+        "ordinal": 1,
+        "position": [
+          40.0,
+          -31.99,
+          0.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m11",
+        "index": 15,
+        "level": 10,
+        "marker_index": 79,
+        "name": "room2_npc12",
+        "ordinal": 2,
+        "position": [
+          40.0,
+          -31.99,
+          8.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m12",
+        "index": 16,
+        "level": 10,
+        "marker_index": 80,
+        "name": "room2_npc13",
+        "ordinal": 3,
+        "position": [
+          8.0,
+          -31.99,
+          -24.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m13",
+        "index": 17,
+        "level": 10,
+        "marker_index": 81,
+        "name": "room2_npc14",
+        "ordinal": 4,
+        "position": [
+          16.0,
+          -31.99,
+          -24.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m14",
+        "index": 18,
+        "level": 10,
+        "marker_index": 82,
+        "name": "room2_npc15",
+        "ordinal": 5,
+        "position": [
+          24.0,
+          -31.99,
+          -24.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m15",
+        "index": 19,
+        "level": 10,
+        "marker_index": 83,
+        "name": "room2_npc16",
+        "ordinal": 6,
+        "position": [
+          -8.0,
+          -31.99,
+          8.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          -75.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m16",
+        "index": 20,
+        "level": 10,
+        "marker_index": 84,
+        "name": "room2_npc17",
+        "ordinal": 7,
+        "position": [
+          -8.0,
+          -31.99,
+          0.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m17",
+        "index": 21,
+        "level": 10,
+        "marker_index": 85,
+        "name": "room2_npc18",
+        "ordinal": 8,
+        "position": [
+          -8.0,
+          -31.99,
+          -8.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m18",
+        "index": 22,
+        "level": 10,
+        "marker_index": 86,
+        "name": "room2_npc19",
+        "ordinal": 9,
+        "position": [
+          24.0,
+          -31.99,
+          24.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m19",
+        "index": 23,
+        "level": 10,
+        "marker_index": 87,
+        "name": "room2_npc20",
+        "ordinal": 10,
+        "position": [
+          16.0,
+          -31.99,
+          24.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "blazer",
+        "class_key": "blazer",
+        "destination": "room2_m20",
+        "index": 24,
+        "level": 10,
+        "marker_index": 88,
+        "name": "room2_npc21",
+        "ordinal": 11,
+        "position": [
+          8.0,
+          -31.99,
+          24.0
+        ],
+        "spawn": "room2_ns4",
+        "spawn_index": 38
+      },
+      {
+        "angle": [
+          135.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m30",
+        "index": 25,
+        "level": 10,
+        "marker_index": 89,
+        "name": "room2_npc22",
+        "ordinal": 0,
+        "position": [
+          35.0,
+          -31.99,
+          -19.0
+        ],
+        "spawn": "room2_ns5",
+        "spawn_index": 39
+      },
+      {
+        "angle": [
+          -135.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m31",
+        "index": 26,
+        "level": 10,
+        "marker_index": 90,
+        "name": "room2_npc23",
+        "ordinal": 1,
+        "position": [
+          -3.0,
+          -31.99,
+          -19.0
+        ],
+        "spawn": "room2_ns5",
+        "spawn_index": 39
+      },
+      {
+        "angle": [
+          -60.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m32",
+        "index": 27,
+        "level": 10,
+        "marker_index": 91,
+        "name": "room2_npc24",
+        "ordinal": 2,
+        "position": [
+          -3.0,
+          -32.0,
+          19.0
+        ],
+        "spawn": "room2_ns5",
+        "spawn_index": 39
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m33",
+        "index": 28,
+        "level": 10,
+        "marker_index": 92,
+        "name": "room2_npc25",
+        "ordinal": 3,
+        "position": [
+          35.0,
+          -31.99,
+          19.0
+        ],
+        "spawn": "room2_ns5",
+        "spawn_index": 39
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "class": "panzer",
+        "class_key": "panzer",
+        "destination": "room2_m9",
+        "index": 29,
+        "level": 10,
+        "marker_index": 77,
+        "name": "room2_npc26",
+        "ordinal": 0,
+        "position": [
+          40.0,
+          -31.99,
+          -8.0
+        ],
+        "spawn": "room2_ns6",
+        "spawn_index": 40
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "class": "panzer",
+        "class_key": "panzer",
+        "destination": "room2_m11",
+        "index": 30,
+        "level": 10,
+        "marker_index": 79,
+        "name": "room2_npc27",
+        "ordinal": 1,
+        "position": [
+          40.0,
+          -31.99,
+          8.0
+        ],
+        "spawn": "room2_ns6",
+        "spawn_index": 40
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "class": "panzer",
+        "class_key": "panzer",
+        "destination": "room2_m12",
+        "index": 31,
+        "level": 10,
+        "marker_index": 80,
+        "name": "room2_npc28",
+        "ordinal": 2,
+        "position": [
+          8.0,
+          -31.99,
+          -24.0
+        ],
+        "spawn": "room2_ns6",
+        "spawn_index": 40
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "class": "panzer",
+        "class_key": "panzer",
+        "destination": "room2_m14",
+        "index": 32,
+        "level": 10,
+        "marker_index": 82,
+        "name": "room2_npc29",
+        "ordinal": 3,
+        "position": [
+          24.0,
+          -31.99,
+          -24.0
+        ],
+        "spawn": "room2_ns6",
+        "spawn_index": 40
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "panzer",
+        "class_key": "panzer",
+        "destination": "room2_m15",
+        "index": 33,
+        "level": 10,
+        "marker_index": 83,
+        "name": "room2_npc30",
+        "ordinal": 4,
+        "position": [
+          -8.0,
+          -31.99,
+          8.0
+        ],
+        "spawn": "room2_ns6",
+        "spawn_index": 40
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "panzer",
+        "class_key": "panzer",
+        "destination": "room2_m17",
+        "index": 34,
+        "level": 10,
+        "marker_index": 85,
+        "name": "room2_npc31",
+        "ordinal": 5,
+        "position": [
+          -8.0,
+          -31.99,
+          -8.0
+        ],
+        "spawn": "room2_ns6",
+        "spawn_index": 40
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "panzer",
+        "class_key": "panzer",
+        "destination": "room2_m18",
+        "index": 35,
+        "level": 10,
+        "marker_index": 86,
+        "name": "room2_npc32",
+        "ordinal": 6,
+        "position": [
+          24.0,
+          -31.99,
+          24.0
+        ],
+        "spawn": "room2_ns6",
+        "spawn_index": 40
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "panzer",
+        "class_key": "panzer",
+        "destination": "room2_m20",
+        "index": 36,
+        "level": 10,
+        "marker_index": 88,
+        "name": "room2_npc33",
+        "ordinal": 7,
+        "position": [
+          8.0,
+          -31.99,
+          24.0
+        ],
+        "spawn": "room2_ns6",
+        "spawn_index": 40
+      },
+      {
+        "angle": [
+          -225.0,
+          0.0,
+          0.0
+        ],
+        "class": "golem",
+        "class_key": "golem",
+        "destination": "room2_m2",
+        "index": 37,
+        "level": 20,
+        "marker_index": 75,
+        "name": "room2_npc34",
+        "ordinal": 0,
+        "position": [
+          48.13,
+          -31.99,
+          -30.38
+        ],
+        "spawn": "room2_ns7",
+        "spawn_index": 41
+      },
+      {
+        "angle": [
+          -135.0,
+          0.0,
+          0.0
+        ],
+        "class": "golem",
+        "class_key": "golem",
+        "destination": "room2_m4",
+        "index": 38,
+        "level": 20,
+        "marker_index": 73,
+        "name": "room2_npc35",
+        "ordinal": 1,
+        "position": [
+          -15.78,
+          -31.99,
+          -30.2
+        ],
+        "spawn": "room2_ns7",
+        "spawn_index": 41
+      },
+      {
+        "angle": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "class": "golem",
+        "class_key": "golem",
+        "destination": "room2_m6",
+        "index": 39,
+        "level": 20,
+        "marker_index": 71,
+        "name": "room2_npc36",
+        "ordinal": 2,
+        "position": [
+          -16.19,
+          -31.99,
+          30.13
+        ],
+        "spawn": "room2_ns7",
+        "spawn_index": 41
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "class": "golem",
+        "class_key": "golem",
+        "destination": "room2_m8",
+        "index": 40,
+        "level": 20,
+        "marker_index": 69,
+        "name": "room2_npc37",
+        "ordinal": 3,
+        "position": [
+          48.5,
+          -31.99,
+          30.88
+        ],
+        "spawn": "room2_ns7",
+        "spawn_index": 41
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m22",
+        "index": 41,
+        "level": 10,
+        "marker_index": 65,
+        "name": "room2_npc38",
+        "ordinal": 0,
+        "position": [
+          24.09,
+          -31.99,
+          0.06
+        ],
+        "spawn": "room2_ns8",
+        "spawn_index": 42
+      },
+      {
+        "angle": [
+          -45.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m23",
+        "index": 42,
+        "level": 10,
+        "marker_index": 53,
+        "name": "room2_npc39",
+        "ordinal": 1,
+        "position": [
+          20.25,
+          -31.99,
+          -4.0
+        ],
+        "spawn": "room2_ns8",
+        "spawn_index": 42
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m24",
+        "index": 43,
+        "level": 10,
+        "marker_index": 68,
+        "name": "room2_npc40",
+        "ordinal": 2,
+        "position": [
+          16.13,
+          -31.99,
+          -7.97
+        ],
+        "spawn": "room2_ns8",
+        "spawn_index": 42
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m25",
+        "index": 44,
+        "level": 10,
+        "marker_index": 56,
+        "name": "room2_npc41",
+        "ordinal": 3,
+        "position": [
+          12.0,
+          -31.99,
+          -4.0
+        ],
+        "spawn": "room2_ns8",
+        "spawn_index": 42
+      },
+      {
+        "angle": [
+          -270.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m26",
+        "index": 45,
+        "level": 10,
+        "marker_index": 67,
+        "name": "room2_npc42",
+        "ordinal": 4,
+        "position": [
+          8.06,
+          -31.99,
+          -0.06
+        ],
+        "spawn": "room2_ns8",
+        "spawn_index": 42
+      },
+      {
+        "angle": [
+          135.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m27",
+        "index": 46,
+        "level": 10,
+        "marker_index": 55,
+        "name": "room2_npc43",
+        "ordinal": 5,
+        "position": [
+          12.25,
+          -31.99,
+          4.25
+        ],
+        "spawn": "room2_ns8",
+        "spawn_index": 42
+      },
+      {
+        "angle": [
+          -180.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m28",
+        "index": 47,
+        "level": 10,
+        "marker_index": 66,
+        "name": "room2_npc44",
+        "ordinal": 6,
+        "position": [
+          16.03,
+          -31.99,
+          8.03
+        ],
+        "spawn": "room2_ns8",
+        "spawn_index": 42
+      },
+      {
+        "angle": [
+          -135.0,
+          0.0,
+          0.0
+        ],
+        "class": "crossbow",
+        "class_key": "crossbow",
+        "destination": "room2_m29",
+        "index": 48,
+        "level": 10,
+        "marker_index": 54,
+        "name": "room2_npc45",
+        "ordinal": 7,
+        "position": [
+          19.97,
+          -31.99,
+          4.14
+        ],
+        "spawn": "room2_ns8",
+        "spawn_index": 42
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m9",
+        "index": 49,
+        "level": 10,
+        "marker_index": 77,
+        "name": "room2_npc46",
+        "ordinal": 0,
+        "position": [
+          40.0,
+          -31.99,
+          -8.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m10",
+        "index": 50,
+        "level": 10,
+        "marker_index": 78,
+        "name": "room2_npc47",
+        "ordinal": 1,
+        "position": [
+          40.0,
+          -31.99,
+          0.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m11",
+        "index": 51,
+        "level": 10,
+        "marker_index": 79,
+        "name": "room2_npc48",
+        "ordinal": 2,
+        "position": [
+          40.0,
+          -31.99,
+          8.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m12",
+        "index": 52,
+        "level": 10,
+        "marker_index": 80,
+        "name": "room2_npc49",
+        "ordinal": 3,
+        "position": [
+          8.0,
+          -31.99,
+          -24.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m13",
+        "index": 53,
+        "level": 10,
+        "marker_index": 81,
+        "name": "room2_npc50",
+        "ordinal": 4,
+        "position": [
+          16.0,
+          -31.99,
+          -24.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          180.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m14",
+        "index": 54,
+        "level": 10,
+        "marker_index": 82,
+        "name": "room2_npc51",
+        "ordinal": 5,
+        "position": [
+          24.0,
+          -31.99,
+          -24.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m15",
+        "index": 55,
+        "level": 10,
+        "marker_index": 83,
+        "name": "room2_npc52",
+        "ordinal": 6,
+        "position": [
+          -8.0,
+          -31.99,
+          8.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          -75.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m16",
+        "index": 56,
+        "level": 10,
+        "marker_index": 84,
+        "name": "room2_npc53",
+        "ordinal": 7,
+        "position": [
+          -8.0,
+          -31.99,
+          0.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          -90.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m17",
+        "index": 57,
+        "level": 10,
+        "marker_index": 85,
+        "name": "room2_npc54",
+        "ordinal": 8,
+        "position": [
+          -8.0,
+          -31.99,
+          -8.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m18",
+        "index": 58,
+        "level": 10,
+        "marker_index": 86,
+        "name": "room2_npc55",
+        "ordinal": 9,
+        "position": [
+          24.0,
+          -31.99,
+          24.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m19",
+        "index": 59,
+        "level": 10,
+        "marker_index": 87,
+        "name": "room2_npc56",
+        "ordinal": 10,
+        "position": [
+          16.0,
+          -31.99,
+          24.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "class": "assultpanzer",
+        "class_key": "assaultpanzer",
+        "destination": "room2_m20",
+        "index": 60,
+        "level": 10,
+        "marker_index": 88,
+        "name": "room2_npc57",
+        "ordinal": 11,
+        "position": [
+          8.0,
+          -31.99,
+          24.0
+        ],
+        "spawn": "room2_ns9",
+        "spawn_index": 43
+      },
+      {
+        "angle": [
+          -225.0,
+          0.0,
+          0.0
+        ],
+        "class": "longbow",
+        "class_key": "longbow",
+        "destination": "room2_m2",
+        "index": 61,
+        "level": 7,
+        "marker_index": 75,
+        "name": "room2_npc58",
+        "ordinal": 0,
+        "position": [
+          48.13,
+          -31.99,
+          -30.38
+        ],
+        "spawn": "room2_ns10",
+        "spawn_index": 44
+      },
+      {
+        "angle": [
+          -30.0,
+          0.0,
+          0.0
+        ],
+        "class": "longbow",
+        "class_key": "longbow",
+        "destination": "room2_m6",
+        "index": 62,
+        "level": 7,
+        "marker_index": 71,
+        "name": "room2_npc59",
+        "ordinal": 1,
+        "position": [
+          -16.19,
+          -31.99,
+          30.13
+        ],
+        "spawn": "room2_ns10",
+        "spawn_index": 44
+      },
+      {
+        "angle": [
+          -135.0,
+          0.0,
+          0.0
+        ],
+        "class": "taurus",
+        "class_key": "taurus",
+        "destination": "room2_m4",
+        "index": 63,
+        "level": 10,
+        "marker_index": 73,
+        "name": "room2_npc60",
+        "ordinal": 0,
+        "position": [
+          -15.78,
+          -31.99,
+          -30.2
+        ],
+        "spawn": "room2_ns11",
+        "spawn_index": 45
+      },
+      {
+        "angle": [
+          45.0,
+          0.0,
+          0.0
+        ],
+        "class": "taurus",
+        "class_key": "taurus",
+        "destination": "room2_m8",
+        "index": 64,
+        "level": 10,
+        "marker_index": 69,
+        "name": "room2_npc61",
+        "ordinal": 1,
+        "position": [
+          48.5,
+          -31.99,
+          30.88
+        ],
+        "spawn": "room2_ns11",
+        "spawn_index": 45
+      }
+    ],
+    "npc_spawns": [
+      {
+        "chaos": 6,
+        "class": "dragon",
+        "class_alias": null,
+        "class_key": "dragon",
+        "destinations": [
+          "room2_m1",
+          "room2_m3",
+          "room2_m5",
+          "room2_m7"
+        ],
+        "fields": {
+          "chaos": [
+            "6"
+          ],
+          "class": [
+            "dragon"
+          ],
+          "destination": [
+            "room2_m1,room2_m3,room2_m5,room2_m7"
+          ],
+          "level": [
+            "60"
+          ],
+          "name": [
+            "room2_ns1"
+          ],
+          "npcname": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ],
+          "varset": [
+            "marked as boss,no move"
+          ]
+        },
+        "index": 35,
+        "instances": [
+          {
+            "angle": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "class": "dragon",
+            "class_key": "dragon",
+            "destination": "room2_m1",
+            "index": 0,
+            "level": 60,
+            "marker_index": 76,
+            "name": "room2_npcb1",
+            "ordinal": 0,
+            "position": [
+              61.25,
+              -31.99,
+              0.22
+            ],
+            "spawn": "room2_ns1",
+            "spawn_index": 35
+          },
+          {
+            "angle": [
+              -180.0,
+              0.0,
+              0.0
+            ],
+            "class": "dragon",
+            "class_key": "dragon",
+            "destination": "room2_m3",
+            "index": 1,
+            "level": 60,
+            "marker_index": 74,
+            "name": "room2_npcb2",
+            "ordinal": 1,
+            "position": [
+              16.13,
+              -31.99,
+              -43.5
+            ],
+            "spawn": "room2_ns1",
+            "spawn_index": 35
+          },
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "dragon",
+            "class_key": "dragon",
+            "destination": "room2_m5",
+            "index": 2,
+            "level": 60,
+            "marker_index": 72,
+            "name": "room2_npcb3",
+            "ordinal": 2,
+            "position": [
+              -23.5,
+              -32.0,
+              0.0
+            ],
+            "spawn": "room2_ns1",
+            "spawn_index": 35
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "dragon",
+            "class_key": "dragon",
+            "destination": "room2_m7",
+            "index": 3,
+            "level": 60,
+            "marker_index": 70,
+            "name": "room2_npcb4",
+            "ordinal": 3,
+            "position": [
+              16.03,
+              -31.99,
+              42.7
+            ],
+            "spawn": "room2_ns1",
+            "spawn_index": 35
+          }
+        ],
+        "level": 60,
+        "name": "room2_ns1",
+        "native_class_id": 9,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "targets": [],
+        "varset": [
+          "marked as boss",
+          "no move"
+        ]
+      },
+      {
+        "chaos": null,
+        "class": "bloodnak",
+        "class_alias": null,
+        "class_key": "bloodnak",
+        "destinations": [
+          "room2_m22",
+          "room2_m23",
+          "room2_m24",
+          "room2_m25",
+          "room2_m26",
+          "room2_m27",
+          "room2_m28",
+          "room2_m29"
+        ],
+        "fields": {
+          "class": [
+            "bloodnak"
+          ],
+          "destination": [
+            "room2_m22,room2_m23,room2_m24,room2_m25,room2_m26,room2_m27,room2_m28,room2_m29"
+          ],
+          "level": [
+            "15"
+          ],
+          "name": [
+            "room2_ns2"
+          ],
+          "npcname": [
+            "room2_npc1,room2_npc2,room2_np3,room2_npc4,room2_npc5,room2_npc6,room2_npc7,room2_npc8"
+          ]
+        },
+        "index": 36,
+        "instances": [
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "bloodnak",
+            "class_key": "bloodnak",
+            "destination": "room2_m22",
+            "index": 4,
+            "level": 15,
+            "marker_index": 65,
+            "name": "room2_npc1",
+            "ordinal": 0,
+            "position": [
+              24.09,
+              -31.99,
+              0.06
+            ],
+            "spawn": "room2_ns2",
+            "spawn_index": 36
+          },
+          {
+            "angle": [
+              -45.0,
+              0.0,
+              0.0
+            ],
+            "class": "bloodnak",
+            "class_key": "bloodnak",
+            "destination": "room2_m23",
+            "index": 5,
+            "level": 15,
+            "marker_index": 53,
+            "name": "room2_npc2",
+            "ordinal": 1,
+            "position": [
+              20.25,
+              -31.99,
+              -4.0
+            ],
+            "spawn": "room2_ns2",
+            "spawn_index": 36
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "bloodnak",
+            "class_key": "bloodnak",
+            "destination": "room2_m24",
+            "index": 6,
+            "level": 15,
+            "marker_index": 68,
+            "name": "room2_np3",
+            "ordinal": 2,
+            "position": [
+              16.13,
+              -31.99,
+              -7.97
+            ],
+            "spawn": "room2_ns2",
+            "spawn_index": 36
+          },
+          {
+            "angle": [
+              45.0,
+              0.0,
+              0.0
+            ],
+            "class": "bloodnak",
+            "class_key": "bloodnak",
+            "destination": "room2_m25",
+            "index": 7,
+            "level": 15,
+            "marker_index": 56,
+            "name": "room2_npc4",
+            "ordinal": 3,
+            "position": [
+              12.0,
+              -31.99,
+              -4.0
+            ],
+            "spawn": "room2_ns2",
+            "spawn_index": 36
+          },
+          {
+            "angle": [
+              -270.0,
+              0.0,
+              0.0
+            ],
+            "class": "bloodnak",
+            "class_key": "bloodnak",
+            "destination": "room2_m26",
+            "index": 8,
+            "level": 15,
+            "marker_index": 67,
+            "name": "room2_npc5",
+            "ordinal": 4,
+            "position": [
+              8.06,
+              -31.99,
+              -0.06
+            ],
+            "spawn": "room2_ns2",
+            "spawn_index": 36
+          },
+          {
+            "angle": [
+              135.0,
+              0.0,
+              0.0
+            ],
+            "class": "bloodnak",
+            "class_key": "bloodnak",
+            "destination": "room2_m27",
+            "index": 9,
+            "level": 15,
+            "marker_index": 55,
+            "name": "room2_npc6",
+            "ordinal": 5,
+            "position": [
+              12.25,
+              -31.99,
+              4.25
+            ],
+            "spawn": "room2_ns2",
+            "spawn_index": 36
+          },
+          {
+            "angle": [
+              -180.0,
+              0.0,
+              0.0
+            ],
+            "class": "bloodnak",
+            "class_key": "bloodnak",
+            "destination": "room2_m28",
+            "index": 10,
+            "level": 15,
+            "marker_index": 66,
+            "name": "room2_npc7",
+            "ordinal": 6,
+            "position": [
+              16.03,
+              -31.99,
+              8.03
+            ],
+            "spawn": "room2_ns2",
+            "spawn_index": 36
+          },
+          {
+            "angle": [
+              -135.0,
+              0.0,
+              0.0
+            ],
+            "class": "bloodnak",
+            "class_key": "bloodnak",
+            "destination": "room2_m29",
+            "index": 11,
+            "level": 15,
+            "marker_index": 54,
+            "name": "room2_npc8",
+            "ordinal": 7,
+            "position": [
+              19.97,
+              -31.99,
+              4.14
+            ],
+            "spawn": "room2_ns2",
+            "spawn_index": 36
+          }
+        ],
+        "level": 15,
+        "name": "room2_ns2",
+        "native_class_id": 13,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc1",
+          "room2_npc2",
+          "room2_np3",
+          "room2_npc4",
+          "room2_npc5",
+          "room2_npc6",
+          "room2_npc7",
+          "room2_npc8"
+        ],
+        "targets": [],
+        "varset": []
+      },
+      {
+        "chaos": 3,
+        "class": "panzer",
+        "class_alias": null,
+        "class_key": "panzer",
+        "destinations": [
+          "room2_m21"
+        ],
+        "fields": {
+          "chaos": [
+            "3"
+          ],
+          "class": [
+            "panzer"
+          ],
+          "destination": [
+            "room2_m21"
+          ],
+          "level": [
+            "15"
+          ],
+          "name": [
+            "room2_ns3"
+          ],
+          "npcname": [
+            "room2_npc9"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 37,
+        "instances": [
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "panzer",
+            "class_key": "panzer",
+            "destination": "room2_m21",
+            "index": 12,
+            "level": 15,
+            "marker_index": 52,
+            "name": "room2_npc9",
+            "ordinal": 0,
+            "position": [
+              16.13,
+              -31.99,
+              0.0
+            ],
+            "spawn": "room2_ns3",
+            "spawn_index": 37
+          }
+        ],
+        "level": 15,
+        "name": "room2_ns3",
+        "native_class_id": 1,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc9"
+        ],
+        "targets": [],
+        "varset": [
+          "marked"
+        ]
+      },
+      {
+        "chaos": 2,
+        "class": "blazer",
+        "class_alias": null,
+        "class_key": "blazer",
+        "destinations": [
+          "room2_m9",
+          "room2_m10",
+          "room2_m11",
+          "room2_m12",
+          "room2_m13",
+          "room2_m14",
+          "room2_m15",
+          "room2_m16",
+          "room2_m17",
+          "room2_m18",
+          "room2_m19",
+          "room2_m20"
+        ],
+        "fields": {
+          "chaos": [
+            "2"
+          ],
+          "class": [
+            "blazer"
+          ],
+          "destination": [
+            "room2_m9,room2_m10,room2_m11,room2_m12,room2_m13,room2_m14,room2_m15,room2_m16,room2_m17,room2_m18,room2_m19,room2_m20"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns4"
+          ],
+          "npcname": [
+            "room2_npc10,room2_npc11,room2_npc12,room2_npc13,room2_npc14,room2_npc15,room2_npc16,room2_npc17,room2_npc18,room2_npc19,room2_npc20,room2_npc21"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 38,
+        "instances": [
+          {
+            "angle": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m9",
+            "index": 13,
+            "level": 10,
+            "marker_index": 77,
+            "name": "room2_npc10",
+            "ordinal": 0,
+            "position": [
+              40.0,
+              -31.99,
+              -8.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m10",
+            "index": 14,
+            "level": 10,
+            "marker_index": 78,
+            "name": "room2_npc11",
+            "ordinal": 1,
+            "position": [
+              40.0,
+              -31.99,
+              0.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m11",
+            "index": 15,
+            "level": 10,
+            "marker_index": 79,
+            "name": "room2_npc12",
+            "ordinal": 2,
+            "position": [
+              40.0,
+              -31.99,
+              8.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              180.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m12",
+            "index": 16,
+            "level": 10,
+            "marker_index": 80,
+            "name": "room2_npc13",
+            "ordinal": 3,
+            "position": [
+              8.0,
+              -31.99,
+              -24.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              180.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m13",
+            "index": 17,
+            "level": 10,
+            "marker_index": 81,
+            "name": "room2_npc14",
+            "ordinal": 4,
+            "position": [
+              16.0,
+              -31.99,
+              -24.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              180.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m14",
+            "index": 18,
+            "level": 10,
+            "marker_index": 82,
+            "name": "room2_npc15",
+            "ordinal": 5,
+            "position": [
+              24.0,
+              -31.99,
+              -24.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m15",
+            "index": 19,
+            "level": 10,
+            "marker_index": 83,
+            "name": "room2_npc16",
+            "ordinal": 6,
+            "position": [
+              -8.0,
+              -31.99,
+              8.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              -75.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m16",
+            "index": 20,
+            "level": 10,
+            "marker_index": 84,
+            "name": "room2_npc17",
+            "ordinal": 7,
+            "position": [
+              -8.0,
+              -31.99,
+              0.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m17",
+            "index": 21,
+            "level": 10,
+            "marker_index": 85,
+            "name": "room2_npc18",
+            "ordinal": 8,
+            "position": [
+              -8.0,
+              -31.99,
+              -8.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m18",
+            "index": 22,
+            "level": 10,
+            "marker_index": 86,
+            "name": "room2_npc19",
+            "ordinal": 9,
+            "position": [
+              24.0,
+              -31.99,
+              24.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m19",
+            "index": 23,
+            "level": 10,
+            "marker_index": 87,
+            "name": "room2_npc20",
+            "ordinal": 10,
+            "position": [
+              16.0,
+              -31.99,
+              24.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "blazer",
+            "class_key": "blazer",
+            "destination": "room2_m20",
+            "index": 24,
+            "level": 10,
+            "marker_index": 88,
+            "name": "room2_npc21",
+            "ordinal": 11,
+            "position": [
+              8.0,
+              -31.99,
+              24.0
+            ],
+            "spawn": "room2_ns4",
+            "spawn_index": 38
+          }
+        ],
+        "level": 10,
+        "name": "room2_ns4",
+        "native_class_id": 3,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc10",
+          "room2_npc11",
+          "room2_npc12",
+          "room2_npc13",
+          "room2_npc14",
+          "room2_npc15",
+          "room2_npc16",
+          "room2_npc17",
+          "room2_npc18",
+          "room2_npc19",
+          "room2_npc20",
+          "room2_npc21"
+        ],
+        "targets": [],
+        "varset": [
+          "marked"
+        ]
+      },
+      {
+        "chaos": 2,
+        "class": "crossbow",
+        "class_alias": null,
+        "class_key": "crossbow",
+        "destinations": [
+          "room2_m30",
+          "room2_m31",
+          "room2_m32",
+          "room2_m33"
+        ],
+        "fields": {
+          "chaos": [
+            "2"
+          ],
+          "class": [
+            "crossbow"
+          ],
+          "destination": [
+            "room2_m30,room2_m31,room2_m32,room2_m33"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns5"
+          ],
+          "npcname": [
+            "room2_npc22,room2_npc23,room2_npc24,room2_npc25"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 39,
+        "instances": [
+          {
+            "angle": [
+              135.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m30",
+            "index": 25,
+            "level": 10,
+            "marker_index": 89,
+            "name": "room2_npc22",
+            "ordinal": 0,
+            "position": [
+              35.0,
+              -31.99,
+              -19.0
+            ],
+            "spawn": "room2_ns5",
+            "spawn_index": 39
+          },
+          {
+            "angle": [
+              -135.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m31",
+            "index": 26,
+            "level": 10,
+            "marker_index": 90,
+            "name": "room2_npc23",
+            "ordinal": 1,
+            "position": [
+              -3.0,
+              -31.99,
+              -19.0
+            ],
+            "spawn": "room2_ns5",
+            "spawn_index": 39
+          },
+          {
+            "angle": [
+              -60.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m32",
+            "index": 27,
+            "level": 10,
+            "marker_index": 91,
+            "name": "room2_npc24",
+            "ordinal": 2,
+            "position": [
+              -3.0,
+              -32.0,
+              19.0
+            ],
+            "spawn": "room2_ns5",
+            "spawn_index": 39
+          },
+          {
+            "angle": [
+              45.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m33",
+            "index": 28,
+            "level": 10,
+            "marker_index": 92,
+            "name": "room2_npc25",
+            "ordinal": 3,
+            "position": [
+              35.0,
+              -31.99,
+              19.0
+            ],
+            "spawn": "room2_ns5",
+            "spawn_index": 39
+          }
+        ],
+        "level": 10,
+        "name": "room2_ns5",
+        "native_class_id": 2,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc22",
+          "room2_npc23",
+          "room2_npc24",
+          "room2_npc25"
+        ],
+        "targets": [],
+        "varset": [
+          "marked"
+        ]
+      },
+      {
+        "chaos": null,
+        "class": "panzer",
+        "class_alias": null,
+        "class_key": "panzer",
+        "destinations": [
+          "room2_m9",
+          "room2_m11",
+          "room2_m12",
+          "room2_m14",
+          "room2_m15",
+          "room2_m17",
+          "room2_m18",
+          "room2_m20"
+        ],
+        "fields": {
+          "class": [
+            "panzer"
+          ],
+          "destination": [
+            "room2_m9,room2_m11,room2_m12,room2_m14,room2_m15,room2_m17,room2_m18,room2_m20"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns6"
+          ],
+          "npcname": [
+            "room2_npc26,room2_npc27,room2_npc28,room2_npc29,room2_npc30,room2_npc31,room2_npc32,room2_npc33"
+          ]
+        },
+        "index": 40,
+        "instances": [
+          {
+            "angle": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "class": "panzer",
+            "class_key": "panzer",
+            "destination": "room2_m9",
+            "index": 29,
+            "level": 10,
+            "marker_index": 77,
+            "name": "room2_npc26",
+            "ordinal": 0,
+            "position": [
+              40.0,
+              -31.99,
+              -8.0
+            ],
+            "spawn": "room2_ns6",
+            "spawn_index": 40
+          },
+          {
+            "angle": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "class": "panzer",
+            "class_key": "panzer",
+            "destination": "room2_m11",
+            "index": 30,
+            "level": 10,
+            "marker_index": 79,
+            "name": "room2_npc27",
+            "ordinal": 1,
+            "position": [
+              40.0,
+              -31.99,
+              8.0
+            ],
+            "spawn": "room2_ns6",
+            "spawn_index": 40
+          },
+          {
+            "angle": [
+              180.0,
+              0.0,
+              0.0
+            ],
+            "class": "panzer",
+            "class_key": "panzer",
+            "destination": "room2_m12",
+            "index": 31,
+            "level": 10,
+            "marker_index": 80,
+            "name": "room2_npc28",
+            "ordinal": 2,
+            "position": [
+              8.0,
+              -31.99,
+              -24.0
+            ],
+            "spawn": "room2_ns6",
+            "spawn_index": 40
+          },
+          {
+            "angle": [
+              180.0,
+              0.0,
+              0.0
+            ],
+            "class": "panzer",
+            "class_key": "panzer",
+            "destination": "room2_m14",
+            "index": 32,
+            "level": 10,
+            "marker_index": 82,
+            "name": "room2_npc29",
+            "ordinal": 3,
+            "position": [
+              24.0,
+              -31.99,
+              -24.0
+            ],
+            "spawn": "room2_ns6",
+            "spawn_index": 40
+          },
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "panzer",
+            "class_key": "panzer",
+            "destination": "room2_m15",
+            "index": 33,
+            "level": 10,
+            "marker_index": 83,
+            "name": "room2_npc30",
+            "ordinal": 4,
+            "position": [
+              -8.0,
+              -31.99,
+              8.0
+            ],
+            "spawn": "room2_ns6",
+            "spawn_index": 40
+          },
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "panzer",
+            "class_key": "panzer",
+            "destination": "room2_m17",
+            "index": 34,
+            "level": 10,
+            "marker_index": 85,
+            "name": "room2_npc31",
+            "ordinal": 5,
+            "position": [
+              -8.0,
+              -31.99,
+              -8.0
+            ],
+            "spawn": "room2_ns6",
+            "spawn_index": 40
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "panzer",
+            "class_key": "panzer",
+            "destination": "room2_m18",
+            "index": 35,
+            "level": 10,
+            "marker_index": 86,
+            "name": "room2_npc32",
+            "ordinal": 6,
+            "position": [
+              24.0,
+              -31.99,
+              24.0
+            ],
+            "spawn": "room2_ns6",
+            "spawn_index": 40
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "panzer",
+            "class_key": "panzer",
+            "destination": "room2_m20",
+            "index": 36,
+            "level": 10,
+            "marker_index": 88,
+            "name": "room2_npc33",
+            "ordinal": 7,
+            "position": [
+              8.0,
+              -31.99,
+              24.0
+            ],
+            "spawn": "room2_ns6",
+            "spawn_index": 40
+          }
+        ],
+        "level": 10,
+        "name": "room2_ns6",
+        "native_class_id": 1,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc26",
+          "room2_npc27",
+          "room2_npc28",
+          "room2_npc29",
+          "room2_npc30",
+          "room2_npc31",
+          "room2_npc32",
+          "room2_npc33"
+        ],
+        "targets": [],
+        "varset": []
+      },
+      {
+        "chaos": 3,
+        "class": "golem",
+        "class_alias": null,
+        "class_key": "golem",
+        "destinations": [
+          "room2_m2",
+          "room2_m4",
+          "room2_m6",
+          "room2_m8"
+        ],
+        "fields": {
+          "chaos": [
+            "3"
+          ],
+          "class": [
+            "golem"
+          ],
+          "destination": [
+            "room2_m2,room2_m4,room2_m6,room2_m8"
+          ],
+          "level": [
+            "20"
+          ],
+          "name": [
+            "room2_ns7"
+          ],
+          "npcname": [
+            "room2_npc34,room2_npc35,room2_npc36,room2_npc37"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 41,
+        "instances": [
+          {
+            "angle": [
+              -225.0,
+              0.0,
+              0.0
+            ],
+            "class": "golem",
+            "class_key": "golem",
+            "destination": "room2_m2",
+            "index": 37,
+            "level": 20,
+            "marker_index": 75,
+            "name": "room2_npc34",
+            "ordinal": 0,
+            "position": [
+              48.13,
+              -31.99,
+              -30.38
+            ],
+            "spawn": "room2_ns7",
+            "spawn_index": 41
+          },
+          {
+            "angle": [
+              -135.0,
+              0.0,
+              0.0
+            ],
+            "class": "golem",
+            "class_key": "golem",
+            "destination": "room2_m4",
+            "index": 38,
+            "level": 20,
+            "marker_index": 73,
+            "name": "room2_npc35",
+            "ordinal": 1,
+            "position": [
+              -15.78,
+              -31.99,
+              -30.2
+            ],
+            "spawn": "room2_ns7",
+            "spawn_index": 41
+          },
+          {
+            "angle": [
+              -30.0,
+              0.0,
+              0.0
+            ],
+            "class": "golem",
+            "class_key": "golem",
+            "destination": "room2_m6",
+            "index": 39,
+            "level": 20,
+            "marker_index": 71,
+            "name": "room2_npc36",
+            "ordinal": 2,
+            "position": [
+              -16.19,
+              -31.99,
+              30.13
+            ],
+            "spawn": "room2_ns7",
+            "spawn_index": 41
+          },
+          {
+            "angle": [
+              45.0,
+              0.0,
+              0.0
+            ],
+            "class": "golem",
+            "class_key": "golem",
+            "destination": "room2_m8",
+            "index": 40,
+            "level": 20,
+            "marker_index": 69,
+            "name": "room2_npc37",
+            "ordinal": 3,
+            "position": [
+              48.5,
+              -31.99,
+              30.88
+            ],
+            "spawn": "room2_ns7",
+            "spawn_index": 41
+          }
+        ],
+        "level": 20,
+        "name": "room2_ns7",
+        "native_class_id": 4,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc34",
+          "room2_npc35",
+          "room2_npc36",
+          "room2_npc37"
+        ],
+        "targets": [],
+        "varset": [
+          "marked"
+        ]
+      },
+      {
+        "chaos": null,
+        "class": "crossbow",
+        "class_alias": null,
+        "class_key": "crossbow",
+        "destinations": [
+          "room2_m22",
+          "room2_m23",
+          "room2_m24",
+          "room2_m25",
+          "room2_m26",
+          "room2_m27",
+          "room2_m28",
+          "room2_m29"
+        ],
+        "fields": {
+          "class": [
+            "crossbow"
+          ],
+          "destination": [
+            "room2_m22,room2_m23,room2_m24,room2_m25,room2_m26,room2_m27,room2_m28,room2_m29"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns8"
+          ],
+          "npcname": [
+            "room2_npc38,room2_npc39,room2_npc40,room2_npc41,room2_npc42,room2_npc43,room2_npc44,room2_npc45"
+          ]
+        },
+        "index": 42,
+        "instances": [
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m22",
+            "index": 41,
+            "level": 10,
+            "marker_index": 65,
+            "name": "room2_npc38",
+            "ordinal": 0,
+            "position": [
+              24.09,
+              -31.99,
+              0.06
+            ],
+            "spawn": "room2_ns8",
+            "spawn_index": 42
+          },
+          {
+            "angle": [
+              -45.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m23",
+            "index": 42,
+            "level": 10,
+            "marker_index": 53,
+            "name": "room2_npc39",
+            "ordinal": 1,
+            "position": [
+              20.25,
+              -31.99,
+              -4.0
+            ],
+            "spawn": "room2_ns8",
+            "spawn_index": 42
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m24",
+            "index": 43,
+            "level": 10,
+            "marker_index": 68,
+            "name": "room2_npc40",
+            "ordinal": 2,
+            "position": [
+              16.13,
+              -31.99,
+              -7.97
+            ],
+            "spawn": "room2_ns8",
+            "spawn_index": 42
+          },
+          {
+            "angle": [
+              45.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m25",
+            "index": 44,
+            "level": 10,
+            "marker_index": 56,
+            "name": "room2_npc41",
+            "ordinal": 3,
+            "position": [
+              12.0,
+              -31.99,
+              -4.0
+            ],
+            "spawn": "room2_ns8",
+            "spawn_index": 42
+          },
+          {
+            "angle": [
+              -270.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m26",
+            "index": 45,
+            "level": 10,
+            "marker_index": 67,
+            "name": "room2_npc42",
+            "ordinal": 4,
+            "position": [
+              8.06,
+              -31.99,
+              -0.06
+            ],
+            "spawn": "room2_ns8",
+            "spawn_index": 42
+          },
+          {
+            "angle": [
+              135.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m27",
+            "index": 46,
+            "level": 10,
+            "marker_index": 55,
+            "name": "room2_npc43",
+            "ordinal": 5,
+            "position": [
+              12.25,
+              -31.99,
+              4.25
+            ],
+            "spawn": "room2_ns8",
+            "spawn_index": 42
+          },
+          {
+            "angle": [
+              -180.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m28",
+            "index": 47,
+            "level": 10,
+            "marker_index": 66,
+            "name": "room2_npc44",
+            "ordinal": 6,
+            "position": [
+              16.03,
+              -31.99,
+              8.03
+            ],
+            "spawn": "room2_ns8",
+            "spawn_index": 42
+          },
+          {
+            "angle": [
+              -135.0,
+              0.0,
+              0.0
+            ],
+            "class": "crossbow",
+            "class_key": "crossbow",
+            "destination": "room2_m29",
+            "index": 48,
+            "level": 10,
+            "marker_index": 54,
+            "name": "room2_npc45",
+            "ordinal": 7,
+            "position": [
+              19.97,
+              -31.99,
+              4.14
+            ],
+            "spawn": "room2_ns8",
+            "spawn_index": 42
+          }
+        ],
+        "level": 10,
+        "name": "room2_ns8",
+        "native_class_id": 2,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc38",
+          "room2_npc39",
+          "room2_npc40",
+          "room2_npc41",
+          "room2_npc42",
+          "room2_npc43",
+          "room2_npc44",
+          "room2_npc45"
+        ],
+        "targets": [],
+        "varset": []
+      },
+      {
+        "chaos": null,
+        "class": "assultpanzer",
+        "class_alias": "assaultpanzer",
+        "class_key": "assaultpanzer",
+        "destinations": [
+          "room2_m9",
+          "room2_m10",
+          "room2_m11",
+          "room2_m12",
+          "room2_m13",
+          "room2_m14",
+          "room2_m15",
+          "room2_m16",
+          "room2_m17",
+          "room2_m18",
+          "room2_m19",
+          "room2_m20"
+        ],
+        "fields": {
+          "class": [
+            "assultpanzer"
+          ],
+          "destination": [
+            "room2_m9,room2_m10,room2_m11,room2_m12,room2_m13,room2_m14,room2_m15,room2_m16,room2_m17,room2_m18,room2_m19,room2_m20"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns9"
+          ],
+          "npcname": [
+            "room2_npc46,room2_npc47,room2_npc48,room2_npc49,room2_npc50,room2_npc51,room2_npc52,room2_npc53,room2_npc54,room2_npc55,room2_npc56,room2_npc57"
+          ]
+        },
+        "index": 43,
+        "instances": [
+          {
+            "angle": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m9",
+            "index": 49,
+            "level": 10,
+            "marker_index": 77,
+            "name": "room2_npc46",
+            "ordinal": 0,
+            "position": [
+              40.0,
+              -31.99,
+              -8.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m10",
+            "index": 50,
+            "level": 10,
+            "marker_index": 78,
+            "name": "room2_npc47",
+            "ordinal": 1,
+            "position": [
+              40.0,
+              -31.99,
+              0.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              90.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m11",
+            "index": 51,
+            "level": 10,
+            "marker_index": 79,
+            "name": "room2_npc48",
+            "ordinal": 2,
+            "position": [
+              40.0,
+              -31.99,
+              8.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              180.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m12",
+            "index": 52,
+            "level": 10,
+            "marker_index": 80,
+            "name": "room2_npc49",
+            "ordinal": 3,
+            "position": [
+              8.0,
+              -31.99,
+              -24.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              180.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m13",
+            "index": 53,
+            "level": 10,
+            "marker_index": 81,
+            "name": "room2_npc50",
+            "ordinal": 4,
+            "position": [
+              16.0,
+              -31.99,
+              -24.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              180.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m14",
+            "index": 54,
+            "level": 10,
+            "marker_index": 82,
+            "name": "room2_npc51",
+            "ordinal": 5,
+            "position": [
+              24.0,
+              -31.99,
+              -24.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m15",
+            "index": 55,
+            "level": 10,
+            "marker_index": 83,
+            "name": "room2_npc52",
+            "ordinal": 6,
+            "position": [
+              -8.0,
+              -31.99,
+              8.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              -75.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m16",
+            "index": 56,
+            "level": 10,
+            "marker_index": 84,
+            "name": "room2_npc53",
+            "ordinal": 7,
+            "position": [
+              -8.0,
+              -31.99,
+              0.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              -90.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m17",
+            "index": 57,
+            "level": 10,
+            "marker_index": 85,
+            "name": "room2_npc54",
+            "ordinal": 8,
+            "position": [
+              -8.0,
+              -31.99,
+              -8.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m18",
+            "index": 58,
+            "level": 10,
+            "marker_index": 86,
+            "name": "room2_npc55",
+            "ordinal": 9,
+            "position": [
+              24.0,
+              -31.99,
+              24.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m19",
+            "index": 59,
+            "level": 10,
+            "marker_index": 87,
+            "name": "room2_npc56",
+            "ordinal": 10,
+            "position": [
+              16.0,
+              -31.99,
+              24.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          },
+          {
+            "angle": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "class": "assultpanzer",
+            "class_key": "assaultpanzer",
+            "destination": "room2_m20",
+            "index": 60,
+            "level": 10,
+            "marker_index": 88,
+            "name": "room2_npc57",
+            "ordinal": 11,
+            "position": [
+              8.0,
+              -31.99,
+              24.0
+            ],
+            "spawn": "room2_ns9",
+            "spawn_index": 43
+          }
+        ],
+        "level": 10,
+        "name": "room2_ns9",
+        "native_class_id": 255,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc46",
+          "room2_npc47",
+          "room2_npc48",
+          "room2_npc49",
+          "room2_npc50",
+          "room2_npc51",
+          "room2_npc52",
+          "room2_npc53",
+          "room2_npc54",
+          "room2_npc55",
+          "room2_npc56",
+          "room2_npc57"
+        ],
+        "targets": [],
+        "varset": []
+      },
+      {
+        "chaos": 3,
+        "class": "longbow",
+        "class_alias": null,
+        "class_key": "longbow",
+        "destinations": [
+          "room2_m2",
+          "room2_m6"
+        ],
+        "fields": {
+          "chaos": [
+            "3"
+          ],
+          "class": [
+            "longbow"
+          ],
+          "destination": [
+            "room2_m2,room2_m6"
+          ],
+          "level": [
+            "7"
+          ],
+          "name": [
+            "room2_ns10"
+          ],
+          "npcname": [
+            "room2_npc58,room2_npc59"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 44,
+        "instances": [
+          {
+            "angle": [
+              -225.0,
+              0.0,
+              0.0
+            ],
+            "class": "longbow",
+            "class_key": "longbow",
+            "destination": "room2_m2",
+            "index": 61,
+            "level": 7,
+            "marker_index": 75,
+            "name": "room2_npc58",
+            "ordinal": 0,
+            "position": [
+              48.13,
+              -31.99,
+              -30.38
+            ],
+            "spawn": "room2_ns10",
+            "spawn_index": 44
+          },
+          {
+            "angle": [
+              -30.0,
+              0.0,
+              0.0
+            ],
+            "class": "longbow",
+            "class_key": "longbow",
+            "destination": "room2_m6",
+            "index": 62,
+            "level": 7,
+            "marker_index": 71,
+            "name": "room2_npc59",
+            "ordinal": 1,
+            "position": [
+              -16.19,
+              -31.99,
+              30.13
+            ],
+            "spawn": "room2_ns10",
+            "spawn_index": 44
+          }
+        ],
+        "level": 7,
+        "name": "room2_ns10",
+        "native_class_id": 6,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc58",
+          "room2_npc59"
+        ],
+        "targets": [],
+        "varset": [
+          "marked"
+        ]
+      },
+      {
+        "chaos": 3,
+        "class": "taurus",
+        "class_alias": null,
+        "class_key": "taurus",
+        "destinations": [
+          "room2_m4",
+          "room2_m8"
+        ],
+        "fields": {
+          "chaos": [
+            "3"
+          ],
+          "class": [
+            "taurus"
+          ],
+          "destination": [
+            "room2_m4,room2_m8"
+          ],
+          "level": [
+            "10"
+          ],
+          "name": [
+            "room2_ns11"
+          ],
+          "npcname": [
+            "room2_npc60,room2_npc61"
+          ],
+          "varset": [
+            "marked"
+          ]
+        },
+        "index": 45,
+        "instances": [
+          {
+            "angle": [
+              -135.0,
+              0.0,
+              0.0
+            ],
+            "class": "taurus",
+            "class_key": "taurus",
+            "destination": "room2_m4",
+            "index": 63,
+            "level": 10,
+            "marker_index": 73,
+            "name": "room2_npc60",
+            "ordinal": 0,
+            "position": [
+              -15.78,
+              -31.99,
+              -30.2
+            ],
+            "spawn": "room2_ns11",
+            "spawn_index": 45
+          },
+          {
+            "angle": [
+              45.0,
+              0.0,
+              0.0
+            ],
+            "class": "taurus",
+            "class_key": "taurus",
+            "destination": "room2_m8",
+            "index": 64,
+            "level": 10,
+            "marker_index": 69,
+            "name": "room2_npc61",
+            "ordinal": 1,
+            "position": [
+              48.5,
+              -31.99,
+              30.88
+            ],
+            "spawn": "room2_ns11",
+            "spawn_index": 45
+          }
+        ],
+        "level": 10,
+        "name": "room2_ns11",
+        "native_class_id": 7,
+        "native_state": "configured",
+        "npc_names": [
+          "room2_npc60",
+          "room2_npc61"
+        ],
+        "targets": [],
+        "varset": [
+          "marked"
+        ]
+      }
+    ],
+    "player_locations": [
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "destination": "room1_player01",
+        "fields": {
+          "destination": [
+            "room1_player01"
+          ],
+          "name": [
+            "player_1"
+          ]
+        },
+        "index": 9,
+        "name": "player_1",
+        "position": [
+          105.22,
+          -9.99,
+          1.89
+        ]
+      },
+      {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "destination": "room1_player02",
+        "fields": {
+          "destination": [
+            "room1_player02"
+          ],
+          "name": [
+            "player_2"
+          ]
+        },
+        "index": 10,
+        "name": "player_2",
+        "position": [
+          105.25,
+          -9.99,
+          -2.25
+        ]
+      }
+    ],
+    "popup_messages": [
+      {
+        "duration": 4.2,
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "You have to kill the Boss in the time given."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_1"
+          ]
+        },
+        "index": 1,
+        "message": "You have to kill the Boss in the time given.",
+        "name": "Msg_1",
+        "style": "notice"
+      },
+      {
+        "duration": 4.2,
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "The front door is open.|Enter and kill the enemy bosses."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_2"
+          ]
+        },
+        "index": 2,
+        "message": "The front door is open.|Enter and kill the enemy bosses.",
+        "name": "Msg_2",
+        "style": "notice"
+      },
+      {
+        "duration": 4.2,
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "Enemy's reinforcements will keep arriving until the Boss is dead.|Kill the Boss as fast as possible."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_3"
+          ]
+        },
+        "index": 3,
+        "message": "Enemy's reinforcements will keep arriving until the Boss is dead.|Kill the Boss as fast as possible.",
+        "name": "Msg_3",
+        "style": "notice"
+      },
+      {
+        "duration": 4.2,
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "You can get Chaos points from|enemies with blue force."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_4"
+          ]
+        },
+        "index": 4,
+        "message": "You can get Chaos points from|enemies with blue force.",
+        "name": "Msg_4",
+        "style": "notice"
+      },
+      {
+        "duration": 4.2,
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "The enemy's reinforcements has arrived."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_5"
+          ]
+        },
+        "index": 5,
+        "message": "The enemy's reinforcements has arrived.",
+        "name": "Msg_5",
+        "style": "notice"
+      },
+      {
+        "duration": 4.2,
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "Stage clear!|You have destroyed the enemy's Boss."
+          ],
+          "messagestyle": [
+            "stage clear"
+          ],
+          "name": [
+            "Msg_6"
+          ]
+        },
+        "index": 6,
+        "message": "Stage clear!|You have destroyed the enemy's Boss.",
+        "name": "Msg_6",
+        "style": "stage clear"
+      },
+      {
+        "duration": 4.2,
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "The enemy's reinforcements will disappear|if you kill the enemy bosses."
+          ],
+          "messagestyle": [
+            "notice"
+          ],
+          "name": [
+            "Msg_7"
+          ]
+        },
+        "index": 7,
+        "message": "The enemy's reinforcements will disappear|if you kill the enemy bosses.",
+        "name": "Msg_7",
+        "style": "notice"
+      },
+      {
+        "duration": 4.2,
+        "fields": {
+          "duration": [
+            "4.2"
+          ],
+          "message": [
+            "Caution!|The Boss has appeared!"
+          ],
+          "messagestyle": [
+            "warning"
+          ],
+          "name": [
+            "Msg_8"
+          ]
+        },
+        "index": 8,
+        "message": "Caution!|The Boss has appeared!",
+        "name": "Msg_8",
+        "style": "warning"
+      }
+    ],
+    "schema": "rakion-stage-runtime-v1",
+    "selected_player": {
+      "destination": "room1_player01",
+      "name": "player_1",
+      "spawn": {
+        "angle": [
+          90.0,
+          0.0,
+          0.0
+        ],
+        "position": [
+          105.22,
+          -9.99,
+          1.89
+        ]
+      }
+    },
+    "stage": {
+      "fields": {
+        "comment": [
+          "Endless screams and pains of|warriors are stored in gigantic|monument called Sound of War."
+        ],
+        "goal": [
+          "timeattack"
+        ],
+        "map": [
+          "LevelsSV\\StageH\\StageH.wld"
+        ],
+        "mapid": [
+          "46"
+        ],
+        "minimap": [
+          "LevelsSV\\StageH\\StageH_Minimap.tex"
+        ],
+        "minimapcoordbr": [
+          "132.0, 100.0"
+        ],
+        "minimapcoordul": [
+          "-68.0, -100.0"
+        ],
+        "minimapscale": [
+          "32"
+        ],
+        "name": [
+          "New! Stage 46 - Sound of War (Level 7)"
+        ],
+        "objective": [
+          "---"
+        ],
+        "player_high_level": [
+          "34"
+        ],
+        "player_low_level": [
+          "23"
+        ],
+        "player_max_number": [
+          "2"
+        ],
+        "player_min_number": [
+          "1"
+        ],
+        "rankvar": [
+          "class = S | value = 180 | gold = 340 | exp = 736 | multi = 4.0",
+          "class = A | value = 220 | gold = 213 | exp = 460 | multi = 2.5",
+          "class = B | value = 270 | gold = 170 | exp = 368 | multi = 2.0",
+          "class = C | value = 330 | gold = 128 | exp = 276 | multi = 1.5",
+          "class = D | value = 390 | gold = 85 | exp = 184 | multi = 1.0"
+        ],
+        "thumbnail": [
+          "LevelsSV\\StageH\\StageH_Thumnail.tex"
+        ],
+        "time_limit": [
+          "390"
+        ],
+        "type": [
+          "Stage"
+        ]
+      },
+      "goal": "timeattack",
+      "map": "LevelsSV\\StageH\\StageH.wld",
+      "mapid": 46,
+      "minimap": "LevelsSV\\StageH\\StageH_Minimap.tex",
+      "name": "New! Stage 46 - Sound of War (Level 7)",
+      "parameters": {
+        "comment": "Endless screams and pains of|warriors are stored in gigantic|monument called Sound of War.",
+        "goal_key": "timeattack",
+        "goalvar": null,
+        "minimapcoordbr": [
+          132,
+          100
+        ],
+        "minimapcoordul": [
+          -68,
+          -100
+        ],
+        "minimapscale": 32,
+        "objective": "---",
+        "player_high_level": 34,
+        "player_low_level": 23,
+        "player_max_number": 2,
+        "player_min_number": 1,
+        "rankvar": [
+          {
+            "class": "S",
+            "exp": 736,
+            "gold": 340,
+            "multi": 4,
+            "value": 180
+          },
+          {
+            "class": "A",
+            "exp": 460,
+            "gold": 213,
+            "multi": 2.5,
+            "value": 220
+          },
+          {
+            "class": "B",
+            "exp": 368,
+            "gold": 170,
+            "multi": 2,
+            "value": 270
+          },
+          {
+            "class": "C",
+            "exp": 276,
+            "gold": 128,
+            "multi": 1.5,
+            "value": 330
+          },
+          {
+            "class": "D",
+            "exp": 184,
+            "gold": 85,
+            "multi": 1,
+            "value": 390
+          }
+        ],
+        "type": "Stage"
+      },
+      "thumbnail": "LevelsSV\\StageH\\StageH_Thumnail.tex",
+      "time_limit": 390
+    },
+    "switches": [
+      {
+        "condition": "start",
+        "condition_key": "start",
+        "delay": 3,
+        "fields": {
+          "condition": [
+            "start"
+          ],
+          "delaytime": [
+            "3"
+          ],
+          "linkswitch": [
+            "room2_enter"
+          ],
+          "linktrigger": [
+            "Msg_1"
+          ],
+          "name": [
+            "start"
+          ]
+        },
+        "index": 11,
+        "link_switches": [
+          "room2_enter"
+        ],
+        "link_triggers": [
+          "Msg_1"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "start",
+        "number": null,
+        "property": null,
+        "target_specs": [],
+        "targets": [],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "entered",
+        "condition_key": "entered",
+        "delay": null,
+        "fields": {
+          "condition": [
+            "entered"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "msg_3,door0_close,door00_close"
+          ],
+          "message": [
+            ""
+          ],
+          "name": [
+            "room2_enter"
+          ],
+          "target": [
+            "room2"
+          ]
+        },
+        "index": 12,
+        "link_switches": [],
+        "link_triggers": [
+          "msg_3",
+          "door0_close",
+          "door00_close"
+        ],
+        "message": "",
+        "message_sound": null,
+        "name": "room2_enter",
+        "number": null,
+        "property": null,
+        "room_targets": [
+          "Room2"
+        ],
+        "target_specs": [
+          {
+            "name": "room2"
+          }
+        ],
+        "targets": [
+          "room2"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "alive",
+        "condition_key": "alive",
+        "delay": 20,
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "20"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t3"
+          ],
+          "name": [
+            "room2_s1"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 13,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_t3"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_s1",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "alive",
+        "condition_key": "alive",
+        "delay": 30,
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "30"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t4"
+          ],
+          "name": [
+            "room2_s2"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 14,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_t4"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_s2",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "alive",
+        "condition_key": "alive",
+        "delay": 30,
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "30"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t5"
+          ],
+          "name": [
+            "room2_s3"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 15,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_t5"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_s3",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "alive",
+        "condition_key": "alive",
+        "delay": 40,
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "40"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t6"
+          ],
+          "name": [
+            "room2_s4"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 16,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_t6"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_s4",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "alive",
+        "condition_key": "alive",
+        "delay": 40,
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "40"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t7"
+          ],
+          "name": [
+            "room2_s5"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 17,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_t7"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_s5",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "alive",
+        "condition_key": "alive",
+        "delay": 40,
+        "fields": {
+          "condition": [
+            "alive"
+          ],
+          "delaytime": [
+            "40"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_t8"
+          ],
+          "name": [
+            "room2_s6"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 18,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_t8"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_s6",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "death",
+        "condition_key": "death",
+        "delay": 1,
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt1"
+          ],
+          "name": [
+            "room2_ks1"
+          ],
+          "number": [
+            "4"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 19,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_kt1"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_ks1",
+        "number": 4,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "death",
+        "condition_key": "death",
+        "delay": 1,
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks2"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 20,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_kt5"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_ks2",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "death",
+        "condition_key": "death",
+        "delay": 1,
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks3"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 21,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_kt5"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_ks3",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "death",
+        "condition_key": "death",
+        "delay": 1,
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks4"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 22,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_kt5"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_ks4",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "death",
+        "condition_key": "death",
+        "delay": 1,
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks5"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 23,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_kt5"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_ks5",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "death",
+        "condition_key": "death",
+        "delay": 1,
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks6"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 24,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_kt5"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_ks6",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      },
+      {
+        "condition": "death",
+        "condition_key": "death",
+        "delay": 1,
+        "fields": {
+          "condition": [
+            "death"
+          ],
+          "delaytime": [
+            "1"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "room2_kt5"
+          ],
+          "name": [
+            "room2_ks7"
+          ],
+          "number": [
+            "1"
+          ],
+          "target": [
+            "room2_npcb1,room2_npcb2,room2_npcb3,room2_npcb4"
+          ]
+        },
+        "index": 25,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_kt5"
+        ],
+        "message": null,
+        "message_sound": null,
+        "name": "room2_ks7",
+        "number": 1,
+        "property": null,
+        "target_specs": [
+          {
+            "name": "room2_npcb1"
+          },
+          {
+            "name": "room2_npcb2"
+          },
+          {
+            "name": "room2_npcb3"
+          },
+          {
+            "name": "room2_npcb4"
+          }
+        ],
+        "targets": [
+          "room2_npcb1",
+          "room2_npcb2",
+          "room2_npcb3",
+          "room2_npcb4"
+        ],
+        "wait_message": null,
+        "wait_time": null
+      }
+    ],
+    "triggers": [
+      {
+        "delay": 3,
+        "execution": "spawn npc",
+        "execution_key": "spawn npc",
+        "fields": {
+          "delaytime": [
+            "3"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "msg_8,room2_t2"
+          ],
+          "name": [
+            "room2_t1"
+          ],
+          "target": [
+            "room2_ns1"
+          ]
+        },
+        "index": 26,
+        "link_switches": [],
+        "link_triggers": [
+          "msg_8",
+          "room2_t2"
+        ],
+        "message": null,
+        "name": "room2_t1",
+        "targets": [
+          "room2_ns1"
+        ]
+      },
+      {
+        "delay": 5,
+        "execution": "spawn npc",
+        "execution_key": "spawn npc",
+        "fields": {
+          "delaytime": [
+            "5"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s1,room2_ks1"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t2"
+          ],
+          "target": [
+            "room2_ns2,room2_ns3"
+          ]
+        },
+        "index": 27,
+        "link_switches": [
+          "room2_s1",
+          "room2_ks1"
+        ],
+        "link_triggers": [
+          "Msg_5"
+        ],
+        "message": null,
+        "name": "room2_t2",
+        "targets": [
+          "room2_ns2",
+          "room2_ns3"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "spawn npc",
+        "execution_key": "spawn npc",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s2,room2_ks2"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t3"
+          ],
+          "target": [
+            "room2_ns4"
+          ]
+        },
+        "index": 28,
+        "link_switches": [
+          "room2_s2",
+          "room2_ks2"
+        ],
+        "link_triggers": [
+          "Msg_5"
+        ],
+        "message": null,
+        "name": "room2_t3",
+        "targets": [
+          "room2_ns4"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "spawn npc",
+        "execution_key": "spawn npc",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s3,room2_ks3"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t4"
+          ],
+          "target": [
+            "room2_ns5,room2_ns6"
+          ]
+        },
+        "index": 29,
+        "link_switches": [
+          "room2_s3",
+          "room2_ks3"
+        ],
+        "link_triggers": [
+          "Msg_5"
+        ],
+        "message": null,
+        "name": "room2_t4",
+        "targets": [
+          "room2_ns5",
+          "room2_ns6"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "spawn npc",
+        "execution_key": "spawn npc",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s4,room2_ks4"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t5"
+          ],
+          "target": [
+            "room2_ns7"
+          ]
+        },
+        "index": 30,
+        "link_switches": [
+          "room2_s4",
+          "room2_ks4"
+        ],
+        "link_triggers": [
+          "Msg_5"
+        ],
+        "message": null,
+        "name": "room2_t5",
+        "targets": [
+          "room2_ns7"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "spawn npc",
+        "execution_key": "spawn npc",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s5,room2_ks5"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t6"
+          ],
+          "target": [
+            "room2_ns8"
+          ]
+        },
+        "index": 31,
+        "link_switches": [
+          "room2_s5",
+          "room2_ks5"
+        ],
+        "link_triggers": [
+          "Msg_5"
+        ],
+        "message": null,
+        "name": "room2_t6",
+        "targets": [
+          "room2_ns8"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "spawn npc",
+        "execution_key": "spawn npc",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_s6,room2_ks6"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t7"
+          ],
+          "target": [
+            "room2_ns9"
+          ]
+        },
+        "index": 32,
+        "link_switches": [
+          "room2_s6",
+          "room2_ks6"
+        ],
+        "link_triggers": [
+          "Msg_5"
+        ],
+        "message": null,
+        "name": "room2_t7",
+        "targets": [
+          "room2_ns9"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "spawn npc",
+        "execution_key": "spawn npc",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "spawn npc"
+          ],
+          "linkswitch": [
+            "room2_ks7"
+          ],
+          "linktrigger": [
+            "Msg_5"
+          ],
+          "name": [
+            "room2_t8"
+          ],
+          "target": [
+            "room2_ns10,room2_ns11"
+          ]
+        },
+        "index": 33,
+        "link_switches": [
+          "room2_ks7"
+        ],
+        "link_triggers": [
+          "Msg_5"
+        ],
+        "message": null,
+        "name": "room2_t8",
+        "targets": [
+          "room2_ns10",
+          "room2_ns11"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "destroy",
+        "execution_key": "destroy",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "destroy"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            "win"
+          ],
+          "name": [
+            "room2_kt1"
+          ],
+          "target": [
+            "room2"
+          ]
+        },
+        "index": 34,
+        "link_switches": [],
+        "link_triggers": [
+          "win"
+        ],
+        "message": null,
+        "name": "room2_kt1",
+        "room_targets": [
+          "Room2"
+        ],
+        "targets": [
+          "room2"
+        ]
+      },
+      {
+        "delay": 2,
+        "execution": "win",
+        "execution_key": "win",
+        "fields": {
+          "delaytime": [
+            "2"
+          ],
+          "execution": [
+            "win"
+          ],
+          "linktrigger": [
+            "Msg_6"
+          ],
+          "name": [
+            "win"
+          ]
+        },
+        "index": 93,
+        "link_switches": [],
+        "link_triggers": [
+          "Msg_6"
+        ],
+        "message": null,
+        "name": "win",
+        "targets": []
+      },
+      {
+        "delay": 1,
+        "execution": "show popupmsg",
+        "execution_key": "show popupmsg",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            "door0_open,door00_open,msg_2"
+          ],
+          "name": [
+            "Msg_1"
+          ],
+          "target": [
+            "Msg_1"
+          ]
+        },
+        "index": 94,
+        "link_switches": [],
+        "link_triggers": [
+          "door0_open",
+          "door00_open",
+          "msg_2"
+        ],
+        "message": null,
+        "name": "Msg_1",
+        "targets": [
+          "Msg_1"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "show popupmsg",
+        "execution_key": "show popupmsg",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "Msg_2"
+          ],
+          "target": [
+            "Msg_2"
+          ]
+        },
+        "index": 95,
+        "link_switches": [],
+        "link_triggers": [],
+        "message": null,
+        "name": "Msg_2",
+        "targets": [
+          "Msg_2"
+        ]
+      },
+      {
+        "delay": 3,
+        "execution": "show popupmsg",
+        "execution_key": "show popupmsg",
+        "fields": {
+          "delaytime": [
+            "3"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            "Msg_4"
+          ],
+          "name": [
+            "Msg_3"
+          ],
+          "target": [
+            "Msg_3"
+          ]
+        },
+        "index": 96,
+        "link_switches": [],
+        "link_triggers": [
+          "Msg_4"
+        ],
+        "message": null,
+        "name": "Msg_3",
+        "targets": [
+          "Msg_3"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "show popupmsg",
+        "execution_key": "show popupmsg",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            "room2_t1"
+          ],
+          "name": [
+            "Msg_4"
+          ],
+          "target": [
+            "Msg_4"
+          ]
+        },
+        "index": 97,
+        "link_switches": [],
+        "link_triggers": [
+          "room2_t1"
+        ],
+        "message": null,
+        "name": "Msg_4",
+        "targets": [
+          "Msg_4"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "show popupmsg",
+        "execution_key": "show popupmsg",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            "Msg_7"
+          ],
+          "name": [
+            "Msg_5"
+          ],
+          "target": [
+            "Msg_5"
+          ]
+        },
+        "index": 98,
+        "link_switches": [],
+        "link_triggers": [
+          "Msg_7"
+        ],
+        "message": null,
+        "name": "Msg_5",
+        "targets": [
+          "Msg_5"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "show popupmsg",
+        "execution_key": "show popupmsg",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "Msg_6"
+          ],
+          "target": [
+            "Msg_6"
+          ]
+        },
+        "index": 99,
+        "link_switches": [],
+        "link_triggers": [],
+        "message": null,
+        "name": "Msg_6",
+        "targets": [
+          "Msg_6"
+        ]
+      },
+      {
+        "delay": 3,
+        "execution": "show popupmsg",
+        "execution_key": "show popupmsg",
+        "fields": {
+          "delaytime": [
+            "3"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "Msg_7"
+          ],
+          "target": [
+            "Msg_7"
+          ]
+        },
+        "index": 100,
+        "link_switches": [],
+        "link_triggers": [],
+        "message": null,
+        "name": "Msg_7",
+        "targets": [
+          "Msg_7"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "show popupmsg",
+        "execution_key": "show popupmsg",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "show popupmsg"
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "Msg_8"
+          ],
+          "target": [
+            "Msg_8"
+          ]
+        },
+        "index": 101,
+        "link_switches": [],
+        "link_triggers": [],
+        "message": null,
+        "name": "Msg_8",
+        "targets": [
+          "Msg_8"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "open door",
+        "execution_key": "open door",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "open door"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "door0_open"
+          ],
+          "target": [
+            "door0"
+          ]
+        },
+        "index": 102,
+        "link_switches": [],
+        "link_triggers": [],
+        "message": null,
+        "name": "door0_open",
+        "native_doors": {
+          "dropped": [],
+          "resolved": [
+            {
+              "entityId": 214,
+              "name": "door0"
+            }
+          ],
+          "unresolved": null
+        },
+        "targets": [
+          "door0"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "close door",
+        "execution_key": "close door",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "close door"
+          ],
+          "name": [
+            "door0_close"
+          ],
+          "target": [
+            "door0"
+          ]
+        },
+        "index": 103,
+        "link_switches": [],
+        "link_triggers": [],
+        "message": null,
+        "name": "door0_close",
+        "native_doors": {
+          "dropped": [],
+          "resolved": [
+            {
+              "entityId": 214,
+              "name": "door0"
+            }
+          ],
+          "unresolved": null
+        },
+        "targets": [
+          "door0"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "open door",
+        "execution_key": "open door",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "open door"
+          ],
+          "linkswitch": [
+            ""
+          ],
+          "linktrigger": [
+            ""
+          ],
+          "name": [
+            "door00_open"
+          ],
+          "target": [
+            "door00"
+          ]
+        },
+        "index": 104,
+        "link_switches": [],
+        "link_triggers": [],
+        "message": null,
+        "name": "door00_open",
+        "native_doors": {
+          "dropped": [],
+          "resolved": [
+            {
+              "entityId": 11,
+              "name": "door00"
+            }
+          ],
+          "unresolved": null
+        },
+        "targets": [
+          "door00"
+        ]
+      },
+      {
+        "delay": 1,
+        "execution": "close door",
+        "execution_key": "close door",
+        "fields": {
+          "delaytime": [
+            "1"
+          ],
+          "execution": [
+            "close door"
+          ],
+          "name": [
+            "door00_close"
+          ],
+          "target": [
+            "door00"
+          ]
+        },
+        "index": 105,
+        "link_switches": [],
+        "link_triggers": [],
+        "message": null,
+        "name": "door00_close",
+        "native_doors": {
+          "dropped": [],
+          "resolved": [
+            {
+              "entityId": 11,
+              "name": "door00"
+            }
+          ],
+          "unresolved": null
+        },
+        "targets": [
+          "door00"
+        ]
+      }
+    ],
+    "warp_spawns": []
+  },
+  "schema": "rakion-stage-document-v1",
+  "source": {
+    "archive": "DataSetup.xfs",
+    "encoding": "cp949",
+    "path": "datasetup/leveldata/stage_046.txt",
+    "sha256": "3f98d8f9bbadbbe4df7e914b220f7b4dacffe5ecb1b1d381ac724e88cdea63a7"
+  },
+  "spawn": {
+    "angle": [
+      90.0,
+      0.0,
+      0.0
+    ],
+    "position": [
+      105.22,
+      -9.99,
+      1.89
+    ]
+  },
+  "thumbnail": "LevelsSV\\StageH\\StageH_Thumnail.tex",
+  "time_limit": 390,
+  "world": {
+    "key": "stageh",
+    "rooms": "/assets/stages/rooms_stageh.json",
+    "source": {
+      "archive": "LevelsSV.xfs",
+      "path": "levelssv/stageh/stageh.wld",
+      "sha256": "b6a938639409ea2dd52b1215baac9f11fb95c06dab216d96aa956ea6e7fb9ccb"
+    }
+  }
+}

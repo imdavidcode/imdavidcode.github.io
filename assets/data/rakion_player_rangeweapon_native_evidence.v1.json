@@ -1,0 +1,775 @@
+{
+  "schema": "rakion.player-rangeweapon-native.v1",
+  "build": 1026,
+  "generator": "tools/verify_player_rangeweapon_native.py",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "originalSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "decodedEntitiesDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4"
+  },
+  "prerequisite": {
+    "path": "public/assets/data/rakion_player_projectile_owner_native_evidence.v1.json",
+    "sha256": "02c6f0721dd87abe654b1caf815f3465d80fb4ea7aedf3751ba754d6f2d172d8",
+    "freshlyReproduced": true,
+    "inheritedClaimIds": [
+      "player.projectile-concrete-owner-classes",
+      "player.magic-bomb-owner-carrier",
+      "player.magic-missile-owner-carrier",
+      "player.range-weapon-owner-carrier",
+      "player.battlebow-range-carrier-classification",
+      "player.mage-spine-owner-carrier",
+      "player.projectile-impact-current-owner-data"
+    ]
+  },
+  "summary": {
+    "total": 7,
+    "proven": 7,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "player.rangeweapon-battlebow-launch-fields",
+      "status": "proven",
+      "evidence": "ShootWeapon class1 (Battlebow) converges after its Standard/Chaos sound branches on speed40, gravity f32(.2), damping f32(.01), bounce−1 and orient-from-velocity1. Common normalized direction is multiplied by40 with per-component f32 stores and copied through EInitRangeWeapon to Range fields. The event-byte2 branch changes action18 to19 and fan setup, not those factors. This does not prove all input/animation dispatchers or equate event-byte2 with a form flag."
+    },
+    {
+      "id": "player.rangeweapon-initial-five-second-lifetime",
+      "status": "proven",
+      "evidence": "Owned state1 copies its event, sets up the model/particle, calls SetTimerAfter(5.0f), and jumps 41a0002. Engine SetTimerAfter stores f32(currentTick+duration). ETimer50004 routes through the owned table to41a0003, which calls concrete virtual58→CEntity::Destroy(0), then Return. The producer post-Initialize suffix changes item color, not this deadline. HandleTimers admits the timer when f32(timeArgument)+f32(.0001) >= stored deadline, then queues ETimer; exact delivery cadence remains separate."
+    },
+    {
+      "id": "player.rangeweapon-particle-initial-state",
+      "status": "proven",
+      "evidence": "Concrete Range construction calls default CDynParticle at+490: mass1 and zero position, velocity, acceleration and force. DefaultProperties sets free mode+384=0 and last-time+38c=−1. Setup activates +364 and copies entity position plus event velocity into the particle, retaining prior position+3b4."
+    },
+    {
+      "id": "player.rangeweapon-force-store-order",
+      "status": "proven",
+      "evidence": "Free Update calls ResetForce, AddGravityForce, AddDampingForce, CalculateMotion in that order. Gravity constructs(0,−1,0), multiplies by f32(9.81), mass, then the gravity argument, with f32 component stores after each multiply and accumulation. Scalar damping supplies ambient velocity0; its helper subtracts ambient velocity, negates, multiplies the damping argument and accumulates, again with f32 stores. Damping is a force coefficient, not a once-per-frame velocity multiplier."
+    },
+    {
+      "id": "player.rangeweapon-semi-implicit-f32-motion",
+      "status": "proven",
+      "evidence": "CalculateMotion passes mass/force and acceleration/velocity/position by reference. The worker assigns acceleration from force times live1/mass with f32 component stores, adds f32(acceleration*dt) to velocity with another f32 store, then adds f32(newVelocity*dt) to position with another f32 store. This is semi-implicit Euler; it is not invariant under repartitioning a step. Default mass1 makes the reciprocal exact; arbitrary x87 precision modes, overflow and altered mass are not certified."
+    },
+    {
+      "id": "player.rangeweapon-elapsed-update-guard",
+      "status": "proven",
+      "evidence": "Virtual110 resolves CEntity::GetPassedTimeFrom. It initializes a negative saved time from the f32 interpolated clock, stores the current clock, returns0 while IsPaused, otherwise the difference capped above at f32(.05). Range Update stores returned elapsed to f32, but compares the live return against f32(1e−7); finite elapsed<threshold skips both flight and attachment follow. Integration uses the stored f32 elapsed. Host scheduling/clock interpolation delivery is outside this proof."
+    },
+    {
+      "id": "player.rangeweapon-retained-contact-modes",
+      "status": "proven",
+      "evidence": "In the reviewed ordinary contact branch the particle is reset to prior position before target classification. CNpcBase/CPlayer with a nonnull source weapons object receives the typed packet before attachment19d800; a nonnull target model sets target+36c and mode2. A render-type4 brush with nonpositive bounce (the Battlebow−1 case) calls19d290 and sets target/mode1. Later admitted updates dispatch mode1/2 follow helpers instead of free physics/contact. These local attachment routines neither reset the initial timer nor call Destroy; special contact branches, callbacks and external destruction remain separate, as do exact attachment matrices and collision geometry."
+    }
+  ],
+  "lifecycle": {
+    "stateTableRva": "0x38ef58",
+    "vtableRva": "0x2e1eb8",
+    "initialState": 1,
+    "waitState": "0x41a0002",
+    "terminalState": "0x41a0003",
+    "timerEvent": "0x50004",
+    "destroySlot": "0x58",
+    "updateSlot": "0x11c",
+    "scheduledSeconds": 5,
+    "deadlineStorage": "f32(currentTick+5)",
+    "freeMode": 0,
+    "entityAttachedMode": 1,
+    "boneAttachedMode": 2,
+    "timerEpsilon": 9.999999747378752e-05,
+    "eligibility": "f32(timeArgument)+f32(.0001) >= storedF32Deadline",
+    "localContactResetsDeadline": false,
+    "externalDestructionExcluded": true
+  },
+  "launch": {
+    "classIndex": 1,
+    "className": "Battlebow",
+    "forms": [
+      "Standard",
+      "Chaos"
+    ],
+    "speed": 40,
+    "gravityFactor": 0.20000000298023224,
+    "dampingFactor": 0.009999999776482582,
+    "bounceField": -1,
+    "orientFromVelocity": true,
+    "mass": 1,
+    "eventToField": {
+      "0x8": "0x368 source",
+      "0x1c": "0x388 orient",
+      "0x20": "0x390 velocity",
+      "0x2c": "0x39c angular velocity",
+      "0x38": "0x3a8 gravity",
+      "0x3c": "0x3ac damping",
+      "0x40": "0x3b0 bounce"
+    }
+  },
+  "particle": {
+    "gravity": 9.8100004196167,
+    "forceOffset": "0x28",
+    "accelerationOffset": "0x1c",
+    "velocityOffset": "0x10",
+    "positionOffset": "0x4",
+    "elapsedUpperCap": 0.05000000074505806,
+    "elapsedUpdateThreshold": 1.0000000116860974e-07,
+    "updateComparison": "liveElapsed >= threshold; integration uses f32(liveElapsed)",
+    "operationOrder": [
+      "resetForce",
+      "gravity",
+      "damping",
+      "acceleration",
+      "velocity",
+      "position",
+      "contact"
+    ],
+    "allVectorResultComponentsStoredF32": true,
+    "partitionInvariant": false,
+    "unitMassWitness": {
+      "gravityForce": [
+        0.0,
+        -1.9620001316070557,
+        0.0
+      ],
+      "dampingForce": [
+        -0.3999999761581421,
+        -0.019999999552965164,
+        0.029999999329447746
+      ],
+      "force": [
+        -0.3999999761581421,
+        -1.9820001125335693,
+        0.029999999329447746
+      ],
+      "acceleration": [
+        -0.3999999761581421,
+        -1.9820001125335693,
+        0.029999999329447746
+      ],
+      "velocity": [
+        39.9900016784668,
+        1.9504499435424805,
+        -2.9992499351501465
+      ],
+      "position": [
+        1.9997501373291016,
+        2.0487613677978516,
+        2.925018787384033
+      ]
+    }
+  },
+  "sourcePins": [
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x179a40",
+      "bytes": 3196,
+      "sha256": "cb65e7fbaf70c1d14331fac4702187c0c847e47b535b914ae71f205ddf3c6291",
+      "meaning": "Complete ShootWeapon: Battlebow class1 form sound branches converge on physical fields and common event"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19f9a0",
+      "bytes": 204,
+      "sha256": "6ed9bb2a2593f4cbd24d3091b3ce82b543509202e43a63441e51139b135eaaac",
+      "meaning": "Complete copied EInitRangeWeapon constructor preserves physical fields"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19d460",
+      "bytes": 252,
+      "sha256": "500497738b7bb7441a62a9e7be3ad9c8b67e5955de01cd6f0399f23556de67bf",
+      "meaning": "Complete copied event consumer and field offsets"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19d620",
+      "bytes": 474,
+      "sha256": "c32a2d12c65eb1c419758af8d41ca7a5d9b606dbbd6d38581a61d4c0ed342687",
+      "meaning": "Complete defaults: active0, free mode0, last-time minus1, null attached target"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19fad0",
+      "bytes": 159,
+      "sha256": "bd0d5dc87af594066184aeab041dd1c21d46d10435f980b10c37763a82844029",
+      "meaning": "Concrete constructor initializes particle at Range+490"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19d9e0",
+      "bytes": 335,
+      "sha256": "3b35aa7f8ff669343ccb5bd3af4855007decf7899b3c3d4c37b65dc033c4404f",
+      "meaning": "Setup: active1, copied initial particle position/velocity, previous position"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19db30",
+      "bytes": 213,
+      "sha256": "c6f260071baf40f39aaa2e7aa73357b7c079dd25c830fbd55d77611079b14442",
+      "meaning": "Initial state schedules5seconds then jumps wait41a0002"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19d060",
+      "bytes": 144,
+      "sha256": "424253e3d747cdfdc8ed507291f8833c3dfd307cc4ba5a27db6552cbdc2b0480",
+      "meaning": "Wait state consumes ETimer50004 and jumps terminal41a0003"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19dc10",
+      "bytes": 135,
+      "sha256": "4f4566fa496d7dbea49432046013c21302c7dda9fa30d0a7520c9db55c471849",
+      "meaning": "Terminal state invokes virtualDestroy58 then Return"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d962",
+      "bytes": 6,
+      "sha256": "b22232975079c5311bbf75dbaf4f5768044ea03b49d885f9eca6809fe78e74d9",
+      "meaning": "VirtualDestroy thunk to protected Engine import"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d85a",
+      "bytes": 6,
+      "sha256": "1c710099ee5896b7a1c0a29a8da900814be44afd56b438537a8d82f44b518728",
+      "meaning": "Virtual110 elapsed-time thunk"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e1f10",
+      "bytes": 4,
+      "sha256": "f851e9a82c800d5e6fbc7e4808c339b17ca518e2abe463da75c32cd087e06ea6",
+      "meaning": "Concrete Range virtual58 Destroy binding"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e1fc8",
+      "bytes": 4,
+      "sha256": "321c29161acb36dd93cdba88d299a8623780cdfb53f5883ef87eae1afbdb92d2",
+      "meaning": "Concrete Range virtual110 elapsed binding"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e1fd4",
+      "bytes": 4,
+      "sha256": "4d24bb4fcfd336789bfa54b166a3f46c5cca351a143eacca41b0f2ba464bfef5",
+      "meaning": "Concrete Range virtual11c Update binding"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38ef58",
+      "bytes": 48,
+      "sha256": "93cb48905d94799947cf6b47434020a6fec9ae926705f8d3e57b1445a28650ac",
+      "meaning": "Complete three-entry Range rational state table"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19f610",
+      "bytes": 676,
+      "sha256": "f4c6bbc4207e170b3c9cd060654fd00f5b3893ee1def1985114eb2f9fff5514f",
+      "meaning": "Complete Update: elapsed guard, force ordering, contact, mode1/2 follow"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19e700",
+      "bytes": 3851,
+      "sha256": "3569c2074b0da549f5906b5e4b2a0dca1cc7be93396f9f2f8ec092d7f1013a00",
+      "meaning": "Complete contact worker: rollback, typed handoff, actor/brush attachment and exceptions"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19d290",
+      "bytes": 155,
+      "sha256": "ba379d398f30dd282e7dc2a2c0c6255b29c598d19c5eed6e7e9a8f6417e6dfae",
+      "meaning": "Entity attachment sets target and mode1, no local timer change"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19d800",
+      "bytes": 478,
+      "sha256": "f4a320e37150275d9dc619e5454d26f3e38ee4c7404ea61f8ef9d87f4f99872e",
+      "meaning": "Non-null model actor attachment sets target and mode2, no local timer change"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19d330",
+      "bytes": 199,
+      "sha256": "2ab756a88dc4e3ba97ada860e5eda46de76b420c655abc18a949848ec4fecad6",
+      "meaning": "Attached mode2 and1 follow helpers, no local timer change"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b64e0",
+      "bytes": 4,
+      "sha256": "979b9836bf541f69c9ac21e15c1f4c15d81db70c73fb175c86ef198e972ba420",
+      "meaning": "Update comparison threshold f32(1e-7)"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b446c",
+      "bytes": 16,
+      "sha256": "1307795f6a3714349caab54297197a295b58df73008ae3f42d30bf93aa602975",
+      "meaning": "Launch angle adjustment10, scalar1, scalar0"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x188ea0",
+      "bytes": 195,
+      "sha256": "fe4810b0fd0b7ec447c71cf16789d2dc519dd8314581d7200cec25c86e69fe7e",
+      "meaning": "Default CDynParticle mass1, zero position/velocity/acceleration/force"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1886a0",
+      "bytes": 58,
+      "sha256": "61b197b303048fd95bc15cde65beb9fe32c29f8ffdbb517b486e9c9855629481",
+      "meaning": "Particle position and velocity exact word-copy setters"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1886f0",
+      "bytes": 62,
+      "sha256": "82ebbfb65230ca60cf39f8f3bc87d763c81403120f46b7ca13ac3a28d1a8695d",
+      "meaning": "Particle position and velocity exact word-copy getters"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x189100",
+      "bytes": 52,
+      "sha256": "4568a8e69086f56408a2fec5350a84ac7710323f1f5416d6abaa854ad85e7c8c",
+      "meaning": "ResetForce clears all3components"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x188800",
+      "bytes": 217,
+      "sha256": "b895435544adbb8eaa3c3478144817cdfaea8475fbf12318700b2416d45a3a80",
+      "meaning": "AddGravityForce wrapper copies mass/force and stores result"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1b06b0",
+      "bytes": 213,
+      "sha256": "7ef52495ee7acc6de3d984da2e26cf09c1cf0a251ad641de4351e74996df3368",
+      "meaning": "Gravity vector0,-1,0 multiplied by9.81 then mass then factor, accumulated"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x189010",
+      "bytes": 68,
+      "sha256": "0cf94b9d3e1321e63121f7088be1c9c0cbb26a58238db22de473dee169c84629",
+      "meaning": "Scalar damping overload passes zero ambient velocity"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x188aa0",
+      "bytes": 324,
+      "sha256": "546b5ca1a989a54392f0e284045e1a51d58052b75c18c1be5b6cf5cc00c1b07c",
+      "meaning": "Damping wrapper copies current velocity and accumulated force"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1b09a0",
+      "bytes": 129,
+      "sha256": "e8d59732fd366d4b2d407fe151b22cb4e3fc7783a5199c236bb1e539e9e4ec65",
+      "meaning": "Damping zero-reference overload forwarding"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1b08c0",
+      "bytes": 212,
+      "sha256": "c72c5f042e9457fd39f1932f1487bc6c5b591d92fc46edfe4959096ba2dbf2b3",
+      "meaning": "Damping subtracts ambient, negates, multiplies factor, accumulates"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x188c20",
+      "bytes": 632,
+      "sha256": "2cb08d87e5f404fa6b3ea84a86df9e539f5e2c4167e7dc98f2718d0245e5e642",
+      "meaning": "CalculateMotion wrapper passes mass/force and acceleration/velocity/position by reference"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1b05b0",
+      "bytes": 249,
+      "sha256": "a8d9f7ccba9a083c4dc9568f1d73d3f99dd37cd5b3d6939dbfb89ce5356187dd",
+      "meaning": "Motion order: acceleration assignment, velocity increment, new-velocity position increment"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x18c4e0",
+      "bytes": 129,
+      "sha256": "f2895d46a778ce08d397512d52c6ecddbe5fa80a8935544038ea2e1728a2833a",
+      "meaning": "Plain-vector to helper-vector exact word-copy conversion"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x18c570",
+      "bytes": 68,
+      "sha256": "2f1ca549bba8dd6bde06033ce413c9f74f6e364bdac663984e1347bfe3e9f4f4",
+      "meaning": "Helper-vector to plain-vector exact word-copy conversion"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x189060",
+      "bytes": 54,
+      "sha256": "0d253dc548d23d81addc821352b3dcc689c1ebd6a9a34ee15874e2c2bd590b99",
+      "meaning": "Helper-vector copy constructor"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1af890",
+      "bytes": 71,
+      "sha256": "d3d03ea7d49d238e52305ba8805f17621fbed2e031f03e81ae3c8c99dbce3f7d",
+      "meaning": "Vector constructors and no-op arithmetic destructor"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1af960",
+      "bytes": 126,
+      "sha256": "09b29fa6dfb54c1469eefc214f2848502e61914663d8b183cfef1d4abbba0d98",
+      "meaning": "Vector subtract component f32 stores"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1af9e0",
+      "bytes": 91,
+      "sha256": "7349890861e89315e767295f659508e9ad25faea0f474cad27ec89c0efb1fece",
+      "meaning": "Vector in-place add component f32 stores"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1afaa0",
+      "bytes": 88,
+      "sha256": "c61c446bebf9987672cb031c8f98c76262b97d50936c43d8e470e9a6d601ee0d",
+      "meaning": "Vector in-place multiply component f32 stores"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1afb60",
+      "bytes": 115,
+      "sha256": "9a34e6f7d24ebe6347cc60072ed69b0cb5a609a0cdad1019b7ba526ae664bde8",
+      "meaning": "Vector multiply component f32 result stores"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1afc10",
+      "bytes": 125,
+      "sha256": "95425b73accb1fae74e3c73631ee411a99496098ebf70b5c10ba6f78a4e38c51",
+      "meaning": "Vector divide uses live reciprocal1/mass then component f32 stores"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1afcb0",
+      "bytes": 90,
+      "sha256": "a0af0cbc69c8bfc1ff4d76b1b42754bcd2af9c90747bc63c3f828ccd4b3bb7af",
+      "meaning": "Vector assignment exact word copies"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1afd50",
+      "bytes": 111,
+      "sha256": "342c4c80359d49b34850fc8e283bd630e97a16cd415accfd8b309787887ba79e",
+      "meaning": "Vector negate component f32 result stores"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x2161cc",
+      "bytes": 4,
+      "sha256": "e00e5eb9444182f352323374ef4e08ebcb784725fdd4fd612d7730540b3e0c8c",
+      "meaning": "Reciprocal numerator1.0f"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x11fc20",
+      "bytes": 120,
+      "sha256": "990bbecc4d89ba0ac8097483060cc12e26c02ebde5b22a9e8622e72a98a2bf2d",
+      "meaning": "GetPassedTimeFrom sentinel, pause, stored clock and .05 cap"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xeed50",
+      "bytes": 17,
+      "sha256": "2a9e262c5d1a2aedef63818cc2290a4cc169424c232181e4b843236ecb15f6e8",
+      "meaning": "Named network IsPaused null/field accessor"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x2165b4",
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "meaning": "Elapsed zero constant"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x21a26c",
+      "bytes": 4,
+      "sha256": "0b9d79ff0fc4d0a77ef398763bbe45c445501e826219f2b6a1aa709411ab631d",
+      "meaning": "Elapsed clock interpolation quantum .05f"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x218168",
+      "bytes": 4,
+      "sha256": "0b9d79ff0fc4d0a77ef398763bbe45c445501e826219f2b6a1aa709411ab631d",
+      "meaning": "Elapsed upper cap .05f"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x122360",
+      "bytes": 114,
+      "sha256": "eba7f7c0f8fd68249942a2f3733c642fd9c468bb12db8cd57972f2677611da11",
+      "meaning": "SetTimerAt stores deadline and links/unlinks timer queue"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1223e0",
+      "bytes": 24,
+      "sha256": "fd52bde391a8741d7b6bdfd72a6b81a45281b07567ca7b1a29a2473d383f4d83",
+      "meaning": "SetTimerAfter stores f32(currentTick+duration) before SetTimerAt"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x10ac40",
+      "bytes": 265,
+      "sha256": "b8d4e42968bed75488e44fd65134b81fa48b166a3e5b50e80f947dc8fb63f267",
+      "meaning": "HandleTimers: inclusive time-plus-epsilon eligibility, queued ETimer and final event drain"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x48a0",
+      "bytes": 18,
+      "sha256": "f866c574cbe96baae1b5c6ed63d79f727b29335a545640a758c22001ed9fd4b9",
+      "meaning": "CEntityEvent constructor stores supplied event code"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x4fb0",
+      "bytes": 27,
+      "sha256": "1f99e4f4e73e9dc5aaca4157c2fb0591d07017fdec72ec71d3ef1e2b53abf857",
+      "meaning": "ETimer copy constructor preserves event code"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x19d010",
+      "bytes": 70,
+      "sha256": "e68132b5fc13174c7051f23b5b81e12c8bd98b45522c31af1468da84ff17833b",
+      "meaning": "ETimer copy, size, constructor50004 and queue admission"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x2160fc",
+      "bytes": 16,
+      "sha256": "be4d0e38f6b0870021ebe1326a4f566c26fba90343afd1d73d18f0d0425265f1",
+      "meaning": "ETimer virtual copy/size/admission table"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x21b3c0",
+      "bytes": 4,
+      "sha256": "0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863",
+      "meaning": "Native timer comparison epsilon f32"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b3068",
+      "module": "Engine.dll",
+      "name": "?Jump@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x124a40"
+    },
+    {
+      "iatRva": "0x2b3078",
+      "module": "Engine.dll",
+      "name": "?SetTimerAfter@CRationalEntity@@QAEXM@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x1223e0"
+    },
+    {
+      "iatRva": "0x2b3088",
+      "module": "Engine.dll",
+      "name": "?Return@CRationalEntity@@QAEXJABVCEntityEvent@@@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x124aa0"
+    },
+    {
+      "iatRva": "0x2b3130",
+      "module": "Engine.dll",
+      "name": "?GetPassedTimeFrom@CEntity@@UAEMAAM@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x11fc20"
+    },
+    {
+      "iatRva": "0x2b31e0",
+      "module": "Engine.dll",
+      "name": "?Destroy@CEntity@@UAEXH@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x128940"
+    },
+    {
+      "iatRva": "0x2b3378",
+      "module": "Engine.dll",
+      "name": "?GetRenderType@CEntity@@QAE?AW4RenderType@1@XZ",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x5ed0"
+    },
+    {
+      "iatRva": "0x2b33f4",
+      "module": "Engine.dll",
+      "name": "?SetVelocity@CDynParticle@@QAEXV?$Vector@M$02@@@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x1886c0"
+    },
+    {
+      "iatRva": "0x2b33f8",
+      "module": "Engine.dll",
+      "name": "?SetPosition@CDynParticle@@QAEXV?$Vector@M$02@@@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x1886a0"
+    },
+    {
+      "iatRva": "0x2b340c",
+      "module": "Engine.dll",
+      "name": "??0CDynParticle@@QAE@XZ",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x188ea0"
+    },
+    {
+      "iatRva": "0x2b342c",
+      "module": "Engine.dll",
+      "name": "?GetVelocity@CDynParticle@@QAE?AV?$Vector@M$02@@XZ",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x188710"
+    },
+    {
+      "iatRva": "0x2b3438",
+      "module": "Engine.dll",
+      "name": "?GetPosition@CDynParticle@@QAE?AV?$Vector@M$02@@XZ",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x1886f0"
+    },
+    {
+      "iatRva": "0x2b343c",
+      "module": "Engine.dll",
+      "name": "?CalculateMotion@CDynParticle@@QAEXM@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x188c20"
+    },
+    {
+      "iatRva": "0x2b3440",
+      "module": "Engine.dll",
+      "name": "?AddDampingForce@CDynParticle@@QAEXM@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x189010"
+    },
+    {
+      "iatRva": "0x2b3444",
+      "module": "Engine.dll",
+      "name": "?AddGravityForce@CDynParticle@@QAEXM@Z",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x188800"
+    },
+    {
+      "iatRva": "0x2b3448",
+      "module": "Engine.dll",
+      "name": "?ResetForce@CDynParticle@@QAEXXZ",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x189100"
+    }
+  ],
+  "limitations": [
+    "No original execution/emulation. Finite default-mass arithmetic and reviewed successful initialization only.",
+    "No exact global x87 environment, arbitrary mass, overflow, NaN/infinity or native scheduler cadence claim.",
+    "Native CastRay sectors/options/candidate geometry, special contact policy and complete receiver admission remain separate.",
+    "Attachment transform arithmetic, nearest bone/sphere choice, source model assets and exact rendering are separate proofs.",
+    "No source lifetime/external destruction guarantee or original server/network authority claim.",
+    "No universal RangeWeapon producer claim: this physical contract is the Battlebow class1 ShootWeapon path.",
+    "An accepted contact may run external receiver/sound callbacks; local lack of timer mutation is not a universal side-effect guarantee."
+  ],
+  "completeRangeWeaponRuntimeParity": false
+}

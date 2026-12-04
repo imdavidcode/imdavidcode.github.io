@@ -1,0 +1,605 @@
+{
+  "schema": "rakion-coupon-refinery-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_coupon_refinery_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Pure-static PE section/import decoding, native byte pins, named import/export joins and original XFS data.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "summary": {
+    "claims": 10,
+    "proven": 10,
+    "pins": 42,
+    "joins": 7
+  },
+  "decodedExeSha256": "0d9608264e609316ef3f8638a9fd1723e0ed3cb2a2101eb50b4532d494f5128a",
+  "claims": [
+    {
+      "id": "coupon.kind-ranges",
+      "claim": "Item ids 11000..11999 are coupons. 11000..11099 are kind 2 and apply only to Items.dat flags[0]==2 (Cash) rows; 11100..11999 are kind 1 (Gold). Build 1026 has only 11000..11004.",
+      "status": "proven",
+      "pins": [
+        "0x4e90b",
+        "0x4dc10",
+        "0x51d3f"
+      ]
+    },
+    {
+      "id": "coupon.attach-flow",
+      "claim": "In the Shop a Box double click on a coupon opens dialog 0x2C (language 752-754); Yes attaches it to the cursor, dims its Box cell and ESC/Detach releases it. A click on a matching shop item starts the purchase with the coupon armed; a mismatched click is ignored.",
+      "status": "proven",
+      "pins": [
+        "0x4e990",
+        "0x4e860",
+        "0x50711",
+        "0x50799",
+        "0x51c99"
+      ]
+    },
+    {
+      "id": "coupon.price-formula",
+      "claim": "percent = Items.dat stats[0] (ItemInfo+30). Ordinary purchase price = floor((price - floor(percent*price/100))/100)*100, compared with the selected balance (language 441). Category-9 dialogs print 761 with price - floor(percent*price/100).",
+      "status": "proven",
+      "pins": [
+        "0x500f4",
+        "0x50154",
+        "0x4c3ed",
+        "0x227ba5"
+      ]
+    },
+    {
+      "id": "coupon.power-rejection",
+      "claim": "A category-9 purchase branch rejects an attached coupon with language 773 and detaches it.",
+      "status": "proven",
+      "pins": [
+        "0x4fdeb"
+      ]
+    },
+    {
+      "id": "coupon.request-and-consumption",
+      "claim": "The Gold/Cash request carries the armed flag and the coupon Box slot (not a price). Any purchase response detaches an armed coupon; status 0 clears the coupon Box record (one coupon consumed).",
+      "status": "proven",
+      "pins": [
+        "0x4c1f4",
+        "0x77517",
+        "0x4fbe0"
+      ]
+    },
+    {
+      "id": "refinery.slot-routing",
+      "claim": "Refinery cells: categories 0..7 -> Item, 13 -> Jewel, 14 -> one of three catalyst cells (types 2..4); 8..12 rejected; the same Box record twice -> language 825.",
+      "status": "proven",
+      "pins": [
+        "0x1e2c8",
+        "0x1e3b0",
+        "0x1e2fd",
+        "0x1e1f0"
+      ]
+    },
+    {
+      "id": "refinery.request",
+      "claim": "The upgrade button needs Item and Jewel, sends opcode 0x74 (itemSlot, jewelSlot, n, n catalyst slots) via named SendEncahntReinforce and shows 828. No rate, level limit or material rule is evaluated by the client.",
+      "status": "proven",
+      "pins": [
+        "0x1e517",
+        "0xbf778",
+        "0x192cc0"
+      ]
+    },
+    {
+      "id": "refinery.results",
+      "claim": "Result byte 0..5 consumes the Jewel and every catalyst; 0 = +1 (820), 1 = unchanged (821), 2/3/4 = -1/-2/-3 clamped at 0 (822), 5 = item destroyed (823); 6..9 show 819 and consume nothing.",
+      "status": "proven",
+      "pins": [
+        "0x194622",
+        "0xdde90",
+        "0x78e3f",
+        "0x78e89",
+        "0x78eee",
+        "0x792d0",
+        "0x78f0c",
+        "0x7f481",
+        "0x79049",
+        "0x790cf",
+        "0x7914b",
+        "0x791cb",
+        "0x78f36",
+        "0x79021",
+        "0x790a7",
+        "0x79223"
+      ]
+    },
+    {
+      "id": "refinery.hidden-stat",
+      "claim": "The character panel shows +HiddenStat (783) when an equipped record is +11 or more; the hidden stat itself is not computed by the client.",
+      "status": "proven",
+      "pins": [
+        "0x63f13"
+      ]
+    },
+    {
+      "id": "refinery.tooltip",
+      "claim": "The item tooltip prints +level and Enchant bouns (824) for level > 0; it computes no per-level stat value.",
+      "status": "proven",
+      "pins": [
+        "0x54ad7",
+        "0x54b48"
+      ]
+    }
+  ],
+  "nativePins": [
+    {
+      "module": "rakion.bin",
+      "rva": "0x4e90b",
+      "bytes": "668b4508663d5c2b668b550c5356578bf98965f066898770010000668997740100007211663ddf2e770b66c787540100000100eb15663df82a720f663ddf2e770966c787540100000200",
+      "meaning": "Attach(itemId, slot) stores id +170 / Box slot +174; 11100..11999 -> kind 1, 11000..11099 -> kind 2 at +154",
+      "claim": "coupon.kind-ranges"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4e990",
+      "bytes": "33c0668b8770010000c6877201000001",
+      "meaning": "Attach sets the attached flag +172 = 1 (after dimming the source Box cell to alpha 0x80)",
+      "claim": "coupon.attach-flow"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4e860",
+      "bytes": "8bc18a887201000084c97503b001c38b0dd0ee4f008b918001000083fa19740a83fa1a740583fa1b755a8b897c010000560fb7b074010000c6807201000000b889888888f7ee03d6c1fa048bc2c1e81f03c28bd06bd21e2bf25650e8f0f5ffff8b1068ff0000008bc8ff526068007f00006a00ff158c114d0050ff1560114d00b0015ec332c0c3",
+      "meaning": "Detach clears +172, restores the Box cell (page S/30, cell S%30) to alpha 0xFF and the arrow cursor",
+      "claim": "coupon.attach-flow"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4dc10",
+      "bytes": "568bf18a867601000084c074218b44240850e8c950fbff660fb6482883c40466398e540100007506b0015ec2040032c05ec2",
+      "meaning": "armed coupon (+176) applies only when kind +154 equals target ItemInfo+28 (Items.dat flags[0])",
+      "claim": "coupon.kind-ranges"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x50711",
+      "bytes": "668b4500663df82a0f82db040000663ddf2e0f87d10400008d4c2424",
+      "meaning": "Box double click (menu state 0x1A) treats item ids 11000..11999 as coupons and opens dialog 0x2C",
+      "claim": "coupon.attach-flow"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x50799",
+      "bytes": "8b86780a00008a887201000084c98b7f10745f8b8f7c01000085c97555668ba85401000033c9668b8f8001000051e82425fbff660fb6502883c404663bea0f85120400000fb78780010000508bcee8d4f4ffff8b86780a00008a887201000084c90f84ef030000889876010000",
+      "meaning": "with a coupon attached, clicking a shop cell whose flags[0] equals the kind calls the purchase routine 0x4FCC0 and arms +176; a mismatch is ignored",
+      "claim": "coupon.attach-flow"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x500f4",
+      "bytes": "8b85780a00008a887201000084c974500fb7807001000050ff15ac084d008bc8ff15b0084d008b503483c0306a018d4c242c5152ffd38bc8e8af66fbff0fbf4c24280fafceb81f85eb51f7e1c1ea052bf2b81f85eb51f7e6c1ea058bf26bf664",
+      "meaning": "purchase with coupon: percent = protected i16 ItemInfo(coupon)+30; price -= floor(pct*price/100); price = floor(price/100)*100",
+      "claim": "coupon.price-formula"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x50154",
+      "bytes": "3974241473386a00518bc48964243068b9010000",
+      "meaning": "the (coupon) price is compared unsigned with the selected balance; shortage shows language 441",
+      "claim": "coupon.price-formula"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4c3ed",
+      "bytes": "8d4e30e8fb1600000fbfc80faf4f24b81f85eb51f7e1c1ea058d8c24840000002bdaff15f0054d008d54241c68f9020000",
+      "meaning": "category-9 Cash dialogs print language 761 with price - floor(pct*cashPrice/100) (no rounding)",
+      "claim": "coupon.price-formula"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4fdeb",
+      "bytes": "8b95780a00008a827201000084c06a00518964243074468bc4680503000050ff15b4084d00",
+      "meaning": "a category-9 purchase branch with a coupon attached shows language 773 and detaches it",
+      "claim": "coupon.power-rejection"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4c1f4",
+      "bytes": "33f6e85518000085c074208bbf7c0100008b87780a0000668bb0740100008a807601000088842484000000e84c5902008b8c24840000008b1056516a01538bc8ff929c000000",
+      "meaning": "Gold confirm dialog sends (itemId, 1, armed +176, coupon Box slot +174) through world-net vtable +9C",
+      "claim": "coupon.request-and-consumption"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x77517",
+      "bytes": "8b5c24308b88780a000053e8b986fdff",
+      "meaning": "purchase response callback 0x774E0 passes the status byte to the coupon routine 0x4FBE0",
+      "claim": "coupon.request-and-consumption"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4fbe0",
+      "bytes": "568bf18b0dd0ee4f008b81800100005733ff83f819740e83f81a740983f81b0f85ab0000008a867601000084c0538b997c0100000f848d0000008bcec6867601000000e838ecffff8a44241084c0757733c0668b867001000050e8b130fbff8bc883c40483c130e8a4deffff8bf8e81d1f02008bc8ff154c054d000fb78e7401000083c1038d0c898d0cc8e8304efcff0fb78e74010000b889888888f7e903d1c1fa048bc2c1e81f03c28bd06bd21e2bca51508bcbe816e2ffff8bc881c180010000e8f94dfcff5b668bc75f5ec20400",
+      "meaning": "any response disarms and detaches an armed coupon; status 0 clears its Box record AccountInfo+78+40*S and its cell",
+      "claim": "coupon.request-and-consumption"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x51c99",
+      "bytes": "68f4020000",
+      "meaning": "coupon tooltip line language 756",
+      "claim": "coupon.attach-flow"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x51d3f",
+      "bytes": "68f7020000",
+      "meaning": "coupon tooltip line language 759",
+      "claim": "coupon.kind-ranges"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x227ba5",
+      "bytes": "8d44241450e8b137000085c00f848d0300008d4c2414518d8c24c0070000e848060000",
+      "meaning": "Items.dat stats[0] (2-byte read) is stored into the protected object at ItemInfo+30 (esp+7bc-78c)",
+      "claim": "coupon.price-formula"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x1e2c8",
+      "bytes": "0fb6402a83f80e0f87c40000000fb688c0e34100ff248db0e34100",
+      "meaning": "Refinery drop routes by ItemInfo+2A (category) through the byte table at 0x1E3C0",
+      "claim": "refinery.slot-routing"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x1e3b0",
+      "bytes": "e3e24100f0e24100fde2410099e34100000000000000000003030303030102",
+      "meaning": "targets Item(0)/Jewel(1)/catalyst/reject; categories 0..7 -> Item, 8..12 reject, 13 -> Jewel, 14 -> catalyst",
+      "claim": "refinery.slot-routing"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x1e2fd",
+      "bytes": "8b5c24208b831c02000083f8020f8c8900000083f8040f8f80000000578bcee8cffeffff84c0744d6a00518bd489642424683903000052",
+      "meaning": "a catalyst goes only to cells of type 2..4; the same Box record twice shows language 825",
+      "claim": "refinery.slot-routing"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x1e1f0",
+      "bytes": "578b7c240885ff7506b0015fc20400568db15c0100008d44240c508bcec744241002000000e8161c00008b088b91080200003b970802000075075eb0015fc204008d44240c508bcec744241003000000e8eb1b00008b088b91080200003b970802000074d58d44240c508bcec744241004000000e8c71b00008b088b87080200008b91080200003bd05e0f94c05fc20400",
+      "meaning": "duplicate test compares the Box slot (+208) with catalyst cells 2, 3 and 4",
+      "claim": "refinery.slot-routing"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x1e517",
+      "bytes": "8d5424188d9e5c01000033ed528bcb896c241ce8011900008b006639a8800100000f841a0100008d4c2418518bcbc744241c01000000e8de1800008b106639aa800100000f84f70000008b8660010000c64424100066896c24118b0833ff3bc8897c2418894c241474428b410c83f802740a83f803740583f80475178b49106639a980010000740b8a810802000088443c10478d4c2414e83d0c00008b4c24143b8e6001000075c2897c2418c744241401000000896c241ce89c3505008d4c2414518bcb8bf8e84e1800008d54241c528bcb8be8e8401800008b008b178d4c2410518b4c241c518b4d000fb689080200005133c98a8808020000518bcfff92540100008b867001000085c07530518bd489642420683c03000052c7867001000001000000",
+      "meaning": "upgrade button requires filled Item and Jewel cells, collects filled catalyst slots, calls vtable+154 (itemSlot, jewelSlot, n, slots) and shows 828",
+      "claim": "refinery.request"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xbf778",
+      "bytes": "ff25d8004d00",
+      "meaning": "world-net vtable+154 thunk jumps through IAT 0xD00D8",
+      "claim": "refinery.request"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x192cc0",
+      "bytes": "b804100000e8c60b0200a1909929368a9424101000008a8c240c100000898424001000008a842408100000560fb6f28844240633c085f6884c240766c7442404740088542408b9050000007e1b53578bbc24201000008a1c380fb7d141403bc6885c140c7cf05f5b0fb7c16a01508d4c240c51e8a8d8ffff8b8c241010000083c40c5ee84408020081c404100000",
+      "meaning": "named SendEncahntReinforce emits opcode 0x74, itemSlot u8, jewelSlot u8, count u8, count catalyst slot bytes",
+      "claim": "refinery.request"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x194622",
+      "bytes": "80fa0688442404880424884424088844240c8854242073388a5101885424048a510256885424048a5103570fb6fa3bf888542410be040000007e138d49000fb7d68a140a4688540414403bc77cf05f5e8b0d40d236368b018d54240c528b54240c528b542408528b542410528b54243052ff9088020000",
+      "meaning": "response: result u8; when result < 6 also itemSlot, jewelSlot, count and slots; calls the client vtable+288",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xdde90",
+      "bytes": "808d4700",
+      "meaning": "client world-net vtable 0x4DDC08 +288 = 0x478D80 (Refinery result)",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x78e3f",
+      "bytes": "807c2428050f87a4000000",
+      "meaning": "results above 5 skip consumption",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x78e89",
+      "bytes": "0fb644243433f685c07e568b542438",
+      "meaning": "results 0..5: after clearing the Jewel record, every listed catalyst record is cleared",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x78eee",
+      "bytes": "8b44241483f8090f87be030000ff2485d0924700",
+      "meaning": "result switch 0..9 through jump table 0x4792D0",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x792d0",
+      "bytes": "028f47000990470041904700c790470043914700cb9147001a924700349247005a92470080924700",
+      "meaning": "targets: success, fail, drop 1, drop 2, drop 3, destroyed, four 819 errors",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x78f0c",
+      "bytes": "e84f650000",
+      "meaning": "success increments the protected level (0x7F460)",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x7f481",
+      "bytes": "8a54240c8b4e046a018d44240c50fec25188542414",
+      "meaning": "0x7F460 stores level+1",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x79049",
+      "bytes": "e812d9f8ff660fb6c0486685c0894424107d0633c089442410",
+      "meaning": "result 2: level-1 clamped at 0",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x790cf",
+      "bytes": "e88cd8f8ff660fb6c083e8026685c0894424107d0633c089442410",
+      "meaning": "result 3: level-2 clamped at 0",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x7914b",
+      "bytes": "e810d8f8ff660fb6c083e8036685c0894424107d0633c089442410",
+      "meaning": "result 4: level-3 clamped at 0",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x791cb",
+      "bytes": "8d54ad0f8d0cd3e8c9b8f9ff8d8e80010000e8beb8f9ff6a00685c0100008bcfff1590104d006a00518bc489642430683703000050",
+      "meaning": "result 5: the Item Box record and cell are cleared, language 823",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x78f36",
+      "bytes": "6834030000",
+      "meaning": "result 0 message language 820 (+%d %s)",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x79021",
+      "bytes": "6835030000",
+      "meaning": "result 1 message language 821",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x790a7",
+      "bytes": "6836030000",
+      "meaning": "results 2..4 message language 822",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x79223",
+      "bytes": "6833030000",
+      "meaning": "results 6..9 message language 819",
+      "claim": "refinery.results"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x63f13",
+      "bytes": "807c24300b7207837c241008751b8b4424108b5424144083c22883f80e89442410895424147c87eb5f8d442428680f030000",
+      "meaning": "character panel shows language 783 +HiddenStat when an equipped record level >= 11 (record index != 8)",
+      "claim": "refinery.hidden-stat"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x54ad7",
+      "bytes": "8a44242884c00f86ab000000",
+      "meaning": "tooltip prints +%d and language 824 only for level > 0",
+      "claim": "refinery.tooltip"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x54b48",
+      "bytes": "6838030000",
+      "meaning": "tooltip label language 824 Enchant bouns",
+      "claim": "refinery.tooltip"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0xd08ac",
+      "module": "entitiesmp.dll",
+      "name": "?GetItemSetupData@@YAAAVCConstItemData@@XZ",
+      "exportRva": "0x1dd730"
+    },
+    {
+      "iatRva": "0xd08b0",
+      "module": "entitiesmp.dll",
+      "name": "?GetItemInfo@CConstItemData@@QAEPAU_StatusData@@G@Z",
+      "exportRva": "0x227770"
+    },
+    {
+      "iatRva": "0xd08b4",
+      "module": "entitiesmp.dll",
+      "name": "?GetLanguageStr@@YA?AVCTString@@K@Z",
+      "exportRva": "0x1e5980"
+    },
+    {
+      "iatRva": "0xd054c",
+      "module": "engine.dll",
+      "name": "?GetAccountInfo@IScavengerWorldNet@@QAEPAUAccountInfo_s@@XZ",
+      "exportRva": "0x194dd0"
+    },
+    {
+      "iatRva": "0xd0594",
+      "module": "engine.dll",
+      "name": "?theEncryptMemory@Memory@Foundation@Xenesis2@@YAAAVxEncryptMemory@123@XZ",
+      "exportRva": "0x1986e0"
+    },
+    {
+      "iatRva": "0xd00d8",
+      "module": "engine.dll",
+      "name": "?SendEncahntReinforce@IScavengerWorldNet@@UAEXEEEPAE@Z",
+      "exportRva": "0x192cc0"
+    },
+    {
+      "iatRva": "0xd02bc",
+      "module": "engine.dll",
+      "name": "?SendInventoryBuy@IScavengerWorldNet@@UAEXGEEG@Z",
+      "exportRva": "0x191740"
+    }
+  ],
+  "language": {
+    "441": "You need more money.",
+    "752": "Confirming item use.",
+    "753": "Do you want to use %s?",
+    "754": "Click \"Yes\" button and click the item you want to buy.",
+    "756": "Double click the item and click the item that you want to buy with discount price.",
+    "757": "To cancel - ESC button",
+    "758": "%d% discount coupon",
+    "759": "This coupon is only can be used for Cash items.",
+    "760": "%s apply",
+    "761": "you get %s discount price. You can avail of the %u cash now  Do you want to use it?",
+    "773": "Cannot use discount coupon for PU",
+    "783": "+HiddenStat",
+    "816": "Refinery",
+    "817": "Item",
+    "818": "Jewel",
+    "819": "Please check item and jewel settled in correct place.",
+    "820": "Congratulation +%d %s succeed item enchantment.",
+    "821": "Failed with item upgrade.",
+    "822": "Failed with item upgrade and weapon level dropped.",
+    "823": "Failed with item upgrade and item destroyed.",
+    "824": "Enchant bouns",
+    "825": "Already registered item.",
+    "826": "upgrade",
+    "827": "register catalyzer (Choice)",
+    "828": "Upgrading now."
+  },
+  "items": {
+    "sha256": "57cbab82c3eaf2ff7789a674d8e60121f0ccf5923d0da8f37fbedc86a0297372",
+    "coupons": [
+      {
+        "id": 11000,
+        "percent": 10,
+        "flags": [
+          0,
+          0,
+          11,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": 11001,
+        "percent": 20,
+        "flags": [
+          0,
+          0,
+          11,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": 11002,
+        "percent": 30,
+        "flags": [
+          0,
+          0,
+          11,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": 11003,
+        "percent": 5,
+        "flags": [
+          0,
+          0,
+          11,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "id": 11004,
+        "percent": 70,
+        "flags": [
+          0,
+          0,
+          11,
+          0,
+          1,
+          0
+        ]
+      }
+    ],
+    "materials": [
+      13000,
+      13001,
+      13002,
+      13003,
+      13004,
+      13005,
+      13006,
+      13007,
+      13008,
+      13009,
+      13010
+    ],
+    "catalysts": [
+      14000,
+      14001,
+      14002,
+      14003,
+      14004,
+      14005,
+      14006,
+      14007,
+      14008,
+      14009,
+      14010
+    ],
+    "materialTexts": {
+      "13001": "low quality upgrade meterial. |Purchase with gold and only able to |upgrade +1 to +4 level. |Success probability is also low.",
+      "13002": "Fair average quality upgrade meterial. |Purchase with cash and able to |upgrade all levels.",
+      "13003": "High quality upgrade meterial. |Purchase with cash and able to |upgrade all levels. |Success probability is quite high.",
+      "14001": "Decrease the probability for |item destryed during item upgrade. ",
+      "14002": "Decrease the probability for |item level down during item upgrade. ",
+      "14003": "Increase the probability during |item upgrade"
+    }
+  },
+  "limitations": [
+    "Upgrade success/failure rates, material level limits, catalyst effects, the level cap and per-level stat bonuses are decided by the original server and are not in the client.",
+    "The server-side coupon charge and inventory settlement are not proved; the client only checks the balance with the formula above.",
+    "Category-9 per-row classification (0x34B0) is not mapped; which service rows accept a coupon is not claimed.",
+    "CPlayer::EnchantFlash (entitiesmp 0x144E30) visual glow and its caller threshold are not recovered."
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "schema": "rakion.cell-effects-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_cell_effect_evidence.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "dll": {
+    "path": "app/Bin/entitiesmp.dll",
+    "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "bytes": 1684480
+  },
+  "codeSection": {
+    "rva": "0x1000",
+    "bytes": 2826240,
+    "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+  },
+  "summary": {
+    "total": 5,
+    "proven": 5,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "effect-72-summon-models",
+      "claim": "The 'Summon Npc' effect setup function references exactly the three SummonNpc Summon00/01/02 mesh/texture pairs",
+      "status": "proven",
+      "note": "the next function (0x1587e) belongs to an unrelated ExplosionGrenade effect",
+      "function": {
+        "startRva": "0x15730",
+        "endRva": "0x15860"
+      },
+      "references": [
+        {
+          "rva": "0x1576E",
+          "string": "ModelsSV\\Effects\\SummonNpc\\Summon00.tex"
+        },
+        {
+          "rva": "0x15782",
+          "string": "ModelsSV\\Effects\\SummonNpc\\Summon00.mdl"
+        },
+        {
+          "rva": "0x157B2",
+          "string": "ModelsSV\\Effects\\SummonNpc\\Summon01.tex"
+        },
+        {
+          "rva": "0x157C6",
+          "string": "ModelsSV\\Effects\\SummonNpc\\Summon01.mdl"
+        },
+        {
+          "rva": "0x157F0",
+          "string": "ModelsSV\\Effects\\SummonNpc\\Summon02.tex"
+        },
+        {
+          "rva": "0x15804",
+          "string": "ModelsSV\\Effects\\SummonNpc\\Summon02.mdl"
+        }
+      ]
+    },
+    {
+      "id": "no-summon-magic-area",
+      "claim": "No shipped DLL contains the string 'MagicArea' (the legacy summon.glb 'SummonMagicArea' part has no native reference)",
+      "status": "proven",
+      "note": "rakion.bin is packed and was not scanned, so a reference from the executable cannot be excluded; effect 72 itself is defined in entitiesmp.dll",
+      "dllByteScan": {
+        "engine.dll": 0,
+        "entitiesmp.dll": 0,
+        "gamemp.dll": 0,
+        "enginegui.dll": 0,
+        "gameguimp.dll": 0,
+        "shaders.dll": 0,
+        "uitoolkit.dll": 0,
+        "eview3d.dll": 0
+      },
+      "decodedCodeSectionHits": 0
+    },
+    {
+      "id": "effect-73-disappear-models",
+      "claim": "The 'Disappear Npc' effect setup function references exactly DisappearNpc/Disappear.mdl and Disappear.tex",
+      "status": "proven",
+      "note": "",
+      "function": {
+        "startRva": "0x14520",
+        "endRva": "0x145C0"
+      },
+      "references": [
+        {
+          "rva": "0x1455D",
+          "string": "ModelsSV\\Effects\\DisappearNpc\\Disappear.tex"
+        },
+        {
+          "rva": "0x14571",
+          "string": "ModelsSV\\Effects\\DisappearNpc\\Disappear.mdl"
+        }
+      ]
+    },
+    {
+      "id": "cellpoint-texture-path",
+      "claim": "entitiesmp.dll builds TexturesSV\\Effects\\CellPoint\\<name>.tex using the filename member +0x374",
+      "status": "proven",
+      "note": "This path-only claim is extended by tools/verify_cp_effect_ui_native.py and docs/NATIVE-CP-EFFECT-UI.md; +0x374 is a filename, not a CP value.",
+      "bytes": {
+        "0x4353c": "6804dc2b35",
+        "0x4354a": "8db774030000",
+        "0x43577": "68fcdb2b35"
+      },
+      "directoryVa": "0x352BDC04",
+      "extensionVa": "0x352B5E1E"
+    },
+    {
+      "id": "cp-cost-x87-stack",
+      "claim": "The cost runs in the x87 stack (fild base; fld r; fmul 0.01f; fmul base; fsubp; fcom 0.01f) and is stored once as a float32",
+      "status": "proven",
+      "note": "r is a float32 (summed with fstp dword); web: double arithmetic with float32 constants and one final fround",
+      "bytes": {
+        "0x1DC0EB": "d9442410d805544c2b35d95c2410",
+        "0x1DC21F": "0fb744242089442418db442418d9442410d80d68442b35d8c9dee9d81568442b35",
+        "0x1DC253": "d95e14"
+      }
+    }
+  ]
+}

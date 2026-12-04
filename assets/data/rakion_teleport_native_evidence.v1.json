@@ -1,0 +1,348 @@
+{
+  "schema": "rakion.teleport-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_teleport_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "entitiesmp.dll code section decoded in memory with tools/static_pe_unpack.py (--filter call-jump --filter-marker 0x4A); .rdata read in clear; engine import names from the statically recovered protected import table; no code executed or emulated",
+  "dll": {
+    "path": "app/Bin/entitiesmp.dll",
+    "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "bytes": 1684480
+  },
+  "codeSection": {
+    "rva": "0x1000",
+    "bytes": 2826240,
+    "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+  },
+  "rdataSection": {
+    "rva": "0x2B3000",
+    "bytes": 831488,
+    "sha256": "8d3bd8ca9e04751b30187caf4d3391b2084941d754c7816635e8762659d5eeda",
+    "storedInClear": true
+  },
+  "importTable": {
+    "protectedTableSha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148",
+    "executedOriginalCode": false,
+    "emulatedOriginalCode": false
+  },
+  "summary": {
+    "total": 7,
+    "proven": 7,
+    "notReproduced": 0,
+    "dataOk": true
+  },
+  "claims": [
+    {
+      "id": "teleport-defaults",
+      "claim": "CTeleport::SetDefaultProperties: Name 'Teleport', Width 2.0, Height 3.0, Active TRUE, PlayersOnly TRUE, ForceStop FALSE, Rakion custom-model flag (+0x140) FALSE",
+      "rva": "0x1BEE81",
+      "fidelity": "source-backed",
+      "constant": "W 2.0 / H 3.0 / active / players only",
+      "status": "proven",
+      "checks": [
+        {
+          "rva": "0x1BEE43",
+          "bytes": "685c742b35",
+          "asm": "push 0x352b745c (\"Teleport\" -> m_strName +0x120)",
+          "ok": true
+        },
+        {
+          "rva": "0x1BEE81",
+          "bytes": "b901000000898e34010000898e38010000c7862c01000000000040c786300100000000404089863c010000898640010000",
+          "asm": "mov ecx, 1; mov [esi+0x134], ecx; mov [esi+0x138], ecx; mov [esi+0x12c], 0x40000000; mov [esi+0x130], 0x40400000; mov [esi+0x13c], eax; mov [esi+0x140], eax",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B745C",
+          "type": "cstr",
+          "expected": "Teleport",
+          "found": "Teleport",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "teleport-height-clamp",
+      "claim": "Main raises Height to Width when Height < Width (Rakion; no effect on any decoded battle teleport)",
+      "rva": "0x1BF011",
+      "fidelity": "source-backed",
+      "constant": "max(H, W)",
+      "status": "proven",
+      "checks": [
+        {
+          "rva": "0x1BF011",
+          "bytes": "d98630010000d89e2c010000dfe0f6c4057a0c8b862c010000898630010000",
+          "asm": "fld [esi+0x130]; fcomp [esi+0x12c]; fnstsw ax; test ah, 5; jp +0xc; mov eax, [esi+0x12c]; mov [esi+0x130], eax",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "teleport-trigger-box",
+      "claim": "Main stretches the editor model (component 0xDB01, Models/Editor/Teleport.mdl) by FLOAT3D(Width, Height, Width) unless the custom-model flag is set",
+      "rva": "0x1BF03A",
+      "fidelity": "source-backed",
+      "constant": "StretchModel(W, H, W)",
+      "status": "proven",
+      "checks": [
+        {
+          "rva": "0x1BF030",
+          "bytes": "8b864001000085c07557d9862c0100008b8e2c010000d986300100008d54240cd95c2410894c240c528bced95c2418ff159c332b358bc8ff15ec342b356801db00008bceff15a8332b358bceff15ec322b356802db00008bceff15a4332b35",
+          "asm": "if (!m_bCustomModel) { GetModelObject()->StretchModel(FLOAT3D(m_fWidth, m_fHeight, m_fWidth)); SetModel(0xdb01); ModelChangeNotify(); SetModelMainTexture(0xdb02); }",
+          "ok": true
+        }
+      ],
+      "imports": [
+        {
+          "iatRva": "0x2B339C",
+          "expected": "?GetModelObject@CEntity@@QAEPAVCModelObject@@XZ",
+          "found": "Engine.dll!?GetModelObject@CEntity@@QAEPAVCModelObject@@XZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B34EC",
+          "expected": "?StretchModel@CModelObject@@QAEXABV?$Vector@M$02@@@Z",
+          "found": "Engine.dll!?StretchModel@CModelObject@@QAEXABV?$Vector@M$02@@@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B33A8",
+          "expected": "?SetModel@CEntity@@QAEXJ@Z",
+          "found": "Engine.dll!?SetModel@CEntity@@QAEXJ@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B32EC",
+          "expected": "?ModelChangeNotify@CEntity@@QAEXXZ",
+          "found": "Engine.dll!?ModelChangeNotify@CEntity@@QAEXXZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B33A4",
+          "expected": "?SetModelMainTexture@CEntity@@QAEXJ@Z",
+          "found": "Engine.dll!?SetModelMainTexture@CEntity@@QAEXJ@Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "teleport-epass-gates",
+      "claim": "EPass (event 0x50006) teleports the passing entity only with a target, while Active and, when PlayersOnly, only if IsOfClass(other, CPlayer); then the procedure stops (UnsetTimer + Jump to 0xDB0003)",
+      "rva": "0x1BF5E9",
+      "fidelity": "source-backed",
+      "constant": "target && active && (!playersOnly || CPlayer)",
+      "status": "proven",
+      "checks": [
+        {
+          "rva": "0x1BF51E",
+          "bytes": "8b47043d060005008bf10f8f790100000f84b5000000",
+          "asm": "mov eax, [edi+4]; cmp eax, 0x50006 (EPass); mov esi, ecx; jg +0x179; je +0xb5",
+          "ok": true
+        },
+        {
+          "rva": "0x1BF5E9",
+          "bytes": "8b862801000085c00f84d00000008b863401000085c00f84c20000008b863801000085c0741a8b47086898da383550ff15d0322b3583c40885c00f849e0000008b8e28010000538b5f08ff1508332b3550538bcee8cefaffff",
+          "asm": "if (m_penTarget && m_bActive && (!m_bPlayersOnly || IsOfClass(ePass.penOther, CPlayer_DLLClass))) TeleportEntity(ePass.penOther, m_penTarget->GetPlacement())",
+          "ok": true
+        },
+        {
+          "rva": "0x1BF664",
+          "bytes": "8bceff15a4302b358d4c2418ff156c302b35506a00680300db00680200db008bcec744243800000000ff1568302b35",
+          "asm": "UnsetTimer(); Jump(0xdb0002, 0xdb0003, FALSE, EInternal())  // stop",
+          "ok": true
+        }
+      ],
+      "imports": [
+        {
+          "iatRva": "0x2B32D0",
+          "expected": "?IsOfClass@@YAHPAVCEntity@@PAVCDLLEntityClass@@@Z",
+          "found": "Engine.dll!?IsOfClass@@YAHPAVCEntity@@PAVCDLLEntityClass@@@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3308",
+          "expected": "?GetPlacement@CEntity@@QBEABVCPlacement3D@@XZ",
+          "found": "Engine.dll!?GetPlacement@CEntity@@QBEABVCPlacement3D@@XZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B30A4",
+          "expected": "?UnsetTimer@CRationalEntity@@QAEXXZ",
+          "found": "Engine.dll!?UnsetTimer@CRationalEntity@@QAEXXZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3068",
+          "expected": "?Jump@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+          "found": "Engine.dll!?Jump@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "teleport-recovery-0.1s",
+      "claim": "After each teleport the entity runs autowait(0.1f): SetTimerAfter(0.1f), wait for ETimer, then return to the EPass wait; EPass is not handled meanwhile, so the 0.1 s recovery belongs to the teleport entity (every player)",
+      "rva": "0x1BEC09",
+      "fidelity": "source-backed",
+      "constant": "0.1 s",
+      "status": "proven",
+      "checks": [
+        {
+          "rva": "0x1BEC09",
+          "bytes": "68cdcccc3d8bf1ff1578302b358d4c2404ff1574302b35506a00680400db00680300db008bcec744242400000000ff1568302b35",
+          "asm": "push 0x3dcccccd (0.1f); call SetTimerAfter; Jump(0xdb0003, 0xdb0004, FALSE, EBegin())  // autowait(0.1f)",
+          "ok": true
+        },
+        {
+          "rva": "0x1BEC89",
+          "bytes": "8b400483ec082d03000500568bf17450487414",
+          "asm": "mov eax, [eax+4]; sub eax, 0x50003 (EBegin); je handled; dec eax (ETimer); je resume",
+          "ok": true
+        },
+        {
+          "rva": "0x1BECBB",
+          "bytes": "6a00680500db00680400db008bcec744242400000000ff1568302b35",
+          "asm": "Jump(0xdb0004, 0xdb0005, FALSE, EInternal())",
+          "ok": true
+        },
+        {
+          "rva": "0x1BEB89",
+          "bytes": "68000080bf8bf1ff159c302b358d4c2404ff1574302b35506a00680200db00680600db008bcec744242401000000ff1568302b35",
+          "asm": "SetTimerAt(-1.0f) (THINKTIME_NEVER); Jump(0xdb0006, 0xdb0002, FALSE, EBegin())  // wait()",
+          "ok": true
+        }
+      ],
+      "imports": [
+        {
+          "iatRva": "0x2B3078",
+          "expected": "?SetTimerAfter@CRationalEntity@@QAEXM@Z",
+          "found": "Engine.dll!?SetTimerAfter@CRationalEntity@@QAEXM@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B309C",
+          "expected": "?SetTimerAt@CRationalEntity@@QAEXM@Z",
+          "found": "Engine.dll!?SetTimerAt@CRationalEntity@@QAEXM@Z",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B3074",
+          "expected": "??0EBegin@@QAE@XZ",
+          "found": "Engine.dll!??0EBegin@@QAE@XZ",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "teleport-entity-lift",
+      "claim": "TeleportEntity moves the entity to the target placement + (0.2*pwRandF(), 1.0, 0.2*pwRandF()) with CEntity::Teleport(pl, TRUE): the body arrives 1.0 above the marker with up to 0.2 of random horizontal jitter",
+      "rva": "0x1BF20F",
+      "fidelity": "source-backed",
+      "constant": "+1.0 Y, +[0,0.2) X/Z",
+      "status": "proven",
+      "checks": [
+        {
+          "rva": "0x1BF15F",
+          "bytes": "ff1524342b35d95c2420ff1524342b35d95c2408",
+          "asm": "call pwRandF; fstp [esp+0x20]; call pwRandF; fstp [esp+8]",
+          "ok": true
+        },
+        {
+          "rva": "0x1BF183",
+          "bytes": "d80d284c2b35c744240c000000008b54240c89542418d95c24148b4c2414d94424188944241cd80d284c2b358bbc24a4000000894c240889442410d95c24188b542418d944241c8954240cd80d284c2b356a018d4c244051d95c24248b442424d944244489442418d84424108bcfd9442448d8442414d95c2448d944244cd8442418d9c9d95c2444d9442448d80574442b35d95c2448d95c244cff15fc362b35",
+          "asm": "pl.x += 0.2*pwRandF(); pl.y += 0.2*0; pl.z += 0.2*pwRandF(); pl.y += 1.0f; pen->Teleport(pl, TRUE)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4C28",
+          "type": "f32",
+          "expectedBits": "0x3E4CCCCD",
+          "foundBits": "0x3E4CCCCD",
+          "found": 0.20000000298023224,
+          "ok": true
+        },
+        {
+          "va": "0x352B4474",
+          "type": "f32",
+          "expectedBits": "0x3F800000",
+          "foundBits": "0x3F800000",
+          "found": 1.0,
+          "ok": true
+        }
+      ],
+      "imports": [
+        {
+          "iatRva": "0x2B3424",
+          "expected": "?pwRandF@@YAMXZ",
+          "found": "Engine.dll!?pwRandF@@YAMXZ",
+          "ok": true
+        },
+        {
+          "iatRva": "0x2B36FC",
+          "expected": "?Teleport@CEntity@@QAEXABVCPlacement3D@@H@Z",
+          "found": "Engine.dll!?Teleport@CEntity@@QAEXABVCPlacement3D@@H@Z",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "teleport-activate-events",
+      "claim": "ETeleportActivate (0xDB0000) sets Active, ETeleportDeactivate (0xDB0001) clears it",
+      "rva": "0x1BF6A7",
+      "fidelity": "source-backed",
+      "constant": "active toggles",
+      "status": "proven",
+      "checks": [
+        {
+          "rva": "0x1BF6A7",
+          "bytes": "2d0000db00740f487516c7863401000000000000eb0ac7863401000001000000",
+          "asm": "sub eax, 0xdb0000; je activate; dec eax; jne done; m_bActive = 0; jmp done; m_bActive = 1",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "data": {
+    "teleportModelBox": {
+      "teleportModel": {
+        "archive": "Models.xfs",
+        "path": "Models/Editor/Teleport.mdl",
+        "bytes": 2264,
+        "sha256": "44b6d5d6fce574426705002f0a091e7eff62bf3cfc6340b8a14999d7333dce10"
+      },
+      "doorControllerModel": {
+        "archive": "Models.xfs",
+        "path": "Models/Editor/DoorController.mdl",
+        "bytes": 2264,
+        "sha256": "dcc002812a0753c63d0ac3b386555f9cc5949af8950bad962b1b18ac72f001af"
+      },
+      "collisionBox": {
+        "offset": "0x853",
+        "count": 1,
+        "min": [0.0, 0.0, 0.0],
+        "max": [1.0, 1.0010000467300415, 1.0],
+        "name": "PART_NAME",
+        "identicalToDoorController": true
+      },
+      "ok": true
+    },
+    "rotationConvention": {
+      "convention": "SE1 MakeRotationMatrix(heading, pitch, banking), row-major",
+      "controllers": 51,
+      "maxAbsError": 1.635e-07,
+      "tolerance": 2e-07,
+      "ok": true
+    }
+  },
+  "consumers": {
+    "server/stageTeleportAuthority.js": ["teleport-recovery-0.1s", "teleport-entity-lift", "teleport-epass-gates", "teleport-trigger-box"],
+    "src/stageTeleportTrigger.js": ["teleport-trigger-box", "data.teleportModelBox", "data.rotationConvention"]
+  }
+}

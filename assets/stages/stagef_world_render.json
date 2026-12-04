@@ -1,0 +1,1058 @@
+{
+  "schema": "RAKION_WLD_WORLD_RENDER_V1",
+  "generator": "tools/build_world_render_passes.py",
+  "worldKey": "stagef",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/stagef/stagef.wld",
+    "bytes": 2384519,
+    "sha256": "683bfd1af7a0c0d670d69b020b6172ac1d1c062fa771bb4e631a8178d6c2f206"
+  },
+  "level": {
+    "url": "/assets/models/stagef_current.glb",
+    "bytes": 4801204,
+    "sha256": "0b8d811c749f54de958f46ea1932de37206eaed785a76c14c5af527b0e63f069",
+    "triangles": 1597,
+    "identityAttribute": "_RAKION_SHAL_ID",
+    "identityComponents": ["brush", "mip", "sector", "polygon"]
+  },
+  "worldState": {
+    "chunk": "WSTA",
+    "version": 9,
+    "byteOffset": 1731981,
+    "colBackground": "0xff000000",
+    "nextEntityId": 1196,
+    "backgroundViewerId": 983,
+    "colBackgroundRgb": [255, 0, 0],
+    "colBackgroundNote": "Serious COLOR 0xRRGGBBAA. With a background viewer the far sentinel is a dummy polygon (RSRemoveDummyPolygons drops it) so it is not drawn; without one RenderSceneBackground fills the view with it."
+  },
+  "backgroundViewer": {
+    "entityId": 983,
+    "entityClass": "Classes/BackgroundViewer.ecl",
+    "source": "WSTA/BGVW entity id + ENs2 CPlacement3D",
+    "positionNative": [-63.75, 190.5, -1.75],
+    "anglesDegrees": [0.0, 0.0, 0.0]
+  },
+  "background": {
+    "entityFlag": "ENF_BACKGROUND (1<<9)",
+    "brushes": [
+      {
+        "brushIndex": 54,
+        "entityId": 981,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000602",
+        "zoning": true,
+        "renderedPolygons": 32,
+        "renderedTriangles": 56,
+        "textures": {
+          "SKY1.tex": 32
+        }
+      }
+    ],
+    "models": [],
+    "lightEntityIds": [982],
+    "triangles": 56,
+    "groups": [
+      {
+        "style": {
+          "texture": "SKY1.tex",
+          "layer": 1,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xc2a2eafa",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 17,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [54, 1, 0, 0],
+          [54, 1, 0, 1],
+          [54, 1, 0, 2],
+          [54, 1, 0, 3],
+          [54, 1, 0, 4],
+          [54, 1, 0, 5],
+          [54, 1, 0, 6],
+          [54, 1, 0, 7],
+          [54, 1, 0, 8],
+          [54, 1, 0, 9],
+          [54, 1, 0, 10],
+          [54, 1, 0, 11],
+          [54, 1, 0, 12],
+          [54, 1, 0, 13],
+          [54, 1, 0, 14],
+          [54, 1, 0, 15],
+          [54, 1, 0, 16],
+          [54, 1, 0, 17],
+          [54, 1, 0, 18],
+          [54, 1, 0, 19],
+          [54, 1, 0, 20],
+          [54, 1, 0, 21],
+          [54, 1, 0, 22],
+          [54, 1, 0, 23],
+          [54, 1, 0, 24],
+          [54, 1, 0, 25],
+          [54, 1, 0, 26],
+          [54, 1, 0, 27],
+          [54, 1, 0, 28],
+          [54, 1, 0, 29],
+          [54, 1, 0, 30],
+          [54, 1, 0, 31]
+        ],
+        "triangles": 56
+      }
+    ],
+    "layerTextures": [],
+    "overlays": []
+  },
+  "engineHidden": {
+    "rule": "BPOF_INVISIBLE | BPOF_OCCLUDER | (BPOF_PORTAL without BPOF_TRANSLUCENT/BPOF_TRANSPARENT)",
+    "triangles": 0,
+    "groups": []
+  },
+  "fullBright": {
+    "rule": "BPOF_FULLBRIGHT outside background brushes: no shadow map (RenCache.cpp:624), texture x layer colour",
+    "triangles": 360,
+    "groups": [
+      {
+        "style": {
+          "texture": "A6_badac1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [56, 1, 0, 0],
+          [56, 1, 0, 1],
+          [56, 1, 0, 2],
+          [56, 1, 0, 3],
+          [56, 1, 0, 4],
+          [56, 1, 0, 5],
+          [57, 1, 0, 0],
+          [57, 1, 0, 1],
+          [57, 1, 0, 2],
+          [57, 1, 0, 3],
+          [57, 1, 0, 4],
+          [57, 1, 0, 5],
+          [58, 1, 0, 0],
+          [58, 1, 0, 1],
+          [58, 1, 0, 2],
+          [58, 1, 0, 3],
+          [58, 1, 0, 4],
+          [58, 1, 0, 5],
+          [59, 1, 0, 0],
+          [59, 1, 0, 1],
+          [59, 1, 0, 2],
+          [59, 1, 0, 3],
+          [59, 1, 0, 4],
+          [59, 1, 0, 5],
+          [60, 1, 0, 0],
+          [60, 1, 0, 1],
+          [60, 1, 0, 2],
+          [60, 1, 0, 3],
+          [60, 1, 0, 4],
+          [60, 1, 0, 5],
+          [61, 1, 0, 0],
+          [61, 1, 0, 1],
+          [61, 1, 0, 2],
+          [61, 1, 0, 3],
+          [61, 1, 0, 4],
+          [61, 1, 0, 5]
+        ],
+        "triangles": 72
+      },
+      {
+        "style": {
+          "texture": "STF_box1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 256],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [33, 1, 0, 0],
+          [33, 1, 0, 1]
+        ],
+        "triangles": 4
+      },
+      {
+        "style": {
+          "texture": "g_box.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [9, 1, 0, 0],
+          [9, 1, 0, 1],
+          [9, 1, 0, 2],
+          [9, 1, 0, 3],
+          [9, 1, 0, 4],
+          [9, 1, 0, 5],
+          [10, 1, 0, 0],
+          [10, 1, 0, 1],
+          [10, 1, 0, 2],
+          [10, 1, 0, 3],
+          [10, 1, 0, 4],
+          [10, 1, 0, 5],
+          [27, 1, 0, 0],
+          [27, 1, 0, 1],
+          [27, 1, 0, 2],
+          [27, 1, 0, 3],
+          [27, 1, 0, 4],
+          [27, 1, 0, 5],
+          [32, 1, 0, 0],
+          [32, 1, 0, 1],
+          [32, 1, 0, 2],
+          [32, 1, 0, 3],
+          [32, 1, 0, 4],
+          [32, 1, 0, 5],
+          [33, 1, 0, 2],
+          [33, 1, 0, 3],
+          [33, 1, 0, 4],
+          [33, 1, 0, 5],
+          [34, 1, 0, 0],
+          [34, 1, 0, 1],
+          [34, 1, 0, 2],
+          [34, 1, 0, 3],
+          [34, 1, 0, 4],
+          [34, 1, 0, 5],
+          [34, 1, 0, 6],
+          [34, 1, 0, 7],
+          [34, 1, 0, 8],
+          [38, 1, 0, 0],
+          [38, 1, 0, 1],
+          [38, 1, 0, 2],
+          [38, 1, 0, 3],
+          [38, 1, 0, 4],
+          [38, 1, 0, 5],
+          [39, 1, 0, 0],
+          [39, 1, 0, 1],
+          [39, 1, 0, 2],
+          [39, 1, 0, 3],
+          [39, 1, 0, 4],
+          [39, 1, 0, 5],
+          [40, 1, 0, 0],
+          [40, 1, 0, 1],
+          [40, 1, 0, 2],
+          [40, 1, 0, 3],
+          [40, 1, 0, 4],
+          [40, 1, 0, 5],
+          [44, 1, 0, 0],
+          [44, 1, 0, 1],
+          [44, 1, 0, 2],
+          [44, 1, 0, 3],
+          [44, 1, 0, 4],
+          [44, 1, 0, 5],
+          [45, 1, 0, 0],
+          [45, 1, 0, 1],
+          [45, 1, 0, 2],
+          [45, 1, 0, 3],
+          [45, 1, 0, 4],
+          [45, 1, 0, 5],
+          [46, 1, 0, 0],
+          [46, 1, 0, 1],
+          [46, 1, 0, 2],
+          [46, 1, 0, 3],
+          [46, 1, 0, 4],
+          [46, 1, 0, 5]
+        ],
+        "triangles": 140
+      },
+      {
+        "style": {
+          "texture": "w_floor02.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [4096, 4096],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [2, 1, 0, 0],
+          [2, 1, 0, 1],
+          [2, 1, 0, 2],
+          [2, 1, 0, 3],
+          [2, 1, 0, 4],
+          [2, 1, 0, 5],
+          [26, 1, 0, 0],
+          [26, 1, 0, 1],
+          [26, 1, 0, 2],
+          [26, 1, 0, 3],
+          [26, 1, 0, 4],
+          [26, 1, 0, 5],
+          [26, 1, 0, 6],
+          [26, 1, 0, 7],
+          [26, 1, 0, 8],
+          [26, 1, 0, 9],
+          [28, 1, 0, 0],
+          [28, 1, 0, 1],
+          [28, 1, 0, 2],
+          [28, 1, 0, 3],
+          [28, 1, 0, 4],
+          [28, 1, 0, 5],
+          [30, 1, 0, 0],
+          [30, 1, 0, 1],
+          [30, 1, 0, 2],
+          [30, 1, 0, 3],
+          [30, 1, 0, 4],
+          [30, 1, 0, 5],
+          [35, 1, 0, 0],
+          [35, 1, 0, 1],
+          [35, 1, 0, 2],
+          [35, 1, 0, 3],
+          [35, 1, 0, 4],
+          [35, 1, 0, 5],
+          [36, 1, 0, 0],
+          [36, 1, 0, 1],
+          [36, 1, 0, 2],
+          [36, 1, 0, 3],
+          [36, 1, 0, 4],
+          [36, 1, 0, 5],
+          [37, 1, 0, 0],
+          [37, 1, 0, 1],
+          [37, 1, 0, 2],
+          [37, 1, 0, 3],
+          [37, 1, 0, 4],
+          [37, 1, 0, 5],
+          [41, 1, 0, 0],
+          [41, 1, 0, 1],
+          [41, 1, 0, 2],
+          [41, 1, 0, 3],
+          [41, 1, 0, 4],
+          [41, 1, 0, 5],
+          [42, 1, 0, 0],
+          [42, 1, 0, 1],
+          [42, 1, 0, 2],
+          [42, 1, 0, 3],
+          [42, 1, 0, 4],
+          [42, 1, 0, 5],
+          [43, 1, 0, 0],
+          [43, 1, 0, 1],
+          [43, 1, 0, 2],
+          [43, 1, 0, 3],
+          [43, 1, 0, 4],
+          [43, 1, 0, 5],
+          [47, 1, 0, 0],
+          [47, 1, 0, 1],
+          [47, 1, 0, 2],
+          [47, 1, 0, 3],
+          [47, 1, 0, 4],
+          [47, 1, 0, 5],
+          [48, 1, 0, 0],
+          [48, 1, 0, 1],
+          [48, 1, 0, 2],
+          [48, 1, 0, 3],
+          [48, 1, 0, 4],
+          [48, 1, 0, 5]
+        ],
+        "triangles": 144
+      }
+    ]
+  },
+  "translucentPortals": {
+    "rule": "BPOF_PORTAL + BPOF_TRANSLUCENT with a Blend/Add base layer: drawn in the translucent pass (RenCache.cpp MakeScreenPolygon BPOF_RENDERTRANSLUCENT) with the layer alpha/add",
+    "triangles": 0,
+    "groups": []
+  },
+  "scrolling": {
+    "rule": "lit polygons whose base layer has bpt_ubScroll != 0 (wo_attTextureTransformations, CWorldBase_OnWorldRender entitiesmp 0x1D8580)",
+    "triangles": 44,
+    "groups": [
+      {
+        "style": {
+          "texture": "c_rock03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xe6a24fff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 39,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [25, 1, 0, 0],
+          [25, 1, 0, 1],
+          [25, 1, 0, 2],
+          [25, 1, 0, 3]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "c_rock03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xecb084ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 39,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [22, 1, 0, 0],
+          [23, 1, 0, 0],
+          [23, 1, 0, 1]
+        ],
+        "triangles": 6
+      },
+      {
+        "style": {
+          "texture": "c_rock03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xf2bf82ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 39,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [1, 1, 0, 0],
+          [1, 1, 0, 1],
+          [1, 1, 0, 2],
+          [1, 1, 0, 3],
+          [4, 1, 0, 0],
+          [53, 1, 0, 0],
+          [53, 1, 0, 1],
+          [53, 1, 0, 2],
+          [53, 1, 0, 3]
+        ],
+        "triangles": 26
+      }
+    ]
+  },
+  "propTranslucentSurfaces": {
+    "rule": "SKA surfaces with Shaders/Translucent.sha: lit, SRC_ALPHA/INV_SRC_ALPHA blend, depth test, no depth write (SE1 Shaders/Translucent.cpp); the props GLB alpha-tests them",
+    "models": []
+  },
+  "animatedTextures": {
+    "rule": "base textures with td_ctFrames > 1 play their first CAnimData animation (frame sequence, seconds per frame) on every polygon that uses them; the level GLB embeds frame 0 only",
+    "textures": []
+  },
+  "detailLayers": {
+    "rule": "texture layers 1/2 of lit main-pass polygons: drawn after layer 0 and before the shadow map (DrawPort_RenderScene.cpp RSRenderGroupInternal GF_TX1/GF_TX2 before GF_SHD), each with its own CMappingDefinition (uv = row . [x,y,z,1] over the exact texture mex), bpt_colColor and blending (Shade = 2*src*dst, Blend = src alpha, Add, Opaque) evaluated on 8-bit values",
+    "textures": [
+      {
+        "url": "/assets/stages/layers/levels_lava_lava_badac.png",
+        "source": "TexturesSV/Levels/Lava/Lava_Badac.tex",
+        "sourceSha256": "03d88a0a183b4dce3e2103b705c0a20373c97077e6d2f51adbac992010fb8f78",
+        "pngSha256": "ece345957814db2bc724daf86eb2abdb6ca16b3742b5b27ed6f6f777abb01090",
+        "width": 256,
+        "height": 256,
+        "mex": [65536, 65536],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+        "source": "TexturesSV/Levels/Tomb/A1_badac2.tex",
+        "sourceSha256": "f404b46b26e9e41b905843bd2f48b139df1ac25d78b2a2f2485d76eda2fea1b8",
+        "pngSha256": "e83fd8a87d19b2d189493f5acf7d59358abb718180e10559317217329eba91d4",
+        "width": 256,
+        "height": 256,
+        "mex": [512, 512],
+        "hasAlpha": false
+      }
+    ],
+    "triangles": 67,
+    "skippedTriangles": {},
+    "polygons": [
+      {
+        "identity": [0, 1, 3, 13],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.8714366, 0.015152696, 0.70191103, 22.730215],
+              [-0.16552061, -1.9510926, -0.40414324, -333.71985]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 2],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_lava_lava_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.074074075, 0.0, 2.5782471e-08, -0.5276041],
+              [-6.0553527e-09, 0.0, 0.074074075, 0.32390827]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 3],
+        "triangles": 10,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -7.2664235e-09, -0.73333335],
+              [7.2664235e-09, 0.0, -0.08888889, -0.05264012]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 4],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -7.2664235e-09, -0.73333335],
+              [7.2664235e-09, 0.0, -0.08888889, -0.05264012]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -7.2664235e-09, -0.73333335],
+              [7.2664235e-09, 0.0, -0.08888889, -0.05264012]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -7.2664235e-09, -0.73333335],
+              [7.2664235e-09, 0.0, -0.08888889, -0.05264012]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -7.2664235e-09, -0.73333335],
+              [7.2664235e-09, 0.0, -0.08888889, -0.05264012]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 8],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -7.2664235e-09, -0.73333335],
+              [7.2664235e-09, 0.0, -0.08888889, -0.05264012]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 9],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -7.2664235e-09, -0.73333335],
+              [7.2664235e-09, 0.0, -0.08888889, -0.05264012]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 10],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -7.2664235e-09, -0.73333335],
+              [7.2664235e-09, 0.0, -0.08888889, -0.05264012]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -7.2664235e-09, -0.73333335],
+              [7.2664235e-09, 0.0, -0.08888889, -0.052640107]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.09090909, 0.0, -7.431569e-09, 0.27272728],
+              [7.4315687e-09, 0.0, -0.090909086, -0.05383649]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.087656245, 0.0, -7.165658e-09, 0.6655044],
+              [7.165658e-09, 0.0, -0.087656245, 1.3805865]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.09090909, 0.0, -7.431569e-09, -0.72727275],
+              [7.4315687e-09, 0.0, -0.090909086, 1.840909]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 7],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.089620166, 0.0, -7.3262028e-09, -1.142657],
+              [7.3262028e-09, 0.0, -0.089620166, 1.3891126]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 8],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.087656245, 0.0, -7.165658e-09, 0.6655044],
+              [7.165658e-09, 0.0, -0.087656245, 1.3805865]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 9],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.09090909, 0.0, -7.431569e-09, 0.6902001],
+              [7.4315687e-09, 0.0, -0.090909086, 0.3636363]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 10],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_tomb_a1_badac2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.089620166, 0.0, -7.3262028e-09, -1.142657],
+              [7.3262028e-09, 0.0, -0.089620166, 0.35848066]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "faceForward": {
+    "rule": "MDAT V010 md_Flags (u32 after 'MDATV010', Model.cpp CModelData::Read_t): MF_HALF_FACE_FORWARD (1<<3) keeps the model Y axis and turns it to the viewer; MF_FACE_FORWARD (1<<0) aligns the model with the view axes keeping only its banking (RenderModel.cpp PrepareView)",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Effects/STF_light/light.mdl",
+        "sha256": "d6f3f02d6648152e82f62e0197398c25685636a76dd2d00ac307abade4aca83f",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [1045, 1046, 1047, 1048, 1049, 1050, 1051, 1052, 1053, 1054, 1055, 1056, 1057, 1058, 1059, 1060, 1061, 1062, 1063, 1064]
+      },
+      {
+        "sourceModel": "ModelsSV/Mdl/firesmoke/firesmoke.mdl",
+        "sha256": "a4f7011bdd799e4f46d8138f558884f79ef93005a6c829d70b995fa93c8fb7fa",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [232, 236, 334, 488, 491]
+      },
+      {
+        "sourceModel": "ModelsSV/Mdl/masmoke/masmoke01.mdl",
+        "sha256": "dce6bd319b8c084568c3d280039d9a1a02cce554d1c75290177f321fb197f88c",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [242, 246, 338, 341, 344, 347, 498, 503, 508, 512, 820, 823, 826, 897, 900, 903]
+      },
+      {
+        "sourceModel": "ModelsSV/Mdl/volcano_fire/infire.mdl",
+        "sha256": "a4f7011bdd799e4f46d8138f558884f79ef93005a6c829d70b995fa93c8fb7fa",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [233, 234, 238, 240, 241, 244, 245, 339, 342, 345, 348, 349, 489, 492, 496, 497, 501, 502, 506, 510, 511, 819, 822, 825, 838, 841, 842, 896, 899, 902, 915, 917]
+      }
+    ]
+  },
+  "litColor": {
+    "rule": "lit main-pass polygons (not full-bright/translucent/scrolling) whose opaque/shade base layer colour is not white: texture x bpt_colColor (RenCache.cpp SetOneTextureParameters spo_acolColors[0], DrawPort_RenderScene.cpp RSSetTextureColors); scrolling and translucent polygons apply the colour of their own style",
+    "triangles": 58,
+    "groups": [
+      {
+        "style": {
+          "texture": "STF_bridge.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xd76c0dff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 8, 6],
+          [0, 1, 8, 7],
+          [0, 1, 8, 8]
+        ],
+        "triangles": 7
+      },
+      {
+        "style": {
+          "texture": "STF_bridge.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xd7a90dff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 8, 3],
+          [0, 1, 8, 4],
+          [0, 1, 8, 10]
+        ],
+        "triangles": 6
+      },
+      {
+        "style": {
+          "texture": "STF_bridge.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xed8c0aff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 6, 3],
+          [0, 1, 6, 4],
+          [0, 1, 6, 10]
+        ],
+        "triangles": 6
+      },
+      {
+        "style": {
+          "texture": "STF_bridge.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xed9d0aff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 6, 6],
+          [0, 1, 6, 7],
+          [0, 1, 6, 8]
+        ],
+        "triangles": 7
+      },
+      {
+        "style": {
+          "texture": "c_rock03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xfabc94ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 16, 17]
+        ],
+        "triangles": 16
+      },
+      {
+        "style": {
+          "texture": "c_rock03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xfbf0bfff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [7, 1, 0, 0],
+          [7, 1, 0, 1],
+          [7, 1, 0, 2],
+          [7, 1, 0, 3],
+          [7, 1, 0, 4],
+          [7, 1, 0, 5],
+          [7, 1, 0, 6],
+          [7, 1, 0, 7],
+          [7, 1, 0, 8],
+          [7, 1, 0, 9],
+          [7, 1, 0, 10],
+          [7, 1, 0, 11],
+          [7, 1, 0, 12],
+          [7, 1, 0, 13],
+          [7, 1, 0, 14]
+        ],
+        "triangles": 16
+      }
+    ]
+  },
+  "alphaKey": {
+    "rule": "only BPOF_TRANSPARENT polygons alpha-test their texture (RenCache.cpp:676 SPOF_TRANSPARENT -> GF_KEY -> gfxEnableAlphaTest, DrawPort_RenderScene.cpp:465/1597); the level GLB alpha-tests every polygon of an alpha texture (MASK), so the other lit polygons of those materials are drawn without the test",
+    "transparentPolygons": [],
+    "transparentTriangles": 0,
+    "opaqueTriangles": 0,
+    "opaqueTextures": {},
+    "keptBlendBaseLayerTriangles": {},
+    "keptBlendBaseLayerPolygons": [],
+    "keptBlendBaseLayerNote": "base layers with Blend/Add blending keep the GLB alpha test: the engine blends them in the opaque span-buffer pass (not reproduced)"
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed: Serious Engine Render.cpp background projection + ENF_BACKGROUND",
+    "backgroundEntitiesAndViewer": "source-backed: decoded WSTA/BGVW, ENT4 en_ulFlags, ENs2 placement",
+    "engineHiddenRule": "source-backed: RenCache.cpp portal/invisible handling (same rule as wld_build_glb --cull-engine-hidden)",
+    "fullBrightRule": "source-backed: RenCache.cpp:624 no shadow map for BPOF_FULLBRIGHT",
+    "layerColorAndBlend": "source-backed for blend 0-3 (Brush.h BPT_BLEND_*); rows >= 4 named from public WorldBase.es only",
+    "textureScroll": "applied: offsets 1-7/37-45 and rotations 17-25/27-35 byte-verified in CWorldBase_OnWorldRender (entitiesmp 0x1D8580; 17/18 are 0.25/0.5 deg/s in build 1026); water 11-15 follow the public WorldBase.es",
+    "extraTextureLayers": "background polygons: source-backed layer UV (CMappingDefinition + mex) and blend 1/3 (Shade = 2*src*dst, Add); other polygons: only the GLB base layer"
+  }
+}

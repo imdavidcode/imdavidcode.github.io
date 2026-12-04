@@ -1,0 +1,651 @@
+{
+  "schema": "RAKION_WLD_WORLD_RENDER_V1",
+  "generator": "tools/build_world_render_passes.py",
+  "worldKey": "gravity",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/gravity/gravity.wld",
+    "bytes": 430821,
+    "sha256": "b4d8b91b3df2b99818099bd021fd98615b339bef90dc0f72c035ceb078429501"
+  },
+  "level": {
+    "url": "/assets/models/gravity_current.glb",
+    "bytes": 1423676,
+    "sha256": "a6a123a485a61bc6f5755824a19a6b32646d57aee9ca0d82ad603942f315199d",
+    "triangles": 618,
+    "identityAttribute": "_RAKION_SHAL_ID",
+    "identityComponents": ["brush", "mip", "sector", "polygon"]
+  },
+  "worldState": {
+    "chunk": "WSTA",
+    "version": 9,
+    "byteOffset": 298404,
+    "colBackground": "0xff000000",
+    "nextEntityId": 378,
+    "backgroundViewerId": 206,
+    "colBackgroundRgb": [255, 0, 0],
+    "colBackgroundNote": "Serious COLOR 0xRRGGBBAA. With a background viewer the far sentinel is a dummy polygon (RSRemoveDummyPolygons drops it) so it is not drawn; without one RenderSceneBackground fills the view with it."
+  },
+  "backgroundViewer": {
+    "entityId": 206,
+    "entityClass": "Classes/BackgroundViewer.ecl",
+    "source": "WSTA/BGVW entity id + ENs2 CPlacement3D",
+    "positionNative": [-129.5, 16.75, 59.5],
+    "anglesDegrees": [0.0, 0.0, 0.0]
+  },
+  "background": {
+    "entityFlag": "ENF_BACKGROUND (1<<9)",
+    "brushes": [
+      {
+        "brushIndex": 3,
+        "entityId": 204,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000602",
+        "zoning": true,
+        "renderedPolygons": 32,
+        "renderedTriangles": 56,
+        "textures": {
+          "SKY.tex": 32
+        }
+      }
+    ],
+    "models": [],
+    "lightEntityIds": [87],
+    "triangles": 56,
+    "groups": [
+      {
+        "style": {
+          "texture": "SKY.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 18,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [3, 1, 0, 0],
+          [3, 1, 0, 1],
+          [3, 1, 0, 2],
+          [3, 1, 0, 3],
+          [3, 1, 0, 4],
+          [3, 1, 0, 5],
+          [3, 1, 0, 6],
+          [3, 1, 0, 7],
+          [3, 1, 0, 8],
+          [3, 1, 0, 9],
+          [3, 1, 0, 10],
+          [3, 1, 0, 11],
+          [3, 1, 0, 12],
+          [3, 1, 0, 13],
+          [3, 1, 0, 14],
+          [3, 1, 0, 15],
+          [3, 1, 0, 16],
+          [3, 1, 0, 17],
+          [3, 1, 0, 18],
+          [3, 1, 0, 19],
+          [3, 1, 0, 20],
+          [3, 1, 0, 21],
+          [3, 1, 0, 22],
+          [3, 1, 0, 23],
+          [3, 1, 0, 24],
+          [3, 1, 0, 25],
+          [3, 1, 0, 26],
+          [3, 1, 0, 27],
+          [3, 1, 0, 28],
+          [3, 1, 0, 29],
+          [3, 1, 0, 30],
+          [3, 1, 0, 31]
+        ],
+        "triangles": 56
+      }
+    ],
+    "layerTextures": [
+      {
+        "url": "/assets/stages/sky/levels_tomb_sky1.png",
+        "source": "TexturesSV/Levels/Tomb/SKY1.tex",
+        "sourceSha256": "2509cac4b348ca3666f60197b1e55311a47b5ef1f1776a6aa481baa286db5178",
+        "pngSha256": "8a8cb22ddf9924ffb2230e7461cc679e6d0a2c0e97e38214a9879090a78693c4",
+        "width": 256,
+        "height": 256,
+        "mex": [512, 512],
+        "hasAlpha": false,
+        "container": "TVER-FRMS",
+        "vFlip": false
+      }
+    ],
+    "overlays": [
+      {
+        "style": {
+          "texture": "SKY1.tex",
+          "layer": 1,
+          "blend": "shade",
+          "blendIndex": 1,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 17,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true,
+          "textureUrl": "/assets/stages/sky/levels_tomb_sky1.png"
+        },
+        "polygons": [
+          {
+            "identity": [3, 1, 0, 0],
+            "vertices": [
+              [-117.12563, 5.0, 47.12563, -21.029074, -5.8578568],
+              [-118.06757, 11.69696, 48.067574, -21.13673, -5.750208],
+              [-129.5, 5.0, 42.0, -22.443287, -6.4436445],
+              [-129.5, 11.69696, 43.332108, -22.443293, -6.291405]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 1],
+            "vertices": [
+              [-112.0, 5.0, 59.5, -8.358296, -7.993036],
+              [-113.33211, 11.69696, 59.5, -8.510536, -7.99303],
+              [-117.12563, 5.0, 47.12563, -8.944085, -9.4072485],
+              [-118.06757, 11.69696, 48.067574, -9.051734, -9.299593]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 2],
+            "vertices": [
+              [-117.12563, 5.0, 71.87437, -7.615152, 4.5862827],
+              [-118.06757, 11.69696, 70.93243, -7.7228007, 4.4786267],
+              [-112.0, 5.0, 59.5, -7.029364, 3.17207],
+              [-113.33211, 11.69696, 59.5, -7.1816034, 3.1720645]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 3],
+            "vertices": [
+              [-129.5, 5.0, 77.0, -21.114367, 4.2805357],
+              [-129.5, 11.69696, 75.66789, -21.114372, 4.1282964],
+              [-117.12563, 5.0, 71.87437, -19.700153, 3.6947477],
+              [-118.06757, 11.69696, 70.93243, -19.80781, 3.5870988]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 4],
+            "vertices": [
+              [-141.87437, 5.0, 71.87437, -20.717154, -10.610802],
+              [-140.93242, 11.69696, 70.93243, -20.609497, -10.718451],
+              [-129.5, 5.0, 77.0, -19.30294, -10.025014],
+              [-129.5, 11.69696, 75.66789, -19.302935, -10.177254]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 5],
+            "vertices": [
+              [-147.0, 5.0, 59.5, -4.776925, -11.133382],
+              [-145.6679, 11.69696, 59.5, -4.624686, -11.133387],
+              [-141.87437, 5.0, 71.87437, -4.1911373, -9.719169],
+              [-140.93242, 11.69696, 70.93243, -4.0834885, -9.826825]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 6],
+            "vertices": [
+              [-141.87437, 5.0, 47.12563, -2.8622067, 4.898204],
+              [-140.93242, 11.69696, 48.067574, -2.7545576, 5.00586],
+              [-147.0, 5.0, 59.5, -3.4479947, 6.3124166],
+              [-145.6679, 11.69696, 59.5, -3.2957551, 6.312422]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 7],
+            "vertices": [
+              [-129.5, 5.0, 42.0, -17.97402, 7.861905],
+              [-129.5, 11.69696, 43.332108, -17.974014, 8.014145],
+              [-141.87437, 5.0, 47.12563, -19.388233, 8.447693],
+              [-140.93242, 11.69696, 48.067574, -19.280577, 8.555342]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 8],
+            "vertices": [
+              [-118.06757, 11.69696, 48.067574, -21.860676, -4.0023723],
+              [-120.75, 17.374369, 50.75, -22.167238, -3.6958084],
+              [-129.5, 11.69696, 43.332108, -23.167238, -4.5435667],
+              [-129.5, 17.374369, 47.125633, -23.167238, -4.1100206]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 9],
+            "vertices": [
+              [-113.33211, 11.69696, 59.5, -13.038458, -6.1175447],
+              [-117.12563, 17.374369, 59.5, -13.472003, -6.117543],
+              [-118.06757, 11.69696, 48.067574, -13.579654, -7.4241076],
+              [-120.75, 17.374369, 50.75, -13.886217, -7.1175427]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 10],
+            "vertices": [
+              [-118.06757, 11.69696, 70.93243, -12.584922, 2.4647145],
+              [-120.75, 17.374369, 68.25, -12.891485, 2.15815],
+              [-113.33211, 11.69696, 59.5, -12.043726, 1.1581519],
+              [-117.12563, 17.374369, 59.5, -12.477271, 1.1581503]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 11],
+            "vertices": [
+              [-129.5, 11.69696, 75.66789, -22.172506, 1.5736436],
+              [-129.5, 17.374369, 71.87437, -22.172508, 1.1400975],
+              [-118.06757, 11.69696, 70.93243, -20.865944, 1.0324489],
+              [-120.75, 17.374369, 68.25, -21.172506, 0.72588503]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 12],
+            "vertices": [
+              [-140.93242, 11.69696, 70.93243, -21.041498, -9.67555],
+              [-138.25, 17.374369, 68.25, -20.734936, -9.982114],
+              [-129.5, 11.69696, 75.66789, -19.734936, -9.134356],
+              [-129.5, 17.374369, 71.87437, -19.734936, -9.567902]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 13],
+            "vertices": [
+              [-145.6679, 11.69696, 59.5, -8.44767, -9.549848],
+              [-141.87437, 17.374369, 59.5, -8.014125, -9.549849],
+              [-140.93242, 11.69696, 70.93243, -7.906474, -8.243285],
+              [-138.25, 17.374369, 68.25, -7.5999107, -8.5498495]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 14],
+            "vertices": [
+              [-140.93242, 11.69696, 48.067574, -6.9117417, 3.2838922],
+              [-138.25, 17.374369, 50.75, -6.605179, 3.5904567],
+              [-145.6679, 11.69696, 59.5, -7.4529376, 4.590455],
+              [-141.87437, 17.374369, 59.5, -7.019392, 4.5904565]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 15],
+            "vertices": [
+              [-129.5, 11.69696, 43.332108, -18.740204, 6.1644325],
+              [-129.5, 17.374369, 47.125633, -18.740204, 6.5979786],
+              [-140.93242, 11.69696, 48.067574, -20.046766, 6.705627],
+              [-138.25, 17.374369, 50.75, -19.740204, 7.012191]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 16],
+            "vertices": [
+              [-120.75, 17.374369, 50.75, -22.75283, -2.2820275],
+              [-124.764534, 21.167892, 54.764534, -23.211636, -1.8232213],
+              [-129.5, 17.374369, 47.125633, -23.75283, -2.6962373],
+              [-129.5, 21.167892, 52.80304, -23.75283, -2.04739]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 17],
+            "vertices": [
+              [-117.12563, 17.374369, 59.5, -19.235956, -3.7300076],
+              [-122.80304, 21.167892, 59.5, -19.884802, -3.730004],
+              [-120.75, 17.374369, 50.75, -19.65017, -4.730006],
+              [-124.764534, 21.167892, 54.764534, -20.108973, -4.271199]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 18],
+            "vertices": [
+              [-120.75, 17.374369, 68.25, -19.178371, -0.44598538],
+              [-124.764534, 21.167892, 64.235466, -19.637175, -0.9047918],
+              [-117.12563, 17.374369, 59.5, -18.764158, -1.445984],
+              [-122.80304, 21.167892, 59.5, -19.413004, -1.4459871]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 19],
+            "vertices": [
+              [-129.5, 17.374369, 71.87437, -23.281034, -1.536145],
+              [-129.5, 21.167892, 66.19696, -23.281034, -2.184992],
+              [-120.75, 17.374369, 68.25, -22.281034, -1.9503552],
+              [-124.764534, 21.167892, 64.235466, -22.73984, -2.409161]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 20],
+            "vertices": [
+              [-138.25, 17.374369, 68.25, -21.958088, -7.029121],
+              [-134.23546, 21.167892, 64.235466, -21.499283, -7.4879274],
+              [-129.5, 17.374369, 71.87437, -20.958088, -6.614911],
+              [-129.5, 21.167892, 66.19696, -20.958088, -7.2637587]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 21],
+            "vertices": [
+              [-141.87437, 17.374369, 59.5, -15.317286, -6.5247493],
+              [-136.19696, 21.167892, 59.5, -14.668439, -6.5247526],
+              [-138.25, 17.374369, 68.25, -14.903071, -5.5247507],
+              [-134.23546, 21.167892, 64.235466, -14.444268, -5.9835577]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 22],
+            "vertices": [
+              [-138.25, 17.374369, 50.75, -14.431274, 0.34875825],
+              [-134.23546, 21.167892, 54.764534, -13.97247, 0.8075647],
+              [-141.87437, 17.374369, 59.5, -14.845488, 1.3487569],
+              [-136.19696, 21.167892, 59.5, -14.196641, 1.34876]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 23],
+            "vertices": [
+              [-129.5, 17.374369, 47.125633, -20.486288, 2.3825276],
+              [-129.5, 21.167892, 52.80304, -20.486288, 3.031375],
+              [-138.25, 17.374369, 50.75, -21.486288, 2.796738],
+              [-134.23546, 21.167892, 54.764534, -21.027485, 3.2555437]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 24],
+            "vertices": [
+              [-129.5, 21.167892, 52.80304, -23.615114, -2.379937],
+              [-124.764534, 21.167892, 54.764534, -23.073917, -2.1557653],
+              [-129.5, 22.5, 59.5, -23.615114, -1.6145701]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 25],
+            "vertices": [
+              [-124.764534, 21.167892, 54.764534, -23.195093, -2.9929528],
+              [-122.80304, 21.167892, 59.5, -22.97092, -2.4517562],
+              [-129.5, 22.5, 59.5, -23.736288, -2.451758]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 26],
+            "vertices": [
+              [-122.80304, 21.167892, 59.5, -22.910057, -2.8944588],
+              [-124.764534, 21.167892, 64.235466, -23.134228, -2.3532624],
+              [-129.5, 22.5, 59.5, -23.675423, -2.8944576]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 27],
+            "vertices": [
+              [-124.764534, 21.167892, 64.235466, -23.013056, -3.0687277],
+              [-129.5, 21.167892, 66.19696, -23.554253, -2.844556],
+              [-129.5, 22.5, 59.5, -23.554253, -3.609923]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 28],
+            "vertices": [
+              [-129.5, 21.167892, 66.19696, -22.517227, -3.499744],
+              [-134.23546, 21.167892, 64.235466, -23.058424, -3.7239156],
+              [-129.5, 22.5, 59.5, -22.517227, -4.265111]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 29],
+            "vertices": [
+              [-134.23546, 21.167892, 64.235466, -21.626942, -3.0084505],
+              [-136.19696, 21.167892, 59.5, -21.851112, -3.5496469],
+              [-129.5, 22.5, 59.5, -21.085747, -3.5496457]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 30],
+            "vertices": [
+              [-136.19696, 21.167892, 59.5, -21.790249, -1.796568],
+              [-134.23546, 21.167892, 54.764534, -21.566078, -2.3377645],
+              [-129.5, 22.5, 59.5, -21.024883, -1.7965695]
+            ]
+          },
+          {
+            "identity": [3, 1, 0, 31],
+            "vertices": [
+              [-134.23546, 21.167892, 54.764534, -22.997557, -1.5005767],
+              [-129.5, 21.167892, 52.80304, -22.45636, -1.7247485],
+              [-129.5, 22.5, 59.5, -22.45636, -0.95938176]
+            ]
+          }
+        ],
+        "triangles": 56
+      }
+    ]
+  },
+  "engineHidden": {
+    "rule": "BPOF_INVISIBLE | BPOF_OCCLUDER | (BPOF_PORTAL without BPOF_TRANSLUCENT/BPOF_TRANSPARENT)",
+    "triangles": 0,
+    "groups": []
+  },
+  "fullBright": {
+    "rule": "BPOF_FULLBRIGHT outside background brushes: no shadow map (RenCache.cpp:624), texture x layer colour",
+    "triangles": 0,
+    "groups": []
+  },
+  "translucentPortals": {
+    "rule": "BPOF_PORTAL + BPOF_TRANSLUCENT with a Blend/Add base layer: drawn in the translucent pass (RenCache.cpp MakeScreenPolygon BPOF_RENDERTRANSLUCENT) with the layer alpha/add",
+    "triangles": 0,
+    "groups": []
+  },
+  "scrolling": {
+    "rule": "lit polygons whose base layer has bpt_ubScroll != 0 (wo_attTextureTransformations, CWorldBase_OnWorldRender entitiesmp 0x1D8580)",
+    "triangles": 0,
+    "groups": []
+  },
+  "propTranslucentSurfaces": {
+    "rule": "SKA surfaces with Shaders/Translucent.sha: lit, SRC_ALPHA/INV_SRC_ALPHA blend, depth test, no depth write (SE1 Shaders/Translucent.cpp); the props GLB alpha-tests them",
+    "models": []
+  },
+  "animatedTextures": {
+    "rule": "base textures with td_ctFrames > 1 play their first CAnimData animation (frame sequence, seconds per frame) on every polygon that uses them; the level GLB embeds frame 0 only",
+    "textures": []
+  },
+  "detailLayers": {
+    "rule": "texture layers 1/2 of lit main-pass polygons: drawn after layer 0 and before the shadow map (DrawPort_RenderScene.cpp RSRenderGroupInternal GF_TX1/GF_TX2 before GF_SHD), each with its own CMappingDefinition (uv = row . [x,y,z,1] over the exact texture mex), bpt_colColor and blending (Shade = 2*src*dst, Blend = src alpha, Add, Opaque) evaluated on 8-bit values",
+    "textures": [],
+    "triangles": 0,
+    "skippedTriangles": {},
+    "polygons": []
+  },
+  "faceForward": {
+    "rule": "MDAT V010 md_Flags (u32 after 'MDATV010', Model.cpp CModelData::Read_t): MF_HALF_FACE_FORWARD (1<<3) keeps the model Y axis and turns it to the viewer; MF_FACE_FORWARD (1<<0) aligns the model with the view axes keeping only its banking (RenderModel.cpp PrepareView)",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Mdl/fire/001.mdl",
+        "sha256": "dabdfa75d46515412cc7100b586421044a92f9eba70c460fbf3cbf5429638c37",
+        "mdFlags": "0x00000019",
+        "mode": "half",
+        "entities": [268, 272, 287, 290, 293, 296, 302, 305, 308, 311]
+      }
+    ]
+  },
+  "litColor": {
+    "rule": "lit main-pass polygons (not full-bright/translucent/scrolling) whose opaque/shade base layer colour is not white: texture x bpt_colColor (RenCache.cpp SetOneTextureParameters spo_acolColors[0], DrawPort_RenderScene.cpp RSSetTextureColors); scrolling and translucent polygons apply the colour of their own style",
+    "triangles": 51,
+    "groups": [
+      {
+        "style": {
+          "texture": "build_05.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xc8c8c8ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [2048, 2048],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [21, 1, 0, 0],
+          [21, 1, 0, 1],
+          [22, 1, 0, 0],
+          [22, 1, 0, 1]
+        ],
+        "triangles": 8
+      },
+      {
+        "style": {
+          "texture": "build_05.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xcececeff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [2048, 2048],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [11, 1, 0, 0],
+          [15, 1, 0, 0]
+        ],
+        "triangles": 6
+      },
+      {
+        "style": {
+          "texture": "build_05.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xdbdbdbff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [2048, 2048],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [14, 1, 0, 0]
+        ],
+        "triangles": 3
+      },
+      {
+        "style": {
+          "texture": "e_wall02.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xc8c8c8ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [21, 1, 0, 2],
+          [21, 1, 0, 3],
+          [21, 1, 0, 4],
+          [21, 1, 0, 5],
+          [22, 1, 0, 2],
+          [22, 1, 0, 3],
+          [22, 1, 0, 4],
+          [22, 1, 0, 5]
+        ],
+        "triangles": 16
+      },
+      {
+        "style": {
+          "texture": "e_wall02.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xc9c9c9ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [11, 1, 0, 1],
+          [11, 1, 0, 2],
+          [11, 1, 0, 3],
+          [15, 1, 0, 1],
+          [15, 1, 0, 2],
+          [15, 1, 0, 3]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "e_wall02.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xdbdbdbff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [14, 1, 0, 1],
+          [14, 1, 0, 2],
+          [14, 1, 0, 3]
+        ],
+        "triangles": 6
+      }
+    ]
+  },
+  "alphaKey": {
+    "rule": "only BPOF_TRANSPARENT polygons alpha-test their texture (RenCache.cpp:676 SPOF_TRANSPARENT -> GF_KEY -> gfxEnableAlphaTest, DrawPort_RenderScene.cpp:465/1597); the level GLB alpha-tests every polygon of an alpha texture (MASK), so the other lit polygons of those materials are drawn without the test",
+    "transparentPolygons": [],
+    "transparentTriangles": 0,
+    "opaqueTriangles": 0,
+    "opaqueTextures": {},
+    "keptBlendBaseLayerTriangles": {},
+    "keptBlendBaseLayerPolygons": [],
+    "keptBlendBaseLayerNote": "base layers with Blend/Add blending keep the GLB alpha test: the engine blends them in the opaque span-buffer pass (not reproduced)"
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed: Serious Engine Render.cpp background projection + ENF_BACKGROUND",
+    "backgroundEntitiesAndViewer": "source-backed: decoded WSTA/BGVW, ENT4 en_ulFlags, ENs2 placement",
+    "engineHiddenRule": "source-backed: RenCache.cpp portal/invisible handling (same rule as wld_build_glb --cull-engine-hidden)",
+    "fullBrightRule": "source-backed: RenCache.cpp:624 no shadow map for BPOF_FULLBRIGHT",
+    "layerColorAndBlend": "source-backed for blend 0-3 (Brush.h BPT_BLEND_*); rows >= 4 named from public WorldBase.es only",
+    "textureScroll": "applied: offsets 1-7/37-45 and rotations 17-25/27-35 byte-verified in CWorldBase_OnWorldRender (entitiesmp 0x1D8580; 17/18 are 0.25/0.5 deg/s in build 1026); water 11-15 follow the public WorldBase.es",
+    "extraTextureLayers": "background polygons: source-backed layer UV (CMappingDefinition + mex) and blend 1/3 (Shade = 2*src*dst, Add); other polygons: only the GLB base layer"
+  }
+}

@@ -1,0 +1,5424 @@
+{
+  "schema": "RAKION_WLD_WORLD_RENDER_V1",
+  "generator": "tools/build_world_render_passes.py",
+  "worldKey": "staged",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/staged/staged.wld",
+    "bytes": 2246604,
+    "sha256": "d320d4ec31e92e2dac9f7621d325f9e76d5cad150c7d60e0a05e7bfdca2bbaea"
+  },
+  "level": {
+    "url": "/assets/models/staged_current.glb",
+    "bytes": 3268528,
+    "sha256": "e66f0aa083da3b11789020e9d6fbbe18cab97deac05847496c483c5cd7ba0e68",
+    "triangles": 2400,
+    "identityAttribute": "_RAKION_SHAL_ID",
+    "identityComponents": ["brush", "mip", "sector", "polygon"]
+  },
+  "worldState": {
+    "chunk": "WSTA",
+    "version": 9,
+    "byteOffset": 1593970,
+    "colBackground": "0xff000000",
+    "nextEntityId": 2565,
+    "backgroundViewerId": 1847,
+    "colBackgroundRgb": [255, 0, 0],
+    "colBackgroundNote": "Serious COLOR 0xRRGGBBAA. With a background viewer the far sentinel is a dummy polygon (RSRemoveDummyPolygons drops it) so it is not drawn; without one RenderSceneBackground fills the view with it."
+  },
+  "backgroundViewer": {
+    "entityId": 1847,
+    "entityClass": "Classes/BackgroundViewer.ecl",
+    "source": "WSTA/BGVW entity id + ENs2 CPlacement3D",
+    "positionNative": [-106.0, 10.0, 2.0],
+    "anglesDegrees": [0.0, 0.0, 0.0]
+  },
+  "background": {
+    "entityFlag": "ENF_BACKGROUND (1<<9)",
+    "brushes": [
+      {
+        "brushIndex": 178,
+        "entityId": 1846,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000202",
+        "zoning": true,
+        "renderedPolygons": 6,
+        "renderedTriangles": 12,
+        "textures": {
+          "SD_wall2.tex": 6
+        }
+      }
+    ],
+    "models": [],
+    "lightEntityIds": [],
+    "triangles": 12,
+    "groups": [
+      {
+        "style": {
+          "texture": "SD_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x000000ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [178, 1, 0, 0],
+          [178, 1, 0, 1],
+          [178, 1, 0, 2],
+          [178, 1, 0, 3],
+          [178, 1, 0, 4],
+          [178, 1, 0, 5]
+        ],
+        "triangles": 12
+      }
+    ],
+    "layerTextures": [],
+    "overlays": []
+  },
+  "engineHidden": {
+    "rule": "BPOF_INVISIBLE | BPOF_OCCLUDER | (BPOF_PORTAL without BPOF_TRANSLUCENT/BPOF_TRANSPARENT)",
+    "triangles": 0,
+    "groups": []
+  },
+  "fullBright": {
+    "rule": "BPOF_FULLBRIGHT outside background brushes: no shadow map (RenCache.cpp:624), texture x layer colour",
+    "triangles": 891,
+    "groups": [
+      {
+        "style": {
+          "texture": "SD_Badac_1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [16384, 16384],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [0, 1, 17, 0]
+        ],
+        "triangles": 6
+      },
+      {
+        "style": {
+          "texture": "SD_Badac_2_1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [8192, 8192],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [5, 1, 0, 2],
+          [5, 1, 0, 4],
+          [5, 1, 0, 5],
+          [5, 1, 0, 6],
+          [5, 1, 0, 7],
+          [5, 1, 0, 8],
+          [5, 1, 0, 9],
+          [8, 1, 0, 0],
+          [8, 1, 0, 1],
+          [8, 1, 0, 2],
+          [8, 1, 0, 3],
+          [8, 1, 0, 4],
+          [8, 1, 0, 5],
+          [8, 1, 0, 6],
+          [8, 1, 0, 7],
+          [8, 1, 0, 8],
+          [8, 1, 0, 9],
+          [18, 1, 0, 0],
+          [18, 1, 0, 1],
+          [18, 1, 0, 2],
+          [18, 1, 0, 3],
+          [18, 1, 0, 4],
+          [18, 1, 0, 5],
+          [18, 1, 0, 6],
+          [18, 1, 0, 7],
+          [18, 1, 0, 8],
+          [18, 1, 0, 9],
+          [19, 1, 0, 0],
+          [19, 1, 0, 1],
+          [19, 1, 0, 2],
+          [19, 1, 0, 3],
+          [19, 1, 0, 4],
+          [19, 1, 0, 5],
+          [19, 1, 0, 6],
+          [19, 1, 0, 7],
+          [19, 1, 0, 8],
+          [19, 1, 0, 9],
+          [34, 1, 0, 0],
+          [34, 1, 0, 1],
+          [34, 1, 0, 2],
+          [34, 1, 0, 3],
+          [34, 1, 0, 4],
+          [36, 1, 0, 0],
+          [36, 1, 0, 1],
+          [36, 1, 0, 2],
+          [36, 1, 0, 3],
+          [36, 1, 0, 4],
+          [37, 1, 0, 0],
+          [37, 1, 0, 1],
+          [37, 1, 0, 2],
+          [37, 1, 0, 3],
+          [37, 1, 0, 4],
+          [38, 1, 0, 0],
+          [38, 1, 0, 1],
+          [38, 1, 0, 2],
+          [38, 1, 0, 3],
+          [38, 1, 0, 4],
+          [39, 1, 0, 0],
+          [39, 1, 0, 1],
+          [39, 1, 0, 2],
+          [39, 1, 0, 3],
+          [39, 1, 0, 4],
+          [39, 1, 0, 5],
+          [39, 1, 0, 6],
+          [39, 1, 0, 7],
+          [39, 1, 0, 8],
+          [39, 1, 0, 9],
+          [49, 1, 0, 0],
+          [49, 1, 0, 1],
+          [49, 1, 0, 2],
+          [49, 1, 0, 3],
+          [49, 1, 0, 4],
+          [50, 1, 0, 0],
+          [50, 1, 0, 1],
+          [50, 1, 0, 2],
+          [50, 1, 0, 3],
+          [50, 1, 0, 4],
+          [51, 1, 0, 0],
+          [51, 1, 0, 1],
+          [51, 1, 0, 2],
+          [51, 1, 0, 3],
+          [51, 1, 0, 4],
+          [52, 1, 0, 0],
+          [52, 1, 0, 1],
+          [52, 1, 0, 2],
+          [52, 1, 0, 3],
+          [52, 1, 0, 4],
+          [53, 1, 0, 0],
+          [53, 1, 0, 1],
+          [53, 1, 0, 2],
+          [53, 1, 0, 3],
+          [53, 1, 0, 4],
+          [54, 1, 0, 0],
+          [54, 1, 0, 1],
+          [54, 1, 0, 2],
+          [54, 1, 0, 3],
+          [54, 1, 0, 4],
+          [54, 1, 0, 5],
+          [54, 1, 0, 6],
+          [54, 1, 0, 7],
+          [54, 1, 0, 8],
+          [54, 1, 0, 9],
+          [55, 1, 0, 0],
+          [55, 1, 0, 1],
+          [55, 1, 0, 2],
+          [55, 1, 0, 3],
+          [55, 1, 0, 4],
+          [57, 1, 0, 0],
+          [57, 1, 0, 1],
+          [57, 1, 0, 2],
+          [57, 1, 0, 3],
+          [57, 1, 0, 4],
+          [58, 1, 0, 0],
+          [58, 1, 0, 1],
+          [58, 1, 0, 2],
+          [58, 1, 0, 3],
+          [58, 1, 0, 4],
+          [59, 1, 0, 0],
+          [59, 1, 0, 1],
+          [59, 1, 0, 2],
+          [59, 1, 0, 3],
+          [59, 1, 0, 4],
+          [60, 1, 0, 0],
+          [60, 1, 0, 1],
+          [60, 1, 0, 2],
+          [60, 1, 0, 3],
+          [60, 1, 0, 4],
+          [60, 1, 0, 5],
+          [60, 1, 0, 6],
+          [60, 1, 0, 7],
+          [60, 1, 0, 8],
+          [60, 1, 0, 9],
+          [61, 1, 0, 0],
+          [61, 1, 0, 1],
+          [61, 1, 0, 2],
+          [61, 1, 0, 3],
+          [61, 1, 0, 4],
+          [62, 1, 0, 0],
+          [62, 1, 0, 1],
+          [62, 1, 0, 2],
+          [62, 1, 0, 3],
+          [62, 1, 0, 4],
+          [63, 1, 0, 0],
+          [63, 1, 0, 1],
+          [63, 1, 0, 2],
+          [63, 1, 0, 3],
+          [63, 1, 0, 4],
+          [64, 1, 0, 0],
+          [64, 1, 0, 1],
+          [64, 1, 0, 2],
+          [64, 1, 0, 3],
+          [64, 1, 0, 4],
+          [65, 1, 0, 0],
+          [65, 1, 0, 1],
+          [65, 1, 0, 2],
+          [65, 1, 0, 3],
+          [65, 1, 0, 4],
+          [66, 1, 0, 0],
+          [66, 1, 0, 1],
+          [66, 1, 0, 2],
+          [66, 1, 0, 3],
+          [66, 1, 0, 4],
+          [66, 1, 0, 5],
+          [66, 1, 0, 6],
+          [66, 1, 0, 7],
+          [66, 1, 0, 8],
+          [66, 1, 0, 9],
+          [255, 1, 0, 0],
+          [255, 1, 0, 1],
+          [255, 1, 0, 2],
+          [255, 1, 0, 3],
+          [255, 1, 0, 4],
+          [256, 1, 0, 0],
+          [256, 1, 0, 1],
+          [256, 1, 0, 2],
+          [256, 1, 0, 3],
+          [256, 1, 0, 4]
+        ],
+        "triangles": 348
+      },
+      {
+        "style": {
+          "texture": "SD_brick1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [1, 1, 0, 27],
+          [1, 1, 0, 28],
+          [45, 1, 0, 24],
+          [45, 1, 0, 25],
+          [67, 1, 0, 24],
+          [67, 1, 0, 25],
+          [121, 1, 0, 24],
+          [121, 1, 0, 25]
+        ],
+        "triangles": 21
+      },
+      {
+        "style": {
+          "texture": "SD_puzzle.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [20, 1, 0, 0],
+          [20, 1, 0, 1],
+          [20, 1, 0, 2],
+          [20, 1, 0, 3],
+          [20, 1, 0, 4],
+          [27, 1, 0, 0],
+          [27, 1, 0, 1],
+          [27, 1, 0, 2],
+          [27, 1, 0, 3],
+          [27, 1, 0, 4],
+          [28, 1, 0, 0],
+          [28, 1, 0, 1],
+          [28, 1, 0, 2],
+          [28, 1, 0, 3],
+          [28, 1, 0, 4],
+          [29, 1, 0, 0],
+          [29, 1, 0, 1],
+          [29, 1, 0, 2],
+          [29, 1, 0, 3],
+          [29, 1, 0, 4],
+          [32, 1, 0, 0],
+          [32, 1, 0, 1],
+          [32, 1, 0, 2],
+          [32, 1, 0, 3],
+          [32, 1, 0, 4],
+          [40, 1, 0, 0],
+          [40, 1, 0, 1],
+          [40, 1, 0, 2],
+          [40, 1, 0, 3],
+          [40, 1, 0, 4],
+          [46, 1, 0, 0],
+          [46, 1, 0, 1],
+          [46, 1, 0, 2],
+          [46, 1, 0, 3],
+          [46, 1, 0, 4],
+          [69, 1, 0, 0],
+          [69, 1, 0, 1],
+          [69, 1, 0, 2],
+          [69, 1, 0, 3],
+          [69, 1, 0, 4],
+          [70, 1, 0, 0],
+          [70, 1, 0, 1],
+          [70, 1, 0, 2],
+          [70, 1, 0, 3],
+          [70, 1, 0, 4],
+          [76, 1, 0, 0],
+          [76, 1, 0, 1],
+          [76, 1, 0, 2],
+          [76, 1, 0, 3],
+          [76, 1, 0, 4],
+          [77, 1, 0, 0],
+          [77, 1, 0, 1],
+          [77, 1, 0, 2],
+          [77, 1, 0, 3],
+          [77, 1, 0, 4],
+          [79, 1, 0, 0],
+          [79, 1, 0, 1],
+          [79, 1, 0, 2],
+          [79, 1, 0, 3],
+          [79, 1, 0, 4],
+          [80, 1, 0, 0],
+          [80, 1, 0, 1],
+          [80, 1, 0, 2],
+          [80, 1, 0, 3],
+          [80, 1, 0, 4],
+          [83, 1, 0, 0],
+          [83, 1, 0, 1],
+          [83, 1, 0, 2],
+          [83, 1, 0, 3],
+          [83, 1, 0, 4],
+          [84, 1, 0, 0],
+          [84, 1, 0, 1],
+          [84, 1, 0, 2],
+          [84, 1, 0, 3],
+          [84, 1, 0, 4],
+          [93, 1, 0, 0],
+          [93, 1, 0, 1],
+          [93, 1, 0, 2],
+          [93, 1, 0, 3],
+          [93, 1, 0, 4],
+          [94, 1, 0, 0],
+          [94, 1, 0, 1],
+          [94, 1, 0, 2],
+          [94, 1, 0, 3],
+          [94, 1, 0, 4],
+          [104, 1, 0, 0],
+          [104, 1, 0, 1],
+          [104, 1, 0, 2],
+          [104, 1, 0, 3],
+          [104, 1, 0, 4],
+          [107, 1, 0, 0],
+          [107, 1, 0, 1],
+          [107, 1, 0, 2],
+          [107, 1, 0, 3],
+          [107, 1, 0, 4],
+          [108, 1, 0, 0],
+          [108, 1, 0, 1],
+          [108, 1, 0, 2],
+          [108, 1, 0, 3],
+          [108, 1, 0, 4],
+          [118, 1, 0, 0],
+          [118, 1, 0, 1],
+          [118, 1, 0, 2],
+          [118, 1, 0, 3],
+          [118, 1, 0, 4],
+          [133, 1, 0, 0],
+          [133, 1, 0, 1],
+          [133, 1, 0, 2],
+          [133, 1, 0, 3],
+          [133, 1, 0, 4],
+          [146, 1, 0, 0],
+          [146, 1, 0, 1],
+          [146, 1, 0, 2],
+          [146, 1, 0, 3],
+          [146, 1, 0, 4],
+          [147, 1, 0, 0],
+          [147, 1, 0, 1],
+          [147, 1, 0, 2],
+          [147, 1, 0, 3],
+          [147, 1, 0, 4],
+          [148, 1, 0, 0],
+          [148, 1, 0, 1],
+          [148, 1, 0, 2],
+          [148, 1, 0, 3],
+          [148, 1, 0, 4],
+          [149, 1, 0, 0],
+          [149, 1, 0, 1],
+          [149, 1, 0, 2],
+          [149, 1, 0, 3],
+          [149, 1, 0, 4],
+          [155, 1, 0, 1],
+          [162, 1, 0, 0],
+          [162, 1, 0, 1],
+          [162, 1, 0, 2],
+          [162, 1, 0, 3],
+          [162, 1, 0, 4],
+          [163, 1, 0, 1],
+          [164, 1, 0, 0],
+          [164, 1, 0, 1],
+          [164, 1, 0, 2],
+          [164, 1, 0, 3],
+          [164, 1, 0, 4],
+          [165, 1, 0, 0],
+          [165, 1, 0, 1],
+          [165, 1, 0, 2],
+          [165, 1, 0, 3],
+          [165, 1, 0, 4],
+          [179, 1, 0, 1],
+          [185, 1, 0, 1],
+          [191, 1, 0, 0],
+          [191, 1, 0, 1],
+          [191, 1, 0, 2],
+          [191, 1, 0, 3],
+          [191, 1, 0, 4],
+          [192, 1, 0, 0],
+          [192, 1, 0, 1],
+          [192, 1, 0, 2],
+          [192, 1, 0, 3],
+          [192, 1, 0, 4],
+          [198, 1, 0, 1],
+          [202, 1, 0, 1],
+          [203, 1, 0, 0],
+          [203, 1, 0, 1],
+          [203, 1, 0, 2],
+          [203, 1, 0, 3],
+          [203, 1, 0, 4],
+          [210, 1, 0, 1],
+          [211, 1, 0, 1],
+          [212, 1, 0, 1],
+          [213, 1, 0, 1],
+          [214, 1, 0, 1],
+          [215, 1, 0, 1]
+        ],
+        "triangles": 304
+      },
+      {
+        "style": {
+          "texture": "SD_wall.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [8192, 4096],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [0, 1, 5, 13],
+          [0, 1, 5, 14],
+          [0, 1, 5, 15],
+          [0, 1, 5, 16],
+          [0, 1, 5, 17],
+          [0, 1, 7, 13],
+          [0, 1, 7, 14],
+          [0, 1, 7, 15],
+          [0, 1, 7, 16],
+          [0, 1, 7, 17],
+          [0, 1, 9, 13],
+          [0, 1, 9, 14],
+          [0, 1, 9, 15],
+          [0, 1, 9, 16],
+          [0, 1, 9, 17],
+          [0, 1, 11, 22],
+          [0, 1, 11, 23],
+          [0, 1, 11, 25],
+          [0, 1, 12, 13],
+          [0, 1, 12, 14],
+          [0, 1, 12, 15],
+          [0, 1, 12, 16],
+          [0, 1, 12, 17],
+          [0, 1, 15, 13],
+          [0, 1, 15, 14],
+          [0, 1, 15, 15],
+          [0, 1, 15, 16],
+          [0, 1, 15, 17],
+          [0, 1, 18, 13],
+          [0, 1, 18, 14],
+          [0, 1, 18, 15],
+          [0, 1, 18, 16],
+          [0, 1, 18, 17],
+          [0, 1, 20, 22],
+          [0, 1, 20, 23],
+          [0, 1, 20, 25],
+          [155, 1, 0, 0],
+          [155, 1, 0, 2],
+          [163, 1, 0, 0],
+          [163, 1, 0, 2],
+          [179, 1, 0, 0],
+          [179, 1, 0, 2],
+          [185, 1, 0, 0],
+          [185, 1, 0, 2],
+          [198, 1, 0, 0],
+          [198, 1, 0, 2],
+          [202, 1, 0, 0],
+          [202, 1, 0, 2],
+          [210, 1, 0, 0],
+          [210, 1, 0, 2],
+          [211, 1, 0, 0],
+          [211, 1, 0, 2],
+          [212, 1, 0, 0],
+          [212, 1, 0, 2],
+          [213, 1, 0, 0],
+          [213, 1, 0, 2],
+          [214, 1, 0, 0],
+          [214, 1, 0, 2],
+          [215, 1, 0, 0],
+          [215, 1, 0, 2]
+        ],
+        "triangles": 212
+      }
+    ]
+  },
+  "translucentPortals": {
+    "rule": "BPOF_PORTAL + BPOF_TRANSLUCENT with a Blend/Add base layer: drawn in the translucent pass (RenCache.cpp MakeScreenPolygon BPOF_RENDERTRANSLUCENT) with the layer alpha/add",
+    "triangles": 0,
+    "groups": []
+  },
+  "scrolling": {
+    "rule": "lit polygons whose base layer has bpt_ubScroll != 0 (wo_attTextureTransformations, CWorldBase_OnWorldRender entitiesmp 0x1D8580)",
+    "triangles": 0,
+    "groups": []
+  },
+  "propTranslucentSurfaces": {
+    "rule": "SKA surfaces with Shaders/Translucent.sha: lit, SRC_ALPHA/INV_SRC_ALPHA blend, depth test, no depth write (SE1 Shaders/Translucent.cpp); the props GLB alpha-tests them",
+    "models": []
+  },
+  "animatedTextures": {
+    "rule": "base textures with td_ctFrames > 1 play their first CAnimData animation (frame sequence, seconds per frame) on every polygon that uses them; the level GLB embeds frame 0 only",
+    "textures": []
+  },
+  "detailLayers": {
+    "rule": "texture layers 1/2 of lit main-pass polygons: drawn after layer 0 and before the shadow map (DrawPort_RenderScene.cpp RSRenderGroupInternal GF_TX1/GF_TX2 before GF_SHD), each with its own CMappingDefinition (uv = row . [x,y,z,1] over the exact texture mex), bpt_colColor and blending (Shade = 2*src*dst, Blend = src alpha, Add, Opaque) evaluated on 8-bit values",
+    "textures": [
+      {
+        "url": "/assets/stages/layers/levels_staged_sd_badac.png",
+        "source": "TexturesSV/Levels/StageD/SD_Badac.tex",
+        "sourceSha256": "ed8c1c3611e88d26e0f4c7f543f031e810d6fc666ea93474877c26efa7cef399",
+        "pngSha256": "0f54c668913f94ace0078cf9231b56b60e9de68d7cf21cf697a864bd8b4ddda1",
+        "width": 512,
+        "height": 512,
+        "mex": [16384, 16384],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+        "source": "TexturesSV/Levels/StageD/SD_Badac_1.tex",
+        "sourceSha256": "8e093934717c5f5f4b709b5bfd20577af864e724e2a7df612e5632c90f2c3ea7",
+        "pngSha256": "6a4a7ac9b7156da013b029fa4ae3548616e4784ac26e335f7017263dd1bbe206",
+        "width": 512,
+        "height": 512,
+        "mex": [16384, 16384],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_staged_sd_brick1.png",
+        "source": "TexturesSV/Levels/StageD/SD_brick1.tex",
+        "sourceSha256": "9b00b89b5064119da6f1d54ecdbdf25b62cb1044abce5794771c208ec6f00b3f",
+        "pngSha256": "1687bbdaff76f2251b20b0ea4e5cfa62f9dfbd5ac44693d0a12e13d280814f14",
+        "width": 256,
+        "height": 256,
+        "mex": [512, 512],
+        "hasAlpha": true
+      },
+      {
+        "url": "/assets/stages/layers/levels_staged_sd_texture.png",
+        "source": "TexturesSV/Levels/StageD/SD_texture.tex",
+        "sourceSha256": "bb67037b77d4137832cfe354d4c47733d8b30f3d37400d35d0943d3886002802",
+        "pngSha256": "147522e4d50f30fd8cc31dc8b16795d947f0a57a2777a19bf6d4e08ff36ee342",
+        "width": 128,
+        "height": 128,
+        "mex": [16384, 16384],
+        "hasAlpha": true
+      },
+      {
+        "url": "/assets/stages/layers/levels_staged_sd_wall3.png",
+        "source": "TexturesSV/Levels/StageD/SD_wall3.tex",
+        "sourceSha256": "710b57cc91911b7cb68523019fe882cffbfb666dccb38ed17b410a0c802e6fb9",
+        "pngSha256": "60bff5dc9d9a2341677603c337ca7e62fcc0dec7e2351a8c765cbda571e2b313",
+        "width": 128,
+        "height": 32,
+        "mex": [256, 64],
+        "hasAlpha": true
+      }
+    ],
+    "triangles": 584,
+    "skippedTriangles": {},
+    "polygons": [
+      {
+        "identity": [0, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.5218068e-07, 0.0, -0.5714286, -0.5000005],
+              [0.5714286, 0.0, 0.0, 6.857142]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.3789831e-08, 0.096518286, 0.03753489, 3.3432853],
+              [0.103559874, 1.2852186e-08, 4.998072e-09, 4.970875]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.3789831e-08, -0.096518286, 0.03753489, -4.3433223],
+              [0.103559874, 0.0, 0.0, 4.970874]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5714286, 0.0, 1.5218069e-07, -0.50000054],
+              [0.0, 0.0, -0.5714286, 6.857142]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.03753489, 0.096518286, 1.3789831e-08, 4.2119503],
+              [4.9980717e-09, 1.2852185e-08, -0.103559874, 4.9708757]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.03753489, -0.096518286, -1.3789831e-08, -5.211987],
+              [0.0, 0.0, -0.103559874, 4.970874]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.521807e-07, 0.0, 0.5714286, -0.5000005],
+              [-0.5714286, 0.0, 0.0, 6.857142]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.3789831e-08, 0.096518286, -0.03753489, 3.3432853],
+              [-0.103559874, 1.2852185e-08, -4.9980717e-09, 4.9708753]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.3789831e-08, -0.096518286, -0.03753489, -4.3433223],
+              [-0.103559874, 0.0, 0.0, 4.970874]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5714286, 0.0, -1.5218069e-07, -0.50000054],
+              [0.0, 0.0, 0.5714286, 6.857142]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.03753489, 0.096518286, -1.3789831e-08, 2.4746213],
+              [-4.9980717e-09, 1.2852185e-08, 0.103559874, 4.9708753]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.03753489, -0.096518286, 1.3789831e-08, -3.4746578],
+              [0.0, 0.0, 0.103559874, 4.970874]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [2.2193008e-08, 0.0, -0.083333336, -0.50008225],
+              [0.10000001, 0.0, 0.0, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [2.2193008e-08, 0.0, -0.083333336, -0.50008225],
+              [0.10000001, 0.0, 0.0, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 3],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07476543, 0.0, -0.042731937, 2.0394924],
+              [0.047715813, 0.0, 0.08348535, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07476543, 0.0, -0.042731937, 2.0394924],
+              [0.047715813, 0.0, 0.08348535, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 5],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07358812, 0.0, -0.042486116, -2.9964395],
+              [0.04811579, 0.0, -0.08333899, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07358812, 0.0, -0.042486116, -2.9964395],
+              [0.04811579, 0.0, -0.08333899, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.073588096, 0.0, 0.042486098, 2.0118322],
+              [-0.048115775, 0.0, 0.08333899, -0.63586855]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 8],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.073588096, 0.0, 0.042486098, 2.0118322],
+              [-0.048115775, 0.0, 0.08333899, -0.63586855]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07495138, 0.0, 0.042405445, -3.0441163],
+              [-0.047351297, 0.0, -0.08369313, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 10],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07495138, 0.0, 0.042405445, -3.0441163],
+              [-0.047351297, 0.0, -0.08369313, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.08344215, -0.501648],
+              [-0.09957234, 0.0, 0.0, -2.38688]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 12],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.08344215, -0.501648],
+              [-0.09957234, 0.0, 0.0, -2.38688]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5714286, 0.0, 1.5218069e-07, -0.50000054],
+              [0.0, 0.0, -0.5714286, 6.857142]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.03753489, 0.096518286, 1.3789831e-08, 2.474621],
+              [4.9980717e-09, 1.2852185e-08, -0.103559874, 4.9708753]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.03753489, -0.096518286, -1.3789831e-08, -3.4746578],
+              [0.0, 0.0, -0.103559874, 4.970874]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08333333, 0.0, 2.2193008e-08, -0.50008225],
+              [0.0, 0.0, 0.100000024, 4.4056926]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08333333, 0.0, 2.2193008e-08, -0.50008225],
+              [0.0, 0.0, 0.100000024, 4.4056926]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 3],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.042731937, 0.0, 0.07476543, 2.0394924],
+              [-0.08348535, 0.0, 0.047715813, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.042731937, 0.0, 0.07476543, 2.0394924],
+              [-0.08348535, 0.0, 0.047715813, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 5],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.042486116, 0.0, -0.07358812, -2.9964395],
+              [0.083339, 0.0, 0.048115794, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.042486116, 0.0, -0.07358812, -2.9964395],
+              [0.083339, 0.0, 0.048115794, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0424861, 0.0, 0.07358811, 2.0118327],
+              [-0.08333898, 0.0, -0.048115782, -0.63586885]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 8],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0424861, 0.0, 0.07358811, 2.0118327],
+              [-0.08333898, 0.0, -0.048115782, -0.63586885]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.042405445, 0.0, -0.07495138, -3.0441163],
+              [0.08369313, 0.0, -0.047351297, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 10],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.042405445, 0.0, -0.07495138, -3.0441163],
+              [0.08369313, 0.0, -0.047351297, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08344216, 0.0, 0.0, -0.50164807],
+              [0.0, 0.0, -0.099572346, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 7, 12],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08344216, 0.0, 0.0, -0.50164807],
+              [0.0, 0.0, -0.099572346, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-2.2193008e-08, 0.0, 0.083333336, -0.50008225],
+              [-0.10000001, 0.0, 0.0, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-2.2193008e-08, 0.0, 0.083333336, -0.50008225],
+              [-0.10000001, 0.0, 0.0, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 3],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07476543, 0.0, 0.042731937, 2.0394924],
+              [-0.047715813, 0.0, -0.08348535, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07476543, 0.0, 0.042731937, 2.0394924],
+              [-0.047715813, 0.0, -0.08348535, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 5],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07358812, 0.0, 0.042486116, -2.9964395],
+              [-0.048115794, 0.0, 0.083339, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07358812, 0.0, 0.042486116, -2.9964395],
+              [-0.048115794, 0.0, 0.083339, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07358811, 0.0, -0.0424861, 2.0118327],
+              [0.048115782, 0.0, -0.08333898, -0.63586885]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 8],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07358811, 0.0, -0.0424861, 2.0118327],
+              [0.048115782, 0.0, -0.08333898, -0.63586885]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07495138, 0.0, -0.042405445, -3.0441163],
+              [0.047351297, 0.0, 0.08369313, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 10],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07495138, 0.0, -0.042405445, -3.0441163],
+              [0.047351297, 0.0, 0.08369313, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.08344215, -0.501648],
+              [0.09957235, 0.0, 0.0, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 12],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.08344215, -0.501648],
+              [0.09957235, 0.0, 0.0, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 10, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.5218065e-07, 0.0, -0.5714286, -0.5000005],
+              [0.5714286, 0.0, 0.0, 6.857142]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 10, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.3789831e-08, 0.096518286, 0.03753489, 1.6059564],
+              [0.103559874, 1.2852188e-08, 4.998073e-09, 4.9708743]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 10, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.3789831e-08, -0.096518286, 0.03753489, -2.6059933],
+              [0.103559874, 0.0, 0.0, 4.970874]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 4],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0956471, 0.0, -1.2736182e-08, -0.49459824],
+              [1.4838784e-08, 0.0, 0.11143737, -3.0088074]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.048120186, 0.0, -0.08334661, 2.505746],
+              [0.09531479, 0.0, 0.055030018, -0.9802747]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 9],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.047626346, 0.0, -0.08332882, 2.4997613],
+              [0.095605545, 0.0, -0.054643102, 2.971009]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 14],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.047068276, 0.0, 0.08319289, -3.48916],
+              [-0.095157236, 0.0, 0.053837374, -0.9389939]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 17],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.04802106, 0.0, 0.0831749, -3.4899328],
+              [-0.09515142, 0.0, -0.054935697, 2.9767733]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 19],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.09507874, 0.0, -1.2660499e-08, -0.49916407],
+              [0.0, 0.0, -0.11111111, 5.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 24],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.16, 0.0, 0.0, 4.493855],
+              [0.0, -0.6666667, 0.0, -10.896106]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 26],
+        "triangles": 7,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.16, 0.0, 0.0, 4.4914575],
+              [0.0, -0.6666667, 0.0, -10.932948]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-2.2193008e-08, 0.0, 0.083333336, -0.50008225],
+              [-0.10000001, 0.0, 0.0, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-2.2193008e-08, 0.0, 0.083333336, -0.50008225],
+              [-0.10000001, 0.0, 0.0, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 3],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07476543, 0.0, 0.042731937, 2.0394924],
+              [-0.047715813, 0.0, -0.08348535, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07476543, 0.0, 0.042731937, 2.0394924],
+              [-0.047715813, 0.0, -0.08348535, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 5],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07358812, 0.0, 0.042486116, -2.9964395],
+              [-0.048115794, 0.0, 0.083339, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07358812, 0.0, 0.042486116, -2.9964395],
+              [-0.048115794, 0.0, 0.083339, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07358811, 0.0, -0.042486098, 2.0118327],
+              [0.04811578, 0.0, -0.08333899, -0.6358686]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 8],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07358811, 0.0, -0.042486098, 2.0118327],
+              [0.04811578, 0.0, -0.08333899, -0.6358686]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07495138, 0.0, -0.042405445, -3.0441163],
+              [0.047351297, 0.0, 0.08369313, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 10],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07495138, 0.0, -0.042405445, -3.0441163],
+              [0.047351297, 0.0, 0.08369313, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.08344215, -0.501648],
+              [0.09957235, 0.0, 0.0, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 12, 12],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.08344215, -0.501648],
+              [0.09957235, 0.0, 0.0, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 13, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.5218068e-07, 0.0, 0.5714286, -0.5000005],
+              [-0.5714286, 0.0, 0.0, 6.857142]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 13, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.3789831e-08, 0.096518286, -0.03753489, 1.6059564],
+              [-0.103559874, 1.2852186e-08, -4.998072e-09, 4.970875]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 13, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.3789831e-08, -0.096518286, -0.03753489, -2.6059933],
+              [-0.103559874, 0.0, 0.0, 4.970874]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [2.2193008e-08, 0.0, -0.083333336, -0.50008225],
+              [0.10000001, 0.0, 0.0, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [2.2193008e-08, 0.0, -0.083333336, -0.50008225],
+              [0.10000001, 0.0, 0.0, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 3],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07476543, 0.0, -0.042731937, 2.0394924],
+              [0.047715813, 0.0, 0.08348535, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07476543, 0.0, -0.042731937, 2.0394924],
+              [0.047715813, 0.0, 0.08348535, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 5],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07358812, 0.0, -0.042486116, -2.9964395],
+              [0.048115794, 0.0, -0.083339, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07358812, 0.0, -0.042486116, -2.9964395],
+              [0.048115794, 0.0, -0.083339, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07358811, 0.0, 0.042486098, 2.0118327],
+              [-0.04811578, 0.0, 0.08333899, -0.6358686]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 8],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07358811, 0.0, 0.042486098, 2.0118327],
+              [-0.04811578, 0.0, 0.08333899, -0.6358686]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07495138, 0.0, 0.042405445, -3.0441163],
+              [-0.047351297, 0.0, -0.08369313, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 10],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07495138, 0.0, 0.042405445, -3.0441163],
+              [-0.047351297, 0.0, -0.08369313, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.08344215, -0.501648],
+              [-0.09957235, 0.0, 0.0, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 15, 12],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.08344215, -0.501648],
+              [-0.09957235, 0.0, 0.0, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 16, 8],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.041666668, -0.5],
+              [-0.041666668, 0.0, 0.0, 0.5]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 16, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.041666668, -0.5],
+              [-0.041666668, 0.0, 0.0, 0.5]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 16, 10],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.041666668, -0.5],
+              [-0.041666668, 0.0, 0.0, 0.5]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_staged_sd_texture.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.1, -0.5],
+              [-0.11111111, 0.0, 0.0, 0.5555556]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 16, 11],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.041666668, -0.5],
+              [-0.041666668, 0.0, 0.0, 0.5]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 16, 12],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.041666668, -0.5],
+              [-0.041666668, 0.0, 0.0, 0.5]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 1],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.042731937, 0.0, -0.07476543, 2.0394924],
+              [0.08348535, 0.0, -0.047715813, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 2],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0424861, 0.0, -0.07358811, 2.0118327],
+              [0.08333898, 0.0, 0.048115782, -0.63586885]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 3],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08344216, 0.0, 0.0, -0.50164807],
+              [0.0, 0.0, 0.099572346, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08333333, 0.0, -2.2193008e-08, -0.5000822],
+              [0.0, 0.0, -0.10000001, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 5],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.042486116, 0.0, 0.07358812, -2.9964395],
+              [-0.083339, 0.0, -0.048115794, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 6],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.042405445, 0.0, 0.07495138, -3.0441163],
+              [-0.08369313, 0.0, 0.047351297, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08333333, 0.0, -2.2193008e-08, -0.5000822],
+              [0.0, 0.0, -0.10000001, 4.405692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 8],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.042731937, 0.0, -0.07476543, 2.0394924],
+              [0.08348535, 0.0, -0.047715813, 2.6241755]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.042486116, 0.0, 0.07358812, -2.9964395],
+              [-0.083339, 0.0, -0.048115794, 2.6402419]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 10],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0424861, 0.0, -0.07358811, 2.0118327],
+              [0.08333898, 0.0, 0.048115782, -0.63586885]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 11],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.042405445, 0.0, 0.07495138, -3.0441163],
+              [-0.08369313, 0.0, 0.047351297, 0.3868677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 18, 12],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08344216, 0.0, 0.0, -0.50164807],
+              [0.0, 0.0, 0.09957235, -2.3868804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 19, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5714286, 0.0, -1.5218069e-07, -0.50000054],
+              [0.0, 0.0, 0.5714286, 6.857142]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 19, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.03753489, 0.096518286, -1.3789831e-08, 4.2119503],
+              [-4.9980717e-09, 1.2852185e-08, 0.103559874, 4.9708757]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 19, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.03753489, -0.096518286, 1.3789831e-08, -5.211987],
+              [0.0, 0.0, 0.103559874, 4.970874]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 20, 4],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.095647104, 0.0, 1.2736182e-08, -0.49459824],
+              [-1.4838786e-08, 0.0, -0.11143737, -3.0088074]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 20, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.048120182, 0.0, 0.08334661, 2.505746],
+              [-0.09531479, 0.0, -0.055030014, -0.98027456]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 20, 9],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.04762635, 0.0, 0.08332882, 2.4997613],
+              [-0.09560553, 0.0, 0.054643106, 2.971009]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 20, 14],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.04706828, 0.0, -0.08319289, -3.48916],
+              [0.095157236, 0.0, -0.053837374, -0.9389939]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 20, 17],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.048021056, 0.0, -0.0831749, -3.4899328],
+              [0.09515142, 0.0, 0.054935694, 2.976773]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 20, 19],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_brick1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.09507874, 0.0, 1.2660498e-08, -0.49916407],
+              [0.0, 0.0, 0.11111111, 5.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 20, 24],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.16, 0.0, 0.0, 4.493855],
+              [0.0, -0.6666667, 0.0, -10.896106]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 20, 26],
+        "triangles": 7,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.16, 0.0, 0.0, 4.4914575],
+              [0.0, -0.6666667, 0.0, -10.932948]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.077026114, -0.00031794273, 0.044363387, 2.6163738],
+              [0.05370277, -0.52291006, 0.089792445, 3.3207479]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07622159, 0.0, 0.045732964, 2.604746],
+              [0.04983588, -0.5244635, 0.08305978, 3.3854384]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 4],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [7.2664235e-09, 0.0, 0.08888889, -1.0081654],
+              [0.08109716, -0.5271316, -6.6294708e-09, 2.1722054]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07703113, 0.00029298323, 0.044354867, -4.6274333],
+              [0.049618453, -0.52453077, -0.082427844, 5.400872]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07622161, 0.0, 0.04573294, -4.615589],
+              [0.05326574, -0.5231883, -0.088776276, 5.33937]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0770261, -0.00031794273, -0.044363417, -2.6125267],
+              [-0.05370281, -0.52291024, -0.08979243, 5.98051]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.076221585, 0.0, -0.045732975, -2.5694454],
+              [-0.04983592, -0.5244635, -0.083059825, 5.7822447]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 9],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-7.2664235e-09, 0.0, -0.08888889, 0.001587683],
+              [-0.08109719, -0.5271316, 6.629473e-09, 7.6854234]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07703113, 0.00029298326, -0.044354863, 2.6113093],
+              [-0.04961845, -0.52453095, 0.08242785, 5.759436]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0762216, 0.0, -0.04573295, 2.530756],
+              [-0.053265765, -0.5231883, 0.088776305, 5.9604344]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.086575076, -0.00010346946, 0.050013475, 2.9279222],
+              [0.23907858, -0.24331199, 0.40998188, 1.0648092]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 13],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [2.0084745e-08, -5.955008e-09, 0.1, -0.9915902],
+              [0.4770279, -0.23851389, -3.8995722e-08, -6.9593806]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0865852, 9.311851e-05, 0.049995974, -4.9477596],
+              [0.23930392, -0.24331135, -0.40985087, 3.0626385]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.086575076, -0.00010344473, -0.05001346, -2.9333837],
+              [-0.23907848, -0.24331203, -0.40998194, 16.301834]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [3.735292e-09, 5.9550094e-09, -0.1, 0.0025581908],
+              [-0.47702786, -0.23851395, -3.202192e-08, 25.475225]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.086585194, 9.310942e-05, -0.049995985, 2.8948536],
+              [-0.23931189, -0.24331133, 0.40984622, 16.313992]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 22],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, -0.6665811],
+              [-1.3624543e-08, 0.0, -0.16666667, 0.5000005]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 23],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, -0.6665811],
+              [-1.3624543e-08, 0.0, -0.16666667, 0.5000005]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [1, 1, 0, 26],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, -0.6665811],
+              [-1.3624543e-08, 0.0, -0.16666667, 0.5000005]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [6, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-9.58328e-10, -2.555542e-09, 0.041666668, -0.49999994],
+              [-0.036529683, 0.013698628, 9.583281e-10, 0.020539587]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_staged_sd_texture.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0024698216, 0.00092617865, 0.060135696, -0.5573603],
+              [-0.048194997, 0.01807312, 0.003912992, -0.0874411]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [6, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0025279801, -0.009602365, 0.039148126, -0.16391267],
+              [-0.039129212, 0.009638361, 0.00252798, 0.16265288]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_staged_sd_texture.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0042787683, -0.01263, 0.052448858, -0.08289002],
+              [-0.053664897, 0.0112983035, 0.010789334, 0.14968526]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [6, 1, 0, 18],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.013666088, 0.03655802, -0.021678414],
+              [-0.041666668, 0.0, 0.0, 0.5]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_staged_sd_texture.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0034368855, -0.017678898, 0.047292653, 0.09382901],
+              [-0.060567014, -0.0031125804, 0.0083264345, 0.65407145]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [6, 1, 0, 19],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0025279804, -0.009602363, 0.03914813, -0.1639078],
+              [-0.039129205, -0.009638362, -0.0025279804, 0.8373522]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_staged_sd_texture.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.010733938, -0.011039952, 0.052865904, -0.13852806],
+              [-0.060092203, -0.016722502, 0.0034399475, 1.130428]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [6, 1, 0, 20],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.677074e-09, -4.472198e-09, 0.041666668, -0.49999985],
+              [-0.036529683, -0.013698629, -1.6770741e-09, 0.9794707]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_staged_sd_texture.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.008496145, 0.0031860464, 0.060135692, -0.6364471],
+              [-0.05800471, -0.021751765, 0.003912988, 1.3064595]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [6, 1, 0, 21],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0025279797, 0.009602367, 0.039148126, -0.8360973],
+              [-0.039129212, -0.009638358, 0.00252798, 0.83735704]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_staged_sd_texture.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.003436886, 0.016677404, 0.060135696, -1.108663],
+              [-0.060567018, -0.014918946, 0.003912989, 1.0673016]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [6, 1, 0, 22],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0025279797, 0.009602367, 0.039148126, -0.83609235],
+              [-0.039129212, 0.009638357, -0.0025279797, 0.16264795]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_staged_sd_texture.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0030182807, 0.015087359, 0.06055274, -1.0530097],
+              [-0.053190082, 0.013101849, -0.003436396, 0.0865459]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [6, 1, 0, 23],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac_1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.013666089, 0.03655802, -0.9783317],
+              [-0.041666664, 0.0, 0.0, 0.49999997]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_staged_sd_texture.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0034368865, 0.02176845, 0.058232564, -1.2868565],
+              [-0.06056702, -0.00054576865, -0.0014599803, 0.5642208]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [26, 1, 0, 0],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.16, -2.6490402],
+              [0.25242192, -0.61703134, 0.0, -22.457592]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [26, 1, 0, 1],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.16, -2.63372],
+              [-0.25242192, -0.61703134, 0.0, -15.450233]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [30, 1, 0, 0],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08061936, 0.0, -0.13820462, -114.496735],
+              [0.0, -0.6666667, 0.0, -515.9186]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [30, 1, 0, 1],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.080619365, 0.0, -0.13820462, -114.496735],
+              [8.703405e-09, -0.6666667, -5.076986e-09, -515.9186]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [30, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08061936, 0.0, 0.13820462, 116.48555],
+              [-9.27959e-09, -0.6666667, -5.4130935e-09, -527.9048]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [30, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08061936, 0.0, 0.13820462, 116.48555],
+              [0.0, -0.6666667, 0.0, -527.9048]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [30, 1, 0, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08061937, 0.0, 0.13820462, 112.51346],
+              [0.0, -0.6666667, 0.0, -527.938]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [30, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.080619365, 0.0, 0.13820462, 112.51346],
+              [9.279591e-09, -0.6666667, -5.4130953e-09, -527.938]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [30, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.080619365, 0.0, -0.13820462, -117.5385],
+              [-8.703405e-09, -0.6666667, -5.0769864e-09, -527.9109]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [30, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.080619365, 0.0, -0.13820462, -117.5385],
+              [0.0, -0.6666667, 0.0, -527.9109]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07702612, -0.00031794273, -0.044363376, 2.6244085],
+              [-0.053702757, -0.52291006, -0.08979245, 3.3162115]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0762216, 0.0, -0.045732953, 2.6127808],
+              [-0.049835864, -0.5244635, -0.08305979, 3.3809018]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 4],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [7.2664235e-09, 0.0, -0.08888889, -1.0066631],
+              [-0.08109716, -0.5271316, -6.6294708e-09, 2.1712863]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07703112, 0.00029298323, -0.04435488, -4.6208286],
+              [-0.049618464, -0.52453077, 0.08242784, 5.4004326]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0762216, 0.0, -0.045732953, -4.6089845],
+              [-0.053265754, -0.5231883, 0.08877627, 5.33893]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07702611, -0.00031794273, 0.0443634, -2.612527],
+              [0.053702794, -0.52291024, 0.08979244, 5.9805093]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07622159, 0.0, 0.045732964, -2.5694456],
+              [0.04983591, -0.5244635, 0.08305983, 5.782244]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 9],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-7.2664235e-09, 0.0, 0.08888889, 0.0015871889],
+              [0.08109719, -0.5271316, 6.629473e-09, 7.6854234]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07703113, 0.00029298326, 0.044354875, 2.600763],
+              [0.049618464, -0.52453095, -0.082427844, 5.7705455]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07622159, 0.0, 0.04573296, 2.5575645],
+              [0.05326578, -0.5231883, -0.08877629, 5.957038]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08657509, -0.00010346946, -0.050013464, 2.9279225],
+              [-0.23907852, -0.24331199, -0.40998194, 1.0648115]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 13],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-3.735293e-09, -5.955008e-09, -0.1, -0.9915896],
+              [-0.4770279, -0.23851389, -3.8995722e-08, -6.9593806]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.086585194, 9.311851e-05, -0.04999599, -4.947759],
+              [-0.23930398, -0.24331135, 0.4098508, 3.0626364]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08657508, -0.00010344473, 0.050013445, -2.9333842],
+              [0.23907842, -0.24331203, 0.409982, 16.301832]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-2.0084745e-08, 5.9550094e-09, 0.1, 0.002557635],
+              [0.47702786, -0.23851395, 1.1001336e-07, 25.475225]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08658519, 9.310942e-05, 0.049996, 2.8948534],
+              [0.23931196, -0.24331133, -0.4098462, 16.313995]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 20],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, -0.6665811],
+              [-1.3624543e-08, 0.0, 0.16666667, 0.49999952]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [45, 1, 0, 23],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, -0.6665811],
+              [-1.3624543e-08, 0.0, 0.16666667, 0.49999952]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.077026114, -0.00031794273, 0.044363387, 2.6218755],
+              [0.05370277, -0.52291006, 0.089792445, 12.731003]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07622159, 0.0, 0.045732964, 2.6045249],
+              [0.04983588, -0.5244635, 0.08305978, 12.823655]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 4],
+        "triangles": 7,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [7.2664235e-09, 0.0, 0.08888889, -0.9969962],
+              [0.08109716, -0.5271316, -6.6294708e-09, 11.660575]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07703113, 0.00029298323, 0.044354867, -4.626103],
+              [0.049618453, -0.52453077, -0.082427844, 14.841987]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07622161, 0.0, 0.04573294, -4.608985],
+              [0.05326574, -0.5231883, -0.088776276, 14.75632]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0770261, -0.00031794273, -0.044363417, -2.6068037],
+              [-0.05370281, -0.52291024, -0.08979243, 15.392894]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.076221585, 0.0, -0.045732975, -2.5694454],
+              [-0.04983592, -0.5244635, -0.083059825, 15.222588]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 9],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-7.2664235e-09, 0.0, -0.08888889, 0.001587683],
+              [-0.08109719, -0.5271316, 6.629473e-09, 17.173792]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07703113, 0.00029298326, -0.044354863, 2.6094568],
+              [-0.04961845, -0.52453095, 0.08242785, 15.213427]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0762216, 0.0, -0.04573295, 2.5715318],
+              [-0.053265765, -0.5231883, 0.088776305, 15.3757515]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.086575076, -0.00010346946, 0.050013475, 2.9297848],
+              [0.23907858, -0.24331199, 0.40998188, 5.444425]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 13],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [2.0084745e-08, -5.955008e-09, 0.1, -0.9915901],
+              [0.4770279, -0.23851389, -3.8995722e-08, -2.6661305]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0865852, 9.311851e-05, 0.049995974, -4.9494357],
+              [0.23930392, -0.24331135, -0.40985087, 7.4422426]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.086575076, -0.00010344473, -0.05001346, -2.931522],
+              [-0.23907848, -0.24331203, -0.40998194, 20.681452]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [3.735292e-09, 5.9550094e-09, -0.1, 0.0025580837],
+              [-0.47702786, -0.23851395, -3.202192e-08, 29.768476]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.086585194, 9.310942e-05, -0.049995985, 2.8931777],
+              [-0.23931189, -0.24331133, 0.40984622, 20.693596]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 20],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, 2.333419],
+              [-1.3624543e-08, 0.0, -0.16666667, 0.5000005]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [67, 1, 0, 23],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, 2.333419],
+              [-1.3624543e-08, 0.0, -0.16666667, 0.5000005]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [68, 1, 0, 0],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-2.6159123e-08, 0.0, -0.16, -2.6490402],
+              [-0.25242192, -0.61703134, 4.1269598e-08, -22.457592]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [68, 1, 0, 1],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-2.6159123e-08, 0.0, -0.16, -2.63372],
+              [0.25242192, -0.61703134, -4.1269598e-08, -15.450232]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07702612, -0.00031794273, -0.044363376, 2.6186485],
+              [-0.053702757, -0.52291006, -0.08979245, 12.7172165]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0762216, 0.0, -0.045732953, 2.601298],
+              [-0.049835864, -0.5244635, -0.08305979, 12.809869]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 4],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [7.2664235e-09, 0.0, -0.08888889, -0.99699575],
+              [-0.08109716, -0.5271316, -6.6294708e-09, 11.660575]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07703112, 0.00029298323, -0.04435488, -4.6261024],
+              [-0.049618464, -0.52453077, 0.08242784, 14.841987]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0762216, 0.0, -0.045732953, -4.6089845],
+              [-0.053265754, -0.5231883, 0.08877627, 14.75632]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07702611, -0.00031794273, 0.0443634, -2.6176505],
+              [0.053702794, -0.52291024, 0.08979244, 15.393528]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.07622159, 0.0, 0.045732964, -2.5802922],
+              [0.04983591, -0.5244635, 0.08305983, 15.223221]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 9],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-7.2664235e-09, 0.0, 0.08888889, 0.0015871889],
+              [0.08109719, -0.5271316, 6.629473e-09, 17.173792]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07703113, 0.00029298326, 0.044354875, 2.6113484],
+              [0.049618464, -0.52453095, -0.082427844, 15.229118]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07622159, 0.0, 0.04573296, 2.5734234],
+              [0.05326578, -0.5231883, -0.08877629, 15.391443]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08657509, -0.00010346946, -0.050013464, 2.929785],
+              [-0.23907852, -0.24331199, -0.40998194, 5.4444275]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 13],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-3.735293e-09, -5.955008e-09, -0.1, -0.9915895],
+              [-0.4770279, -0.23851389, -3.8995722e-08, -2.6661305]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.086585194, 9.311851e-05, -0.04999599, -4.9494357],
+              [-0.23930398, -0.24331135, 0.4098508, 7.44224]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08657508, -0.00010344473, 0.050013445, -2.9315221],
+              [0.23907842, -0.24331203, 0.409982, 20.681448]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-2.0084745e-08, 5.9550094e-09, 0.1, 0.0025575277],
+              [0.47702786, -0.23851395, 1.1001336e-07, 29.768476]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08658519, 9.310942e-05, 0.049996, 2.8931775],
+              [0.23931196, -0.24331133, -0.4098462, 20.693598]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 20],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, 2.333419],
+              [-1.3624543e-08, 0.0, 0.16666667, 0.49999952]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [121, 1, 0, 23],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, 2.333419],
+              [-1.3624543e-08, 0.0, 0.16666667, 0.49999952]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.04436337, -0.00031794273, 0.07702613, 2.6212416],
+              [0.08979246, -0.52291006, -0.05370275, 8.027499]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.045732945, 0.0, 0.0762216, 2.6067524],
+              [0.083059795, -0.5244635, -0.049835857, 8.106171]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 4],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08695652, 0.0, 1.4216915e-08, -0.9913675],
+              [1.32589415e-08, -0.5271316, -0.08109716, 6.9169517]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.044354886, 0.00029298323, -0.07703112, -4.6276894],
+              [-0.08242783, -0.52453077, -0.04961847, 10.122652]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.04573296, 0.0, -0.07622159, -4.6132083],
+              [-0.08877627, -0.5231883, -0.05326576, 10.0490675]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.044363398, -0.00031794273, -0.077026114, -2.6134372],
+              [-0.089792445, -0.52291024, 0.053702787, 10.688537]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.045732956, 0.0, -0.07622159, -2.5732174],
+              [-0.08305984, -0.5244635, 0.0498359, 10.504251]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 9],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, -1.4532847e-08, 0.0015869419],
+              [-1.3258946e-08, -0.5271316, 0.08109719, 12.429607]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.044354882, 0.00029298326, 0.07703112, 2.596736],
+              [0.08242784, -0.52453095, 0.04961847, 10.485343]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.045732968, 0.0, 0.07622159, 2.556174],
+              [0.08877629, -0.5231883, 0.053265788, 10.659752]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.050013456, -0.00010346946, 0.08657509, 2.928854],
+              [0.40998194, -0.24331199, -0.23907848, 3.2546206]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 13],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1, -5.955008e-09, 4.4394333e-09, -0.9915893],
+              [7.7991444e-08, -0.23851389, -0.4770279, -4.8127556]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.049995996, 9.311851e-05, -0.08658519, -4.9485974],
+              [-0.4098508, -0.24331135, -0.23930402, 5.252437]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.050013438, -0.00010344473, -0.08657509, -2.9324532],
+              [-0.409982, -0.24331203, 0.23907839, 18.49164]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1, 5.9550094e-09, -2.8259471e-08, 0.0025573035],
+              [-1.4900908e-07, -0.23851395, 0.47702786, 27.621851]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.049996007, 9.310942e-05, 0.08658518, 2.8940153],
+              [0.40984616, -0.24331133, 0.239312, 18.503798]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 20],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, 0.8334189],
+              [-0.16666667, 0.0, -2.7249087e-08, 0.49999908]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [134, 1, 0, 23],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, 0.8334189],
+              [-0.16666667, 0.0, -2.7249087e-08, 0.49999908]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.044363383, -0.00031794273, -0.07702612, 2.6474395],
+              [-0.0897925, -0.52291036, 0.053702794, 8.023167]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.045732956, 0.0, -0.07622159, 2.6329503],
+              [-0.08305979, -0.5244635, 0.049835872, 8.101833]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 4],
+        "triangles": 7,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08888889, 0.0, 0.0, -0.996996],
+              [0.0, -0.5271316, 0.08109716, 6.91639]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.044354875, 0.00029298323, 0.07703113, -4.623464],
+              [0.082427934, -0.52453136, 0.049618516, 10.1212225]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.045732945, 0.0, 0.0762216, -4.6089864],
+              [0.088776276, -0.5231883, 0.053265747, 10.047618]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.04436341, -0.00031794273, 0.07702611, -2.6096652],
+              [0.08979245, -0.52291036, -0.053702813, 10.686704]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.045732968, 0.0, 0.076221585, -2.5694454],
+              [0.08305983, -0.5244635, -0.049835913, 10.502416]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 9],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08888889, 0.0, 0.0, -0.005192002],
+              [0.0, -0.5271316, -0.08109719, 12.430942]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.044354867, 0.00029298326, -0.07703113, 2.602453],
+              [-0.08242791, -0.52453136, -0.049618497, 10.463889]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.045732953, 0.0, -0.0762216, 2.5618908],
+              [-0.0887763, -0.5231883, -0.053265773, 10.638289]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.050013468, -0.00010346946, -0.08657508, 2.9288538],
+              [-0.4099819, -0.24331199, 0.23907855, 3.2546182]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 13],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1, -5.955008e-09, 1.1910019e-08, -0.99158984],
+              [0.0, -0.23851389, 0.4770279, -4.8127556]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.04999598, 9.311851e-05, 0.086585194, -4.9485974],
+              [0.40985084, -0.24331135, 0.23930395, 5.2524395]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.050013453, -0.00010344473, 0.08657508, -2.932453],
+              [0.40998197, -0.24331203, -0.23907845, 18.491642]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1, 5.9550094e-09, 1.1910018e-08, 0.0025578593],
+              [7.101764e-08, -0.23851395, -0.47702786, 27.621851]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.049995992, 9.310942e-05, -0.08658519, 2.8940156],
+              [-0.4098462, -0.24331133, -0.23931192, 18.503796]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 20],
+        "triangles": 5,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, 0.8334189],
+              [0.16666667, 0.0, 0.0, 0.5]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [177, 1, 0, 23],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_badac.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -0.16666667, 0.0, 0.8334189],
+              [0.16666667, 0.0, 0.0, 0.5]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [195, 1, 0, 0],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08061938, 0.0, 0.1382046, -114.496735],
+              [0.0, -0.6666667, 0.0, -515.9186]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [195, 1, 0, 1],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.08061939, 0.0, 0.1382046, -114.496735],
+              [-8.703404e-09, -0.6666667, 5.0769877e-09, -515.9186]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [195, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.080619335, 0.0, -0.13820463, 116.48555],
+              [9.279591e-09, -0.6666667, 5.413092e-09, -527.9048]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [195, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.080619335, 0.0, -0.13820463, 116.48555],
+              [0.0, -0.6666667, 0.0, -527.9048]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [195, 1, 0, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.080619395, 0.0, -0.1382046, 112.51346],
+              [0.0, -0.6666667, 0.0, -527.938]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [195, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08061939, 0.0, -0.1382046, 112.51346],
+              [-9.27959e-09, -0.6666667, 5.413097e-09, -527.938]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [195, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08061934, 0.0, 0.13820463, -117.5385],
+              [8.703406e-09, -0.6666667, 5.076985e-09, -527.9109]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [195, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_staged_sd_wall3.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08061934, 0.0, 0.13820463, -117.5385],
+              [0.0, -0.6666667, 0.0, -527.9109]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "faceForward": {
+    "rule": "MDAT V010 md_Flags (u32 after 'MDATV010', Model.cpp CModelData::Read_t): MF_HALF_FACE_FORWARD (1<<3) keeps the model Y axis and turns it to the viewer; MF_FACE_FORWARD (1<<0) aligns the model with the view axes keeping only its banking (RenderModel.cpp PrepareView)",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Mdl/fire2/001.mdl",
+        "sha256": "dabdfa75d46515412cc7100b586421044a92f9eba70c460fbf3cbf5429638c37",
+        "mdFlags": "0x00000019",
+        "mode": "half",
+        "entities": [1121, 1122, 1213, 1214, 1276, 1277, 1339, 1340, 1401, 1402, 1530, 1531, 1799, 1800, 1801, 1803, 1805, 1833, 1834, 1836, 1838, 1840, 1842, 1844, 2016, 2019, 2020, 2021, 2025, 2027, 2029, 2031, 2033, 2034, 2047, 2049]
+      },
+      {
+        "sourceModel": "ModelsSV/Mdl/lensflare/lnsflare.mdl",
+        "sha256": "68da5aa785cefd644d5e47947e53172576d3b0b5e19d4dc275160386378ba94d",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [1116, 1207, 1270, 1333, 1395, 1524]
+      }
+    ]
+  },
+  "litColor": {
+    "rule": "lit main-pass polygons (not full-bright/translucent/scrolling) whose opaque/shade base layer colour is not white: texture x bpt_colColor (RenCache.cpp SetOneTextureParameters spo_acolColors[0], DrawPort_RenderScene.cpp RSSetTextureColors); scrolling and translucent polygons apply the colour of their own style",
+    "triangles": 0,
+    "groups": []
+  },
+  "alphaKey": {
+    "rule": "only BPOF_TRANSPARENT polygons alpha-test their texture (RenCache.cpp:676 SPOF_TRANSPARENT -> GF_KEY -> gfxEnableAlphaTest, DrawPort_RenderScene.cpp:465/1597); the level GLB alpha-tests every polygon of an alpha texture (MASK), so the other lit polygons of those materials are drawn without the test",
+    "transparentPolygons": [],
+    "transparentTriangles": 0,
+    "opaqueTriangles": 29,
+    "opaqueTextures": {
+      "SD_brick1.tex": 7,
+      "SD_wall3.tex": 22
+    },
+    "keptBlendBaseLayerTriangles": {},
+    "keptBlendBaseLayerPolygons": [],
+    "keptBlendBaseLayerNote": "base layers with Blend/Add blending keep the GLB alpha test: the engine blends them in the opaque span-buffer pass (not reproduced)"
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed: Serious Engine Render.cpp background projection + ENF_BACKGROUND",
+    "backgroundEntitiesAndViewer": "source-backed: decoded WSTA/BGVW, ENT4 en_ulFlags, ENs2 placement",
+    "engineHiddenRule": "source-backed: RenCache.cpp portal/invisible handling (same rule as wld_build_glb --cull-engine-hidden)",
+    "fullBrightRule": "source-backed: RenCache.cpp:624 no shadow map for BPOF_FULLBRIGHT",
+    "layerColorAndBlend": "source-backed for blend 0-3 (Brush.h BPT_BLEND_*); rows >= 4 named from public WorldBase.es only",
+    "textureScroll": "applied: offsets 1-7/37-45 and rotations 17-25/27-35 byte-verified in CWorldBase_OnWorldRender (entitiesmp 0x1D8580; 17/18 are 0.25/0.5 deg/s in build 1026); water 11-15 follow the public WorldBase.es",
+    "extraTextureLayers": "background polygons: source-backed layer UV (CMappingDefinition + mex) and blend 1/3 (Shade = 2*src*dst, Add); other polygons: only the GLB base layer"
+  }
+}

@@ -1,0 +1,2826 @@
+{
+  "schema": "rakion-player-arrow-selection-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_player_arrow_selection_native.py",
+  "build": 1026,
+  "sources": {
+    "originalSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "decodedDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+    "protectedImports": {
+      "ok": true,
+      "sourceBuild": 1026,
+      "executedOriginalCode": false,
+      "emulatedOriginalCode": false,
+      "programDataSha256": "e57e7a466fabf702600c267c069cf9be523ef54963c13497411a61a18bad75da",
+      "originalMetadataRva": "0x4cee0f",
+      "metadataBytes": 52903,
+      "metadataSha256": "bd4c44f8529ef80a4d88826455f64bd1558ed22612922e3d3bdef94b24765dfc",
+      "protectedTableBytes": 47459,
+      "protectedTableSha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148",
+      "imports": 1180,
+      "liveEngineExportMatches": 973,
+      "selectedIdentities": [
+        {
+          "iatRva": 2831796,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 53184
+        },
+        {
+          "iatRva": 2831824,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?FindFirstAnimationID@CModelInstance@@QAEJXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1411328
+        },
+        {
+          "iatRva": 2833716,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?GetKeyCmd@CKeyCommand@@QAEJXZ",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610176
+        },
+        {
+          "iatRva": 2833720,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?SetKeyCmd@CKeyCommand@@QAEXJ@Z",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610144
+        },
+        {
+          "iatRva": 2833724,
+          "module": "Engine.dll",
+          "kind": 6,
+          "name": "?AddKeyCmd@CKeyCommand@@QAEXJ@Z",
+          "nativeWrapperRequested": false,
+          "engineExportRva": 1610160
+        }
+      ],
+      "thirdSection": {
+        "rva": "0x37e000",
+        "nativeDecodedBytes": 86016,
+        "consumedBytes": 26671,
+        "huffmanRebuilds": 4,
+        "sha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4"
+      },
+      "productionGameplayAuthorityGranted": false
+    },
+    "originalCodeExecutedOrEmulated": false
+  },
+  "inheritedArrowResourceProof": {
+    "sha256": "695b4e93ea1acf86747d49fea896a5719c9ec9fc99988e0519f172c7d05bc655",
+    "claims": 6,
+    "pins": 88,
+    "joins": 20
+  },
+  "claims": [
+    {
+      "id": "arrow.selection-per-carrier",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "ShootWeapon calls actual weapons owner GetPlayer, GetPlayerAnimator and GetFileName_RangeWeapon inside the carrier loop after CreateEntity and before Initialize. The returned filename is copied into the same EInitRangeWeapon +10; InitRangeWeapon retains it in entity+378 and state1 loads that retained name. The loop back-edge samples again for the next carrier. This is per-carrier launch selection, not delivery-time reselection or a proof of all external later mutations."
+    },
+    {
+      "id": "arrow.default-initialization-dispatch",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The registered CPlayer DLLClass factory allocates and invokes CPlayer constructor, which installs vtable2dda38. Successful CEntityClass::New calls the factory and returned virtual+28, selecting CPlayer::SetDefaultProperties1398d0. That initializer writes0 to secondary model ID+4d4. The inherited selector reads that same field when the character secondary item ID is0. This proves the default on this initialization path, not an immutable property of every later actor."
+    },
+    {
+      "id": "arrow.default-property-overrides",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "CPlayer copy construction and assignment copy+4d4. Its descriptor registers property19133, type9, offset4d4. Engine ReadProperties resolves exact ID/type through entity class/DLL descriptor; type9 reaches the four-byte stream store to this+registered offset. Serialized properties can therefore replace the initialized0. No claim that all indirect writes or actual map/network serialized values have been enumerated."
+    },
+    {
+      "id": "arrow.equipment-and-role-resources",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Fresh inherited Items.dat decode reaches exact EOF with915 rows;28 Archer secondary item IDs select18 folders through the typed ItemInfo+4f7 model filename and FileDir path. Archer Standard default model0 is distinct from equipped2510; Chaos form1 selects its fixed folder independently of secondary equipment. Flying name is PR_Arrow.smc, held name Arrow.smc. Across20 source folder pairs,19 share every BM/BS/BA/TEX payload; Golden Bow2525/2526 held uses its Golden texture while flying uses RedMoon. Every held file lacks OFFSET; every flying file declares0,0,0,-90,0,0. Payload equality does not erase different placement/collision declarations."
+    },
+    {
+      "id": "arrow.held-model-attachment",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "SetWeaponOn(2) first removes WEAPON02, constructs GetFileName_Weapon02, resolves Weapon02_ON against the actual player root skeleton LOD0, and loads a separately named WEAPON02 child through AddSkaChild. The child is appended then its parent bone is set when the resolved ID is not minus-one. No explicit scale is applied by these attachment helpers. SetWeaponOff(2) removes WEAPON02 and clears animator188. Native model/parser/renderer transforms and bone-pose cache remain separate from this name/attachment contract."
+    },
+    {
+      "id": "arrow.held-switch-policy",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "SetWeapon clears change flag144 and, for protected form1/class1 (Chaos Archer), selects weapon2 then calls SetWeaponOn(2), leaving the child attached initially. ChangeWeapon sets144 and UpdateWeaponChange clears it after its end-time comparison. UpdateWeaponShoot, called after UpdateWeaponChange in Player Update, toggles only when144==0, weapons128==2 and action14c is18 or19. Player IsFlagOn tests Weapon02_Switch relative Y strictly greater thanf32 0.09999990463256836: true removes WEAPON02, false calls SetWeaponOn(2). There is no form gate in this toggle. Missing model/bone returns zero in this position helper. Native secondary attack uses27 for Range_Draw,26 for Range_Standby and18 for Range_Shoot; Chaos dispatches a separate attack body whose class1 path uses the shared ChangeAttack02State name/action table. Draw/standby must not be relabeled18/19. Native animation/cache cadence and complete weapon-change/action scheduling are not asserted."
+    },
+    {
+      "id": "arrow.held-instance-color",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "After attaching WEAPON02, SetWeaponOn(2) calls GetColor(5), resolves the named child and passes that word to SetModelColor. GetColor returnsffffffff for form1 Chaos or a zero secondary item; otherwise character field4c+40*5=114 selects ItemInfo and returns its first dword. The serialized color reader writes ItemInfo+0 and inherited typed copy/map lookup retains it. All28 original Archer secondary color words are recorded. Engine SetModelColor stores the word at model+f0 and recursively visits children. SKA shader setup forwards model+f0 to shaSetModelColor. The named shaCalculateLight helper byte-swaps packed RRGGBBAA words to ascending RGBA memory, multiplies selected surface and model channels and shifts each product right8 before lighting. This bounded prelight product is floor(surfaceByte*modelByte/256); it does not prove the complete selected shader/GPU call path, lighting, opacity branch, color space or final pixels, nor a flying-arrow color consumer."
+    }
+  ],
+  "nativePins": [
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x177e80",
+      "bytes": 7,
+      "meaning": "CPlayerWeapons actual owner getter",
+      "sha256": "c4ead592093c82fcaec09324e11beabd00c48b6e26ef7f17fbd1695949037ade"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1356c0",
+      "bytes": 23,
+      "meaning": "Actual player animator and weapons accessors",
+      "sha256": "eef57130a0b58e400b71fc79bb13b04d0c4721125da068fcfaa05ad3278b3c7f"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x179a40",
+      "bytes": 3197,
+      "meaning": "Whole ShootWeapon normal/Chaos loop including per-carrier selector/event copy/Initialize and back-edge",
+      "sha256": "5fc8c673d90427ac4c99176d8bdbd6e170812e54021eee1824ff284f877076e1"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19d460",
+      "bytes": 252,
+      "meaning": "InitRangeWeapon copies event filename to entity378",
+      "sha256": "500497738b7bb7441a62a9e7be3ad9c8b67e5955de01cd6f0399f23556de67bf"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19db30",
+      "bytes": 186,
+      "meaning": "Range state initializes model from retained entity378",
+      "sha256": "2aa87e33027bdf643414672b3725598e2b74244ffc74c71b43f4ad2488bcf01f"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38da98",
+      "bytes": 48,
+      "meaning": "CPlayer DLLClass descriptor property table and property count",
+      "sha256": "fff05e40c41a3568228ff6329e70a211f655e0045d1a722b04e593a02851e41d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29e560",
+      "bytes": 91,
+      "meaning": "CPlayer descriptor registration writes factory1615f0 to descriptor+30",
+      "sha256": "0a0adc8efd8fa116167f71bfd71d3cce54e32b8a5478276ffea4245ea2a91efe"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1615f0",
+      "bytes": 89,
+      "meaning": "CPlayer factory allocation and constructor dispatch",
+      "sha256": "48d5b79fa4c3fde4f1d90d3700356568fe83401f6a8d7143606f37e2fe818ef8"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x158db0",
+      "bytes": 4897,
+      "meaning": "Whole CPlayer constructor installs concrete vtable and returns same ESI object",
+      "sha256": "43290b18c351695b7c33ccb57ca73752b57e43ee4b5a203ef77dadd9d1741ded"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dda38",
+      "bytes": 44,
+      "meaning": "CPlayer vtable default-properties slot28",
+      "sha256": "ef0514599270f29ed6acdce13771c406209d94cda745b825def45be18c8ceb7d"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12a8d0",
+      "bytes": 34,
+      "meaning": "CEntityClass New calls registered factory then returned entity virtual28",
+      "sha256": "36b3ebf624a53659d976ad5fb8fa98bca69d3f699dcde402ded7e4726e050b89"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1398d0",
+      "bytes": 270,
+      "meaning": "Player initializer stores zero into4d4 using zeroed EDI",
+      "sha256": "024dfd83a6663ae24bd515ff526bd8fb32168c333f8d3024b198e74aa6957757"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x223930",
+      "bytes": 385,
+      "meaning": "CPlayer copy constructor retains source4d4",
+      "sha256": "d411ec9e2dfb4e3bd5f321d7ba5b17dce7942f0cdd95cac6fc1e460b7bb54f64"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x224d30",
+      "bytes": 382,
+      "meaning": "CPlayer assignment retains source4d4",
+      "sha256": "9bb9bd08947b8ab2c77b44dac702e73569d569178456e3e685bcb016ec5ebfe2"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29d918",
+      "bytes": 36,
+      "meaning": "Player property19133 type9 registers offset4d4 in descriptor table",
+      "sha256": "8a407ca5d8982d270108aa2cae18ace1eb81ff6419e591cedefd8028bb091047"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x7150",
+      "bytes": 60,
+      "meaning": "CEntityProperty ctor stores type/id/offset",
+      "sha256": "bdef415a51b7d6785791a962085b6dbf99faf3d04510c3f3118f51ec40293d9b"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12e270",
+      "bytes": 140,
+      "meaning": "ReadProperties extracts serialized property type/id and resolves receiver property",
+      "sha256": "a5e712db67afa307bea8d5589f70f65bd0fd678c1ebb28a8d2ca449aaedfbdd3"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1212e0",
+      "bytes": 8,
+      "meaning": "Receiver property lookup forwards entity78 class",
+      "sha256": "49dcb25dfaad719d7318212a07b5290b3136b882d1a975fcd65680e59adf68c9"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12b380",
+      "bytes": 8,
+      "meaning": "Class property lookup forwards DLL descriptor20",
+      "sha256": "c5d47f675c6cce5e84f98360b23ea7f408a98701ce9704c3e898eb2f21dd1661"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12ac00",
+      "bytes": 179,
+      "meaning": "Descriptor property lookup exact ID/type normal path",
+      "sha256": "a325ee3298f76aaa99ad99e019dffdd780ea73eae12dac8717f80f14950f10c8"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12e4f1",
+      "bytes": 57,
+      "meaning": "Matched property type dispatch and four-byte destination store",
+      "sha256": "363753c469e33a07be4e99d404b30a3315860314ecbaa26e4c438e0f6b35c6a1"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12e7c0",
+      "bytes": 4,
+      "meaning": "Property type9 dispatch table destination12e515",
+      "sha256": "3a7405d2f16faa92d60df47796f559d783a73705b2b0bb3a43ec2839ac27dd7e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x16fd50",
+      "bytes": 252,
+      "meaning": "Held secondary filename uses same folder/name without PR_ prefix",
+      "sha256": "6342000eb39ad82dbc547913e3fcb04f778eb50a5e98e3ae2d4670f16b766de0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1732d0",
+      "bytes": 1146,
+      "meaning": "SetWeaponOn branch2 removes and reconstructs WEAPON02 child from held filename",
+      "sha256": "70e6d695234f5fea98cf4b35908bf684ea1cfbdef8dec2e884e5c190c0a79e96"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x16bc20",
+      "bytes": 105,
+      "meaning": "Animator bone ID forwards actual player",
+      "sha256": "73ba4fa8480146cdc699ee1f9572d25f73b19d1925ef3d4560d192c235992be9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x130dd0",
+      "bytes": 158,
+      "meaning": "Player bone ID resolves named root skeleton LOD0",
+      "sha256": "6615762e6f57cc8f23f791e94791e776ec4c0c8e90dc1be271e6937935f9f848"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x132db0",
+      "bytes": 33,
+      "meaning": "Player AddChild forwards current model, bone, filename and name",
+      "sha256": "72968ca24c1f2c369b97aa0e22f9a9d62320c74e30f8bd2395adfc2319fa2e17"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1dd0e0",
+      "bytes": 198,
+      "meaning": "AddSkaChild creates/obtains/names child, AddChild(-1), then sets requested parent bone if valid",
+      "sha256": "22dd20c8570eef6f1b5da159cd404d7ad8eb366425d784d4221fbe1d5e4eab74"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x157950",
+      "bytes": 13,
+      "meaning": "SetParentBone stores bone ID in model fielde8",
+      "sha256": "45a0a8c764e695301a7a5fdf1230a0457eaa5bd09e05a8344b25d6b75c91c35c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x159bc0",
+      "bytes": 38,
+      "meaning": "AddChild appends nonnull child and only applies positive bone argument",
+      "sha256": "73f9f45dd14f88c707a64bc8f52d58e027709d0e2dd4fc35b8d57dce2daad720"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x173750",
+      "bytes": 360,
+      "meaning": "SetWeaponOff2 removes child WEAPON02 and clears188",
+      "sha256": "29567d70793282d9799656216c00f24c5671959f376fdc9afa06eaf0ea652d3f"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x132de0",
+      "bytes": 109,
+      "meaning": "Player RemoveChild forwards current model and copied name",
+      "sha256": "407b65e6eca27145d3febd8b3d16045e098db128eeeb25825d696bfe3b6ffaa0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1dd430",
+      "bytes": 147,
+      "meaning": "RemoveSkaChild name lookup and RemoveChild invocation",
+      "sha256": "75cba7d0e5bd04c3c4404a6ff776320a94016e5939468468c9189f48b32c4506"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x174390",
+      "bytes": 97,
+      "meaning": "Held shoot update gates change flag/current weapon/action and switches visibility",
+      "sha256": "58eec9bce0c7a51f1e151cbe2ab15bb97eefbe00db40b05bfefe179fff769e91"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x16b940",
+      "bytes": 25,
+      "meaning": "IsRangeShooting exactly actions18 or19",
+      "sha256": "349aaf055abb7730244fe1f82608253249236e972241570308e4454b97685280"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x16bf40",
+      "bytes": 105,
+      "meaning": "Animator IsFlagOn forwards player",
+      "sha256": "abe12b028a972581ec38a98a5d82b8481e25abf0ac7f1c495d4f9b569fbfce47"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x147970",
+      "bytes": 129,
+      "meaning": "Player flag predicate compares returned relative Y strictly above native threshold",
+      "sha256": "f0c6b43266aa627f9d7310624277ac7c3f35ea5e1e651cb9ecbc738aecad3893"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x13cd60",
+      "bytes": 163,
+      "meaning": "Player bone relative position forwards current model; absent model returnszero",
+      "sha256": "124bacf72036349b053c54bb63f1f2d0a3a6201188101ec5476b4f118fda3b26"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x158db0",
+      "bytes": 113,
+      "meaning": "Named model bone position resolves string ID and forwards ID helper",
+      "sha256": "156ac5b1d4bb448b59d54aa6d8077e3d00581f83491efb9154badcecb5f2bb99"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x158d60",
+      "bytes": 79,
+      "meaning": "ID helper reads prepared relative position, zeroes missing result",
+      "sha256": "f8bc308a19002eca7b3b81a1acefc1ce309e239816103e985a794daf7161bbb8"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x168ef0",
+      "bytes": 649,
+      "meaning": "Prepared relative bone lookup and endpoint transform; full pose preparation outside scope",
+      "sha256": "24f1264cb226ded367d4e89b9b003c5fd8833545e99def58e11e6e39bf230cdb"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dd4a8",
+      "bytes": 4,
+      "meaning": "Exact flag threshold f32 0.09999990463256836",
+      "sha256": "f09290615c01ea284c1e1eca9de19305d737618621ab1db28f4af3220eae137d"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1738c0",
+      "bytes": 275,
+      "meaning": "SetWeapon clears change flag; form1/class1 forces secondary then attaches it",
+      "sha256": "1fe77449fe0e287f1692ad30de2c5ec6f7d66ceec502deb237aabc0294aebf9b"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x86c0",
+      "bytes": 200,
+      "meaning": "Protected reader normal path and special-manager ones caveat",
+      "sha256": "d7e5facacb49dffb1113a660c3748704d6bfb86425c1191d7b60d1c7b1833990"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x16cc70",
+      "bytes": 477,
+      "meaning": "ChangeWeapon sets change flag144 after request",
+      "sha256": "7f8c5dc355905ddc341c63d13cbda54665a17eaddbd59beaae36b3bb33ce67bc"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x172f00",
+      "bytes": 440,
+      "meaning": "UpdateWeaponChange clears flag when current tick reaches animation end",
+      "sha256": "f81e3a88ae1cdc5ad3398ec4cb36a3f5c382a9be9e59810222d08f8f12ddbaab"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x16c020",
+      "bytes": 21,
+      "meaning": "Animator end-time helper forwards actual model GetLastAnimEndTime",
+      "sha256": "ee51635b91959ae51bc13d8dab17d83fe3cb5500375255f3c12a7c6ad91e3caf"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x165542",
+      "bytes": 28,
+      "meaning": "Player Update calls weapon-change before weapon-shoot update",
+      "sha256": "ec8c7797ded9e05f60517b1d4b089687e329e08613e25649dc3b57ac4171ec2f"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dc72c",
+      "bytes": 9,
+      "meaning": "Held literal WEAPON02",
+      "sha256": "6417d028083f745b04906faf491fe25191724384734781080e2fd396c4fbcb93"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dc6e8",
+      "bytes": 12,
+      "meaning": "Held literal Weapon02_ON",
+      "sha256": "e310faaac37e7c425cea3df9cf827b2f78df79945df525f77bceb5f14e25a900"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2de7f4",
+      "bytes": 16,
+      "meaning": "Held literal Weapon02_Switch",
+      "sha256": "eb0e12455ef3aba1633b4dd4d077be9d8dde9eee5aabcf694967d6310dad1ff3"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x195a0",
+      "bytes": 34,
+      "meaning": "Protected scalar value getter forwards normal/special reader",
+      "sha256": "ca4683b2880fd4f9296ecdc70952d4404bc4e3e0ac8d1933d12da7b65d3306e6"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x174970",
+      "bytes": 358,
+      "meaning": "AnimatePlayer form0 secondary versus form1 Chaos attack dispatch",
+      "sha256": "17bc949869b04be69bdf813ce7152532e16e6ade13c5fb50544ef06703e4ee47"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x16eac0",
+      "bytes": 2864,
+      "meaning": "Full Standard secondary attack state machine: Draw27,Standby26,Shoot18; other-class alternate19",
+      "sha256": "2e5394b50aaddf7fe5a6325153006dfe4260ddf1270fbb9d62358c0dc065dd73"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x171f50",
+      "bytes": 2668,
+      "meaning": "Full Chaos attack body and state/class dispatch tables through class1 draw and shoot cases",
+      "sha256": "7e3bbc61cc5cd0759ce927b27c3d77ca107bd6753a8231beafa9f49645c0571c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x16dd40",
+      "bytes": 2880,
+      "meaning": "ChangeAttack02State action/name table and final14c assignment",
+      "sha256": "d1d08161ee24a41847422a4030860bb9ff8bf622e17d759333b5d04d46c0c14c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x148b10",
+      "bytes": 113,
+      "meaning": "GetColor5 returns white for Chaos/default or equipped ItemInfo first dword",
+      "sha256": "57aa974139d526605195ed23abd03a4bbcd61f06fc4c547f903bbf0bfa834965"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x227863",
+      "bytes": 202,
+      "meaning": "Serialized record prefix/color reader writes current ItemInfo base+0",
+      "sha256": "986aed299f0d8bba2ffebec83a7cc7d35b7bdcf70a48358cc1d33f17450b5250"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x158c00",
+      "bytes": 60,
+      "meaning": "SetModelColor writes model f0 and recursively children",
+      "sha256": "cde20e27e2c6aadd4296edb7166b031fb7405c1bc57abfa1bd6317d5f04d2cb1"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2de508",
+      "bytes": 11,
+      "meaning": "Original animation literal Range_Draw",
+      "sha256": "6afab2555926222956d2440d4ca518175064fd38baa08340c0e354724d48380c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2de4c4",
+      "bytes": 14,
+      "meaning": "Original animation literal Range_Standby",
+      "sha256": "c74d30792ffba34ca1b1eac595d81246fcabbfa4b7b531d87ed1ec0ff604e144"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2de4a8",
+      "bytes": 12,
+      "meaning": "Original animation literal Range_Shoot",
+      "sha256": "bc297b1cfb2e3838458e1f5a2288775ad346e39e8330e38d12654c427feb4fee"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x164143",
+      "bytes": 362,
+      "meaning": "SKA shader setup forwards rendered modelinstance+f0 plus surface color array",
+      "sha256": "ae9d4b05acc691dfc816a1f2f300b0d88bf7f3a88451692accff4de8f1213a5c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x89800",
+      "bytes": 13,
+      "meaning": "shaSetModelColor stores packed model word",
+      "sha256": "5ba6865f5c614af77bfa86d1cbe8fe260913cd50fc4911070699cced8ad5a830"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x897b0",
+      "bytes": 20,
+      "meaning": "shaSetSurfaceColors stores array and count",
+      "sha256": "957a79bb0d63a51875a267d189e47547f0d2f8aacfeed51af4e6c9008fc48f8d"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x898a0",
+      "bytes": 39,
+      "meaning": "shaSetColor selects surface word or white fallback",
+      "sha256": "8bd644241158c0078801cb7c13419f4253ed2dc1949d547d7e3e7654310ff2a8"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x5b860",
+      "bytes": 23,
+      "meaning": "Packed COLOR conversion bswaps into ascending RGBA byte memory",
+      "sha256": "634fac72445a4018239f2645e90cd47343cb368f081304d299c9742f211664fc"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x8ba40",
+      "bytes": 119,
+      "meaning": "shaCalculateLight prelight multiplies surface/model bytes then shifts each by8",
+      "sha256": "87ef0681f7f9cbe8c5ebbbc72970fa946868d140edf3972b48b893f188781a0f"
+    }
+  ],
+  "liveJoins": [
+    {
+      "iatRva": "0x2b3354",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "??0CEntityProperty@@QAE@W4PropertyType@0@PAVCEntityPropertyEnumType@@KJPADDKK@Z",
+      "liveRva": "0x7150"
+    },
+    {
+      "iatRva": "0x2b3034",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?GetModelInstance@CEntity@@QAEPAVCModelInstance@@XZ",
+      "liveRva": "0x5f20"
+    },
+    {
+      "iatRva": "0x2b379c",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?CreateModelInstance@@YAPAVCModelInstance@@VCTString@@@Z",
+      "liveRva": "0x15a6d0"
+    },
+    {
+      "iatRva": "0x2b3e10",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?ObtainModelInstance_t@@YAXAAVCModelInstance@@ABVCTString@@@Z",
+      "liveRva": "0x15af50"
+    },
+    {
+      "iatRva": "0x2b35c4",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?AddChild@CModelInstance@@QAEXPAV1@J@Z",
+      "liveRva": "0x159bc0"
+    },
+    {
+      "iatRva": "0x2b3984",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?SetParentBone@CModelInstance@@QAEXJ@Z",
+      "liveRva": "0x157950"
+    },
+    {
+      "iatRva": "0x2b3728",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?SetName@CModelInstance@@QAEXABVCTString@@@Z",
+      "liveRva": "0x157a50"
+    },
+    {
+      "iatRva": "0x2b3ba4",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?GetBonePositionRel@CModelInstance@@QAE?AV?$Vector@M$02@@VCTString@@@Z",
+      "liveRva": "0x158db0"
+    },
+    {
+      "iatRva": "0x2b3598",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?FindBoneInLOD@CSkeleton@@QBEJJJ@Z",
+      "liveRva": "0x16c1a0"
+    },
+    {
+      "iatRva": "0x2b3528",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?ska_StringToID@@YAJABVCTString@@@Z",
+      "liveRva": "0x16cc30"
+    },
+    {
+      "iatRva": "0x2b3574",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?GetChild@CModelInstance@@QAEPAV1@JH@Z",
+      "liveRva": "0x158370"
+    },
+    {
+      "iatRva": "0x2b37a8",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?DeleteChild@CModelInstance@@QAEXPAV1@@Z",
+      "liveRva": "0x15a780"
+    },
+    {
+      "iatRva": "0x2b3534",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?GetTimeAnimEnd@CModelInstance@@QAEMXZ",
+      "liveRva": "0x157a40"
+    },
+    {
+      "iatRva": "0x2b3b28",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?GetChild@CModelInstance@@QAEPAV1@VCTString@@H@Z",
+      "liveRva": "0x1583f0"
+    },
+    {
+      "iatRva": "0x2b33e8",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "name": "?SetModelColor@CModelInstance@@QAEXK@Z",
+      "liveRva": "0x158c00"
+    }
+  ],
+  "liveExports": {
+    "entitiesmp": {
+      "??0CPlayer@@QAE@AAV0@@Z": "0x223930",
+      "??0CPlayer@@QAE@XZ": "0x158db0",
+      "??4CPlayer@@QAEAAV0@AAV0@@Z": "0x224d30",
+      "??_7CPlayer@@6B@": "0x2dda38",
+      "?AddChild@CPlayer@@QAEXJABVCTFileName@@ABVCTString@@@Z": "0x132db0",
+      "?AddSkaChild@@YAJPAVCModelInstance@@JABVCTFileName@@ABVCTString@@@Z": "0x1dd0e0",
+      "?ChangeWeapon@CPlayerAnimator@@QAEXXZ": "0x16cc70",
+      "?GetBoneID@CPlayer@@QAEJVCTString@@@Z": "0x130dd0",
+      "?GetBoneID@CPlayerAnimator@@QAEJVCTString@@@Z": "0x16bc20",
+      "?GetBonePositionRel@CPlayer@@QAE?AV?$Vector@M$02@@VCTString@@@Z": "0x13cd60",
+      "?GetFileName_RangeWeapon@CPlayerAnimator@@QAE?AVCTFileName@@XZ": "0x16fe50",
+      "?GetFileName_Weapon02@CPlayerAnimator@@QAE?AVCTFileName@@XZ": "0x16fd50",
+      "?GetPlayer@CPlayerWeapons@@QAEPAVCPlayer@@XZ": "0x177e80",
+      "?GetPlayerAnimator@CPlayer@@QAEPAVCPlayerAnimator@@XZ": "0x1356c0",
+      "?GetPlayerWeapons@CPlayer@@QAEPAVCPlayerWeapons@@XZ": "0x1356d0",
+      "?IsFlagOn@CPlayer@@QAEHVCTString@@@Z": "0x147970",
+      "?IsFlagOn@CPlayerAnimator@@QAEHVCTString@@@Z": "0x16bf40",
+      "?IsRangeShooting@CPlayerAnimator@@QAEHXZ": "0x16b940",
+      "?RemoveSkaChild@@YAHPAVCModelInstance@@VCTString@@@Z": "0x1dd430",
+      "?SetDefaultProperties@CPlayer@@UAEXXZ": "0x1398d0",
+      "?SetWeapon@CPlayerAnimator@@QAEXXZ": "0x1738c0",
+      "?SetWeaponOff@CPlayerAnimator@@QAEXJ@Z": "0x173750",
+      "?SetWeaponOn@CPlayerAnimator@@QAEXJ@Z": "0x1732d0",
+      "?ShootWeapon@CPlayerWeapons@@QAEXVEShootWeapon@@@Z": "0x179a40",
+      "?UpdateWeaponChange@CPlayerAnimator@@QAEXXZ": "0x172f00",
+      "?UpdateWeaponShoot@CPlayerAnimator@@QAEXXZ": "0x174390",
+      "CPlayer_DLLClass": "0x38da98",
+      "?AnimateAttack_Chaos@CPlayerAnimator@@QAEXXZ": "0x171f50",
+      "?AnimateAttack_Weapon02@CPlayerAnimator@@QAEXXZ": "0x16eac0",
+      "?AnimatePlayer@CPlayerAnimator@@QAEXABVCPlayerAction@@@Z": "0x174970",
+      "?ChangeAttack02State@CPlayerAnimator@@QAEHJM@Z": "0x16dd40",
+      "?GetItemColor@CPlayer@@QAEKW4ECharInv_ItemClass@@@Z": "0x148b10"
+    },
+    "engine": {
+      "?GetBonePositionRel@CModelInstance@@QAE?AV?$Vector@M$02@@J@Z": "0x158d60",
+      "?New@CEntityClass@@QAEPAVCEntity@@XZ": "0x12a8d0",
+      "?RM_GetBoneRelPosition@@YAHAAVCModelInstance@@JAAV?$Vector@M$02@@1@Z": "0x168ef0",
+      "?ReadProperties_t@CEntity@@QAEXAAVCTStream@@H@Z": "0x12e270",
+      "?shaSetModelColor@@YAXAAK@Z": "0x89800",
+      "?shaSetSurfaceColors@@YAXPAKJ@Z": "0x897b0",
+      "?shaSetColor@@YAXJ@Z": "0x898a0",
+      "?shaCalculateLight@@YAXXZ": "0x8ba40"
+    }
+  },
+  "selection": {
+    "sample": "each successful carrier launch before Initialize",
+    "eventFilenameOffset": "0x10",
+    "retainedEntityFilenameOffset": "0x378",
+    "defaultModelField": "0x4d4",
+    "initializedDefaultModelId": 0,
+    "defaultFieldImmutable": false,
+    "serializedPropertyId": "0x19133",
+    "serializedPropertyType": 9,
+    "defaultFlying": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/pr_arrow.smc",
+    "defaultHeld": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.smc",
+    "chaosFlying": "modelssv/players/battlebow/chaos/weapon/pr_arrow.smc",
+    "chaosHeld": "modelssv/players/battlebow/chaos/weapon/arrow.smc",
+    "itemCount": 915,
+    "itemsSha256": "57cbab82c3eaf2ff7789a674d8e60121f0ccf5923d0da8f37fbedc86a0297372",
+    "itemsEOF": true,
+    "dataArchiveSha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16",
+    "modelsArchiveSha256": "1e7e9b494ece3c7f3daf9ea1d7d7cb80dc3294d50cdef9f2c051813fc0022578",
+    "equipmentRows": [
+      {
+        "itemId": 2501,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/arrow.smc"
+      },
+      {
+        "itemId": 2502,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/arrow.smc"
+      },
+      {
+        "itemId": 2503,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/arrow.smc"
+      },
+      {
+        "itemId": 2504,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/arrow.smc"
+      },
+      {
+        "itemId": 2505,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/arrow.smc"
+      },
+      {
+        "itemId": 2508,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.smc"
+      },
+      {
+        "itemId": 2509,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/bow.smc",
+        "heldModelColor": 4143308031,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.smc"
+      },
+      {
+        "itemId": 2510,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.smc"
+      },
+      {
+        "itemId": 2511,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/arrow.smc"
+      },
+      {
+        "itemId": 2512,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/arrow.smc"
+      },
+      {
+        "itemId": 2513,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.smc"
+      },
+      {
+        "itemId": 2514,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/arrow.smc"
+      },
+      {
+        "itemId": 2515,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/arrow.smc"
+      },
+      {
+        "itemId": 2516,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/bow.smc",
+        "heldModelColor": 4126916351,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/arrow.smc"
+      },
+      {
+        "itemId": 2518,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/arrow.smc"
+      },
+      {
+        "itemId": 2519,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow.smc"
+      },
+      {
+        "itemId": 2520,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow.smc"
+      },
+      {
+        "itemId": 2522,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/bow.smc",
+        "heldModelColor": 3618942975,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/arrow.smc"
+      },
+      {
+        "itemId": 2523,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/arrow.smc"
+      },
+      {
+        "itemId": 2524,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/arrow.smc"
+      },
+      {
+        "itemId": 2525,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/arrow.smc"
+      },
+      {
+        "itemId": 2526,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/arrow.smc"
+      },
+      {
+        "itemId": 2530,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/arrow.smc"
+      },
+      {
+        "itemId": 2533,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/bow.smc",
+        "heldModelColor": 4286085375,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow.smc"
+      },
+      {
+        "itemId": 2534,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/bow.smc",
+        "heldModelColor": 4294914815,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow.smc"
+      },
+      {
+        "itemId": 2535,
+        "itemModelSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow.smc"
+      },
+      {
+        "itemId": 2536,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/arrow.smc"
+      },
+      {
+        "itemId": 2537,
+        "itemModelSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/bow.smc",
+        "heldModelColor": 4294967295,
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/pr_arrow.smc",
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/arrow.smc"
+      }
+    ],
+    "folderCount": 18,
+    "meshFamilies": 6
+  },
+  "held": {
+    "childName": "WEAPON02",
+    "parentBoneName": "Weapon02_ON",
+    "switchBoneName": "Weapon02_Switch",
+    "switchComponent": "Y",
+    "switchThreshold": 0.09999990463256836,
+    "switchComparator": "strict greater",
+    "switchTrue": "remove child",
+    "switchFalse": "SetWeaponOn2",
+    "shootActions": [18, 19],
+    "drawAction": 27,
+    "standbyAction": 26,
+    "shootAction": 18,
+    "defaultModelColor": 4294967295,
+    "chaosModelColor": 4294967295,
+    "modelColorFormat": "RRGGBBAA",
+    "prelightChannelProduct": "(modelByte * surfaceByte) >> 8",
+    "prelightWhiteExampleRGBA": [254, 254, 254, 254],
+    "exactFinalPresentation": false,
+    "changingWeaponField": "animator+0x144",
+    "requiredCurrentWeapon": 2,
+    "toggleHasFormGate": false,
+    "chaosArcherInitialWeapon": 2,
+    "missingPositionReturnsZero": true,
+    "nativePoseCacheEquivalentToWeb": false
+  },
+  "pairedOriginalResources": {
+    "pairs": [
+      {
+        "heldSmc": "modelssv/players/battlebow/chaos/weapon/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/chaos/weapon/pr_arrow.smc",
+        "heldSmcSha256": "ed06167b75cbcb2ffdbbe5b5f903610243aeb3202222bde715f636b4531ee815",
+        "flyingSmcSha256": "aee16fc51e2df2700602e8218a2efb7e5adfc9dcaa9a8227d4235719942a113e",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/chaos/weapon/arrow.bm",
+              "sha256": "eef84677e43761230121e60c3f8c593ffd558ba286908b1274c1dd18d6711737"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/chaos/weapon/arrow.bs",
+              "sha256": "7a837a5da37ba062eb0b142266a65280755890faea0c5bddb159124bc163a6bc"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/chaos/weapon/arrow.ba",
+              "sha256": "3c1af8add91e8ee6b0c8670d167bb3aff5ba4a038a513ae2c5487740fdb28e16"
+            },
+            "texture:Battlebow_Chaos": {
+              "path": "modelssv/players/battlebow/chaos/battlebow_chaos.tex",
+              "sha256": "603a5deb349e7d19831bd13dd648169f1fb79ae503811560ca77932fe7d48feb"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/chaos/weapon/arrow.bm",
+              "sha256": "eef84677e43761230121e60c3f8c593ffd558ba286908b1274c1dd18d6711737"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/chaos/weapon/arrow.bs",
+              "sha256": "7a837a5da37ba062eb0b142266a65280755890faea0c5bddb159124bc163a6bc"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/chaos/weapon/arrow.ba",
+              "sha256": "3c1af8add91e8ee6b0c8670d167bb3aff5ba4a038a513ae2c5487740fdb28e16"
+            },
+            "texture:Battlebow_Chaos": {
+              "path": "modelssv/players/battlebow/chaos/battlebow_chaos.tex",
+              "sha256": "603a5deb349e7d19831bd13dd648169f1fb79ae503811560ca77932fe7d48feb"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Chaos": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.85, 0.1, 0.1, 0.05]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/pr_arrow.smc",
+        "heldSmcSha256": "5069d32b56c67e2cb3697216b8e26eaed59422e141022dbf2c60cfb6d5f96c7e",
+        "flyingSmcSha256": "abeace3af97a38fde3af426742a9c8c18dd954ae2c16ce2eab261fab10ee4440",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/battlebow_bow.tex",
+              "sha256": "db115348198db03b1148f7c001ad775a289d57df1edd1376bc58a4ad8b5ea82a"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/battlebow_bow.tex",
+              "sha256": "db115348198db03b1148f7c001ad775a289d57df1edd1376bc58a4ad8b5ea82a"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.85, 0.1, 0.1, 0.05]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/pr_arrow.smc",
+        "heldSmcSha256": "3d6e87ab03daff21f993c19355d40f35424146bbbd3359d89940271e57be9fa7",
+        "flyingSmcSha256": "a17db79f8d1554ee4a019a52ec81bbffea6ebac0ae6f4b4e50caefe1000b0f7b",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/battlebow_bow.tex",
+              "sha256": "fe4215355a86f046156f3dbccd48d5313be0515db69dc7799e75ed6756c680c9"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/battlebow_bow.tex",
+              "sha256": "fe4215355a86f046156f3dbccd48d5313be0515db69dc7799e75ed6756c680c9"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.85, 0.1, 0.1, 0.05]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/pr_arrow.smc",
+        "heldSmcSha256": "3b4c210189fc779471534fa29cfb2a5f41b7d6241d626c3fdf12b8937f9f2b46",
+        "flyingSmcSha256": "a023063c0cfc15b1eb921fefc1f41c957051923446ea5b4c9ad50b9fefb7f2c9",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/battlebow_bow.tex",
+              "sha256": "676afaa3d1718a76597f959a347fed6845d6a1bfdad7d5f1d28aa884329ac194"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/battlebow_bow.tex",
+              "sha256": "676afaa3d1718a76597f959a347fed6845d6a1bfdad7d5f1d28aa884329ac194"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.85, 0.1, 0.1, 0.05]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/pr_arrow.smc",
+        "heldSmcSha256": "170f3a3051f688bb83578a5bd6b00b97994975d7d26733882d088c2eea4a6f1f",
+        "flyingSmcSha256": "1b410f0a6991fe480a8d180bdebd518edcee1c7527b607f47d69258c484450b7",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/battlebow_bow.tex",
+              "sha256": "c5749d44eb9c9837107846cba49910da4f78fcf8845fed7ea037b2e1df65b65a"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/battlebow_bow.tex",
+              "sha256": "c5749d44eb9c9837107846cba49910da4f78fcf8845fed7ea037b2e1df65b65a"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.85, 0.1, 0.1, 0.05]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/pr_arrow.smc",
+        "heldSmcSha256": "3a6d86c1e81daa0d7fc3aa2a5d85522de85e8d7ba37b5809b42dc63b3e23f3ca",
+        "flyingSmcSha256": "1b410f0a6991fe480a8d180bdebd518edcee1c7527b607f47d69258c484450b7",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/battlebow_bow.tex",
+              "sha256": "997e68897a81cefb9e2c533bd6e8ea43ebcfbb8790adaa24a7dbbfa677a44027"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/battlebow_bow.tex",
+              "sha256": "c5749d44eb9c9837107846cba49910da4f78fcf8845fed7ea037b2e1df65b65a"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": false
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.85, 0.1, 0.1, 0.05]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/pr_arrow.smc",
+        "heldSmcSha256": "5a23842ff7f50e047e917ef03ed077a58ba2ad6b2b3052fa0c2c92c2ff201c4e",
+        "flyingSmcSha256": "bc670f422bbe89377af5e7fac379beab38f48c815d616b8c5c21c64f572beea9",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow.bm",
+              "sha256": "da0526c61fc6870c9e136877060fd486fa9b929ca2cab6718d533c3cd52bcc70"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/battlebow_bow.tex",
+              "sha256": "332f78bc271d28ff852fa2dcc7b2286bed65dd475bdf52560c5b4916b310d424"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow.bm",
+              "sha256": "da0526c61fc6870c9e136877060fd486fa9b929ca2cab6718d533c3cd52bcc70"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/battlebow_bow.tex",
+              "sha256": "332f78bc271d28ff852fa2dcc7b2286bed65dd475bdf52560c5b4916b310d424"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "collision",
+              "bounds": [-0.1, -0.1, -0.9, 0.1, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/pr_arrow.smc",
+        "heldSmcSha256": "cc16de06ab30b6251c42be9670dbaaf43768c37bba73f6f4da7e424ad86a69fb",
+        "flyingSmcSha256": "c72f2cd7f9695c19fc7410fe4e137a1bf625f742b588203f6e014fe2b4066c83",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/battlebow_bow.tex",
+              "sha256": "aeb11bcbda68e3bc1e07ca3bf4f0fac112d48dd606a7e41eaad6f0b5b2e36161"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/battlebow_bow.tex",
+              "sha256": "aeb11bcbda68e3bc1e07ca3bf4f0fac112d48dd606a7e41eaad6f0b5b2e36161"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.85, 0.1, 0.1, 0.05]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/pr_arrow.smc",
+        "heldSmcSha256": "96af73963695558d82be8602864ecbb4a5a519f1930ccc4c14b7a9e0c3043b18",
+        "flyingSmcSha256": "5c3c7cec3b0ebc5683158b23e4586556b143596308c00a1334df0d5496644fb7",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/battlebow_bow.tex",
+              "sha256": "b78693ddfd103bac8a3b40d5d685867b76b2db8b32274e15163620266134685c"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/battlebow_bow.tex",
+              "sha256": "b78693ddfd103bac8a3b40d5d685867b76b2db8b32274e15163620266134685c"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.85, 0.1, 0.1, 0.05]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/pr_arrow.smc",
+        "heldSmcSha256": "2f7a707b96a019b62a3ce0ce693b001d85c86b7f3c5ee3ede01e873a099baacc",
+        "flyingSmcSha256": "7d20acc3a7e1de168436c36755406d6f088481aed78557d2c1fc7dbc3157d53e",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/battlebow_bow.tex",
+              "sha256": "4cfb7d06ed623c14c57ad3873e70e59f3326df7cc7d740b61092c7663176b57a"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bm",
+              "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/battlebow_bow.tex",
+              "sha256": "4cfb7d06ed623c14c57ad3873e70e59f3326df7cc7d740b61092c7663176b57a"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.85, 0.1, 0.1, 0.05]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/pr_arrow.smc",
+        "heldSmcSha256": "75dcaef57e238229dce3388b422549a74269d2aeeb83fcf97aec6f0e872701aa",
+        "flyingSmcSha256": "c1a18720239b6718d46edac3c78f95ec296b2287047c3eecb782076630aecaff",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.bm",
+              "sha256": "563b90a8aed7b04e47f6b6ec8fe87c63237af7dd37035df5ce65d7cdc51e167a"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/battlebow_bow.tex",
+              "sha256": "15f75f077dfb443baaa68c21d7bc551e28539bb599837d0ea3fdfa25e4c9aa0f"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.bm",
+              "sha256": "563b90a8aed7b04e47f6b6ec8fe87c63237af7dd37035df5ce65d7cdc51e167a"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/battlebow_bow.tex",
+              "sha256": "15f75f077dfb443baaa68c21d7bc551e28539bb599837d0ea3fdfa25e4c9aa0f"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/pr_arrow.smc",
+        "heldSmcSha256": "974a531a6720cca844f138bed487cd828c5c65d1f4623ab427dd72d6877b4579",
+        "flyingSmcSha256": "69e21fbdf582b9ef81e9874a1467dbdc7ca05b46a67d1186f9b226d4bec7e4b9",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.bm",
+              "sha256": "563b90a8aed7b04e47f6b6ec8fe87c63237af7dd37035df5ce65d7cdc51e167a"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/battlebow_bow.tex",
+              "sha256": "024abb06de5e898c2d1bda8a567427450dc1633378290a71db93787592d12b38"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.bm",
+              "sha256": "563b90a8aed7b04e47f6b6ec8fe87c63237af7dd37035df5ce65d7cdc51e167a"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/battlebow_bow.tex",
+              "sha256": "024abb06de5e898c2d1bda8a567427450dc1633378290a71db93787592d12b38"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/pr_arrow.smc",
+        "heldSmcSha256": "86356a6840112c3e2a625acbbc283d7b467d4e6bac54339d3d01c6bc22a8a474",
+        "flyingSmcSha256": "449b50364e24b58aff21d994e8fa6a34b369dd7ddb305734ddf3348b53b3fc60",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.bm",
+              "sha256": "563b90a8aed7b04e47f6b6ec8fe87c63237af7dd37035df5ce65d7cdc51e167a"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/battlebow_bow.tex",
+              "sha256": "f89ccc216a49e77b37ad2ddc61a69de6e70bb6c79d0d68cfabf7bac29b42ad32"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.bm",
+              "sha256": "563b90a8aed7b04e47f6b6ec8fe87c63237af7dd37035df5ce65d7cdc51e167a"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/battlebow_bow.tex",
+              "sha256": "f89ccc216a49e77b37ad2ddc61a69de6e70bb6c79d0d68cfabf7bac29b42ad32"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/pr_arrow.smc",
+        "heldSmcSha256": "8cd9da70bfb612c7894ae0bed6dff5aaf60a9eb5c54416fac4e564cf16771e4a",
+        "flyingSmcSha256": "d01ebc8d252b26efb54e5f01d03486b7a440ca4f33558f7e959baed83965b766",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow.bm",
+              "sha256": "c83bd59217f373870d0b5d4de4b1e6a92d3c2945c550d8b8d3dec6857bde265d"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/battlebow_bow.tex",
+              "sha256": "022b624b127e8b2cec26f3c3271264ca586450ee30d550664b19e76b14d36a88"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow.bm",
+              "sha256": "c83bd59217f373870d0b5d4de4b1e6a92d3c2945c550d8b8d3dec6857bde265d"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/battlebow_bow.tex",
+              "sha256": "022b624b127e8b2cec26f3c3271264ca586450ee30d550664b19e76b14d36a88"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.9, 0.1, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/pr_arrow.smc",
+        "heldSmcSha256": "e09c1757fe0f95ec4fc7a18085e8c059fda96654cc02776b8f3998159ca7f535",
+        "flyingSmcSha256": "a346a187e6970771e680229d8daa82051b27712f140d870a1ce9e905104bfc12",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow.bm",
+              "sha256": "c83bd59217f373870d0b5d4de4b1e6a92d3c2945c550d8b8d3dec6857bde265d"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/battlebow_bow.tex",
+              "sha256": "b4a0c15dfe3f8991f5da78929a30c3d3f7408d89d40e2e52b01ecaa913a221ed"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow.bm",
+              "sha256": "c83bd59217f373870d0b5d4de4b1e6a92d3c2945c550d8b8d3dec6857bde265d"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/battlebow_bow.tex",
+              "sha256": "b4a0c15dfe3f8991f5da78929a30c3d3f7408d89d40e2e52b01ecaa913a221ed"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.9, 0.1, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/pr_arrow.smc",
+        "heldSmcSha256": "98fbfaba33bae2b7edbfe6defd59d4a18da58076bb159919762a988f6eddb70f",
+        "flyingSmcSha256": "3c659e3d40310e94234ccaca01cf22d187c44b0c3081058ee874f47775421e2b",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/arrow.bm",
+              "sha256": "9e32bfa72992e22ea332531076f8d04d892573f6b9d938d9d6cc9260fbb29edd"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/battlebow_bow.tex",
+              "sha256": "ef2b9ec6aa1c7051c3acd9243b3eebe81b3bae8b2048a7781b19e658949fa050"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/arrow.bm",
+              "sha256": "9e32bfa72992e22ea332531076f8d04d892573f6b9d938d9d6cc9260fbb29edd"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/battlebow_bow.tex",
+              "sha256": "ef2b9ec6aa1c7051c3acd9243b3eebe81b3bae8b2048a7781b19e658949fa050"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.9, 0.1, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/pr_arrow.smc",
+        "heldSmcSha256": "437809322336127aa6ec4198a9aa51c30ec999599fb23e32d76a664f53aac049",
+        "flyingSmcSha256": "ecbaf3a4e1153039bd6076bb538387c03892504159d7666c0d14bc7cf3c071c9",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/arrow.bm",
+              "sha256": "9e32bfa72992e22ea332531076f8d04d892573f6b9d938d9d6cc9260fbb29edd"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/battlebow_bow.tex",
+              "sha256": "a239d4dcec969ee50fe97c2c16411dd6efe0a41997965969eb497f0f1486e31d"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/arrow.bm",
+              "sha256": "9e32bfa72992e22ea332531076f8d04d892573f6b9d938d9d6cc9260fbb29edd"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/battlebow_bow.tex",
+              "sha256": "a239d4dcec969ee50fe97c2c16411dd6efe0a41997965969eb497f0f1486e31d"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.9, 0.1, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/pr_arrow.smc",
+        "heldSmcSha256": "07b4db04cc9b01cbd79c459b392b13daa4f387df4c5cb83bd8619a45226a2f5b",
+        "flyingSmcSha256": "583a1d4c6c53ecba233c74ed59fdac517559fa6313c6aae6c54aa41297fcde0a",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.bm",
+              "sha256": "1499c80820ed595ef06d1193998a8301ca62825eea4dbb755c3a76901d115947"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/battlebow_bow.tex",
+              "sha256": "f0b7d14379df332d4eb09013df5f5b81ed55ad953e758f7459ad37ed2bbcaadc"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.bm",
+              "sha256": "1499c80820ed595ef06d1193998a8301ca62825eea4dbb755c3a76901d115947"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/battlebow_bow.tex",
+              "sha256": "f0b7d14379df332d4eb09013df5f5b81ed55ad953e758f7459ad37ed2bbcaadc"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.9, 0.1, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/pr_arrow.smc",
+        "heldSmcSha256": "33575b0b515140e7e5d8ba0d413fa43e269d885bd5c5122fa4e595c5ccca6b5a",
+        "flyingSmcSha256": "bce879cbb99af58477cb5774d1c0d8c97022b82ae748a88e39c93d9848509311",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.bm",
+              "sha256": "1499c80820ed595ef06d1193998a8301ca62825eea4dbb755c3a76901d115947"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/battlebow_bow.tex",
+              "sha256": "c7fae67eb623169892acd1739f33881426f5641828074a1c859100c75ecf8210"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.bm",
+              "sha256": "1499c80820ed595ef06d1193998a8301ca62825eea4dbb755c3a76901d115947"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/battlebow_bow.tex",
+              "sha256": "c7fae67eb623169892acd1739f33881426f5641828074a1c859100c75ecf8210"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.9, 0.1, 0.1, 0.1]
+            }
+          ]
+        }
+      },
+      {
+        "heldSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/arrow.smc",
+        "flyingSmc": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/pr_arrow.smc",
+        "heldSmcSha256": "46775f77e002b0fb344f543bef938a46ffd403bac5232596092f01ef88fe971e",
+        "flyingSmcSha256": "bef5d4ebc24c3bb65a64d0147f383913683951b43c55441e3cf61bc6b60bd36c",
+        "payloads": {
+          "held": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.bm",
+              "sha256": "1499c80820ed595ef06d1193998a8301ca62825eea4dbb755c3a76901d115947"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/battlebow_bow.tex",
+              "sha256": "7004136551c8619130f28023deed068316353104027309cbe5972c3bf2e370c3"
+            }
+          },
+          "flying": {
+            "mesh": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.bm",
+              "sha256": "1499c80820ed595ef06d1193998a8301ca62825eea4dbb755c3a76901d115947"
+            },
+            "skeleton": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+              "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+            },
+            "animset": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+              "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+            },
+            "texture:Battlebow_Bow": {
+              "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/battlebow_bow.tex",
+              "sha256": "7004136551c8619130f28023deed068316353104027309cbe5972c3bf2e370c3"
+            }
+          }
+        },
+        "equalPayloads": {
+          "mesh": true,
+          "skeleton": true,
+          "animset": true,
+          "texture:Battlebow_Bow": true
+        },
+        "sourceOffsetDeclaration": {
+          "held": null,
+          "flying": [0.0, 0.0, 0.0, -90.0, 0.0, 0.0]
+        },
+        "collisionDeclarations": {
+          "held": [
+            {
+              "name": "Collision",
+              "bounds": [-0.85, -0.1, -0.1, 0.05, 0.1, 0.1]
+            }
+          ],
+          "flying": [
+            {
+              "name": "Collision",
+              "bounds": [-0.1, -0.1, -0.9, 0.1, 0.1, 0.1]
+            }
+          ]
+        }
+      }
+    ],
+    "pairCount": 20,
+    "allPayloadEqualPairs": 19,
+    "goldenBowHeldTextureExceptionItems": [2525, 2526],
+    "dependencies": [
+      {
+        "path": "modelssv/players/battlebow/chaos/battlebow_chaos.tex",
+        "bytes": 393312,
+        "sha256": "603a5deb349e7d19831bd13dd648169f1fb79ae503811560ca77932fe7d48feb"
+      },
+      {
+        "path": "modelssv/players/battlebow/chaos/weapon/arrow.ba",
+        "bytes": 397,
+        "sha256": "3c1af8add91e8ee6b0c8670d167bb3aff5ba4a038a513ae2c5487740fdb28e16"
+      },
+      {
+        "path": "modelssv/players/battlebow/chaos/weapon/arrow.bm",
+        "bytes": 2159,
+        "sha256": "eef84677e43761230121e60c3f8c593ffd558ba286908b1274c1dd18d6711737"
+      },
+      {
+        "path": "modelssv/players/battlebow/chaos/weapon/arrow.bs",
+        "bytes": 292,
+        "sha256": "7a837a5da37ba062eb0b142266a65280755890faea0c5bddb159124bc163a6bc"
+      },
+      {
+        "path": "modelssv/players/battlebow/chaos/weapon/arrow.smc",
+        "bytes": 456,
+        "sha256": "ed06167b75cbcb2ffdbbe5b5f903610243aeb3202222bde715f636b4531ee815"
+      },
+      {
+        "path": "modelssv/players/battlebow/chaos/weapon/pr_arrow.smc",
+        "bytes": 483,
+        "sha256": "aee16fc51e2df2700602e8218a2efb7e5adfc9dcaa9a8227d4235719942a113e"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.bm",
+        "bytes": 2794,
+        "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/arrow.smc",
+        "bytes": 579,
+        "sha256": "5069d32b56c67e2cb3697216b8e26eaed59422e141022dbf2c60cfb6d5f96c7e"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "db115348198db03b1148f7c001ad775a289d57df1edd1376bc58a4ad8b5ea82a"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_00/pr_arrow.smc",
+        "bytes": 606,
+        "sha256": "abeace3af97a38fde3af426742a9c8c18dd954ae2c16ce2eab261fab10ee4440"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/arrow.smc",
+        "bytes": 579,
+        "sha256": "3d6e87ab03daff21f993c19355d40f35424146bbbd3359d89940271e57be9fa7"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/battlebow_bow.tex",
+        "bytes": 65632,
+        "sha256": "fe4215355a86f046156f3dbccd48d5313be0515db69dc7799e75ed6756c680c9"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_01/pr_arrow.smc",
+        "bytes": 606,
+        "sha256": "a17db79f8d1554ee4a019a52ec81bbffea6ebac0ae6f4b4e50caefe1000b0f7b"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/arrow.smc",
+        "bytes": 579,
+        "sha256": "3b4c210189fc779471534fa29cfb2a5f41b7d6241d626c3fdf12b8937f9f2b46"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "676afaa3d1718a76597f959a347fed6845d6a1bfdad7d5f1d28aa884329ac194"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_02/pr_arrow.smc",
+        "bytes": 606,
+        "sha256": "a023063c0cfc15b1eb921fefc1f41c957051923446ea5b4c9ad50b9fefb7f2c9"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/arrow.smc",
+        "bytes": 579,
+        "sha256": "170f3a3051f688bb83578a5bd6b00b97994975d7d26733882d088c2eea4a6f1f"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/battlebow_bow.tex",
+        "bytes": 65632,
+        "sha256": "c5749d44eb9c9837107846cba49910da4f78fcf8845fed7ea037b2e1df65b65a"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_03/pr_arrow.smc",
+        "bytes": 606,
+        "sha256": "1b410f0a6991fe480a8d180bdebd518edcee1c7527b607f47d69258c484450b7"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/arrow.smc",
+        "bytes": 579,
+        "sha256": "3a6d86c1e81daa0d7fc3aa2a5d85522de85e8d7ba37b5809b42dc63b3e23f3ca"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/battlebow_bow.tex",
+        "bytes": 196704,
+        "sha256": "997e68897a81cefb9e2c533bd6e8ea43ebcfbb8790adaa24a7dbbfa677a44027"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_04/pr_arrow.smc",
+        "bytes": 606,
+        "sha256": "1b410f0a6991fe480a8d180bdebd518edcee1c7527b607f47d69258c484450b7"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow.bm",
+        "bytes": 2547,
+        "sha256": "da0526c61fc6870c9e136877060fd486fa9b929ca2cab6718d533c3cd52bcc70"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/arrow.smc",
+        "bytes": 579,
+        "sha256": "5a23842ff7f50e047e917ef03ed077a58ba2ad6b2b3052fa0c2c92c2ff201c4e"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "332f78bc271d28ff852fa2dcc7b2286bed65dd475bdf52560c5b4916b310d424"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/05_item/weapon_secondary/secondary_05/pr_arrow.smc",
+        "bytes": 607,
+        "sha256": "bc670f422bbe89377af5e7fac379beab38f48c815d616b8c5c21c64f572beea9"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.ba",
+        "bytes": 725,
+        "sha256": "a4de81e9985d7a062b9b0eb3ff92d0f5169671c8eaa04442cc353169dcb14c2e"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bm",
+        "bytes": 2794,
+        "sha256": "7627b0a79482e7237da2ea61cb40743a4b5451c168e987c0a9bab1ef293d2fc3"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.bs",
+        "bytes": 560,
+        "sha256": "acac802338fca7815c8c4af3c9475c211983d333358848dbd60906bdedf638db"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/arrow.smc",
+        "bytes": 563,
+        "sha256": "cc16de06ab30b6251c42be9670dbaaf43768c37bba73f6f4da7e424ad86a69fb"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "aeb11bcbda68e3bc1e07ca3bf4f0fac112d48dd606a7e41eaad6f0b5b2e36161"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_00/pr_arrow.smc",
+        "bytes": 590,
+        "sha256": "c72f2cd7f9695c19fc7410fe4e137a1bf625f742b588203f6e014fe2b4066c83"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/arrow.smc",
+        "bytes": 563,
+        "sha256": "96af73963695558d82be8602864ecbb4a5a519f1930ccc4c14b7a9e0c3043b18"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "b78693ddfd103bac8a3b40d5d685867b76b2db8b32274e15163620266134685c"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_01/pr_arrow.smc",
+        "bytes": 590,
+        "sha256": "5c3c7cec3b0ebc5683158b23e4586556b143596308c00a1334df0d5496644fb7"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/arrow.smc",
+        "bytes": 563,
+        "sha256": "2f7a707b96a019b62a3ce0ce693b001d85c86b7f3c5ee3ede01e873a099baacc"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "4cfb7d06ed623c14c57ad3873e70e59f3326df7cc7d740b61092c7663176b57a"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_02/pr_arrow.smc",
+        "bytes": 590,
+        "sha256": "7d20acc3a7e1de168436c36755406d6f088481aed78557d2c1fc7dbc3157d53e"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.bm",
+        "bytes": 2314,
+        "sha256": "563b90a8aed7b04e47f6b6ec8fe87c63237af7dd37035df5ce65d7cdc51e167a"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/arrow.smc",
+        "bytes": 563,
+        "sha256": "75dcaef57e238229dce3388b422549a74269d2aeeb83fcf97aec6f0e872701aa"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "15f75f077dfb443baaa68c21d7bc551e28539bb599837d0ea3fdfa25e4c9aa0f"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_03/pr_arrow.smc",
+        "bytes": 590,
+        "sha256": "c1a18720239b6718d46edac3c78f95ec296b2287047c3eecb782076630aecaff"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/arrow.smc",
+        "bytes": 563,
+        "sha256": "974a531a6720cca844f138bed487cd828c5c65d1f4623ab427dd72d6877b4579"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "024abb06de5e898c2d1bda8a567427450dc1633378290a71db93787592d12b38"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_04/pr_arrow.smc",
+        "bytes": 590,
+        "sha256": "69e21fbdf582b9ef81e9874a1467dbdc7ca05b46a67d1186f9b226d4bec7e4b9"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/arrow.smc",
+        "bytes": 563,
+        "sha256": "86356a6840112c3e2a625acbbc283d7b467d4e6bac54339d3d01c6bc22a8a474"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "f89ccc216a49e77b37ad2ddc61a69de6e70bb6c79d0d68cfabf7bac29b42ad32"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_05/pr_arrow.smc",
+        "bytes": 590,
+        "sha256": "449b50364e24b58aff21d994e8fa6a34b369dd7ddb305734ddf3348b53b3fc60"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow.bm",
+        "bytes": 2253,
+        "sha256": "c83bd59217f373870d0b5d4de4b1e6a92d3c2945c550d8b8d3dec6857bde265d"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/arrow.smc",
+        "bytes": 563,
+        "sha256": "8cd9da70bfb612c7894ae0bed6dff5aaf60a9eb5c54416fac4e564cf16771e4a"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "022b624b127e8b2cec26f3c3271264ca586450ee30d550664b19e76b14d36a88"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_06/pr_arrow.smc",
+        "bytes": 588,
+        "sha256": "d01ebc8d252b26efb54e5f01d03486b7a440ca4f33558f7e959baed83965b766"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/arrow.smc",
+        "bytes": 563,
+        "sha256": "e09c1757fe0f95ec4fc7a18085e8c059fda96654cc02776b8f3998159ca7f535"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "b4a0c15dfe3f8991f5da78929a30c3d3f7408d89d40e2e52b01ecaa913a221ed"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_07/pr_arrow.smc",
+        "bytes": 588,
+        "sha256": "a346a187e6970771e680229d8daa82051b27712f140d870a1ce9e905104bfc12"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/arrow.bm",
+        "bytes": 1819,
+        "sha256": "9e32bfa72992e22ea332531076f8d04d892573f6b9d938d9d6cc9260fbb29edd"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/arrow.smc",
+        "bytes": 563,
+        "sha256": "98fbfaba33bae2b7edbfe6defd59d4a18da58076bb159919762a988f6eddb70f"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "ef2b9ec6aa1c7051c3acd9243b3eebe81b3bae8b2048a7781b19e658949fa050"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_08/pr_arrow.smc",
+        "bytes": 588,
+        "sha256": "3c659e3d40310e94234ccaca01cf22d187c44b0c3081058ee874f47775421e2b"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/arrow.bm",
+        "bytes": 1819,
+        "sha256": "9e32bfa72992e22ea332531076f8d04d892573f6b9d938d9d6cc9260fbb29edd"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/arrow.smc",
+        "bytes": 563,
+        "sha256": "437809322336127aa6ec4198a9aa51c30ec999599fb23e32d76a664f53aac049"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/battlebow_bow.tex",
+        "bytes": 49248,
+        "sha256": "a239d4dcec969ee50fe97c2c16411dd6efe0a41997965969eb497f0f1486e31d"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_09/pr_arrow.smc",
+        "bytes": 588,
+        "sha256": "ecbaf3a4e1153039bd6076bb538387c03892504159d7666c0d14bc7cf3c071c9"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.bm",
+        "bytes": 2959,
+        "sha256": "1499c80820ed595ef06d1193998a8301ca62825eea4dbb755c3a76901d115947"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/arrow.smc",
+        "bytes": 563,
+        "sha256": "07b4db04cc9b01cbd79c459b392b13daa4f387df4c5cb83bd8619a45226a2f5b"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/battlebow_bow.tex",
+        "bytes": 65632,
+        "sha256": "f0b7d14379df332d4eb09013df5f5b81ed55ad953e758f7459ad37ed2bbcaadc"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_10/pr_arrow.smc",
+        "bytes": 588,
+        "sha256": "583a1d4c6c53ecba233c74ed59fdac517559fa6313c6aae6c54aa41297fcde0a"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/arrow.smc",
+        "bytes": 563,
+        "sha256": "33575b0b515140e7e5d8ba0d413fa43e269d885bd5c5122fa4e595c5ccca6b5a"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/battlebow_bow.tex",
+        "bytes": 65632,
+        "sha256": "c7fae67eb623169892acd1739f33881426f5641828074a1c859100c75ecf8210"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_11/pr_arrow.smc",
+        "bytes": 588,
+        "sha256": "bce879cbb99af58477cb5774d1c0d8c97022b82ae748a88e39c93d9848509311"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/arrow.smc",
+        "bytes": 563,
+        "sha256": "46775f77e002b0fb344f543bef938a46ffd403bac5232596092f01ef88fe971e"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/battlebow_bow.tex",
+        "bytes": 65632,
+        "sha256": "7004136551c8619130f28023deed068316353104027309cbe5972c3bf2e370c3"
+      },
+      {
+        "path": "modelssv/players/battlebow/standard/weapon_secondary/secondary_12/pr_arrow.smc",
+        "bytes": 588,
+        "sha256": "bef5d4ebc24c3bb65a64d0147f383913683951b43c55441e3cf61bc6b60bd36c"
+      }
+    ]
+  },
+  "limitations": ["Original code is never executed/emulated; successful normal construction/string/model loading only.", "CPlayer descriptor factory registration and normal virtual dispatch are pinned; full Windows CRT/module initialization and allocation exception behavior are not reproduced.", "Initialized secondary0 can be overridden by typed serialization and copies. Actual serialized state of every actor and exhaustive alias/indirect writes are not claimed.", "The inspection resolver covers Archer Standard0/Chaos1, current28 secondary IDs and explicit default model0. Its invalid-input rejection is a defensive inspector policy, not native error behavior.", "Held Arrow.smc differs from flying PR_Arrow.smc in placement/collision declarations and one texture exception. No browser asset conversion, universal material reuse or exact final pixels are certified.", "Attachment source uses the current native model/skeleton ID and native prepared relative pose. Web bone traversal, animation sampling, blend clock, source OFFSET application and parent/renderer scaling require their own integration bounds.", "Protected form/class joins describe normal protected storage; the native special manager state can return ones. No malicious or corrupted live state behavior is modeled.", "No native scheduler cadence, complete input/action/weapon-change lifecycle, nock time inferred from draw age, wire authority or server inventory policy is proved."]
+}

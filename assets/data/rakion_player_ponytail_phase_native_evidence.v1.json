@@ -1,0 +1,7447 @@
+{
+  "schemaVersion": 1,
+  "build": 1026,
+  "method": "Fresh pure-static original decode; bounded normal-return CFG, operand checks and LIVE export/protected-import joins",
+  "originalExecution": false,
+  "originalEmulation": false,
+  "nativeRunOracle": false,
+  "runtimeMounted": false,
+  "fullNativeParity": false,
+  "sources": {
+    "originalSha256": {
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "engineImportProvenance": {
+      "ok": true,
+      "sourceBuild": 1026,
+      "executedOriginalCode": false,
+      "emulatedOriginalCode": false,
+      "sourceSha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+      "sourceStubSha256": "34f3a2cfc2e4ec6941727fbd26c547f56751a015bbcab4249000a49873a9fb8f",
+      "selfCipherLayers": [
+        {
+          "firstWordOffset": "0x14e",
+          "lastWordOffset": "0x926",
+          "wordCount": 503,
+          "prefixBytes": 2346,
+          "prefixSha256": "2812f7106c3d9cc933d6c378f4e48780c534892b356085dc7cb6b92abd49d1de"
+        },
+        {
+          "firstWordOffset": "0x1e8",
+          "lastWordOffset": "0x928",
+          "wordCount": 465,
+          "prefixBytes": 2348,
+          "prefixSha256": "68059b82216c4180146d5b9ae4ac6d5f9b21347fca275ea5fa6b0e2effa98e05"
+        },
+        {
+          "firstWordOffset": "0x2a9",
+          "lastWordOffset": "0x929",
+          "wordCount": 417,
+          "prefixBytes": 2349,
+          "prefixSha256": "98ce27b3cefb29c8e557358059f3eedef9bb9bdfc5e5ab0671753da34db3f3c1"
+        },
+        {
+          "firstWordOffset": "0x379",
+          "lastWordOffset": "0x929",
+          "wordCount": 365,
+          "prefixBytes": 2349,
+          "prefixSha256": "ab193f621a1d174c78031f9289aeec7ec400ecc704c2c887277f419058de8a0c"
+        },
+        {
+          "firstWordOffset": "0x41c",
+          "lastWordOffset": "0x928",
+          "wordCount": 324,
+          "prefixBytes": 2349,
+          "prefixSha256": "c912023aa46a2c507bc7c89e09049ff2db1858bfd7db1cff76f1c65fa81c45e8"
+        }
+      ],
+      "packedRva": "0x378c8c",
+      "packedBytes": 53831,
+      "allocationBytes": 122880,
+      "decodedBytes": 56832,
+      "decodedSha256": "e1391f1b234447866f440710d012595fdb97a74b1a9ccaa4c74d001758e093a1",
+      "nativeSectionCopies": [
+        {
+          "rva": 4096,
+          "virtualBytes": 86016,
+          "sourceOffset": 1024,
+          "copiedBytes": 41472
+        },
+        {
+          "rva": 90112,
+          "virtualBytes": 4096,
+          "sourceOffset": 42496,
+          "copiedBytes": 1024
+        },
+        {
+          "rva": 94208,
+          "virtualBytes": 4096,
+          "sourceOffset": 43520,
+          "copiedBytes": 0
+        },
+        {
+          "rva": 98304,
+          "virtualBytes": 4096,
+          "sourceOffset": 43520,
+          "copiedBytes": 1024
+        },
+        {
+          "rva": 102400,
+          "virtualBytes": 4096,
+          "sourceOffset": 44544,
+          "copiedBytes": 512
+        },
+        {
+          "rva": 106496,
+          "virtualBytes": 8192,
+          "sourceOffset": 45056,
+          "copiedBytes": 5120
+        },
+        {
+          "rva": 114688,
+          "virtualBytes": 4096,
+          "sourceOffset": 50176,
+          "copiedBytes": 2560
+        },
+        {
+          "rva": 118784,
+          "virtualBytes": 4096,
+          "sourceOffset": 52736,
+          "copiedBytes": 0
+        }
+      ],
+      "nestedSections": [
+        {
+          "rva": "0x1000",
+          "bytes": 84992,
+          "consumedBytes": 40997,
+          "filtered": true,
+          "sha256": "2f6632d0000d417add5c81d4dd7ce85ee642d127471ecaab85d469b57431510d"
+        },
+        {
+          "rva": "0x16000",
+          "bytes": 2048,
+          "consumedBytes": 814,
+          "filtered": false,
+          "sha256": "156da79a5fa8b3d53e09e845f1c9985df9ead39bb44338afd35f5bbe963a2cd7"
+        },
+        {
+          "rva": "0x18000",
+          "bytes": 2560,
+          "consumedBytes": 1021,
+          "filtered": false,
+          "sha256": "29e7986a52585602393f42e8f277c116f312af3a9ad2d8e1b7c765b8a297e1b3"
+        },
+        {
+          "rva": "0x1a000",
+          "bytes": 5632,
+          "consumedBytes": 4647,
+          "filtered": false,
+          "sha256": "f43c5942e033db40e73c9b2eee30b7b4a287b1f8549ace1f9ae98a292f4f3c5b"
+        }
+      ],
+      "programDataSha256": "e57e7a466fabf702600c267c069cf9be523ef54963c13497411a61a18bad75da",
+      "relocationsApplied": false,
+      "nativeEntryOrInitInvoked": false,
+      "originalMetadataRva": "0x385ed3",
+      "metadataBytes": 16860,
+      "metadataSha256": "6638667bfc54aa80966efa6449854c77616ff74ed0c75debf68c67b5bd16a47f",
+      "metadataBlocks": 15,
+      "protectedTableBytes": 11425,
+      "protectedTableSha256": "9efde36517990bb4b95b3a688734f562172aa31a787178f64bb7e0bbdfb2ab29",
+      "tableExactEof": true,
+      "records": 416,
+      "resolvedRecords": 412,
+      "recordTypes": {
+        "1": 4,
+        "2": 77,
+        "4": 1,
+        "5": 24,
+        "6": 310
+      },
+      "crtSources": [
+        {
+          "module": "MSVCR71.dll",
+          "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe",
+          "namedExportMatches": 113
+        },
+        {
+          "module": "MSVCP71.dll",
+          "sha256": "df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b",
+          "namedExportMatches": 115
+        }
+      ],
+      "selectedIdentities": [
+        {
+          "iatRva": 2184428,
+          "module": "MSVCR71.dll",
+          "kind": 6,
+          "nativeWrapperRequested": false,
+          "nativeResolverThunk": false,
+          "name": "ceil",
+          "resolution": "named",
+          "liveExportRva": "0x5284"
+        },
+        {
+          "iatRva": 2184404,
+          "module": "MSVCR71.dll",
+          "kind": 6,
+          "nativeWrapperRequested": false,
+          "nativeResolverThunk": false,
+          "name": "_control87",
+          "resolution": "named",
+          "liveExportRva": "0x11bd0"
+        },
+        {
+          "iatRva": 2184424,
+          "module": "MSVCR71.dll",
+          "kind": 6,
+          "nativeWrapperRequested": false,
+          "nativeResolverThunk": false,
+          "name": "strtoul",
+          "resolution": "named",
+          "liveExportRva": "0x1543d"
+        }
+      ],
+      "crtPrecisionControl": {
+        "module": "MSVCR71.dll",
+        "function": "_control87",
+        "rva": "0x11bd0",
+        "newValue": "0x10000",
+        "mask": "0x30000",
+        "x87PrecisionMask": "0x0300",
+        "x87PrecisionBits": "0x0200",
+        "significandPrecisionBits": 53,
+        "changesRoundingDirectionWithThisMask": false,
+        "globalRuntimePrecisionProven": false,
+        "sourcePins": [
+          {
+            "rva": "0x11a56",
+            "bytes": 378,
+            "sha256": "b784a8dcedca77f0c924d75a0e0ae126ab6914c09c49a41c7b282d2e5de81e8b",
+            "meaning": "x87 control-word to/from CRT abstract flag conversion, including precision bits"
+          },
+          {
+            "rva": "0x11bd0",
+            "bytes": 72,
+            "sha256": "15c8ec9bc3befaed5a16c192e6999632f2e8cdc8e59c6d43ac1990be4dea52a2",
+            "meaning": "_control87 FNSTCW/masked update/FLDCW; distinct _controlfp wrapper"
+          }
+        ]
+      },
+      "productionGameplayAuthorityGranted": false
+    }
+  },
+  "predecessor": {
+    "path": "public/assets/data/rakion_player_absolute_pose_native_evidence.v1.json",
+    "sha256": "91868468dd3ae35e3200a49b28cbf1db258e13815bec076790efb484f9f01505",
+    "sourcePinsAndJoinsFreshlyChecked": true,
+    "archiveAndPhysicsEquationsRegenerated": false
+  },
+  "pins": [
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1220b0",
+      "bytes": 154,
+      "sha256": "28e1daf2e3dbb47c3f6f6fde1d81e1730404e7aa7ad1e743eece646c7d0c601b",
+      "meaning": "entity-absolute-vertices"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x157b20",
+      "bytes": 37,
+      "sha256": "e8c70e616d5d8c2aa12b7c9946f7bbcbea122bd417bcf815cbd71339f0b212d1",
+      "meaning": "model-vertices-forwarder"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x167ba0",
+      "bytes": 2325,
+      "sha256": "ec318b3415cf7580ec918b9283e0dd0d79c92aa2f2eae14aac58a16803154856",
+      "meaning": "query-vertices-mode-lifetime"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1684c0",
+      "bytes": 2436,
+      "sha256": "6477f83f11b759081ed6403f40f5ec1a5dda7bd89ced9a3ec96d57865206e4c2",
+      "meaning": "query-raycast-mode-lifetime"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e690",
+      "bytes": 97,
+      "sha256": "e5834bd6473f6c56fd395e209c42ab220559fc2f89bfacce674dcc291732aff4",
+      "meaning": "query-placement-write"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e010",
+      "bytes": 12,
+      "sha256": "535b7a89714fe7bd1ccca1218a0df5c17926d23e5039864fe10a7d66a07dc6fe",
+      "meaning": "query-distance-write"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e090",
+      "bytes": 20,
+      "sha256": "a22409cbbb719ac35fc1db804ea2635add46c283b0f2618356c4f0cc3fa2f74b",
+      "meaning": "relative-callback-setter"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e0b0",
+      "bytes": 20,
+      "sha256": "55be28a6347f0310d9e7162195bfd00e3ec19e1d3572a0fba0a561bd858b89fa",
+      "meaning": "absolute-callback-setter"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e0f0",
+      "bytes": 33,
+      "sha256": "458179de7fa26a82e8b490c17a0343e4d1fb0f452ad7f2909e7db6a416583082",
+      "meaning": "clear-callback-contexts"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120a60",
+      "bytes": 9,
+      "sha256": "6cfd0a3580336720b9a5359876b708f1831193b4e621c4c562e8102992b2dfc1",
+      "meaning": "relative-virtual-dispatch"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120a70",
+      "bytes": 9,
+      "sha256": "faf2256b647a9170855c17517de5650968bed0dfe80e80cbb2e89fbdb631bd22",
+      "meaning": "absolute-virtual-dispatch"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120aa0",
+      "bytes": 56,
+      "sha256": "e1f7c0bc70540bbdebd98fa9eee065a205258144ed309e616b7e6c4242142dd8",
+      "meaning": "entity-relative-position"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120ae0",
+      "bytes": 56,
+      "sha256": "220fd97fa5a1a3f4fb4433f1255708de13afadb9de94a48b659bb659b04c1d53",
+      "meaning": "entity-absolute-position"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120b20",
+      "bytes": 57,
+      "sha256": "f8258698df23b0c9e533d0bef4f1cc93f95f354671fab3e4b00c64a6c8a19673",
+      "meaning": "entity-matrix-query"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x122150",
+      "bytes": 163,
+      "sha256": "2c300080774d33dd222d1bb74873773847816d2bda76d2fbf71fa9d5d6a219b2",
+      "meaning": "entity-split-matrix-query"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x166d20",
+      "bytes": 1744,
+      "sha256": "7fa31f3521fca9c3ceba3af625299f8fa55b8cd4ea83bec76ceeb3b0953512d1",
+      "meaning": "cache-model-bones-before-meshes"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1673f0",
+      "bytes": 144,
+      "sha256": "fe51316600a269ebe041971a1523121b83d2d0c669d12c03f637686769544498",
+      "meaning": "cache-bone-payload-copy"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x167480",
+      "bytes": 300,
+      "sha256": "99d40f52c754042ab9ebe2edd5fac04e5809832d05f59046c4cf6023003b4193",
+      "meaning": "calculate-render-data"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1675b0",
+      "bytes": 1520,
+      "sha256": "d4313f7d98e758a507d36326464f845e62992772ffa5eaf269eb7fe5155db6b3",
+      "meaning": "render-absolute-callback-phase"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x160fe0",
+      "bytes": 1968,
+      "sha256": "84f7901a21749e60f7bf53db30d12d3b565cd5d417f3dcd499076cb1efc0e98a",
+      "meaning": "ordinary-bone-mode-consumer"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e950",
+      "bytes": 12,
+      "sha256": "5c3725ab774aadbe6add5744d1838fc32f18a8f19c39304816de2f00a339c064",
+      "meaning": "logical-model-cache-invalidator"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15e960",
+      "bytes": 28,
+      "sha256": "7efce7b46c4a0d978a9986981428fce15790c3991cac71bfb51d5f1c8b8a20a4",
+      "meaning": "global-render-lists-clear"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x15b2b0",
+      "bytes": 4,
+      "sha256": "916ae10aa3fd76a4d5b25b2fb66e9df0fd04957c7ab10930268d1ed7808be689",
+      "meaning": "cache-count"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x168e50",
+      "bytes": 85,
+      "sha256": "ecb54e548bdf711ded10d76f53c6999c6e2cfe521db5636c906f12c58e0a359c",
+      "meaning": "conditional-cache-bone-lookup"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x168ef0",
+      "bytes": 656,
+      "sha256": "77ba9418e9ee2e714240e3b75d2e3fba17960614efe3b718a774fab8f10a9b39",
+      "meaning": "relative-query-phase-selector"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x169180",
+      "bytes": 224,
+      "sha256": "8f8b09218b08b719d33668300214134d1715e2a675b09fa19009042c007930cf",
+      "meaning": "absolute-query-outer-placement"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x169260",
+      "bytes": 261,
+      "sha256": "3a526613495ae18cba1fff978e268ef58d3ea608b00a2659d4f5700ae5feda9e",
+      "meaning": "matrix-query-phase-selector"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x5f20",
+      "bytes": 4,
+      "sha256": "087a4a4a1d3591c4f4697b2aeda95e2b286c2de3930f398f72f4d12404d5c677",
+      "meaning": "entity-current-model"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1365e0",
+      "bytes": 60,
+      "sha256": "154cbc6a026a4ecf4087fe4d1d31a13a51d79507646f3a38cea918243ba99f1c",
+      "meaning": "conditional-player-matrix-commit"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xbc990",
+      "bytes": 79,
+      "sha256": "1097901f402d694e91f771c967a2098466a316f1b0afc485cae1047e2e5c03d3",
+      "meaning": "matrix-twelve-word-copy"
+    }
+  ],
+  "controlFlow": [
+    {
+      "id": "entity-absolute-vertices",
+      "module": "engine",
+      "entries": ["0x1220b0"],
+      "executableRanges": [
+        ["0x1220b0", "0x12214a"]
+      ],
+      "instructionCount": 56,
+      "instructionBytes": 154,
+      "instructionsSha256": "73d7260d4ce32fbf380346bc4ad5c193df8b89a70131e7430947030cf8926e31"
+    },
+    {
+      "id": "model-vertices-forwarder",
+      "module": "engine",
+      "entries": ["0x157b20"],
+      "executableRanges": [
+        ["0x157b20", "0x157b45"]
+      ],
+      "instructionCount": 14,
+      "instructionBytes": 37,
+      "instructionsSha256": "d969694ef2cc3c7b17bd183d0cae7e9fa420b5430d51576698750a5de73808d0"
+    },
+    {
+      "id": "query-vertices-mode-lifetime",
+      "module": "engine",
+      "entries": ["0x167ba0"],
+      "executableRanges": [
+        ["0x167ba0", "0x1684b5"]
+      ],
+      "instructionCount": 604,
+      "instructionBytes": 2318,
+      "instructionsSha256": "387dd45cfb59c7b5903cd7655d9bb4c660a6c74360904a53672f59ece586e1ef"
+    },
+    {
+      "id": "query-raycast-mode-lifetime",
+      "module": "engine",
+      "entries": ["0x1684c0"],
+      "executableRanges": [
+        ["0x1684c0", "0x168e44"]
+      ],
+      "instructionCount": 556,
+      "instructionBytes": 2422,
+      "instructionsSha256": "8eb41f401aa78b38a38ef17b0ae1dfd3b103ae264d2108f2e0ece7e917206945"
+    },
+    {
+      "id": "query-placement-write",
+      "module": "engine",
+      "entries": ["0x15e690"],
+      "executableRanges": [
+        ["0x15e690", "0x15e6f1"]
+      ],
+      "instructionCount": 30,
+      "instructionBytes": 97,
+      "instructionsSha256": "5b69ea0e9ac5a4abc39707ef8f5565d133f67e13aa54dbf145e04a54e0e6a85b"
+    },
+    {
+      "id": "query-distance-write",
+      "module": "engine",
+      "entries": ["0x15e010"],
+      "executableRanges": [
+        ["0x15e010", "0x15e01c"]
+      ],
+      "instructionCount": 3,
+      "instructionBytes": 10,
+      "instructionsSha256": "a7f63223d75af310566bfeafe4e234ae06c3ddd4c673e5227c1882957026d013"
+    },
+    {
+      "id": "relative-callback-setter",
+      "module": "engine",
+      "entries": ["0x15e090"],
+      "executableRanges": [
+        ["0x15e090", "0x15e0a4"]
+      ],
+      "instructionCount": 5,
+      "instructionBytes": 20,
+      "instructionsSha256": "dfc47d5a3bf6fd6fccd659b68cd0f95e1a0cec9ee05c5683107580af7cd18d48"
+    },
+    {
+      "id": "absolute-callback-setter",
+      "module": "engine",
+      "entries": ["0x15e0b0"],
+      "executableRanges": [
+        ["0x15e0b0", "0x15e0c4"]
+      ],
+      "instructionCount": 5,
+      "instructionBytes": 20,
+      "instructionsSha256": "2b9abd5f35b5ce96f8caabb7f8893355ebd767455d22f1147c190a0d88d15367"
+    },
+    {
+      "id": "clear-callback-contexts",
+      "module": "engine",
+      "entries": ["0x15e0f0"],
+      "executableRanges": [
+        ["0x15e0f0", "0x15e111"]
+      ],
+      "instructionCount": 8,
+      "instructionBytes": 33,
+      "instructionsSha256": "13b675de3610c8e4627e7b1bdae397f4543e4c15ce594019c19323a07b5b6662"
+    },
+    {
+      "id": "relative-virtual-dispatch",
+      "module": "engine",
+      "entries": ["0x120a60"],
+      "executableRanges": [
+        ["0x120a60", "0x120a69"]
+      ],
+      "instructionCount": 3,
+      "instructionBytes": 9,
+      "instructionsSha256": "5241dbdd9b735937da2808c686c81834a620a8900fb6ca00eb25dda62f7fdefa"
+    },
+    {
+      "id": "absolute-virtual-dispatch",
+      "module": "engine",
+      "entries": ["0x120a70"],
+      "executableRanges": [
+        ["0x120a70", "0x120a79"]
+      ],
+      "instructionCount": 3,
+      "instructionBytes": 9,
+      "instructionsSha256": "7abe9615a445cf2c7354e01374414a35a8f1e75a4102fe2ee0e77c2158c5634b"
+    },
+    {
+      "id": "entity-relative-position",
+      "module": "engine",
+      "entries": ["0x120aa0"],
+      "executableRanges": [
+        ["0x120aa0", "0x120ad8"]
+      ],
+      "instructionCount": 20,
+      "instructionBytes": 56,
+      "instructionsSha256": "e4471b3a7bc5662d1a8e27cd077bcdae278fff4fc2170d4b9502e8828d1c9557"
+    },
+    {
+      "id": "entity-absolute-position",
+      "module": "engine",
+      "entries": ["0x120ae0"],
+      "executableRanges": [
+        ["0x120ae0", "0x120b18"]
+      ],
+      "instructionCount": 20,
+      "instructionBytes": 56,
+      "instructionsSha256": "6766f975feac9aba9c2bab8f1b5172437d49d911ee14e32ca5e797e18f27f045"
+    },
+    {
+      "id": "entity-matrix-query",
+      "module": "engine",
+      "entries": ["0x120b20"],
+      "executableRanges": [
+        ["0x120b20", "0x120b59"]
+      ],
+      "instructionCount": 21,
+      "instructionBytes": 57,
+      "instructionsSha256": "7c3d125a10fd308cd3fce843d933c1ecd19f012b1174f35532b5552ecf0bd4c6"
+    },
+    {
+      "id": "entity-split-matrix-query",
+      "module": "engine",
+      "entries": ["0x122150"],
+      "executableRanges": [
+        ["0x122150", "0x1221f3"]
+      ],
+      "instructionCount": 52,
+      "instructionBytes": 163,
+      "instructionsSha256": "2a2229bb6e269da8a7fe3f18652bf5ee08886ad3c7d80945ad0c1e3dff050c33"
+    },
+    {
+      "id": "cache-model-bones-before-meshes",
+      "module": "engine",
+      "entries": ["0x166d20"],
+      "executableRanges": [
+        ["0x166d20", "0x1673f0"]
+      ],
+      "instructionCount": 492,
+      "instructionBytes": 1731,
+      "instructionsSha256": "afcbcc4817fa5ca2716e53ee422b2de2f69e443e0afdb70a3fb592394e99ff97"
+    },
+    {
+      "id": "cache-bone-payload-copy",
+      "module": "engine",
+      "entries": ["0x1673f0"],
+      "executableRanges": [
+        ["0x1673f0", "0x167480"]
+      ],
+      "instructionCount": 47,
+      "instructionBytes": 131,
+      "instructionsSha256": "9229f6fcd0614050a8dd1e79751e7b0e2726d9c9648f9bfbd4500e699a262bea"
+    },
+    {
+      "id": "calculate-render-data",
+      "module": "engine",
+      "entries": ["0x167480"],
+      "executableRanges": [
+        ["0x167480", "0x1675ac"]
+      ],
+      "instructionCount": 93,
+      "instructionBytes": 300,
+      "instructionsSha256": "0ef347d1bec11fef5ebbc78b380c26ce2f7e605b6bcb0e350bc2979e80009ba6"
+    },
+    {
+      "id": "render-absolute-callback-phase",
+      "module": "engine",
+      "entries": ["0x1675b0"],
+      "executableRanges": [
+        ["0x1675b0", "0x167ba0"]
+      ],
+      "instructionCount": 362,
+      "instructionBytes": 1510,
+      "instructionsSha256": "fc5ad063956b24300c2a780f935344d038a838d93797b7290d65e77c4c311c94"
+    },
+    {
+      "id": "ordinary-bone-mode-consumer",
+      "module": "engine",
+      "entries": ["0x160fe0"],
+      "executableRanges": [
+        ["0x160fe0", "0x161790"]
+      ],
+      "instructionCount": 471,
+      "instructionBytes": 1947,
+      "instructionsSha256": "3ac2cc0e94fa7d910f68b375510f6869792510223752645c6361d5bf2d464213"
+    },
+    {
+      "id": "logical-model-cache-invalidator",
+      "module": "engine",
+      "entries": ["0x15e950"],
+      "executableRanges": [
+        ["0x15e950", "0x15e95c"]
+      ],
+      "instructionCount": 3,
+      "instructionBytes": 12,
+      "instructionsSha256": "b0aa4c42a6f8d7db3338433a033a44637c61b33c12d6a88f6917108b08c0f586"
+    },
+    {
+      "id": "global-render-lists-clear",
+      "module": "engine",
+      "entries": ["0x15e960"],
+      "executableRanges": [
+        ["0x15e960", "0x15e97c"]
+      ],
+      "instructionCount": 7,
+      "instructionBytes": 28,
+      "instructionsSha256": "98e3281b6f275c7275971152de75b04f9b555402eba95bdd13a8963de137461f"
+    },
+    {
+      "id": "cache-count",
+      "module": "engine",
+      "entries": ["0x15b2b0"],
+      "executableRanges": [
+        ["0x15b2b0", "0x15b2b4"]
+      ],
+      "instructionCount": 2,
+      "instructionBytes": 4,
+      "instructionsSha256": "3f96f72e869d968797a845824c25c1f2e3689f475834a443e08970777d6ac65b"
+    },
+    {
+      "id": "conditional-cache-bone-lookup",
+      "module": "engine",
+      "entries": ["0x168e50"],
+      "executableRanges": [
+        ["0x168e50", "0x168ea5"]
+      ],
+      "instructionCount": 32,
+      "instructionBytes": 82,
+      "instructionsSha256": "7c3a8acf630e4efbdc1845a4aeb2c3d01dc0fef5a45f25142438e673be29ca08"
+    },
+    {
+      "id": "relative-query-phase-selector",
+      "module": "engine",
+      "entries": ["0x168ef0"],
+      "executableRanges": [
+        ["0x168ef0", "0x169180"]
+      ],
+      "instructionCount": 189,
+      "instructionBytes": 649,
+      "instructionsSha256": "2c4045f83effd67a95fea776e011954b0b4ecb4f81c059f5f9cfdf0a9eea34c6"
+    },
+    {
+      "id": "absolute-query-outer-placement",
+      "module": "engine",
+      "entries": ["0x169180"],
+      "executableRanges": [
+        ["0x169180", "0x169260"]
+      ],
+      "instructionCount": 81,
+      "instructionBytes": 219,
+      "instructionsSha256": "a5b0c2455c1199e209413b8fbfe474d4ab3124ed05e4db835925443f500dca27"
+    },
+    {
+      "id": "matrix-query-phase-selector",
+      "module": "engine",
+      "entries": ["0x169260"],
+      "executableRanges": [
+        ["0x169260", "0x169365"]
+      ],
+      "instructionCount": 89,
+      "instructionBytes": 261,
+      "instructionsSha256": "da2736406b46d75d606ca47bb761cb4086b4e6d2e7e8bf40bdd9eb6e9b0d7089"
+    },
+    {
+      "id": "entity-current-model",
+      "module": "engine",
+      "entries": ["0x5f20"],
+      "executableRanges": [
+        ["0x5f20", "0x5f24"]
+      ],
+      "instructionCount": 2,
+      "instructionBytes": 4,
+      "instructionsSha256": "6d65583ea8ceef317cc62f83757df64ea4ade9bc30cd3b9e49a8c917e3883ef2"
+    },
+    {
+      "id": "conditional-player-matrix-commit",
+      "module": "entitiesmp",
+      "entries": ["0x1365e0"],
+      "executableRanges": [
+        ["0x1365e0", "0x13661c"]
+      ],
+      "instructionCount": 19,
+      "instructionBytes": 60,
+      "instructionsSha256": "f08968e5262380792ef6d47f4bbbeb5636df5e5c92dc0c4800449a02d9fd468f"
+    },
+    {
+      "id": "matrix-twelve-word-copy",
+      "module": "entitiesmp",
+      "entries": ["0xbc990"],
+      "executableRanges": [
+        ["0xbc990", "0xbc9df"]
+      ],
+      "instructionCount": 27,
+      "instructionBytes": 79,
+      "instructionsSha256": "9c40389be8c77829e6b7cd46ba9189285d8b039e0cddf6b1786ce54243894a24"
+    }
+  ],
+  "liveExports": [
+    {
+      "module": "engine",
+      "rva": "0x1220b0",
+      "names": ["?GetModelVerticesAbsolute@CEntity@@QAEXAAV?$CStaticStackArray@V?$Vector@M$02@@@@MM@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x157b20",
+      "names": ["?GetModelVertices@CModelInstance@@QAEXAAV?$CStaticStackArray@V?$Vector@M$02@@@@AAV?$Matrix@M$02$02@@AAV?$Vector@M$02@@MM@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x167ba0",
+      "names": ["?RM_GetModelVertices@@YAXAAVCModelInstance@@AAV?$CStaticStackArray@V?$Vector@M$02@@@@AAV?$Matrix@M$02$02@@AAV?$Vector@M$02@@MM@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x1684c0",
+      "names": ["?RM_TestRayCastHit@@YAMAAVCModelInstance@@AAV?$Matrix@M$02$02@@AAV?$Vector@M$02@@ABV3@3MPAJ@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x15e690",
+      "names": ["?RM_SetObjectPlacement@@YAXAAVCModelInstance@@ABV?$Matrix@M$02$02@@ABV?$Vector@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x15e010",
+      "names": ["?RM_SetCurrentDistance@@YAXM@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x15e090",
+      "names": ["?RM_SetBoneAdjustCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x15e0b0",
+      "names": ["?RM_SetBoneAdjustAbsCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x15e0f0",
+      "names": ["?RM_ClearCallbackData@@YAXXZ"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x120a60",
+      "names": ["?EntityAdjustBonesCallback@@YAXPAX@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x120a70",
+      "names": ["?EntityAdjustBonesAbsCallback@@YAXPAX@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x120aa0",
+      "names": ["?GetBoneRelPosition@CEntity@@QAEHJAAV?$Vector@M$02@@0@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x120ae0",
+      "names": ["?GetBoneAbsPosition@CEntity@@QAEHJAAV?$Vector@M$02@@0@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x120b20",
+      "names": ["?GetBoneTransformations@CEntity@@QAEHJAAY0M@M@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x122150",
+      "names": ["?GetBoneTransformations@CEntity@@QAEHJAAV?$Matrix@M$02$02@@AAV?$Vector@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x167480",
+      "names": ["?CalculateRenderingData@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x1675b0",
+      "names": ["?RM_RenderSKA@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x168e50",
+      "names": ["?RM_GetRenBone@@YAPAURenBone@@AAVCModelInstance@@J@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x168ef0",
+      "names": ["?RM_GetBoneRelPosition@@YAHAAVCModelInstance@@JAAV?$Vector@M$02@@1@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x169180",
+      "names": ["?RM_GetBoneAbsPosition@@YAHAAVCModelInstance@@JAAV?$Vector@M$02@@1@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x169260",
+      "names": ["?RM_GetBoneTransformations@@YAHAAVCModelInstance@@JPAY0M@M@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x5f20",
+      "names": ["?GetModelInstance@CEntity@@QAEPAVCModelInstance@@XZ"]
+    },
+    {
+      "module": "entitiesmp",
+      "rva": "0x1365e0",
+      "names": ["?SetBoneMatrixAbs@CPlayer@@QAEXJAAY0M@M@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x443b0",
+      "names": ["?MakeRotationMatrixFast@@YAXAAV?$Matrix@M$02$02@@ABV?$Vector@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0xc25c0",
+      "names": ["?GetModelVertices@CModelObject@@QAEXAAV?$CStaticStackArray@V?$Vector@M$02@@@@AAV?$Matrix@M$02$02@@AAV?$Vector@M$02@@MM@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x16c1a0",
+      "names": ["?FindBoneInLOD@CSkeleton@@QBEJJJ@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x40750",
+      "names": ["?Translate@@YAPADPADJ@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x1ed30",
+      "names": ["?CPrintF@@YAXPBDZZ"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x15e510",
+      "names": ["?RM_SetObjectMatrices@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x158000",
+      "names": ["?GetAllFramesBBox@CModelInstance@@QAEXAAV?$AABBox@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x157b50",
+      "names": ["?GetModelColor@CModelInstance@@QAEKXZ"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x15e130",
+      "names": ["?RM_GetRenderFlags@@YAAAKXZ"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x15e150",
+      "names": ["?RM_GetFlags@@YAKXZ"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x157cb0",
+      "names": ["?GetCurrentColisionBox@CModelInstance@@QAEAAUColisionBox@@XZ"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x15f9a0",
+      "names": ["?RM_RenderColisionBox@@YAXAAVCModelInstance@@AAUColisionBox@@K@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x52540",
+      "names": ["?AddEdge@CIntersector@@QAEXMMMM@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x16cac0",
+      "names": ["?ska_IDToString@@YA?AVCTString@@J@Z"]
+    },
+    {
+      "module": "engine",
+      "rva": "0x1fda0",
+      "names": ["?StringFree@@YAXPAD@Z"]
+    }
+  ],
+  "directDependencySites": [
+    {
+      "module": "engine",
+      "siteRva": "0x120aa9",
+      "instructionHex": "e8e2d50300",
+      "targetRva": "0x15e090",
+      "liveNames": ["?RM_SetBoneAdjustCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ab4",
+      "instructionHex": "e8f7d50300",
+      "targetRva": "0x15e0b0",
+      "liveNames": ["?RM_SetBoneAdjustAbsCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120acc",
+      "instructionHex": "e81f840400",
+      "targetRva": "0x168ef0",
+      "liveNames": ["?RM_GetBoneRelPosition@@YAHAAVCModelInstance@@JAAV?$Vector@M$02@@1@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ae9",
+      "instructionHex": "e8a2d50300",
+      "targetRva": "0x15e090",
+      "liveNames": ["?RM_SetBoneAdjustCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120af4",
+      "instructionHex": "e8b7d50300",
+      "targetRva": "0x15e0b0",
+      "liveNames": ["?RM_SetBoneAdjustAbsCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b0c",
+      "instructionHex": "e86f860400",
+      "targetRva": "0x169180",
+      "liveNames": ["?RM_GetBoneAbsPosition@@YAHAAVCModelInstance@@JAAV?$Vector@M$02@@1@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b29",
+      "instructionHex": "e862d50300",
+      "targetRva": "0x15e090",
+      "liveNames": ["?RM_SetBoneAdjustCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b34",
+      "instructionHex": "e877d50300",
+      "targetRva": "0x15e0b0",
+      "liveNames": ["?RM_SetBoneAdjustAbsCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b47",
+      "instructionHex": "e814870400",
+      "targetRva": "0x169260",
+      "liveNames": ["?RM_GetBoneTransformations@@YAHAAVCModelInstance@@JPAY0M@M@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220cc",
+      "instructionHex": "e8df22f2ff",
+      "targetRva": "0x443b0",
+      "liveNames": ["?MakeRotationMatrixFast@@YAXAAV?$Matrix@M$02$02@@ABV?$Vector@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220e7",
+      "instructionHex": "e8a4bf0300",
+      "targetRva": "0x15e090",
+      "liveNames": ["?RM_SetBoneAdjustCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220f2",
+      "instructionHex": "e8b9bf0300",
+      "targetRva": "0x15e0b0",
+      "liveNames": ["?RM_SetBoneAdjustAbsCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122116",
+      "instructionHex": "e8055a0300",
+      "targetRva": "0x157b20",
+      "liveNames": ["?GetModelVertices@CModelInstance@@QAEXAAV?$CStaticStackArray@V?$Vector@M$02@@@@AAV?$Matrix@M$02$02@@AAV?$Vector@M$02@@MM@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12213e",
+      "instructionHex": "e87d04faff",
+      "targetRva": "0xc25c0",
+      "liveNames": ["?GetModelVertices@CModelObject@@QAEXAAV?$CStaticStackArray@V?$Vector@M$02@@@@AAV?$Matrix@M$02$02@@AAV?$Vector@M$02@@MM@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12215c",
+      "instructionHex": "e82fbf0300",
+      "targetRva": "0x15e090",
+      "liveNames": ["?RM_SetBoneAdjustCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122167",
+      "instructionHex": "e844bf0300",
+      "targetRva": "0x15e0b0",
+      "liveNames": ["?RM_SetBoneAdjustAbsCallback@@YAXP6AXPAX@Z0@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12217a",
+      "instructionHex": "e8e1700400",
+      "targetRva": "0x169260",
+      "liveNames": ["?RM_GetBoneTransformations@@YAHAAVCModelInstance@@JPAY0M@M@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b3a",
+      "instructionHex": "e861000100",
+      "targetRva": "0x167ba0",
+      "liveNames": ["?RM_GetModelVertices@@YAXAAVCModelInstance@@AAV?$CStaticStackArray@V?$Vector@M$02@@@@AAV?$Matrix@M$02$02@@AAV?$Vector@M$02@@MM@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1610f2",
+      "instructionHex": "e8b9a1ffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16119a",
+      "instructionHex": "e861dffeff",
+      "targetRva": "0x14f100",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161231",
+      "instructionHex": "e83ac7ffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16124a",
+      "instructionHex": "e841c9ffff",
+      "targetRva": "0x15db90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161263",
+      "instructionHex": "e828c9ffff",
+      "targetRva": "0x15db90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16131f",
+      "instructionHex": "e8dcddfeff",
+      "targetRva": "0x14f100",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16139f",
+      "instructionHex": "e86cc9ffff",
+      "targetRva": "0x15dd10",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1613b2",
+      "instructionHex": "e8d9c7ffff",
+      "targetRva": "0x15db90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1613ce",
+      "instructionHex": "e83dc9ffff",
+      "targetRva": "0x15dd10",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1613e8",
+      "instructionHex": "e8a3c7ffff",
+      "targetRva": "0x15db90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16145e",
+      "instructionHex": "e80dc5ffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161499",
+      "instructionHex": "e862dcfeff",
+      "targetRva": "0x14f100",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161594",
+      "instructionHex": "e8f7c5ffff",
+      "targetRva": "0x15db90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1615b6",
+      "instructionHex": "e8d5c5ffff",
+      "targetRva": "0x15db90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1615c9",
+      "instructionHex": "e8c2c5ffff",
+      "targetRva": "0x15db90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161662",
+      "instructionHex": "e8499cffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161692",
+      "instructionHex": "e8e974f2ff",
+      "targetRva": "0x88b80",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1616a5",
+      "instructionHex": "e8e6c4ffff",
+      "targetRva": "0x15db90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161717",
+      "instructionHex": "e874c4ffff",
+      "targetRva": "0x15db90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166d2c",
+      "instructionHex": "e83f6cffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166d3a",
+      "instructionHex": "e8316cffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166d55",
+      "instructionHex": "e8a6290000",
+      "targetRva": "0x169700",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166d63",
+      "instructionHex": "e898290000",
+      "targetRva": "0x169700",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166d74",
+      "instructionHex": "e817320000",
+      "targetRva": "0x169f90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166dba",
+      "instructionHex": "e8f144ffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166e0d",
+      "instructionHex": "e88e530000",
+      "targetRva": "0x16c1a0",
+      "liveNames": ["?FindBoneInLOD@CSkeleton@@QBEJJJ@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166f25",
+      "instructionHex": "e8d677ffff",
+      "targetRva": "0x15e700",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166f4b",
+      "instructionHex": "e8904eeaff",
+      "targetRva": "0xbde0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166f7e",
+      "instructionHex": "e80d3e0000",
+      "targetRva": "0x16ad90",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167017",
+      "instructionHex": "e884510000",
+      "targetRva": "0x16c1a0",
+      "liveNames": ["?FindBoneInLOD@CSkeleton@@QBEJJJ@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16706a",
+      "instructionHex": "e8a1250000",
+      "targetRva": "0x169610",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16707a",
+      "instructionHex": "e881b9ecff",
+      "targetRva": "0x32a00",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167108",
+      "instructionHex": "e88377ffff",
+      "targetRva": "0x15e890",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16715c",
+      "instructionHex": "e8bf250000",
+      "targetRva": "0x169720",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16716a",
+      "instructionHex": "e8b1250000",
+      "targetRva": "0x169720",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16717b",
+      "instructionHex": "e8c02e0000",
+      "targetRva": "0x16a040",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1671a4",
+      "instructionHex": "e887240000",
+      "targetRva": "0x169630",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1671b1",
+      "instructionHex": "e89a240000",
+      "targetRva": "0x169650",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1671d7",
+      "instructionHex": "e844e6feff",
+      "targetRva": "0x155820",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167209",
+      "instructionHex": "e842250000",
+      "targetRva": "0x169750",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167217",
+      "instructionHex": "e834250000",
+      "targetRva": "0x169750",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167228",
+      "instructionHex": "e8c32e0000",
+      "targetRva": "0x16a0f0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16726d",
+      "instructionHex": "e86ee5feff",
+      "targetRva": "0x1557e0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1672a2",
+      "instructionHex": "e8d9240000",
+      "targetRva": "0x169780",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1672b0",
+      "instructionHex": "e8cb240000",
+      "targetRva": "0x169780",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1672c1",
+      "instructionHex": "e8ea2e0000",
+      "targetRva": "0x16a1b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1672fe",
+      "instructionHex": "e89d4e0000",
+      "targetRva": "0x16c1a0",
+      "liveNames": ["?FindBoneInLOD@CSkeleton@@QBEJJJ@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167360",
+      "instructionHex": "e83bb7ecff",
+      "targetRva": "0x32aa0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167374",
+      "instructionHex": "e837b7ecff",
+      "targetRva": "0x32ab0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16737f",
+      "instructionHex": "e89cf9ffff",
+      "targetRva": "0x166d20",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1673fb",
+      "instructionHex": "e8b03effff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167416",
+      "instructionHex": "e8c542ffff",
+      "targetRva": "0x15b6e0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167422",
+      "instructionHex": "e8b942ffff",
+      "targetRva": "0x15b6e0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16742d",
+      "instructionHex": "e8ae370000",
+      "targetRva": "0x16abe0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167452",
+      "instructionHex": "e8593effff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167495",
+      "instructionHex": "e8b692edff",
+      "targetRva": "0x40750",
+      "liveNames": ["?Translate@@YAPADPADJ@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16749b",
+      "instructionHex": "e89078ebff",
+      "targetRva": "0x1ed30",
+      "liveNames": ["?CPrintF@@YAXPBDZZ"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1674b2",
+      "instructionHex": "e8a974ffff",
+      "targetRva": "0x15e960",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1674bc",
+      "instructionHex": "e88f74ffff",
+      "targetRva": "0x15e950",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1674c2",
+      "instructionHex": "e84970ffff",
+      "targetRva": "0x15e510",
+      "liveNames": ["?RM_SetObjectMatrices@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1674d1",
+      "instructionHex": "e82a0bffff",
+      "targetRva": "0x158000",
+      "liveNames": ["?GetAllFramesBBox@CModelInstance@@QAEXAAV?$AABBox@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1674eb",
+      "instructionHex": "e820a7ffff",
+      "targetRva": "0x161c10",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167508",
+      "instructionHex": "e813f7ffff",
+      "targetRva": "0x166c20",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167510",
+      "instructionHex": "e80bf8ffff",
+      "targetRva": "0x166d20",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167516",
+      "instructionHex": "e8d5feffff",
+      "targetRva": "0x1673f0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167523",
+      "instructionHex": "e84864ffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167541",
+      "instructionHex": "e89ab5ffff",
+      "targetRva": "0x162ae0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167588",
+      "instructionHex": "e8539affff",
+      "targetRva": "0x160fe0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16759a",
+      "instructionHex": "e85198ffff",
+      "targetRva": "0x160df0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1675d8",
+      "instructionHex": "e87305ffff",
+      "targetRva": "0x157b50",
+      "liveNames": ["?GetModelColor@CModelInstance@@QAEKXZ"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167611",
+      "instructionHex": "e89a3cffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16761b",
+      "instructionHex": "e860feffff",
+      "targetRva": "0x167480",
+      "liveNames": ["?CalculateRenderingData@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16762d",
+      "instructionHex": "e83e63ffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16764a",
+      "instructionHex": "e8c16effff",
+      "targetRva": "0x15e510",
+      "liveNames": ["?RM_SetObjectMatrices@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167651",
+      "instructionHex": "e8eaedffff",
+      "targetRva": "0x166440",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167665",
+      "instructionHex": "e80663ffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16766e",
+      "instructionHex": "e8ed72ffff",
+      "targetRva": "0x15e960",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167682",
+      "instructionHex": "e8a96affff",
+      "targetRva": "0x15e130",
+      "liveNames": ["?RM_GetRenderFlags@@YAAAKXZ"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167700",
+      "instructionHex": "e85b00f1ff",
+      "targetRva": "0x77760",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16771a",
+      "instructionHex": "e88102f1ff",
+      "targetRva": "0x779a0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167742",
+      "instructionHex": "e8e9fdf0ff",
+      "targetRva": "0x77530",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1677ae",
+      "instructionHex": "e84d08ffff",
+      "targetRva": "0x158000",
+      "liveNames": ["?GetAllFramesBBox@CModelInstance@@QAEXAAV?$AABBox@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1677b4",
+      "instructionHex": "e8576dffff",
+      "targetRva": "0x15e510",
+      "liveNames": ["?RM_SetObjectMatrices@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167876",
+      "instructionHex": "e84506f5ff",
+      "targetRva": "0xb7ec0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167897",
+      "instructionHex": "e8e4fbffff",
+      "targetRva": "0x167480",
+      "liveNames": ["?CalculateRenderingData@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1678c7",
+      "instructionHex": "e8c49effff",
+      "targetRva": "0x161790",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1678d1",
+      "instructionHex": "e89a60ffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167909",
+      "instructionHex": "e8026cffff",
+      "targetRva": "0x15e510",
+      "liveNames": ["?RM_SetObjectMatrices@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167910",
+      "instructionHex": "e83beaffff",
+      "targetRva": "0x166350",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16792d",
+      "instructionHex": "e86efdf0ff",
+      "targetRva": "0x776a0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1679d1",
+      "instructionHex": "e82a06ffff",
+      "targetRva": "0x158000",
+      "liveNames": ["?GetAllFramesBBox@CModelInstance@@QAEXAAV?$AABBox@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1679d7",
+      "instructionHex": "e8346bffff",
+      "targetRva": "0x15e510",
+      "liveNames": ["?RM_SetObjectMatrices@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167ab9",
+      "instructionHex": "e80204f5ff",
+      "targetRva": "0xb7ec0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167ad2",
+      "instructionHex": "e87966ffff",
+      "targetRva": "0x15e150",
+      "liveNames": ["?RM_GetFlags@@YAKXZ"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167ae8",
+      "instructionHex": "e8a389ffff",
+      "targetRva": "0x160490",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167aff",
+      "instructionHex": "e84c66ffff",
+      "targetRva": "0x15e150",
+      "liveNames": ["?RM_GetFlags@@YAKXZ"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b15",
+      "instructionHex": "e8468cffff",
+      "targetRva": "0x160760",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b2d",
+      "instructionHex": "e8de69ffff",
+      "targetRva": "0x15e510",
+      "liveNames": ["?RM_SetObjectMatrices@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b38",
+      "instructionHex": "e8e3aeecff",
+      "targetRva": "0x32a20",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b43",
+      "instructionHex": "e86801ffff",
+      "targetRva": "0x157cb0",
+      "liveNames": ["?GetCurrentColisionBox@CModelInstance@@QAEAAUColisionBox@@XZ"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b4f",
+      "instructionHex": "e84c7effff",
+      "targetRva": "0x15f9a0",
+      "liveNames": ["?RM_RenderColisionBox@@YAXAAVCModelInstance@@AAUColisionBox@@K@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b61",
+      "instructionHex": "e8aa69ffff",
+      "targetRva": "0x15e510",
+      "liveNames": ["?RM_SetObjectMatrices@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b73",
+      "instructionHex": "e8287effff",
+      "targetRva": "0x15f9a0",
+      "liveNames": ["?RM_RenderColisionBox@@YAXAAVCModelInstance@@AAUColisionBox@@K@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b7b",
+      "instructionHex": "e8e06dffff",
+      "targetRva": "0x15e960",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167c6b",
+      "instructionHex": "e8206affff",
+      "targetRva": "0x15e690",
+      "liveNames": ["?RM_SetObjectPlacement@@YAXAAVCModelInstance@@ABV?$Matrix@M$02$02@@ABV?$Vector@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167c78",
+      "instructionHex": "e89363ffff",
+      "targetRva": "0x15e010",
+      "liveNames": ["?RM_SetCurrentDistance@@YAXM@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167c7e",
+      "instructionHex": "e8fdf7ffff",
+      "targetRva": "0x167480",
+      "liveNames": ["?CalculateRenderingData@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167c8b",
+      "instructionHex": "e8e05cffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d00",
+      "instructionHex": "e8ab2f0000",
+      "targetRva": "0x16acb0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d18",
+      "instructionHex": "e8d3caffff",
+      "targetRva": "0x1647f0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d22",
+      "instructionHex": "e85928eeff",
+      "targetRva": "0x4a580",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d3d",
+      "instructionHex": "e80e28eeff",
+      "targetRva": "0x4a550",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d4b",
+      "instructionHex": "e80028eeff",
+      "targetRva": "0x4a550",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d61",
+      "instructionHex": "e88a29eeff",
+      "targetRva": "0x4a6f0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d69",
+      "instructionHex": "e832dafeff",
+      "targetRva": "0x1557a0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16841c",
+      "instructionHex": "e8ff180000",
+      "targetRva": "0x169d20",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168469",
+      "instructionHex": "e8f264ffff",
+      "targetRva": "0x15e960",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16856d",
+      "instructionHex": "e81e61ffff",
+      "targetRva": "0x15e690",
+      "liveNames": ["?RM_SetObjectPlacement@@YAXAAVCModelInstance@@ABV?$Matrix@M$02$02@@ABV?$Vector@M$02@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168573",
+      "instructionHex": "e8985affff",
+      "targetRva": "0x15e010",
+      "liveNames": ["?RM_SetCurrentDistance@@YAXM@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168579",
+      "instructionHex": "e802efffff",
+      "targetRva": "0x167480",
+      "liveNames": ["?CalculateRenderingData@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168586",
+      "instructionHex": "e8e553ffff",
+      "targetRva": "0x15d970",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16861b",
+      "instructionHex": "e890260000",
+      "targetRva": "0x16acb0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16862d",
+      "instructionHex": "e8bec1ffff",
+      "targetRva": "0x1647f0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168638",
+      "instructionHex": "e863d1feff",
+      "targetRva": "0x1557a0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168664",
+      "instructionHex": "e8b7d2feff",
+      "targetRva": "0x155920",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16872a",
+      "instructionHex": "e831e7f4ff",
+      "targetRva": "0xb6e60",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168965",
+      "instructionHex": "e85603f6ff",
+      "targetRva": "0xc8cc0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1689e3",
+      "instructionHex": "e8589beeff",
+      "targetRva": "0x52540",
+      "liveNames": ["?AddEdge@CIntersector@@QAEXMMMM@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168a14",
+      "instructionHex": "e8279beeff",
+      "targetRva": "0x52540",
+      "liveNames": ["?AddEdge@CIntersector@@QAEXMMMM@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168a34",
+      "instructionHex": "e8079beeff",
+      "targetRva": "0x52540",
+      "liveNames": ["?AddEdge@CIntersector@@QAEXMMMM@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168c8e",
+      "instructionHex": "e84dcbfeff",
+      "targetRva": "0x1557e0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168cce",
+      "instructionHex": "e88d2feaff",
+      "targetRva": "0xbc60",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168d19",
+      "instructionHex": "e8a23d0000",
+      "targetRva": "0x16cac0",
+      "liveNames": ["?ska_IDToString@@YA?AVCTString@@J@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168d26",
+      "instructionHex": "e87570ebff",
+      "targetRva": "0x1fda0",
+      "liveNames": ["?StringFree@@YAXPAD@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168dac",
+      "instructionHex": "e86f0f0000",
+      "targetRva": "0x169d20",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168dfd",
+      "instructionHex": "e85e5bffff",
+      "targetRva": "0x15e960",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e5b",
+      "instructionHex": "e85024ffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e65",
+      "instructionHex": "e816e6ffff",
+      "targetRva": "0x167480",
+      "liveNames": ["?CalculateRenderingData@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e6f",
+      "instructionHex": "e83c24ffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168eff",
+      "instructionHex": "e8ac23ffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168f09",
+      "instructionHex": "e872e5ffff",
+      "targetRva": "0x167480",
+      "liveNames": ["?CalculateRenderingData@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168f15",
+      "instructionHex": "e89623ffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169197",
+      "instructionHex": "e854fdffff",
+      "targetRva": "0x168ef0",
+      "liveNames": ["?RM_GetBoneRelPosition@@YAHAAVCModelInstance@@JAAV?$Vector@M$02@@1@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16926c",
+      "instructionHex": "e83f20ffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169276",
+      "instructionHex": "e805e2ffff",
+      "targetRva": "0x167480",
+      "liveNames": ["?CalculateRenderingData@@YAXAAVCModelInstance@@@Z"]
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169282",
+      "instructionHex": "e82920ffff",
+      "targetRva": "0x15b2b0",
+      "liveNames": []
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16934d",
+      "instructionHex": "e8be49ffff",
+      "targetRva": "0x15dd10",
+      "liveNames": []
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x136611",
+      "instructionHex": "e87a63f8ff",
+      "targetRva": "0xbc990",
+      "liveNames": []
+    }
+  ],
+  "namedImportSites": [
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365e0",
+      "instructionHex": "ff1534302b35",
+      "iatRva": "0x2b3034",
+      "identity": {
+        "iatRva": 2830388,
+        "module": "Engine.dll",
+        "kind": 6,
+        "name": "?GetModelInstance@CEntity@@QAEPAVCModelInstance@@XZ",
+        "nativeWrapperRequested": false
+      },
+      "liveTargetRva": "0x5f20"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365f0",
+      "instructionHex": "ff15643b2b35",
+      "iatRva": "0x2b3b64",
+      "identity": {
+        "iatRva": 2833252,
+        "module": "Engine.dll",
+        "kind": 6,
+        "name": "?RM_GetRenBone@@YAPAURenBone@@AAVCModelInstance@@J@Z",
+        "nativeWrapperRequested": false
+      },
+      "liveTargetRva": "0x168e50"
+    }
+  ],
+  "operandChecks": [
+    {
+      "module": "engine",
+      "siteRva": "0x5f20",
+      "instructionHex": "8b417c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx + 0x7c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x5f23",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120a60",
+      "instructionHex": "8b4c2404",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120a64",
+      "instructionHex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120a66",
+      "instructionHex": "ff6030",
+      "mnemonic": "jmp",
+      "operands": "dword ptr [eax + 0x30]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120a70",
+      "instructionHex": "8b4c2404",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120a74",
+      "instructionHex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120a76",
+      "instructionHex": "ff6034",
+      "mnemonic": "jmp",
+      "operands": "dword ptr [eax + 0x34]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aa0",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aa1",
+      "instructionHex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aa3",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aa4",
+      "instructionHex": "68600a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a60"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aa9",
+      "instructionHex": "e8e2d50300",
+      "mnemonic": "call",
+      "operands": "0x15e090"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aae",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aaf",
+      "instructionHex": "68700a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a70"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ab4",
+      "instructionHex": "e8f7d50300",
+      "mnemonic": "call",
+      "operands": "0x15e0b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ab9",
+      "instructionHex": "8b442420",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x20]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120abd",
+      "instructionHex": "8b4c241c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x1c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ac1",
+      "instructionHex": "8b542418",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x18]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ac5",
+      "instructionHex": "8b767c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [esi + 0x7c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ac8",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ac9",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aca",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120acb",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120acc",
+      "instructionHex": "e81f840400",
+      "mnemonic": "call",
+      "operands": "0x168ef0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ad1",
+      "instructionHex": "83c420",
+      "mnemonic": "add",
+      "operands": "esp, 0x20"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ad4",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ad5",
+      "instructionHex": "c20c00",
+      "mnemonic": "ret",
+      "operands": "0xc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ae0",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ae1",
+      "instructionHex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ae3",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ae4",
+      "instructionHex": "68600a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a60"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120ae9",
+      "instructionHex": "e8a2d50300",
+      "mnemonic": "call",
+      "operands": "0x15e090"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aee",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120aef",
+      "instructionHex": "68700a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a70"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120af4",
+      "instructionHex": "e8b7d50300",
+      "mnemonic": "call",
+      "operands": "0x15e0b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120af9",
+      "instructionHex": "8b442420",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x20]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120afd",
+      "instructionHex": "8b4c241c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x1c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b01",
+      "instructionHex": "8b542418",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x18]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b05",
+      "instructionHex": "8b767c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [esi + 0x7c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b08",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b09",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b0a",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b0b",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b0c",
+      "instructionHex": "e86f860400",
+      "mnemonic": "call",
+      "operands": "0x169180"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b11",
+      "instructionHex": "83c420",
+      "mnemonic": "add",
+      "operands": "esp, 0x20"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b14",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b15",
+      "instructionHex": "c20c00",
+      "mnemonic": "ret",
+      "operands": "0xc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b20",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b21",
+      "instructionHex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b23",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b24",
+      "instructionHex": "68600a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a60"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b29",
+      "instructionHex": "e862d50300",
+      "mnemonic": "call",
+      "operands": "0x15e090"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b2e",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b2f",
+      "instructionHex": "68700a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a70"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b34",
+      "instructionHex": "e877d50300",
+      "mnemonic": "call",
+      "operands": "0x15e0b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b39",
+      "instructionHex": "8b44241c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x1c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b3d",
+      "instructionHex": "8b4c2418",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x18]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b41",
+      "instructionHex": "8b767c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [esi + 0x7c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b44",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b45",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b46",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b47",
+      "instructionHex": "e814870400",
+      "mnemonic": "call",
+      "operands": "0x169260"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b4c",
+      "instructionHex": "83c41c",
+      "mnemonic": "add",
+      "operands": "esp, 0x1c"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b4f",
+      "instructionHex": "f7d8",
+      "mnemonic": "neg",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b51",
+      "instructionHex": "1bc0",
+      "mnemonic": "sbb",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b53",
+      "instructionHex": "f7d8",
+      "mnemonic": "neg",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b55",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120b56",
+      "instructionHex": "c20800",
+      "mnemonic": "ret",
+      "operands": "8"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220b0",
+      "instructionHex": "83ec3c",
+      "mnemonic": "sub",
+      "operands": "esp, 0x3c"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220b3",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220b4",
+      "instructionHex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220b6",
+      "instructionHex": "8b06",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220b8",
+      "instructionHex": "8d4c2404",
+      "mnemonic": "lea",
+      "operands": "ecx, [esp + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220bc",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220bd",
+      "instructionHex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220bf",
+      "instructionHex": "ff5064",
+      "mnemonic": "call",
+      "operands": "dword ptr [eax + 0x64]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220c2",
+      "instructionHex": "8d542410",
+      "mnemonic": "lea",
+      "operands": "edx, [esp + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220c6",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220c7",
+      "instructionHex": "8d442420",
+      "mnemonic": "lea",
+      "operands": "eax, [esp + 0x20]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220cb",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220cc",
+      "instructionHex": "e8df22f2ff",
+      "mnemonic": "call",
+      "operands": "0x443b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220d1",
+      "instructionHex": "8b4604",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220d4",
+      "instructionHex": "83c408",
+      "mnemonic": "add",
+      "operands": "esp, 8"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220d7",
+      "instructionHex": "83f803",
+      "mnemonic": "cmp",
+      "operands": "eax, 3"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220da",
+      "instructionHex": "7446",
+      "mnemonic": "je",
+      "operands": "0x122122"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220dc",
+      "instructionHex": "83f805",
+      "mnemonic": "cmp",
+      "operands": "eax, 5"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220df",
+      "instructionHex": "7441",
+      "mnemonic": "je",
+      "operands": "0x122122"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220e1",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220e2",
+      "instructionHex": "68600a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a60"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220e7",
+      "instructionHex": "e8a4bf0300",
+      "mnemonic": "call",
+      "operands": "0x15e090"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220ec",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220ed",
+      "instructionHex": "68700a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a70"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220f2",
+      "instructionHex": "e8b9bf0300",
+      "mnemonic": "call",
+      "operands": "0x15e0b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220f7",
+      "instructionHex": "8b4c245c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x5c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220fb",
+      "instructionHex": "8b542458",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x58]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220ff",
+      "instructionHex": "83c410",
+      "mnemonic": "add",
+      "operands": "esp, 0x10"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122102",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122103",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122104",
+      "instructionHex": "8b54244c",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x4c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122108",
+      "instructionHex": "8d44240c",
+      "mnemonic": "lea",
+      "operands": "eax, [esp + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12210c",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12210d",
+      "instructionHex": "8d4c2428",
+      "mnemonic": "lea",
+      "operands": "ecx, [esp + 0x28]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122111",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122112",
+      "instructionHex": "8b4e7c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi + 0x7c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122115",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122116",
+      "instructionHex": "e8055a0300",
+      "mnemonic": "call",
+      "operands": "0x157b20"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12211b",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12211c",
+      "instructionHex": "83c43c",
+      "mnemonic": "add",
+      "operands": "esp, 0x3c"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12211f",
+      "instructionHex": "c20c00",
+      "mnemonic": "ret",
+      "operands": "0xc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122122",
+      "instructionHex": "8b44244c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x4c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122126",
+      "instructionHex": "8b4c2448",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x48]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12212a",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12212b",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12212c",
+      "instructionHex": "8b4c244c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x4c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122130",
+      "instructionHex": "8d54240c",
+      "mnemonic": "lea",
+      "operands": "edx, [esp + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122134",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122135",
+      "instructionHex": "8d442428",
+      "mnemonic": "lea",
+      "operands": "eax, [esp + 0x28]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122139",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12213a",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12213b",
+      "instructionHex": "8b4e7c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi + 0x7c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12213e",
+      "instructionHex": "e87d04faff",
+      "mnemonic": "call",
+      "operands": "0xc25c0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122143",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122144",
+      "instructionHex": "83c43c",
+      "mnemonic": "add",
+      "operands": "esp, 0x3c"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122147",
+      "instructionHex": "c20c00",
+      "mnemonic": "ret",
+      "operands": "0xc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122150",
+      "instructionHex": "83ec30",
+      "mnemonic": "sub",
+      "operands": "esp, 0x30"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122153",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122154",
+      "instructionHex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122156",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122157",
+      "instructionHex": "68600a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a60"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12215c",
+      "instructionHex": "e82fbf0300",
+      "mnemonic": "call",
+      "operands": "0x15e090"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122161",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122162",
+      "instructionHex": "68700a1236",
+      "mnemonic": "push",
+      "operands": "0x36120a70"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122167",
+      "instructionHex": "e844bf0300",
+      "mnemonic": "call",
+      "operands": "0x15e0b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12216c",
+      "instructionHex": "8b4c2448",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x48]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122170",
+      "instructionHex": "8b767c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [esi + 0x7c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122173",
+      "instructionHex": "8d442414",
+      "mnemonic": "lea",
+      "operands": "eax, [esp + 0x14]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122177",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122178",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122179",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12217a",
+      "instructionHex": "e8e1700400",
+      "mnemonic": "call",
+      "operands": "0x169260"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12217f",
+      "instructionHex": "83c41c",
+      "mnemonic": "add",
+      "operands": "esp, 0x1c"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122182",
+      "instructionHex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122184",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122185",
+      "instructionHex": "7464",
+      "mnemonic": "je",
+      "operands": "0x1221eb"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122187",
+      "instructionHex": "8b442438",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x38]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12218b",
+      "instructionHex": "d90424",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12218e",
+      "instructionHex": "8b4c2408",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122192",
+      "instructionHex": "d918",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [eax]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122194",
+      "instructionHex": "8b542404",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x122198",
+      "instructionHex": "d944240c",
+      "mnemonic": "fld",
+      "operands": "dword ptr [esp + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12219c",
+      "instructionHex": "895004",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 4], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x12219f",
+      "instructionHex": "8b542410",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221a3",
+      "instructionHex": "894808",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 8], ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221a6",
+      "instructionHex": "8b4c243c",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x3c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221aa",
+      "instructionHex": "d919",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [ecx]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221ac",
+      "instructionHex": "89500c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0xc], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221af",
+      "instructionHex": "8b542414",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x14]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221b3",
+      "instructionHex": "895010",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x10], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221b6",
+      "instructionHex": "8b542418",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x18]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221ba",
+      "instructionHex": "895014",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x14], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221bd",
+      "instructionHex": "8b54241c",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x1c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221c1",
+      "instructionHex": "895104",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 4], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221c4",
+      "instructionHex": "8b542420",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x20]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221c8",
+      "instructionHex": "895018",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x18], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221cb",
+      "instructionHex": "8b542424",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x24]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221cf",
+      "instructionHex": "89501c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x1c], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221d2",
+      "instructionHex": "8b542428",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x28]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221d6",
+      "instructionHex": "895020",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x20], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221d9",
+      "instructionHex": "8b44242c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x2c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221dd",
+      "instructionHex": "894108",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 8], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221e0",
+      "instructionHex": "b801000000",
+      "mnemonic": "mov",
+      "operands": "eax, 1"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221e5",
+      "instructionHex": "83c430",
+      "mnemonic": "add",
+      "operands": "esp, 0x30"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221e8",
+      "instructionHex": "c20c00",
+      "mnemonic": "ret",
+      "operands": "0xc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221eb",
+      "instructionHex": "33c0",
+      "mnemonic": "xor",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221ed",
+      "instructionHex": "83c430",
+      "mnemonic": "add",
+      "operands": "esp, 0x30"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1221f0",
+      "instructionHex": "c20c00",
+      "mnemonic": "ret",
+      "operands": "0xc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b20",
+      "instructionHex": "8b442414",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x14]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b24",
+      "instructionHex": "8b542410",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b28",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b29",
+      "instructionHex": "8b442410",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b2d",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b2e",
+      "instructionHex": "8b542410",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b32",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b33",
+      "instructionHex": "8b442410",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b37",
+      "instructionHex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b38",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b39",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b3a",
+      "instructionHex": "e861000100",
+      "mnemonic": "call",
+      "operands": "0x167ba0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b3f",
+      "instructionHex": "83c418",
+      "mnemonic": "add",
+      "operands": "esp, 0x18"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x157b42",
+      "instructionHex": "c21400",
+      "mnemonic": "ret",
+      "operands": "0x14"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15b2b0",
+      "instructionHex": "8b4108",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15b2b3",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e010",
+      "instructionHex": "8b442404",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e014",
+      "instructionHex": "a3d4582936",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362958d4], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e019",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e090",
+      "instructionHex": "8b442404",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e094",
+      "instructionHex": "8b4c2408",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e098",
+      "instructionHex": "a374b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb974], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e09d",
+      "instructionHex": "890d78b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb978], ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0a3",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0b0",
+      "instructionHex": "8b442404",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0b4",
+      "instructionHex": "8b4c2408",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0b8",
+      "instructionHex": "a37cb92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb97c], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0bd",
+      "instructionHex": "890d80b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb980], ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0c3",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0f0",
+      "instructionHex": "33c0",
+      "mnemonic": "xor",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0f2",
+      "instructionHex": "a374b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb974], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0f7",
+      "instructionHex": "a378b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb978], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e0fc",
+      "instructionHex": "a37cb92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb97c], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e101",
+      "instructionHex": "a380b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb980], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e106",
+      "instructionHex": "a384b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb984], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e10b",
+      "instructionHex": "a388b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb988], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e110",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e690",
+      "instructionHex": "8b442404",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e694",
+      "instructionHex": "8b4c2408",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e698",
+      "instructionHex": "8b11",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e69a",
+      "instructionHex": "895060",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x60], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e69d",
+      "instructionHex": "8b5104",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6a0",
+      "instructionHex": "895064",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x64], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6a3",
+      "instructionHex": "8b5108",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6a6",
+      "instructionHex": "895068",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x68], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6a9",
+      "instructionHex": "8b54240c",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6ad",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6ae",
+      "instructionHex": "8b32",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [edx]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6b0",
+      "instructionHex": "89706c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x6c], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6b3",
+      "instructionHex": "8b710c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6b6",
+      "instructionHex": "897070",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x70], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6b9",
+      "instructionHex": "8b7110",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6bc",
+      "instructionHex": "897074",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x74], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6bf",
+      "instructionHex": "8b7114",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0x14]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6c2",
+      "instructionHex": "897078",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x78], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6c5",
+      "instructionHex": "8b7204",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [edx + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6c8",
+      "instructionHex": "89707c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x7c], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6cb",
+      "instructionHex": "8b7118",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0x18]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6ce",
+      "instructionHex": "89b080000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x80], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6d4",
+      "instructionHex": "8b711c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ecx + 0x1c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6d7",
+      "instructionHex": "89b084000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x84], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6dd",
+      "instructionHex": "8b4920",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ecx + 0x20]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6e0",
+      "instructionHex": "898888000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x88], ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6e6",
+      "instructionHex": "8b5208",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [edx + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6e9",
+      "instructionHex": "89908c000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x8c], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6ef",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e6f0",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e950",
+      "instructionHex": "8b442404",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e954",
+      "instructionHex": "c7401400000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [eax + 0x14], 0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e95b",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e960",
+      "instructionHex": "33c0",
+      "mnemonic": "xor",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e962",
+      "instructionHex": "a328c12e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362ec128], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e967",
+      "instructionHex": "a338c12e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362ec138], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e96c",
+      "instructionHex": "a358c12e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362ec158], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e971",
+      "instructionHex": "a368c12e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362ec168], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e976",
+      "instructionHex": "a3d8c12e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362ec1d8], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x15e97b",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x160fe0",
+      "instructionHex": "a134b92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb934]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x160ff8",
+      "instructionHex": "745b",
+      "mnemonic": "je",
+      "operands": "0x161055"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161053",
+      "instructionHex": "eb25",
+      "mnemonic": "jmp",
+      "operands": "0x16107a"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161117",
+      "instructionHex": "0f8e3c030000",
+      "mnemonic": "jle",
+      "operands": "0x161459"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161127",
+      "instructionHex": "eb07",
+      "mnemonic": "jmp",
+      "operands": "0x161130"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16122a",
+      "instructionHex": "7444",
+      "mnemonic": "je",
+      "operands": "0x161270"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16123a",
+      "instructionHex": "7f34",
+      "mnemonic": "jg",
+      "operands": "0x161270"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16126b",
+      "instructionHex": "e980010000",
+      "mnemonic": "jmp",
+      "operands": "0x1613f0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161453",
+      "instructionHex": "0f85d7fcffff",
+      "mnemonic": "jne",
+      "operands": "0x161130"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161466",
+      "instructionHex": "0f8ef3010000",
+      "mnemonic": "jle",
+      "operands": "0x16165f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161476",
+      "instructionHex": "eb08",
+      "mnemonic": "jmp",
+      "operands": "0x161480"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161657",
+      "instructionHex": "0f8523feffff",
+      "mnemonic": "jne",
+      "operands": "0x161480"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16166a",
+      "instructionHex": "0f8e0f010000",
+      "mnemonic": "jle",
+      "operands": "0x16177f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161678",
+      "instructionHex": "eb07",
+      "mnemonic": "jmp",
+      "operands": "0x161681"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x161779",
+      "instructionHex": "0f85fbfeffff",
+      "mnemonic": "jne",
+      "operands": "0x16167a"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166d5c",
+      "instructionHex": "7e21",
+      "mnemonic": "jle",
+      "operands": "0x166d7f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166dd1",
+      "instructionHex": "7513",
+      "mnemonic": "jne",
+      "operands": "0x166de6"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166dd8",
+      "instructionHex": "0f8ef8050000",
+      "mnemonic": "jle",
+      "operands": "0x1673d6"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166de4",
+      "instructionHex": "eb3c",
+      "mnemonic": "jmp",
+      "operands": "0x166e22"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166dee",
+      "instructionHex": "0f84e2050000",
+      "mnemonic": "je",
+      "operands": "0x1673d6"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166dfa",
+      "instructionHex": "0f84d6050000",
+      "mnemonic": "je",
+      "operands": "0x1673d6"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166e05",
+      "instructionHex": "0f8ccb050000",
+      "mnemonic": "jl",
+      "operands": "0x1673d6"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166e14",
+      "instructionHex": "0f84bc050000",
+      "mnemonic": "je",
+      "operands": "0x1673d6"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166e36",
+      "instructionHex": "7a07",
+      "mnemonic": "jp",
+      "operands": "0x166e3f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166e3d",
+      "instructionHex": "eb02",
+      "mnemonic": "jmp",
+      "operands": "0x166e41"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166e52",
+      "instructionHex": "7a07",
+      "mnemonic": "jp",
+      "operands": "0x166e5b"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166e59",
+      "instructionHex": "eb02",
+      "mnemonic": "jmp",
+      "operands": "0x166e5d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166e6e",
+      "instructionHex": "7a07",
+      "mnemonic": "jp",
+      "operands": "0x166e77"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166e75",
+      "instructionHex": "eb02",
+      "mnemonic": "jmp",
+      "operands": "0x166e79"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166ea1",
+      "instructionHex": "0f84b9010000",
+      "mnemonic": "je",
+      "operands": "0x167060"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166eab",
+      "instructionHex": "0f84af010000",
+      "mnemonic": "je",
+      "operands": "0x167060"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166ec7",
+      "instructionHex": "7510",
+      "mnemonic": "jne",
+      "operands": "0x166ed9"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166ecf",
+      "instructionHex": "7508",
+      "mnemonic": "jne",
+      "operands": "0x166ed9"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166ed7",
+      "instructionHex": "7446",
+      "mnemonic": "je",
+      "operands": "0x166f1f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166ef0",
+      "instructionHex": "7b06",
+      "mnemonic": "jnp",
+      "operands": "0x166ef8"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166f09",
+      "instructionHex": "7b06",
+      "mnemonic": "jnp",
+      "operands": "0x166f11"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166f33",
+      "instructionHex": "0f8e0e010000",
+      "mnemonic": "jle",
+      "operands": "0x167047"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166f52",
+      "instructionHex": "0f8eef000000",
+      "mnemonic": "jle",
+      "operands": "0x167047"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x166f64",
+      "instructionHex": "eb0a",
+      "mnemonic": "jmp",
+      "operands": "0x166f70"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167005",
+      "instructionHex": "7505",
+      "mnemonic": "jne",
+      "operands": "0x16700c"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16700a",
+      "instructionHex": "eb15",
+      "mnemonic": "jmp",
+      "operands": "0x167021"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167038",
+      "instructionHex": "0f8528ffffff",
+      "mnemonic": "jne",
+      "operands": "0x166f66"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16705e",
+      "instructionHex": "eb05",
+      "mnemonic": "jmp",
+      "operands": "0x167065"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167081",
+      "instructionHex": "0f8eca020000",
+      "mnemonic": "jle",
+      "operands": "0x167351"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1670a0",
+      "instructionHex": "7510",
+      "mnemonic": "jne",
+      "operands": "0x1670b2"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1670a8",
+      "instructionHex": "7508",
+      "mnemonic": "jne",
+      "operands": "0x1670b2"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1670b0",
+      "instructionHex": "7446",
+      "mnemonic": "je",
+      "operands": "0x1670f8"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1670c9",
+      "instructionHex": "7b06",
+      "mnemonic": "jnp",
+      "operands": "0x1670d1"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1670e2",
+      "instructionHex": "7b06",
+      "mnemonic": "jnp",
+      "operands": "0x1670ea"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167117",
+      "instructionHex": "0f8e1a020000",
+      "mnemonic": "jle",
+      "operands": "0x167337"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16712e",
+      "instructionHex": "a134b92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb934]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16713e",
+      "instructionHex": "740a",
+      "mnemonic": "je",
+      "operands": "0x16714a"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167144",
+      "instructionHex": "0f85e8010000",
+      "mnemonic": "jne",
+      "operands": "0x167332"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167163",
+      "instructionHex": "7e21",
+      "mnemonic": "jle",
+      "operands": "0x167186"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1671ce",
+      "instructionHex": "0f845a010000",
+      "mnemonic": "je",
+      "operands": "0x16732e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1671de",
+      "instructionHex": "0f8e86000000",
+      "mnemonic": "jle",
+      "operands": "0x16726a"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167210",
+      "instructionHex": "7e21",
+      "mnemonic": "jle",
+      "operands": "0x167233"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167268",
+      "instructionHex": "7586",
+      "mnemonic": "jne",
+      "operands": "0x1671f0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167274",
+      "instructionHex": "0f8eb4000000",
+      "mnemonic": "jle",
+      "operands": "0x16732e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167286",
+      "instructionHex": "eb08",
+      "mnemonic": "jmp",
+      "operands": "0x167290"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1672a9",
+      "instructionHex": "7e1b",
+      "mnemonic": "jle",
+      "operands": "0x1672c6"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1672f5",
+      "instructionHex": "7416",
+      "mnemonic": "je",
+      "operands": "0x16730d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1672fa",
+      "instructionHex": "7411",
+      "mnemonic": "je",
+      "operands": "0x16730d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167306",
+      "instructionHex": "7405",
+      "mnemonic": "je",
+      "operands": "0x16730d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16730b",
+      "instructionHex": "eb07",
+      "mnemonic": "jmp",
+      "operands": "0x167314"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167328",
+      "instructionHex": "0f8562ffffff",
+      "mnemonic": "jne",
+      "operands": "0x167290"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16734b",
+      "instructionHex": "0f853ffdffff",
+      "mnemonic": "jne",
+      "operands": "0x167090"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16736f",
+      "instructionHex": "7e59",
+      "mnemonic": "jle",
+      "operands": "0x1673ca"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16738a",
+      "instructionHex": "7439",
+      "mnemonic": "je",
+      "operands": "0x1673c5"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1673c8",
+      "instructionHex": "7ca7",
+      "mnemonic": "jl",
+      "operands": "0x167371"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1673f0",
+      "instructionHex": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1673f1",
+      "instructionHex": "55",
+      "mnemonic": "push",
+      "operands": "ebp"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1673f2",
+      "instructionHex": "b940c12e36",
+      "mnemonic": "mov",
+      "operands": "ecx, 0x362ec140"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1673f7",
+      "instructionHex": "33db",
+      "mnemonic": "xor",
+      "operands": "ebx, ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1673f9",
+      "instructionHex": "33ed",
+      "mnemonic": "xor",
+      "operands": "ebp, ebp"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1673fb",
+      "instructionHex": "e8b03effff",
+      "mnemonic": "call",
+      "operands": "0x15b2b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167400",
+      "instructionHex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167402",
+      "instructionHex": "7e66",
+      "mnemonic": "jle",
+      "operands": "0x16746a"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167404",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167405",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167406",
+      "instructionHex": "8b7c2414",
+      "mnemonic": "mov",
+      "operands": "edi, dword ptr [esp + 0x14]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16740a",
+      "instructionHex": "8b5714",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [edi + 0x14]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16740d",
+      "instructionHex": "8d770c",
+      "mnemonic": "lea",
+      "operands": "esi, [edi + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167410",
+      "instructionHex": "42",
+      "mnemonic": "inc",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167411",
+      "instructionHex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167413",
+      "instructionHex": "895608",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 8], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167416",
+      "instructionHex": "e8c542ffff",
+      "mnemonic": "call",
+      "operands": "0x15b6e0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16741b",
+      "instructionHex": "394608",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [esi + 8], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16741e",
+      "instructionHex": "7e12",
+      "mnemonic": "jle",
+      "operands": "0x167432"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167420",
+      "instructionHex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167422",
+      "instructionHex": "e8b942ffff",
+      "mnemonic": "call",
+      "operands": "0x15b6e0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167427",
+      "instructionHex": "03460c",
+      "mnemonic": "add",
+      "operands": "eax, dword ptr [esi + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16742a",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16742b",
+      "instructionHex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16742d",
+      "instructionHex": "e8ae370000",
+      "mnemonic": "call",
+      "operands": "0x16abe0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167432",
+      "instructionHex": "a144c12e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362ec144]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167437",
+      "instructionHex": "8b7f10",
+      "mnemonic": "mov",
+      "operands": "edi, dword ptr [edi + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16743a",
+      "instructionHex": "8d3403",
+      "mnemonic": "lea",
+      "operands": "esi, [ebx + eax]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16743d",
+      "instructionHex": "03fb",
+      "mnemonic": "add",
+      "operands": "edi, ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16743f",
+      "instructionHex": "b93a000000",
+      "mnemonic": "mov",
+      "operands": "ecx, 0x3a"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167444",
+      "instructionHex": "f3a5",
+      "mnemonic": "rep movsd",
+      "operands": "dword ptr es:[edi], dword ptr [esi]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167446",
+      "instructionHex": "b940c12e36",
+      "mnemonic": "mov",
+      "operands": "ecx, 0x362ec140"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16744b",
+      "instructionHex": "45",
+      "mnemonic": "inc",
+      "operands": "ebp"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16744c",
+      "instructionHex": "81c3e8000000",
+      "mnemonic": "add",
+      "operands": "ebx, 0xe8"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167452",
+      "instructionHex": "e8593effff",
+      "mnemonic": "call",
+      "operands": "0x15b2b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167457",
+      "instructionHex": "3be8",
+      "mnemonic": "cmp",
+      "operands": "ebp, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167459",
+      "instructionHex": "7cab",
+      "mnemonic": "jl",
+      "operands": "0x167406"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16745b",
+      "instructionHex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16745c",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16745d",
+      "instructionHex": "5d",
+      "mnemonic": "pop",
+      "operands": "ebp"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16745e",
+      "instructionHex": "c70548c12e3600000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362ec148], 0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167468",
+      "instructionHex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167469",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16746a",
+      "instructionHex": "5d",
+      "mnemonic": "pop",
+      "operands": "ebp"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16746b",
+      "instructionHex": "891d48c12e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362ec148], ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167471",
+      "instructionHex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167472",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167480",
+      "instructionHex": "a144b92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb944]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16748c",
+      "instructionHex": "741a",
+      "mnemonic": "je",
+      "operands": "0x1674a8"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1674a8",
+      "instructionHex": "c70544b92e3601000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb944], 1"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1674e9",
+      "instructionHex": "7a13",
+      "mnemonic": "jp",
+      "operands": "0x1674fe"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1674fc",
+      "instructionHex": "eb0a",
+      "mnemonic": "jmp",
+      "operands": "0x167508"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16752b",
+      "instructionHex": "7e26",
+      "mnemonic": "jle",
+      "operands": "0x167553"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167550",
+      "instructionHex": "75e4",
+      "mnemonic": "jne",
+      "operands": "0x167536"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16755c",
+      "instructionHex": "7421",
+      "mnemonic": "je",
+      "operands": "0x16757f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16755e",
+      "instructionHex": "a174b92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb974]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167565",
+      "instructionHex": "7418",
+      "mnemonic": "je",
+      "operands": "0x16757f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16756d",
+      "instructionHex": "7510",
+      "mnemonic": "jne",
+      "operands": "0x16757f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167571",
+      "instructionHex": "750c",
+      "mnemonic": "jne",
+      "operands": "0x16757f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167573",
+      "instructionHex": "8b0d78b92e36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362eb978]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167586",
+      "instructionHex": "7412",
+      "mnemonic": "je",
+      "operands": "0x16759a"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167588",
+      "instructionHex": "e8539affff",
+      "mnemonic": "call",
+      "operands": "0x160fe0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167591",
+      "instructionHex": "893544b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb944], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1675a3",
+      "instructionHex": "893544b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb944], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1675e2",
+      "instructionHex": "833d3cb92e3602",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [0x362eb93c], 2"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1675e9",
+      "instructionHex": "0f8593000000",
+      "mnemonic": "jne",
+      "operands": "0x167682"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1675ef",
+      "instructionHex": "a138b92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb938]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167602",
+      "instructionHex": "a338b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb938], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167618",
+      "instructionHex": "7509",
+      "mnemonic": "jne",
+      "operands": "0x167623"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167634",
+      "instructionHex": "7e38",
+      "mnemonic": "jle",
+      "operands": "0x16766e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16763b",
+      "instructionHex": "eb03",
+      "mnemonic": "jmp",
+      "operands": "0x167640"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16766c",
+      "instructionHex": "7cd2",
+      "mnemonic": "jl",
+      "operands": "0x167640"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167677",
+      "instructionHex": "891538b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb938], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16767d",
+      "instructionHex": "e9fe040000",
+      "mnemonic": "jmp",
+      "operands": "0x167b80"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167693",
+      "instructionHex": "7442",
+      "mnemonic": "je",
+      "operands": "0x1676d7"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1676a3",
+      "instructionHex": "750d",
+      "mnemonic": "jne",
+      "operands": "0x1676b2"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1676b0",
+      "instructionHex": "eb10",
+      "mnemonic": "jmp",
+      "operands": "0x1676c2"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1676b5",
+      "instructionHex": "7520",
+      "mnemonic": "jne",
+      "operands": "0x1676d7"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1676c4",
+      "instructionHex": "7411",
+      "mnemonic": "je",
+      "operands": "0x1676d7"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1676ce",
+      "instructionHex": "7507",
+      "mnemonic": "jne",
+      "operands": "0x1676d7"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1676d5",
+      "instructionHex": "eb02",
+      "mnemonic": "jmp",
+      "operands": "0x1676d9"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1676eb",
+      "instructionHex": "7535",
+      "mnemonic": "jne",
+      "operands": "0x167722"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1676ef",
+      "instructionHex": "7428",
+      "mnemonic": "je",
+      "operands": "0x167719"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167717",
+      "instructionHex": "eb09",
+      "mnemonic": "jmp",
+      "operands": "0x167722"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16772a",
+      "instructionHex": "0f8453010000",
+      "mnemonic": "je",
+      "operands": "0x167883"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167732",
+      "instructionHex": "0f854b010000",
+      "mnemonic": "jne",
+      "operands": "0x167883"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167754",
+      "instructionHex": "0f8434010000",
+      "mnemonic": "je",
+      "operands": "0x16788e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167760",
+      "instructionHex": "0f8428010000",
+      "mnemonic": "je",
+      "operands": "0x16788e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16787e",
+      "instructionHex": "e9a2000000",
+      "mnemonic": "jmp",
+      "operands": "0x167925"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167889",
+      "instructionHex": "e9c0feffff",
+      "mnemonic": "jmp",
+      "operands": "0x16774e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1678a6",
+      "instructionHex": "7424",
+      "mnemonic": "je",
+      "operands": "0x1678cc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1678a8",
+      "instructionHex": "a17cb92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb97c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1678af",
+      "instructionHex": "741b",
+      "mnemonic": "je",
+      "operands": "0x1678cc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1678b9",
+      "instructionHex": "7511",
+      "mnemonic": "jne",
+      "operands": "0x1678cc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1678bb",
+      "instructionHex": "8b0d80b92e36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362eb980]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1678f6",
+      "instructionHex": "7e2d",
+      "mnemonic": "jle",
+      "operands": "0x167925"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16791f",
+      "instructionHex": "75df",
+      "mnemonic": "jne",
+      "operands": "0x167900"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16792b",
+      "instructionHex": "7405",
+      "mnemonic": "je",
+      "operands": "0x167932"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16795a",
+      "instructionHex": "0f8469010000",
+      "mnemonic": "je",
+      "operands": "0x167ac9"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167966",
+      "instructionHex": "7407",
+      "mnemonic": "je",
+      "operands": "0x16796f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16796d",
+      "instructionHex": "eb12",
+      "mnemonic": "jmp",
+      "operands": "0x167981"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167ad0",
+      "instructionHex": "7509",
+      "mnemonic": "jne",
+      "operands": "0x167adb"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167ad9",
+      "instructionHex": "741b",
+      "mnemonic": "je",
+      "operands": "0x167af6"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167afd",
+      "instructionHex": "7509",
+      "mnemonic": "jne",
+      "operands": "0x167b08"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b06",
+      "instructionHex": "741b",
+      "mnemonic": "je",
+      "operands": "0x167b23"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b2a",
+      "instructionHex": "742b",
+      "mnemonic": "je",
+      "operands": "0x167b57"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b3f",
+      "instructionHex": "7e16",
+      "mnemonic": "jle",
+      "operands": "0x167b57"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b5e",
+      "instructionHex": "741b",
+      "mnemonic": "je",
+      "operands": "0x167b7b"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167bbb",
+      "instructionHex": "a134b92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb934]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167bda",
+      "instructionHex": "893534b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb934], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167be0",
+      "instructionHex": "8b0d38b92e36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362eb938]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167c01",
+      "instructionHex": "a338b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb938], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167c7e",
+      "instructionHex": "e8fdf7ffff",
+      "mnemonic": "call",
+      "operands": "0x167480"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167c92",
+      "instructionHex": "0f8ed1070000",
+      "mnemonic": "jle",
+      "operands": "0x168469"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167cc0",
+      "instructionHex": "0f8d89070000",
+      "mnemonic": "jge",
+      "operands": "0x16844f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167cdd",
+      "instructionHex": "eb04",
+      "mnemonic": "jmp",
+      "operands": "0x167ce3"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d27",
+      "instructionHex": "8b1d54b92e36",
+      "mnemonic": "mov",
+      "operands": "ebx, dword ptr [0x362eb954]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d44",
+      "instructionHex": "7e20",
+      "mnemonic": "jle",
+      "operands": "0x167d66"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167d70",
+      "instructionHex": "0f8ea5060000",
+      "mnemonic": "jle",
+      "operands": "0x16841b"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167da0",
+      "instructionHex": "741b",
+      "mnemonic": "je",
+      "operands": "0x167dbd"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167da2",
+      "instructionHex": "a16cb92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb96c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167da9",
+      "instructionHex": "7412",
+      "mnemonic": "je",
+      "operands": "0x167dbd"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167dab",
+      "instructionHex": "8b1568b92e36",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [0x362eb968]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167db1",
+      "instructionHex": "8b2d64b92e36",
+      "mnemonic": "mov",
+      "operands": "ebp, dword ptr [0x362eb964]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167dbb",
+      "instructionHex": "eb0f",
+      "mnemonic": "jmp",
+      "operands": "0x167dcc"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167dbd",
+      "instructionHex": "a160b92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb960]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167dc2",
+      "instructionHex": "8b2d5cb92e36",
+      "mnemonic": "mov",
+      "operands": "ebp, dword ptr [0x362eb95c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167de4",
+      "instructionHex": "0f8af9000000",
+      "mnemonic": "jp",
+      "operands": "0x167ee3"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167def",
+      "instructionHex": "0f8ca5000000",
+      "mnemonic": "jl",
+      "operands": "0x167e9a"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167e90",
+      "instructionHex": "758e",
+      "mnemonic": "jne",
+      "operands": "0x167e20"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167e9c",
+      "instructionHex": "0f8d5b050000",
+      "mnemonic": "jge",
+      "operands": "0x1683fd"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167edc",
+      "instructionHex": "75e2",
+      "mnemonic": "jne",
+      "operands": "0x167ec0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167ede",
+      "instructionHex": "e91a050000",
+      "mnemonic": "jmp",
+      "operands": "0x1683fd"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167eec",
+      "instructionHex": "0f8ce2030000",
+      "mnemonic": "jl",
+      "operands": "0x1682d4"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167f31",
+      "instructionHex": "eb0d",
+      "mnemonic": "jmp",
+      "operands": "0x167f40"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1682bf",
+      "instructionHex": "0f856efcffff",
+      "mnemonic": "jne",
+      "operands": "0x167f33"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1682d6",
+      "instructionHex": "0f8d21010000",
+      "mnemonic": "jge",
+      "operands": "0x1683fd"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168307",
+      "instructionHex": "eb07",
+      "mnemonic": "jmp",
+      "operands": "0x168310"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1683f7",
+      "instructionHex": "0f8513ffffff",
+      "mnemonic": "jne",
+      "operands": "0x168310"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168415",
+      "instructionHex": "0f8567f9ffff",
+      "mnemonic": "jne",
+      "operands": "0x167d82"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168438",
+      "instructionHex": "0f85a1f8ffff",
+      "mnemonic": "jne",
+      "operands": "0x167cdf"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168462",
+      "instructionHex": "0f854cf8ffff",
+      "mnemonic": "jne",
+      "operands": "0x167cb4"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16848d",
+      "instructionHex": "890d38b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb938], ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1684a0",
+      "instructionHex": "891534b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb934], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1684db",
+      "instructionHex": "a134b92e36",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [0x362eb934]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168502",
+      "instructionHex": "893534b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb934], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168508",
+      "instructionHex": "8b0d38b92e36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362eb938]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168529",
+      "instructionHex": "891d38b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb938], ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168579",
+      "instructionHex": "e802efffff",
+      "mnemonic": "call",
+      "operands": "0x167480"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16858d",
+      "instructionHex": "0f8e6a080000",
+      "mnemonic": "jle",
+      "operands": "0x168dfd"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1685a8",
+      "instructionHex": "eb06",
+      "mnemonic": "jmp",
+      "operands": "0x1685b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1685cb",
+      "instructionHex": "0f8d02080000",
+      "mnemonic": "jge",
+      "operands": "0x168dd3"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1685e6",
+      "instructionHex": "eb08",
+      "mnemonic": "jmp",
+      "operands": "0x1685f0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168614",
+      "instructionHex": "0f849a070000",
+      "mnemonic": "je",
+      "operands": "0x168db4"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16863f",
+      "instructionHex": "0f8e66070000",
+      "mnemonic": "jle",
+      "operands": "0x168dab"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16866b",
+      "instructionHex": "0f8e0c070000",
+      "mnemonic": "jle",
+      "operands": "0x168d7d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168689",
+      "instructionHex": "8b3d5cb92e36",
+      "mnemonic": "mov",
+      "operands": "edi, dword ptr [0x362eb95c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1687a4",
+      "instructionHex": "0f85b3050000",
+      "mnemonic": "jne",
+      "operands": "0x168d5d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1687b7",
+      "instructionHex": "0f85a0050000",
+      "mnemonic": "jne",
+      "operands": "0x168d5d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168947",
+      "instructionHex": "0f8410040000",
+      "mnemonic": "je",
+      "operands": "0x168d5d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168a45",
+      "instructionHex": "7905",
+      "mnemonic": "jns",
+      "operands": "0x168a4c"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168a4c",
+      "instructionHex": "0f8403030000",
+      "mnemonic": "je",
+      "operands": "0x168d55"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168a5f",
+      "instructionHex": "0f8af0020000",
+      "mnemonic": "jp",
+      "operands": "0x168d55"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168a76",
+      "instructionHex": "0f84d9020000",
+      "mnemonic": "je",
+      "operands": "0x168d55"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168c47",
+      "instructionHex": "7a18",
+      "mnemonic": "jp",
+      "operands": "0x168c61"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168c59",
+      "instructionHex": "7a25",
+      "mnemonic": "jp",
+      "operands": "0x168c80"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168c5f",
+      "instructionHex": "eb24",
+      "mnemonic": "jmp",
+      "operands": "0x168c85"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168c77",
+      "instructionHex": "7a07",
+      "mnemonic": "jp",
+      "operands": "0x168c80"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168c7e",
+      "instructionHex": "eb05",
+      "mnemonic": "jmp",
+      "operands": "0x168c85"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168ca8",
+      "instructionHex": "0f8e9a000000",
+      "mnemonic": "jle",
+      "operands": "0x168d48"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168cd9",
+      "instructionHex": "7e53",
+      "mnemonic": "jle",
+      "operands": "0x168d2e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168ce2",
+      "instructionHex": "7511",
+      "mnemonic": "jne",
+      "operands": "0x168cf5"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168cf3",
+      "instructionHex": "740a",
+      "mnemonic": "je",
+      "operands": "0x168cff"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168cfb",
+      "instructionHex": "7ce3",
+      "mnemonic": "jl",
+      "operands": "0x168ce0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168cfd",
+      "instructionHex": "eb2f",
+      "mnemonic": "jmp",
+      "operands": "0x168d2e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168d42",
+      "instructionHex": "0f8578ffffff",
+      "mnemonic": "jne",
+      "operands": "0x168cc0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168d77",
+      "instructionHex": "0f8503f9ffff",
+      "mnemonic": "jne",
+      "operands": "0x168680"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168d97",
+      "instructionHex": "0f85b7f8ffff",
+      "mnemonic": "jne",
+      "operands": "0x168654"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168dcd",
+      "instructionHex": "0f851df8ffff",
+      "mnemonic": "jne",
+      "operands": "0x1685f0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168df6",
+      "instructionHex": "0f85b4f7ffff",
+      "mnemonic": "jne",
+      "operands": "0x1685b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e2a",
+      "instructionHex": "891538b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb938], edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e30",
+      "instructionHex": "a334b92e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362eb934], eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e50",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e51",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e52",
+      "instructionHex": "8b7c240c",
+      "mnemonic": "mov",
+      "operands": "edi, dword ptr [esp + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e56",
+      "instructionHex": "8d770c",
+      "mnemonic": "lea",
+      "operands": "esi, [edi + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e59",
+      "instructionHex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e5b",
+      "instructionHex": "e85024ffff",
+      "mnemonic": "call",
+      "operands": "0x15b2b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e60",
+      "instructionHex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e62",
+      "instructionHex": "7509",
+      "mnemonic": "jne",
+      "operands": "0x168e6d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e64",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e65",
+      "instructionHex": "e816e6ffff",
+      "mnemonic": "call",
+      "operands": "0x167480"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e6a",
+      "instructionHex": "83c404",
+      "mnemonic": "add",
+      "operands": "esp, 4"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e6d",
+      "instructionHex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e6f",
+      "instructionHex": "e83c24ffff",
+      "mnemonic": "call",
+      "operands": "0x15b2b0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e74",
+      "instructionHex": "8bd0",
+      "mnemonic": "mov",
+      "operands": "edx, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e76",
+      "instructionHex": "b901000000",
+      "mnemonic": "mov",
+      "operands": "ecx, 1"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e7b",
+      "instructionHex": "3bd1",
+      "mnemonic": "cmp",
+      "operands": "edx, ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e7d",
+      "instructionHex": "7e21",
+      "mnemonic": "jle",
+      "operands": "0x168ea0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e7f",
+      "instructionHex": "8b4710",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [edi + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e82",
+      "instructionHex": "8b742410",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e86",
+      "instructionHex": "05e8000000",
+      "mnemonic": "add",
+      "operands": "eax, 0xe8"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e8b",
+      "instructionHex": "eb03",
+      "mnemonic": "jmp",
+      "operands": "0x168e90"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e90",
+      "instructionHex": "8b38",
+      "mnemonic": "mov",
+      "operands": "edi, dword ptr [eax]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e92",
+      "instructionHex": "3937",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [edi], esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e94",
+      "instructionHex": "740c",
+      "mnemonic": "je",
+      "operands": "0x168ea2"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e96",
+      "instructionHex": "41",
+      "mnemonic": "inc",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e97",
+      "instructionHex": "05e8000000",
+      "mnemonic": "add",
+      "operands": "eax, 0xe8"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e9c",
+      "instructionHex": "3bca",
+      "mnemonic": "cmp",
+      "operands": "ecx, edx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168e9e",
+      "instructionHex": "7cf0",
+      "mnemonic": "jl",
+      "operands": "0x168e90"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168ea0",
+      "instructionHex": "33c0",
+      "mnemonic": "xor",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168ea2",
+      "instructionHex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168ea3",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168ea4",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168f06",
+      "instructionHex": "7509",
+      "mnemonic": "jne",
+      "operands": "0x168f11"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168f21",
+      "instructionHex": "0f8e49020000",
+      "mnemonic": "jle",
+      "operands": "0x169170"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168f38",
+      "instructionHex": "7414",
+      "mnemonic": "je",
+      "operands": "0x168f4e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168f43",
+      "instructionHex": "7cef",
+      "mnemonic": "jl",
+      "operands": "0x168f34"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x168fba",
+      "instructionHex": "7462",
+      "mnemonic": "je",
+      "operands": "0x16901e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16901c",
+      "instructionHex": "eb60",
+      "mnemonic": "jmp",
+      "operands": "0x16907e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169180",
+      "instructionHex": "8b442408",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169184",
+      "instructionHex": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169185",
+      "instructionHex": "8b5c2410",
+      "mnemonic": "mov",
+      "operands": "ebx, dword ptr [esp + 0x10]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169189",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16918a",
+      "instructionHex": "8b74240c",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [esp + 0xc]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16918e",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16918f",
+      "instructionHex": "8b7c241c",
+      "mnemonic": "mov",
+      "operands": "edi, dword ptr [esp + 0x1c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169193",
+      "instructionHex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169194",
+      "instructionHex": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169195",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169196",
+      "instructionHex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169197",
+      "instructionHex": "e854fdffff",
+      "mnemonic": "call",
+      "operands": "0x168ef0"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16919c",
+      "instructionHex": "d903",
+      "mnemonic": "fld",
+      "operands": "dword ptr [ebx]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16919e",
+      "instructionHex": "d94304",
+      "mnemonic": "fld",
+      "operands": "dword ptr [ebx + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691a1",
+      "instructionHex": "83c410",
+      "mnemonic": "add",
+      "operands": "esp, 0x10"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691a4",
+      "instructionHex": "d94308",
+      "mnemonic": "fld",
+      "operands": "dword ptr [ebx + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691a7",
+      "instructionHex": "d9c0",
+      "mnemonic": "fld",
+      "operands": "st(0)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691a9",
+      "instructionHex": "d84e68",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x68]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691ac",
+      "instructionHex": "d9c2",
+      "mnemonic": "fld",
+      "operands": "st(2)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691ae",
+      "instructionHex": "d84e64",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x64]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691b1",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691b3",
+      "instructionHex": "d9c3",
+      "mnemonic": "fld",
+      "operands": "st(3)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691b5",
+      "instructionHex": "d84e60",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x60]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691b8",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691ba",
+      "instructionHex": "d8466c",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [esi + 0x6c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691bd",
+      "instructionHex": "d91b",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [ebx]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691bf",
+      "instructionHex": "d9c0",
+      "mnemonic": "fld",
+      "operands": "st(0)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691c1",
+      "instructionHex": "d84e78",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x78]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691c4",
+      "instructionHex": "d9c2",
+      "mnemonic": "fld",
+      "operands": "st(2)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691c6",
+      "instructionHex": "d84e74",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x74]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691c9",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691cb",
+      "instructionHex": "d9c3",
+      "mnemonic": "fld",
+      "operands": "st(3)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691cd",
+      "instructionHex": "d84e70",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x70]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691d0",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691d2",
+      "instructionHex": "d8467c",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [esi + 0x7c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691d5",
+      "instructionHex": "d95b04",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [ebx + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691d8",
+      "instructionHex": "d88e88000000",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x88]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691de",
+      "instructionHex": "d9c9",
+      "mnemonic": "fxch",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691e0",
+      "instructionHex": "d88e84000000",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x84]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691e6",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691e8",
+      "instructionHex": "d9c9",
+      "mnemonic": "fxch",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691ea",
+      "instructionHex": "d88e80000000",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x80]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691f0",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691f2",
+      "instructionHex": "d8868c000000",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [esi + 0x8c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691f8",
+      "instructionHex": "d95b08",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [ebx + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691fb",
+      "instructionHex": "d907",
+      "mnemonic": "fld",
+      "operands": "dword ptr [edi]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1691fd",
+      "instructionHex": "d94704",
+      "mnemonic": "fld",
+      "operands": "dword ptr [edi + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169200",
+      "instructionHex": "d94708",
+      "mnemonic": "fld",
+      "operands": "dword ptr [edi + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169203",
+      "instructionHex": "d9c0",
+      "mnemonic": "fld",
+      "operands": "st(0)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169205",
+      "instructionHex": "d84e68",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x68]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169208",
+      "instructionHex": "d9c2",
+      "mnemonic": "fld",
+      "operands": "st(2)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16920a",
+      "instructionHex": "d84e64",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x64]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16920d",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16920f",
+      "instructionHex": "d9c3",
+      "mnemonic": "fld",
+      "operands": "st(3)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169211",
+      "instructionHex": "d84e60",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x60]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169214",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169216",
+      "instructionHex": "d8466c",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [esi + 0x6c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169219",
+      "instructionHex": "d91f",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [edi]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16921b",
+      "instructionHex": "d9c0",
+      "mnemonic": "fld",
+      "operands": "st(0)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16921d",
+      "instructionHex": "d84e78",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x78]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169220",
+      "instructionHex": "d9c2",
+      "mnemonic": "fld",
+      "operands": "st(2)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169222",
+      "instructionHex": "d84e74",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x74]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169225",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169227",
+      "instructionHex": "d9c3",
+      "mnemonic": "fld",
+      "operands": "st(3)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169229",
+      "instructionHex": "d84e70",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x70]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16922c",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16922e",
+      "instructionHex": "d8467c",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [esi + 0x7c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169231",
+      "instructionHex": "d95f04",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [edi + 4]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169234",
+      "instructionHex": "d88e88000000",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x88]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16923a",
+      "instructionHex": "d9c9",
+      "mnemonic": "fxch",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16923c",
+      "instructionHex": "d88e84000000",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x84]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169242",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169244",
+      "instructionHex": "d9c9",
+      "mnemonic": "fxch",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169246",
+      "instructionHex": "d88e80000000",
+      "mnemonic": "fmul",
+      "operands": "dword ptr [esi + 0x80]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16924c",
+      "instructionHex": "dec1",
+      "mnemonic": "faddp",
+      "operands": "st(1)"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16924e",
+      "instructionHex": "d8868c000000",
+      "mnemonic": "fadd",
+      "operands": "dword ptr [esi + 0x8c]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169254",
+      "instructionHex": "d95f08",
+      "mnemonic": "fstp",
+      "operands": "dword ptr [edi + 8]"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169257",
+      "instructionHex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169258",
+      "instructionHex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169259",
+      "instructionHex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16925a",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x169273",
+      "instructionHex": "7509",
+      "mnemonic": "jne",
+      "operands": "0x16927e"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16928e",
+      "instructionHex": "0f8ecb000000",
+      "mnemonic": "jle",
+      "operands": "0x16935f"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1692a7",
+      "instructionHex": "7412",
+      "mnemonic": "je",
+      "operands": "0x1692bb"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1692b2",
+      "instructionHex": "7cee",
+      "mnemonic": "jl",
+      "operands": "0x1692a2"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1692c2",
+      "instructionHex": "7479",
+      "mnemonic": "je",
+      "operands": "0x16933d"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16934d",
+      "instructionHex": "e8be49ffff",
+      "mnemonic": "call",
+      "operands": "0x15dd10"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc990",
+      "instructionHex": "8b442408",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 8]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc994",
+      "instructionHex": "8b10",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc996",
+      "instructionHex": "8b4c2404",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 4]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc99a",
+      "instructionHex": "8911",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc99c",
+      "instructionHex": "8b5004",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 4]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc99f",
+      "instructionHex": "895104",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 4], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9a2",
+      "instructionHex": "8b5008",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 8]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9a5",
+      "instructionHex": "895108",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 8], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9a8",
+      "instructionHex": "8b500c",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 0xc]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9ab",
+      "instructionHex": "89510c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0xc], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9ae",
+      "instructionHex": "8b5010",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 0x10]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9b1",
+      "instructionHex": "895110",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x10], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9b4",
+      "instructionHex": "8b5014",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 0x14]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9b7",
+      "instructionHex": "895114",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x14], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9ba",
+      "instructionHex": "8b5018",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 0x18]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9bd",
+      "instructionHex": "895118",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x18], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9c0",
+      "instructionHex": "8b501c",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 0x1c]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9c3",
+      "instructionHex": "89511c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x1c], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9c6",
+      "instructionHex": "8b5020",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 0x20]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9c9",
+      "instructionHex": "895120",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x20], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9cc",
+      "instructionHex": "8b5024",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 0x24]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9cf",
+      "instructionHex": "895124",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x24], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9d2",
+      "instructionHex": "8b5028",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax + 0x28]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9d5",
+      "instructionHex": "895128",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x28], edx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9d8",
+      "instructionHex": "8b402c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [eax + 0x2c]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9db",
+      "instructionHex": "89412c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [ecx + 0x2c], eax"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0xbc9de",
+      "instructionHex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365e0",
+      "instructionHex": "ff1534302b35",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x352b3034]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365e6",
+      "instructionHex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365e8",
+      "instructionHex": "742f",
+      "mnemonic": "je",
+      "operands": "0x136619"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365ea",
+      "instructionHex": "8b4c2404",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 4]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365ee",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365ef",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365f0",
+      "instructionHex": "ff15643b2b35",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x352b3b64]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365f6",
+      "instructionHex": "83c408",
+      "mnemonic": "add",
+      "operands": "esp, 8"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365f9",
+      "instructionHex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365fb",
+      "instructionHex": "741c",
+      "mnemonic": "je",
+      "operands": "0x136619"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365fd",
+      "instructionHex": "8b10",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x1365ff",
+      "instructionHex": "8b4c2408",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 8]"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x136603",
+      "instructionHex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x136604",
+      "instructionHex": "0588000000",
+      "mnemonic": "add",
+      "operands": "eax, 0x88"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x136609",
+      "instructionHex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x13660a",
+      "instructionHex": "c7420801000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx + 8], 1"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x136611",
+      "instructionHex": "e87a63f8ff",
+      "mnemonic": "call",
+      "operands": "0xbc990"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x136616",
+      "instructionHex": "83c408",
+      "mnemonic": "add",
+      "operands": "esp, 8"
+    },
+    {
+      "module": "entitiesmp",
+      "siteRva": "0x136619",
+      "instructionHex": "c20800",
+      "mnemonic": "ret",
+      "operands": "8"
+    }
+  ],
+  "unresolvedIndirectSites": [
+    {
+      "module": "engine",
+      "siteRva": "0x120a66",
+      "instructionHex": "ff6030",
+      "mnemonic": "jmp",
+      "operands": "dword ptr [eax + 0x30]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x120a76",
+      "instructionHex": "ff6034",
+      "mnemonic": "jmp",
+      "operands": "dword ptr [eax + 0x34]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1220bf",
+      "instructionHex": "ff5064",
+      "mnemonic": "call",
+      "operands": "dword ptr [eax + 0x64]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x16757a",
+      "instructionHex": "ffd0",
+      "mnemonic": "call",
+      "operands": "eax",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167768",
+      "instructionHex": "ff15b4212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b21b4]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167771",
+      "instructionHex": "ff15e8202b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b20e8]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167864",
+      "instructionHex": "ff1564212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b2164]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167890",
+      "instructionHex": "ff15b4212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b21b4]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x1678c2",
+      "instructionHex": "ffd0",
+      "mnemonic": "call",
+      "operands": "eax",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167981",
+      "instructionHex": "ff1514212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b2114]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167989",
+      "instructionHex": "ff1568212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b2168]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167991",
+      "instructionHex": "ff15b4212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b21b4]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167aa8",
+      "instructionHex": "ff1564212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b2164]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167ac0",
+      "instructionHex": "ff1568212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b2168]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167adb",
+      "instructionHex": "ff1524212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b2124]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167ae1",
+      "instructionHex": "ff1514212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b2114]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167af0",
+      "instructionHex": "ff15e8202b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b20e8]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b08",
+      "instructionHex": "ff1524212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b2124]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b0e",
+      "instructionHex": "ff1514212b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b2114]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    },
+    {
+      "module": "engine",
+      "siteRva": "0x167b1d",
+      "instructionHex": "ff15e8202b36",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x362b20e8]",
+      "scope": "Explicit unresolved indirect control transfer; not followed by this CFG"
+    }
+  ],
+  "translationWitnesses": [
+    {
+      "rootTranslation": 10,
+      "boneTranslation": 2,
+      "mode0UnflaggedCachedPlacement": 2,
+      "mode1UnflaggedCachedPlacement": 12,
+      "absoluteQueryAfterMode0Build": 12,
+      "absoluteQueryAfterMode1BuildAndModeRestore": 22,
+      "modeRestoreChangesTheseCachedValues": false,
+      "preconditions": "unflagged source bone; unit scales/rotations; warm count retained; no intervening callback/cache mutation"
+    },
+    {
+      "rootTranslation": -7,
+      "boneTranslation": 3,
+      "mode0UnflaggedCachedPlacement": 3,
+      "mode1UnflaggedCachedPlacement": -4,
+      "absoluteQueryAfterMode0Build": -4,
+      "absoluteQueryAfterMode1BuildAndModeRestore": -11,
+      "modeRestoreChangesTheseCachedValues": false,
+      "preconditions": "unflagged source bone; unit scales/rotations; warm count retained; no intervening callback/cache mutation"
+    }
+  ],
+  "contract": {
+    "selectedMode": {
+      "address": "Engine+0x2eb934",
+      "queryValue": 1,
+      "zeroDummyRoot": "identity",
+      "nonzeroDummyRoot": "current model+0x60",
+      "normalReturn": "restore saved incoming mode, not a forced zero",
+      "ordinaryRenderModeInput": "inherited global value; these selected bodies do not establish a universal zero entrance"
+    },
+    "cacheOwnership": {
+      "logicalCount": "CModelInstance+0x14",
+      "data": "CModelInstance+0x10",
+      "sourceFlag": "shared SkeletonBone+0x08",
+      "queryPhaseStoredAlongsideCount": false,
+      "normalQueryExitRestoresSavedCache": false,
+      "selectedNormalExitClearsModelCount": false,
+      "warmLookupKey": "logicalCount!=0, then first matching global bone name ID starting at index1",
+      "cacheGenerationCounterProven": false
+    },
+    "callbacks": {
+      "relativeFunction": "Engine+0x2eb974",
+      "relativeContext": "Engine+0x2eb978",
+      "absoluteFunction": "Engine+0x2eb97c",
+      "absoluteContext": "Engine+0x2eb980",
+      "entityQueriesRestoreIncomingContext": false,
+      "directPlayerSetterRegistersEntityContext": false,
+      "coldSetterMayDispatchRegisteredRelativeCallback": true,
+      "coldSetterDirectlyDispatchesAbsoluteCallback": false,
+      "clearApi": "RM_ClearCallbackData clears both pairs and shader callback pair"
+    },
+    "commit": {
+      "model": "current CEntity::GetModelInstance at call time",
+      "lookup": "RM_GetRenBone by global name ID, not cache index",
+      "missingModelOrBone": "skip flag and matrix writes; lookup may already rebuild a cold cache",
+      "found": "set sourceBone+8 to1, then copy12 words into RenBone+0x88",
+      "copyIsAtomic": false,
+      "storesUseOpaqueBoneIdAsArrayIndex": false
+    },
+    "claims": [
+      {
+        "id": "PT-PHASE-01",
+        "statement": "On the selected skeletal branch of CEntity::GetModelVerticesAbsolute (render type not3/5), the current entity is registered as relative and absolute callback context before CModelInstance::GetModelVertices forwards its actual model to RM_GetModelVertices. The placement comes from entity virtual slot+0x64 and MakeRotationMatrixFast. This proof pins the slot and call, not the concrete virtual target for every class. Neither this wrapper nor the bone position/matrix wrappers saves or restores the previous callback pairs. The separate RM_ClearCallbackData API clears them, rather than restoring an enclosing owner.",
+        "refs": [
+          {
+            "module": "engine",
+            "rva": "0x1220b0",
+            "bytes": 154,
+            "sha256": "28e1daf2e3dbb47c3f6f6fde1d81e1730404e7aa7ad1e743eece646c7d0c601b"
+          },
+          {
+            "module": "engine",
+            "rva": "0x157b20",
+            "bytes": 37,
+            "sha256": "e8c70e616d5d8c2aa12b7c9946f7bbcbea122bd417bcf815cbd71339f0b212d1"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15e090",
+            "bytes": 20,
+            "sha256": "a22409cbbb719ac35fc1db804ea2635add46c283b0f2618356c4f0cc3fa2f74b"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15e0b0",
+            "bytes": 20,
+            "sha256": "55be28a6347f0310d9e7162195bfd00e3ec19e1d3572a0fba0a561bd858b89fa"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15e0f0",
+            "bytes": 33,
+            "sha256": "458179de7fa26a82e8b490c17a0343e4d1fb0f452ad7f2909e7db6a416583082"
+          },
+          {
+            "module": "engine",
+            "rva": "0x120aa0",
+            "bytes": 56,
+            "sha256": "e1f7c0bc70540bbdebd98fa9eee065a205258144ed309e616b7e6c4242142dd8"
+          },
+          {
+            "module": "engine",
+            "rva": "0x120ae0",
+            "bytes": 56,
+            "sha256": "220fd97fa5a1a3f4fb4433f1255708de13afadb9de94a48b659bb659b04c1d53"
+          },
+          {
+            "module": "engine",
+            "rva": "0x120b20",
+            "bytes": 57,
+            "sha256": "f8258698df23b0c9e533d0bef4f1cc93f95f354671fab3e4b00c64a6c8a19673"
+          },
+          {
+            "module": "engine",
+            "rva": "0x122150",
+            "bytes": 163,
+            "sha256": "2c300080774d33dd222d1bb74873773847816d2bda76d2fbf71fa9d5d6a219b2"
+          }
+        ]
+      },
+      {
+        "id": "PT-PHASE-02",
+        "statement": "RM_GetModelVertices and RM_TestRayCastHit save the incoming world-space build mode2eb934 and set it to1 before setting the supplied placement and unconditionally calling CalculateRenderingData. Their normal epilogues restore the saved mode (which may itself be nonzero), cached hardware availability and weight limit. Vertices additionally saves/restores model+e8; neither epilogue restores model+60 placement or the current-distance global. Exception cleanup and arbitrary nested callback behavior are not asserted.",
+        "refs": [
+          {
+            "module": "engine",
+            "rva": "0x167ba0",
+            "bytes": 2325,
+            "sha256": "ec318b3415cf7580ec918b9283e0dd0d79c92aa2f2eae14aac58a16803154856"
+          },
+          {
+            "module": "engine",
+            "rva": "0x1684c0",
+            "bytes": 2436,
+            "sha256": "6477f83f11b759081ed6403f40f5ec1a5dda7bd89ced9a3ec96d57865206e4c2"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15e690",
+            "bytes": 97,
+            "sha256": "e5834bd6473f6c56fd395e209c42ab220559fc2f89bfacce674dcc291732aff4"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15e010",
+            "bytes": 12,
+            "sha256": "535b7a89714fe7bd1ccca1218a0df5c17926d23e5039864fe10a7d66a07dc6fe"
+          }
+        ]
+      },
+      {
+        "id": "PT-PHASE-03",
+        "statement": "With bones enabled, the ordinary transform consumer seeds dummy-root normal and position matrices from model+60 for nonzero mode; mode0 seeds identity. CalculateRenderingData invalidates and rebuilds the per-model cache before ordinary transforms. Query normal epilogues call the global-list clearer15e960, which does not invalidate model+14 or restore prior cached arrays. Thus normal mode restoration alone is not a cache rollback or proof of local-space cached values. Warm bone getters use only nonzero logical count and first matching name; they do not compare the incoming mode or a generation tag. A query-built warm result can survive normal restoration, including the admitted no-mesh-processing exit; no universal claim about side effects of every geometry helper/callback is made.",
+        "refs": [
+          {
+            "module": "engine",
+            "rva": "0x167ba0",
+            "bytes": 2325,
+            "sha256": "ec318b3415cf7580ec918b9283e0dd0d79c92aa2f2eae14aac58a16803154856"
+          },
+          {
+            "module": "engine",
+            "rva": "0x1684c0",
+            "bytes": 2436,
+            "sha256": "6477f83f11b759081ed6403f40f5ec1a5dda7bd89ced9a3ec96d57865206e4c2"
+          },
+          {
+            "module": "engine",
+            "rva": "0x166d20",
+            "bytes": 1744,
+            "sha256": "7fa31f3521fca9c3ceba3af625299f8fa55b8cd4ea83bec76ceeb3b0953512d1"
+          },
+          {
+            "module": "engine",
+            "rva": "0x1673f0",
+            "bytes": 144,
+            "sha256": "fe51316600a269ebe041971a1523121b83d2d0c669d12c03f637686769544498"
+          },
+          {
+            "module": "engine",
+            "rva": "0x167480",
+            "bytes": 300,
+            "sha256": "99d40f52c754042ab9ebe2edd5fac04e5809832d05f59046c4cf6023003b4193"
+          },
+          {
+            "module": "engine",
+            "rva": "0x160fe0",
+            "bytes": 1968,
+            "sha256": "84f7901a21749e60f7bf53db30d12d3b565cd5d417f3dcd499076cb1efc0e98a"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15e950",
+            "bytes": 12,
+            "sha256": "5c3725ab774aadbe6add5744d1838fc32f18a8f19c39304816de2f00a339c064"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15e960",
+            "bytes": 28,
+            "sha256": "7efce7b46c4a0d978a9986981428fce15790c3991cac71bfb51d5f1c8b8a20a4"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15b2b0",
+            "bytes": 4,
+            "sha256": "916ae10aa3fd76a4d5b25b2fb66e9df0fd04957c7ab10930268d1ed7808be689"
+          },
+          {
+            "module": "engine",
+            "rva": "0x168e50",
+            "bytes": 85,
+            "sha256": "ecb54e548bdf711ded10d76f53c6999c6e2cfe521db5636c906f12c58e0a359c"
+          },
+          {
+            "module": "engine",
+            "rva": "0x168ef0",
+            "bytes": 656,
+            "sha256": "77ba9418e9ee2e714240e3b75d2e3fba17960614efe3b718a774fab8f10a9b39"
+          },
+          {
+            "module": "engine",
+            "rva": "0x169260",
+            "bytes": 261,
+            "sha256": "3a526613495ae18cba1fff978e268ef58d3ea608b00a2659d4f5700ae5feda9e"
+          }
+        ]
+      },
+      {
+        "id": "PT-PHASE-04",
+        "statement": "CPlayer::SetBoneMatrixAbs obtains the current model and calls RM_GetRenBone without registering this player as either callback context. A cold lookup may run CalculateRenderingData with the currently registered relative callback/context before the first matching bone is chosen. Null model or missing bone skips the later writes. Success sets shared sourceBone+8=1 first, then copies12 matrix words to private cached RenBone+88. Consequently a staged numerical output is a conditional lookup/commit request, not an unconditional write by index or an atomic transaction. A warm selected lookup performs no rebuild; this does not establish a universal per-actor epoch or absence of other mutations.",
+        "refs": [
+          {
+            "module": "engine",
+            "rva": "0x15e090",
+            "bytes": 20,
+            "sha256": "a22409cbbb719ac35fc1db804ea2635add46c283b0f2618356c4f0cc3fa2f74b"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15e0b0",
+            "bytes": 20,
+            "sha256": "55be28a6347f0310d9e7162195bfd00e3ec19e1d3572a0fba0a561bd858b89fa"
+          },
+          {
+            "module": "engine",
+            "rva": "0x167480",
+            "bytes": 300,
+            "sha256": "99d40f52c754042ab9ebe2edd5fac04e5809832d05f59046c4cf6023003b4193"
+          },
+          {
+            "module": "engine",
+            "rva": "0x168e50",
+            "bytes": 85,
+            "sha256": "ecb54e548bdf711ded10d76f53c6999c6e2cfe521db5636c906f12c58e0a359c"
+          },
+          {
+            "module": "engine",
+            "rva": "0x5f20",
+            "bytes": 4,
+            "sha256": "087a4a4a1d3591c4f4697b2aeda95e2b286c2de3930f398f72f4d12404d5c677"
+          },
+          {
+            "module": "entitiesmp",
+            "rva": "0x1365e0",
+            "bytes": 60,
+            "sha256": "154cbc6a026a4ecf4087fe4d1d31a13a51d79507646f3a38cea918243ba99f1c"
+          },
+          {
+            "module": "entitiesmp",
+            "rva": "0xbc990",
+            "bytes": 79,
+            "sha256": "1097901f402d694e91f771c967a2098466a316f1b0afc485cae1047e2e5c03d3"
+          }
+        ]
+      },
+      {
+        "id": "PT-PHASE-05",
+        "statement": "The selected ordinary render performs CalculateRenderingData, then the admitted absolute callback, then override conversion161790. CalculateRenderingData itself invokes only the admitted relative callback and computes ordinary transforms after it. CEntity warm queries can replace the global absolute context during that earlier callback, and the later render reads the current absolute pair; no enclosing-context restoration appears in these selected bodies. This is an ownership hazard conditional on such a nested cross-entity query, not proof that a particular player callback performs it. Any actor-private host scheduling or flag isolation must be disclosed as an adaptation and must name its cache/override phase.",
+        "refs": [
+          {
+            "module": "engine",
+            "rva": "0x15e090",
+            "bytes": 20,
+            "sha256": "a22409cbbb719ac35fc1db804ea2635add46c283b0f2618356c4f0cc3fa2f74b"
+          },
+          {
+            "module": "engine",
+            "rva": "0x15e0b0",
+            "bytes": 20,
+            "sha256": "55be28a6347f0310d9e7162195bfd00e3ec19e1d3572a0fba0a561bd858b89fa"
+          },
+          {
+            "module": "engine",
+            "rva": "0x120a60",
+            "bytes": 9,
+            "sha256": "6cfd0a3580336720b9a5359876b708f1831193b4e621c4c562e8102992b2dfc1"
+          },
+          {
+            "module": "engine",
+            "rva": "0x120a70",
+            "bytes": 9,
+            "sha256": "faf2256b647a9170855c17517de5650968bed0dfe80e80cbb2e89fbdb631bd22"
+          },
+          {
+            "module": "engine",
+            "rva": "0x120ae0",
+            "bytes": 56,
+            "sha256": "220fd97fa5a1a3f4fb4433f1255708de13afadb9de94a48b659bb659b04c1d53"
+          },
+          {
+            "module": "engine",
+            "rva": "0x120b20",
+            "bytes": 57,
+            "sha256": "f8258698df23b0c9e533d0bef4f1cc93f95f354671fab3e4b00c64a6c8a19673"
+          },
+          {
+            "module": "engine",
+            "rva": "0x167480",
+            "bytes": 300,
+            "sha256": "99d40f52c754042ab9ebe2edd5fac04e5809832d05f59046c4cf6023003b4193"
+          },
+          {
+            "module": "engine",
+            "rva": "0x1675b0",
+            "bytes": 1520,
+            "sha256": "d4313f7d98e758a507d36326464f845e62992772ffa5eaf269eb7fe5155db6b3"
+          }
+        ]
+      }
+    ],
+    "remainingLimits": ["No original execution/emulation, native trajectory, live render/query observation, GPU result or browser mount.", "Normal-return intraprocedural CFG only. Exception dispatcher/unwind paths and indirect callback/virtual targets remain explicit boundaries.", "No exhaustive whole-program writer census, universal initial mode0, universal cache generation counter or native once-per-frame assertion.", "Geometry processing helper side effects, arbitrary reentrant relative callback callees and cross-thread mutation are not transitively closed; the proved cache-retention consequence includes a no-mesh-processing path.", "Existing shared source flags and phase-dependent +88/+b8 accessor semantics remain as in the immutable absolute-pose predecessor; this proof does not create actor-private native ownership.", "A mounted host still needs explicit source query coordinates, placement/cache ownership, conditional operation commits and an admitted scheduling policy."],
+    "runtimeMounted": false,
+    "universalCacheEpoch": false,
+    "allGlobalWritersClosed": false,
+    "nativeRunOracle": false
+  }
+}

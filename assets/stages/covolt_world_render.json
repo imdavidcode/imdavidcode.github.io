@@ -1,0 +1,1696 @@
+{
+  "schema": "RAKION_WLD_WORLD_RENDER_V1",
+  "generator": "tools/build_world_render_passes.py",
+  "worldKey": "covolt",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/covolt/covolt.wld",
+    "bytes": 871875,
+    "sha256": "54a06f76f0b25832bff1e4148e919906269df25439fef2981981c7808f27ef8f"
+  },
+  "level": {
+    "url": "/assets/models/covolt_current.glb",
+    "bytes": 1950980,
+    "sha256": "9df29cc5e9a16ba85406fd0def579e8b63f04e2bfd56631429ab20c05f440ba5",
+    "triangles": 320,
+    "identityAttribute": "_RAKION_SHAL_ID",
+    "identityComponents": ["brush", "mip", "sector", "polygon"]
+  },
+  "worldState": {
+    "chunk": "WSTA",
+    "version": 9,
+    "byteOffset": 767511,
+    "colBackground": "0xff000000",
+    "nextEntityId": 396,
+    "backgroundViewerId": 103,
+    "colBackgroundRgb": [255, 0, 0],
+    "colBackgroundNote": "Serious COLOR 0xRRGGBBAA. With a background viewer the far sentinel is a dummy polygon (RSRemoveDummyPolygons drops it) so it is not drawn; without one RenderSceneBackground fills the view with it."
+  },
+  "backgroundViewer": {
+    "entityId": 103,
+    "entityClass": "Classes/BackgroundViewer.ecl",
+    "source": "WSTA/BGVW entity id + ENs2 CPlacement3D",
+    "positionNative": [-148.0, 3.5, -12.0],
+    "anglesDegrees": [0.0, 0.0, 0.0]
+  },
+  "background": {
+    "entityFlag": "ENF_BACKGROUND (1<<9)",
+    "brushes": [
+      {
+        "brushIndex": 4,
+        "entityId": 280,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000602",
+        "zoning": true,
+        "renderedPolygons": 6,
+        "renderedTriangles": 12,
+        "textures": {
+          "Frame0001.tex": 1,
+          "Frame0002.tex": 1,
+          "Frame0003.tex": 2,
+          "Frame0004.tex": 1,
+          "Frame0005.tex": 1
+        }
+      }
+    ],
+    "models": [],
+    "lightEntityIds": [102],
+    "triangles": 12,
+    "groups": [
+      {
+        "style": {
+          "texture": "Frame0001.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 256],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [4, 1, 0, 5]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "Frame0002.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 256],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [4, 1, 0, 2]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "Frame0003.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 256],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [4, 1, 0, 0],
+          [4, 1, 0, 3]
+        ],
+        "triangles": 4
+      },
+      {
+        "style": {
+          "texture": "Frame0004.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 256],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [4, 1, 0, 4]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "Frame0005.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [4, 1, 0, 1]
+        ],
+        "triangles": 2
+      }
+    ],
+    "layerTextures": [],
+    "overlays": []
+  },
+  "engineHidden": {
+    "rule": "BPOF_INVISIBLE | BPOF_OCCLUDER | (BPOF_PORTAL without BPOF_TRANSLUCENT/BPOF_TRANSPARENT)",
+    "triangles": 0,
+    "groups": []
+  },
+  "fullBright": {
+    "rule": "BPOF_FULLBRIGHT outside background brushes: no shadow map (RenCache.cpp:624), texture x layer colour",
+    "triangles": 0,
+    "groups": []
+  },
+  "translucentPortals": {
+    "rule": "BPOF_PORTAL + BPOF_TRANSLUCENT with a Blend/Add base layer: drawn in the translucent pass (RenCache.cpp MakeScreenPolygon BPOF_RENDERTRANSLUCENT) with the layer alpha/add",
+    "triangles": 0,
+    "groups": []
+  },
+  "scrolling": {
+    "rule": "lit polygons whose base layer has bpt_ubScroll != 0 (wo_attTextureTransformations, CWorldBase_OnWorldRender entitiesmp 0x1D8580)",
+    "triangles": 0,
+    "groups": []
+  },
+  "propTranslucentSurfaces": {
+    "rule": "SKA surfaces with Shaders/Translucent.sha: lit, SRC_ALPHA/INV_SRC_ALPHA blend, depth test, no depth write (SE1 Shaders/Translucent.cpp); the props GLB alpha-tests them",
+    "models": []
+  },
+  "animatedTextures": {
+    "rule": "base textures with td_ctFrames > 1 play their first CAnimData animation (frame sequence, seconds per frame) on every polygon that uses them; the level GLB embeds frame 0 only",
+    "textures": []
+  },
+  "detailLayers": {
+    "rule": "texture layers 1/2 of lit main-pass polygons: drawn after layer 0 and before the shadow map (DrawPort_RenderScene.cpp RSRenderGroupInternal GF_TX1/GF_TX2 before GF_SHD), each with its own CMappingDefinition (uv = row . [x,y,z,1] over the exact texture mex), bpt_colColor and blending (Shade = 2*src*dst, Blend = src alpha, Add, Opaque) evaluated on 8-bit values",
+    "textures": [
+      {
+        "url": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+        "source": "TexturesSV/Levels/Covolt/Covolt_Bump.tex",
+        "sourceSha256": "bf078b5e15da345d41c915208f5415b932a64614b6c9f8ad288a9c2d9382dbd7",
+        "pngSha256": "0c48c92cdaae7b5ebf346cc6524aa38a560cf86458f31f533a0572156e6a4955",
+        "width": 256,
+        "height": 256,
+        "mex": [8192, 8192],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_covolt_covolt_circle.png",
+        "source": "TexturesSV/Levels/Covolt/Covolt_Circle.tex",
+        "sourceSha256": "cd684ba7b339d8c464b0648fe419bcd76b3091e2085b9b1b271e7992b11e8c02",
+        "pngSha256": "f3d0c8ad63e8f103a6878a6694a92c239343bccfce68e42ab046546201359834",
+        "width": 128,
+        "height": 64,
+        "mex": [8192, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_covolt_covolt_badac2.png",
+        "source": "TexturesSV/Levels/Covolt/Covolt_badac2.tex",
+        "sourceSha256": "535df2adeecda6d08409688f846eb758161d0b7413c1f926d642d29c5049f344",
+        "pngSha256": "36c86f6daca2bb15bff63f4024ee46cce976829821a531e007bcf76c2e63feaf",
+        "width": 256,
+        "height": 128,
+        "mex": [8192, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_covolt_covolt_badac4.png",
+        "source": "TexturesSV/Levels/Covolt/Covolt_badac4.tex",
+        "sourceSha256": "9b6a8cd66531c8c6958d01a8599d5d335c697df52d20d3a46a3c2e8f1d28b06e",
+        "pngSha256": "3acb00ee115c1ef8391dce09caa97d472e48aa7387f98e6adfeecf9d7a375d83",
+        "width": 256,
+        "height": 256,
+        "mex": [4096, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_covolt_covolt_side1.png",
+        "source": "TexturesSV/Levels/Covolt/Covolt_side1.tex",
+        "sourceSha256": "d6e9de56f990b662191908583a5014da8a34362b4d747579fb7d1d6d4f98aa31",
+        "pngSha256": "13dbc2305cc849367d28eff4f4739df86c188f0837eb2a7e79c21cce120831f7",
+        "width": 128,
+        "height": 256,
+        "mex": [8192, 16384],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+        "source": "TexturesSV/Levels/Covolt/Covolt_wall.tex",
+        "sourceSha256": "02da27750d6bada120a73698ca5264e0c4229f66eea08572f836317b87adb4ae",
+        "pngSha256": "ab2072bc7a985c38766e51a8a4b6b3e8bb22344d6ce17677aa0fdd5f9f8ff4ff",
+        "width": 256,
+        "height": 256,
+        "mex": [8192, 8192],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_covolt_covolt_wall1.png",
+        "source": "TexturesSV/Levels/Covolt/Covolt_wall1.tex",
+        "sourceSha256": "18356398297a0fec7b924011d812134ba016c2008f0d897ae2e17a901e8e45d8",
+        "pngSha256": "0d83f39186d8ebe87646102095334a35a53f128dd9748994a5e61c6c8eb150b2",
+        "width": 256,
+        "height": 256,
+        "mex": [8192, 8192],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+        "source": "TexturesSV/Levels/Covolt/Covolt_wall_2.tex",
+        "sourceSha256": "e99912c2f8ad1387cbb7e0a3c0e93fb51f0257645fa85af7f5d1d4634a55aa70",
+        "pngSha256": "e6202899a18370456ce228b26189d806ae777dbc8735d9491017552993935854",
+        "width": 256,
+        "height": 128,
+        "mex": [8192, 4096],
+        "hasAlpha": false
+      }
+    ],
+    "triangles": 146,
+    "skippedTriangles": {},
+    "polygons": [
+      {
+        "identity": [0, 1, 1, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.035714287, -1.0043948],
+              [-0.035714287, 0.0, 0.0, 0.2404448]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.0625, -4.43005],
+              [-0.041666668, 0.0, 0.0, 1.3903937]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.0625, -9.533723],
+              [0.0, -0.041666668, 0.0, 2.4454937]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0625, 0.0, 0.0, -0.9863001],
+              [0.0, -0.041666668, 0.0, 2.4468102]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.0625, -9.533723],
+              [0.0, -0.041666668, 0.0, 2.4454937]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac2.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.021306407, 0.0, 0.021306407, -1.5046837],
+              [-0.047140453, 0.0, 0.047140453, 1.9371306]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac2.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.030131806, 0.0, 0.0, -0.49621645],
+              [0.0, 0.0, 0.06666667, 0.8752065]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac2.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.021306407, 0.0, -0.021306407, -0.48364332],
+              [0.047140453, 0.0, 0.047140453, 0.932484]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac2.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.03013181, -0.50175446],
+              [0.06666667, 0.0, 0.0, 0.8813656]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac2.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.021306407, 0.0, -0.021306407, -0.49992034],
+              [0.047140453, 0.0, -0.047140453, 0.9365875]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac2.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.030131826, 0.0, -4.0122954e-09, -0.46176538],
+              [8.877205e-09, 0.0, 0.06666667, 2.123086]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 8],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac2.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.03013181, -1.5210568],
+              [-0.06666667, 0.0, 0.0, 1.8833666]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac2.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.021306407, 0.0, 0.021306407, -0.4957513],
+              [-0.047140453, 0.0, -0.047140453, 1.9282368]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 10],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.0625, -0.75],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 11],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.044194173, 0.0, 0.044194173, -1.7952875],
+              [0.0, -0.06250002, 0.0, 1.9748]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 12],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0625, 0.0, 0.0, -0.9863],
+              [0.0, -0.0625, 0.0, 2.4468124]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 13],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.044194173, 0.0, -0.044194173, -0.8838835],
+              [0.0, -0.06250004, 0.0, 2.0000002]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 14],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.0625, -0.75],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 15],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.044194173, 0.0, -0.044194173, -0.8838835],
+              [0.0, -0.06250004, 0.0, 2.0000002]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 16],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0625, 1.6644757e-08, 0.0, -0.74999946],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 17],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.044194173, 0.0, 0.044194173, -0.8838835],
+              [0.0, -0.06250004, 0.0, 2.0000002]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.035714287, -1.0751287],
+              [-0.035714287, 0.0, 0.0, 0.3538822]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.0625, 5.3080387],
+              [-0.041666668, 0.0, 0.0, 1.3582377]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.0625, -3.7755125],
+              [0.0, -0.041666668, 0.0, 2.4468124]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.0625, -3.7755125],
+              [0.0, -0.041666668, 0.0, 2.4468124]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0625, 0.0, 0.0, -6.564725],
+              [0.0, -0.041666668, 0.0, 2.4468124]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.017857144, -0.7285019],
+              [-0.017857144, 0.0, 0.0, 0.40659466]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.017857144, -0.7285019],
+              [-0.017857144, 0.0, 0.0, 0.40659466]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.017857144, -0.62006325],
+              [-0.017857144, 0.0, 0.0, 0.6608573]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 10],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.017857144, -0.84160715],
+              [-0.017857144, 0.0, 0.0, 0.24782532]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 13],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.017857144, -0.7285019],
+              [-0.017857144, 0.0, 0.0, 0.40659466]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 16],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.017857144, -0.6387315],
+              [-0.017857144, 0.0, 0.0, 0.060728803]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 20],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.017857144, -0.6892112],
+              [-0.017857144, 0.0, 0.0, 0.14009854]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 23],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.017857144, -0.7285019],
+              [-0.017857144, 0.0, 0.0, 0.40659466]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 8, 1],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.035714287, -1.0751287],
+              [-0.035714287, 0.0, 0.0, 0.3538822]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 8, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.041666668, -0.5],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.0625, -0.75],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 8, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.023260094, 0.0, 0.023260094, -0.499985],
+              [0.0, -0.06250002, 0.0, 2.0]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.044194173, 0.0, 0.044194173, -1.7952875],
+              [0.0, -0.0625, 0.0, 1.9748]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 8, 4],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.043103445, 0.0, 0.0, -0.49694338],
+              [0.0, -0.0625, 0.0, 2.0001795]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0625, 0.0, 0.0, -0.9863],
+              [0.0, -0.0625, 0.0, 2.4468124]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 8, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.023260094, 0.0, -0.023260094, -0.499985],
+              [0.0, -0.06250002, 0.0, 2.0]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.044194173, 0.0, -0.044194173, -0.8838838],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 8, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.041666668, -0.5],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.0625, -0.75],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 2],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.035714287, -1.0751287],
+              [-0.035714287, 0.0, 0.0, 0.3538822]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.041666668, -0.5],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.0625, -0.75],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.041666668, -0.5],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.0625, -0.75],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.023260094, 0.0, -0.023260094, -0.499985],
+              [0.0, -0.06250002, 0.0, 2.0]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.044194173, 0.0, -0.044194173, -0.8838835],
+              [0.0, -0.062500015, 0.0, 2.0000002]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 6],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.043103445, 0.0, 0.0, -0.49709004],
+              [0.0, -0.0625, 0.0, 2.0004826]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0625, 1.6644757e-08, 0.0, -0.74999946],
+              [0.0, -0.0625, 0.0, 2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 9, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.023260094, 0.0, 0.023260094, -0.499985],
+              [0.0, -0.06250002, 0.0, 2.0]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_wall.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.044194173, 0.0, 0.044194173, -0.8838835],
+              [0.0, -0.062500015, 0.0, 2.0000002]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 0, 21],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac4.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -1.2605633e-08, 0.035714287, -0.50000006],
+              [-0.035714287, 0.0, 0.0, 0.4999941]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -1.2605633e-08, 0.035714287, -0.50000006],
+              [-0.035714287, 0.0, 0.0, 0.4999941]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 0, 22],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac4.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -7.223215e-09, 0.035714287, -0.5000001],
+              [-0.035714287, -1.3526034e-08, 0.0, 0.4999942]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -7.223215e-09, 0.035714287, -0.5000001],
+              [-0.035714287, -1.3526034e-08, 0.0, 0.4999942]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 0, 23],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac4.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -6.959123e-09, 0.035714287, -0.5000001],
+              [-0.035714287, -1.4446391e-09, 0.0, 0.49999413]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -6.959123e-09, 0.035714287, -0.5000001],
+              [-0.035714287, -1.4446391e-09, 0.0, 0.49999413]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 0, 24],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac4.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -2.9639275e-09, 0.035714287, -0.5000001],
+              [-0.035714287, -3.0724765e-09, 0.0, 0.49999413]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -2.9639275e-09, 0.035714287, -0.49999994],
+              [-0.035714287, -3.0724765e-09, 0.0, 0.4999938]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 0, 25],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac4.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -2.8892864e-09, 0.035714287, -0.5000001],
+              [-0.035714287, -7.8834417e-10, 0.0, 0.4999941]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, -2.8892864e-09, 0.035714287, -0.5000001],
+              [-0.035714287, -7.8834417e-10, 0.0, 0.4999941]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_side1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.083333336, 0.0, -6.8122716e-09, -0.33333305],
+              [5.1092037e-09, 0.0, 0.0625, -2.375]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [9, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_side1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05892556, 0.0, -0.058925577, -0.2988151],
+              [0.04419418, 0.0, 0.04419417, -2.3170533]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [10, 1, 0, 0],
+        "triangles": 6,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_badac4.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.03508772, -0.57017523],
+              [-0.03508772, 0.0, 0.0, 0.64035046]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.035714287, -0.5714285],
+              [-0.035714287, 0.0, 0.0, 0.64285094]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [11, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_circle.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.16666667, -0.520875],
+              [-0.25, 2.0436815e-08, 0.0, 15.489]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_circle.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.16666667, 0.0, 1.3624543e-08, -0.50648415],
+              [2.0436815e-08, 2.0436815e-08, 0.25, -17.5208]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 0, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_circle.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.120000005, 0.16, -2.2889234e-08, -1.960694],
+              [2.0436815e-08, 2.0436815e-08, 0.25, -8.510943]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [12, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_circle.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.11999999, -0.16, 3.2698901e-09, 0.96606743],
+              [2.0436813e-08, 2.0436813e-08, 0.24999999, -13.522326]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [13, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_side1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05892556, 0.0, -0.058925577, -0.31354737],
+              [0.04419418, 0.0, -0.04419417, -2.3281019]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [15, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_side1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.083333336, 0.0, -6.8122716e-09, -0.33333364],
+              [5.1092037e-09, 0.0, -0.0625, -2.375]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [16, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_side1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05892557, 0.0, 0.058925565, -0.34300986],
+              [-0.044194173, 0.0, -0.044194177, -2.3060048]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [17, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_side1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05892557, 0.0, 0.058925565, -0.2988154],
+              [-0.044194173, 0.0, 0.044194177, -2.2949562]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [18, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_side1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.083333336, -0.33333334],
+              [-0.0625, 0.0, 0.0, -2.375]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_covolt_covolt_side1.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.3624543e-08, 0.0, -0.083333336, -0.33333233],
+              [0.0625, 0.0, -1.02184075e-08, -2.375]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "faceForward": {
+    "rule": "MDAT V010 md_Flags (u32 after 'MDATV010', Model.cpp CModelData::Read_t): MF_HALF_FACE_FORWARD (1<<3) keeps the model Y axis and turns it to the viewer; MF_FACE_FORWARD (1<<0) aligns the model with the view axes keeping only its banking (RenderModel.cpp PrepareView)",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Mdl/tele01/001.mdl",
+        "sha256": "9a82f856a3a50f674af5190da1121dcd92207476eab7602db0ca21b9f6293ada",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [133, 139, 161, 166]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/StageA/warpzone/warpzone.mdl",
+        "sha256": "b1f5b31064138e8ba7fab114bf49895dc948e9ca89b24f6ceb64ad6eb614215e",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [134, 140, 162, 167]
+      }
+    ]
+  },
+  "litColor": {
+    "rule": "lit main-pass polygons (not full-bright/translucent/scrolling) whose opaque/shade base layer colour is not white: texture x bpt_colColor (RenCache.cpp SetOneTextureParameters spo_acolColors[0], DrawPort_RenderScene.cpp RSSetTextureColors); scrolling and translucent polygons apply the colour of their own style",
+    "triangles": 0,
+    "groups": []
+  },
+  "alphaKey": {
+    "rule": "only BPOF_TRANSPARENT polygons alpha-test their texture (RenCache.cpp:676 SPOF_TRANSPARENT -> GF_KEY -> gfxEnableAlphaTest, DrawPort_RenderScene.cpp:465/1597); the level GLB alpha-tests every polygon of an alpha texture (MASK), so the other lit polygons of those materials are drawn without the test",
+    "transparentPolygons": [
+      [2, 1, 0, 5],
+      [2, 1, 0, 6],
+      [2, 1, 0, 7],
+      [2, 1, 0, 8],
+      [2, 1, 0, 9],
+      [2, 1, 0, 10],
+      [2, 1, 0, 11],
+      [2, 1, 0, 12],
+      [2, 1, 0, 13],
+      [2, 1, 0, 14],
+      [2, 1, 0, 15],
+      [2, 1, 0, 16],
+      [2, 1, 0, 17],
+      [2, 1, 0, 18],
+      [2, 1, 0, 19],
+      [2, 1, 0, 20]
+    ],
+    "transparentTriangles": 16,
+    "opaqueTriangles": 0,
+    "opaqueTextures": {},
+    "keptBlendBaseLayerTriangles": {},
+    "keptBlendBaseLayerPolygons": [],
+    "keptBlendBaseLayerNote": "base layers with Blend/Add blending keep the GLB alpha test: the engine blends them in the opaque span-buffer pass (not reproduced)"
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed: Serious Engine Render.cpp background projection + ENF_BACKGROUND",
+    "backgroundEntitiesAndViewer": "source-backed: decoded WSTA/BGVW, ENT4 en_ulFlags, ENs2 placement",
+    "engineHiddenRule": "source-backed: RenCache.cpp portal/invisible handling (same rule as wld_build_glb --cull-engine-hidden)",
+    "fullBrightRule": "source-backed: RenCache.cpp:624 no shadow map for BPOF_FULLBRIGHT",
+    "layerColorAndBlend": "source-backed for blend 0-3 (Brush.h BPT_BLEND_*); rows >= 4 named from public WorldBase.es only",
+    "textureScroll": "applied: offsets 1-7/37-45 and rotations 17-25/27-35 byte-verified in CWorldBase_OnWorldRender (entitiesmp 0x1D8580; 17/18 are 0.25/0.5 deg/s in build 1026); water 11-15 follow the public WorldBase.es",
+    "extraTextureLayers": "background polygons: source-backed layer UV (CMappingDefinition + mex) and blend 1/3 (Shade = 2*src*dst, Add); other polygons: only the GLB base layer"
+  }
+}

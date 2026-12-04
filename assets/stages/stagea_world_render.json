@@ -1,0 +1,5908 @@
+{
+  "schema": "RAKION_WLD_WORLD_RENDER_V1",
+  "generator": "tools/build_world_render_passes.py",
+  "worldKey": "stagea",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/stagea/stagea.wld",
+    "bytes": 4135008,
+    "sha256": "94724f8a0ec1e705f3cf7ddab6fafccf68be187f40a32dd2ad7eee1bbbf619d7"
+  },
+  "level": {
+    "url": "/assets/models/stagea_current.glb",
+    "bytes": 9461972,
+    "sha256": "3c02d3cf01299bee954df1055ef3294fc710bf6970992d7c2d808a7f2cd523b5",
+    "triangles": 808,
+    "identityAttribute": "_RAKION_SHAL_ID",
+    "identityComponents": ["brush", "mip", "sector", "polygon"]
+  },
+  "worldState": {
+    "chunk": "WSTA",
+    "version": 9,
+    "byteOffset": 3792888,
+    "colBackground": "0xff000000",
+    "nextEntityId": 901,
+    "backgroundViewerId": 109,
+    "colBackgroundRgb": [255, 0, 0],
+    "colBackgroundNote": "Serious COLOR 0xRRGGBBAA. With a background viewer the far sentinel is a dummy polygon (RSRemoveDummyPolygons drops it) so it is not drawn; without one RenderSceneBackground fills the view with it."
+  },
+  "backgroundViewer": {
+    "entityId": 109,
+    "entityClass": "Classes/BackgroundViewer.ecl",
+    "source": "WSTA/BGVW entity id + ENs2 CPlacement3D",
+    "positionNative": [-400.0, 24.0, -16.0],
+    "anglesDegrees": [0.0, 0.0, 0.0]
+  },
+  "background": {
+    "entityFlag": "ENF_BACKGROUND (1<<9)",
+    "brushes": [
+      {
+        "brushIndex": 13,
+        "entityId": 107,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000602",
+        "zoning": true,
+        "renderedPolygons": 6,
+        "renderedTriangles": 12,
+        "textures": {
+          "sky.tex": 6
+        }
+      }
+    ],
+    "models": [],
+    "lightEntityIds": [],
+    "triangles": 12,
+    "groups": [
+      {
+        "style": {
+          "texture": "sky.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [13, 1, 0, 0],
+          [13, 1, 0, 1],
+          [13, 1, 0, 2],
+          [13, 1, 0, 3],
+          [13, 1, 0, 4],
+          [13, 1, 0, 5]
+        ],
+        "triangles": 12
+      }
+    ],
+    "layerTextures": [
+      {
+        "url": "/assets/stages/sky/levels_stagea_sky_c.png",
+        "source": "TexturesSV/Levels/StageA/sky_c.tex",
+        "sourceSha256": "dccb059d0df1d6eaea85d80bbde64a8f95c655d68c56a5ed44340481ccabe6d0",
+        "pngSha256": "6e79a7a8a85344c3d95bf260676ec645cae2552c8166b580929a2ce65becb198",
+        "width": 512,
+        "height": 512,
+        "mex": [512, 512],
+        "hasAlpha": false,
+        "container": "TVER-FRMS",
+        "vFlip": false
+      }
+    ],
+    "overlays": [
+      {
+        "style": {
+          "texture": "sky_c.tex",
+          "layer": 1,
+          "blend": "shade",
+          "blendIndex": 1,
+          "colorRrggbbaa": "0xffffffb4",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 17,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true,
+          "textureUrl": "/assets/stages/sky/levels_stagea_sky_c.png"
+        },
+        "polygons": [
+          {
+            "identity": [13, 1, 0, 0],
+            "vertices": [
+              [-450.0, 18.0, -66.0, 3.5000045, 4.4999657],
+              [-450.0, 18.0, 34.0, -4.499995, 4.4999657],
+              [-350.0, 18.0, -66.0, 3.5000026, -3.500034],
+              [-350.0, 18.0, 34.0, -4.499997, -3.500034]
+            ]
+          }
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "sky_c.tex",
+          "layer": 1,
+          "blend": "shade",
+          "blendIndex": 1,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 18,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true,
+          "textureUrl": "/assets/stages/sky/levels_stagea_sky_c.png"
+        },
+        "polygons": [
+          {
+            "identity": [13, 1, 0, 1],
+            "vertices": [
+              [-416.0, 68.0, 0.0, -1.7799959, 1.7799658],
+              [-416.0, 68.0, -32.0, 0.78000396, 1.7799658],
+              [-384.0, 68.0, -32.0, 0.7800033, -0.7800342],
+              [-384.0, 68.0, 0.0, -1.7799966, -0.7800342]
+            ]
+          },
+          {
+            "identity": [13, 1, 0, 2],
+            "vertices": [
+              [-350.0, 18.0, 34.0, -4.4999948, 5.690337],
+              [-384.0, 68.0, 0.0, -1.7799942, 8.410337],
+              [-350.0, 18.0, -66.0, 3.500005, 5.690337],
+              [-384.0, 68.0, -32.0, 0.78000575, 8.410337]
+            ]
+          },
+          {
+            "identity": [13, 1, 0, 3],
+            "vertices": [
+              [-384.0, 68.0, 0.0, 7.4103746, -0.780034],
+              [-350.0, 18.0, 34.0, 4.690374, -3.5000336],
+              [-416.0, 68.0, 0.0, 7.410375, 1.7799656],
+              [-450.0, 18.0, 34.0, 4.6903763, 4.499965]
+            ]
+          },
+          {
+            "identity": [13, 1, 0, 4],
+            "vertices": [
+              [-450.0, 18.0, -66.0, 3.5000021, -4.690406],
+              [-416.0, 68.0, -32.0, 0.7800015, -7.4104056],
+              [-450.0, 18.0, 34.0, -4.4999976, -4.690406],
+              [-416.0, 68.0, 0.0, -1.7799984, -7.4104056]
+            ]
+          },
+          {
+            "identity": [13, 1, 0, 5],
+            "vertices": [
+              [-416.0, 68.0, -32.0, -8.410367, 1.7799656],
+              [-450.0, 18.0, -66.0, -5.6903667, 4.499965],
+              [-384.0, 68.0, -32.0, -8.410368, -0.780034],
+              [-350.0, 18.0, -66.0, -5.690369, -3.5000336]
+            ]
+          }
+        ],
+        "triangles": 10
+      }
+    ]
+  },
+  "engineHidden": {
+    "rule": "BPOF_INVISIBLE | BPOF_OCCLUDER | (BPOF_PORTAL without BPOF_TRANSLUCENT/BPOF_TRANSPARENT)",
+    "triangles": 0,
+    "groups": []
+  },
+  "fullBright": {
+    "rule": "BPOF_FULLBRIGHT outside background brushes: no shadow map (RenCache.cpp:624), texture x layer colour",
+    "triangles": 108,
+    "groups": [
+      {
+        "style": {
+          "texture": "Sa2_Dr31.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [24, 1, 0, 0],
+          [24, 1, 0, 1],
+          [24, 1, 0, 2],
+          [25, 1, 0, 0],
+          [25, 1, 0, 1],
+          [25, 1, 0, 2],
+          [28, 1, 0, 1]
+        ],
+        "triangles": 14
+      },
+      {
+        "style": {
+          "texture": "Sa2_Dr4.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [14, 1, 0, 0],
+          [14, 1, 0, 1],
+          [14, 1, 0, 2]
+        ],
+        "triangles": 6
+      },
+      {
+        "style": {
+          "texture": "Sa2_Dr_1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [10, 1, 0, 2],
+          [10, 1, 0, 4],
+          [11, 1, 0, 0],
+          [11, 1, 0, 1],
+          [11, 1, 0, 2],
+          [23, 1, 0, 0],
+          [23, 1, 0, 1],
+          [23, 1, 0, 2]
+        ],
+        "triangles": 16
+      },
+      {
+        "style": {
+          "texture": "StageA_R1_DR.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [29, 1, 0, 0]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "StageA_R1_badac.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [1, 1, 0, 0],
+          [1, 1, 0, 1],
+          [1, 1, 0, 2],
+          [1, 1, 0, 3],
+          [1, 1, 0, 4],
+          [1, 1, 0, 5]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "StageA_R1_badac1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [41, 1, 0, 1],
+          [41, 1, 0, 3],
+          [41, 1, 0, 4],
+          [41, 1, 0, 5],
+          [42, 1, 0, 1],
+          [42, 1, 0, 3],
+          [42, 1, 0, 4],
+          [42, 1, 0, 5],
+          [43, 1, 0, 1],
+          [43, 1, 0, 3],
+          [43, 1, 0, 4],
+          [43, 1, 0, 5],
+          [44, 1, 0, 1],
+          [44, 1, 0, 3],
+          [44, 1, 0, 4],
+          [44, 1, 0, 5]
+        ],
+        "triangles": 32
+      },
+      {
+        "style": {
+          "texture": "StageA_R2_DR.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [41, 1, 0, 0],
+          [41, 1, 0, 2],
+          [42, 1, 0, 0],
+          [42, 1, 0, 2],
+          [43, 1, 0, 0],
+          [43, 1, 0, 2],
+          [44, 1, 0, 0],
+          [44, 1, 0, 2]
+        ],
+        "triangles": 16
+      },
+      {
+        "style": {
+          "texture": "grass2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [2, 1, 4, 0]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "sand.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [512, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [2, 1, 10, 1],
+          [10, 1, 0, 1],
+          [10, 1, 0, 3],
+          [10, 1, 0, 5]
+        ],
+        "triangles": 8
+      }
+    ]
+  },
+  "translucentPortals": {
+    "rule": "BPOF_PORTAL + BPOF_TRANSLUCENT with a Blend/Add base layer: drawn in the translucent pass (RenCache.cpp MakeScreenPolygon BPOF_RENDERTRANSLUCENT) with the layer alpha/add",
+    "triangles": 0,
+    "groups": []
+  },
+  "scrolling": {
+    "rule": "lit polygons whose base layer has bpt_ubScroll != 0 (wo_attTextureTransformations, CWorldBase_OnWorldRender entitiesmp 0x1D8580)",
+    "triangles": 0,
+    "groups": []
+  },
+  "propTranslucentSurfaces": {
+    "rule": "SKA surfaces with Shaders/Translucent.sha: lit, SRC_ALPHA/INV_SRC_ALPHA blend, depth test, no depth write (SE1 Shaders/Translucent.cpp); the props GLB alpha-tests them",
+    "models": []
+  },
+  "animatedTextures": {
+    "rule": "base textures with td_ctFrames > 1 play their first CAnimData animation (frame sequence, seconds per frame) on every polygon that uses them; the level GLB embeds frame 0 only",
+    "textures": []
+  },
+  "detailLayers": {
+    "rule": "texture layers 1/2 of lit main-pass polygons: drawn after layer 0 and before the shadow map (DrawPort_RenderScene.cpp RSRenderGroupInternal GF_TX1/GF_TX2 before GF_SHD), each with its own CMappingDefinition (uv = row . [x,y,z,1] over the exact texture mex), bpt_colColor and blending (Shade = 2*src*dst, Blend = src alpha, Add, Opaque) evaluated on 8-bit values",
+    "textures": [
+      {
+        "url": "/assets/stages/layers/levels_stagea_a1_center_wall.png",
+        "source": "TexturesSV/Levels/StageA/A1_center_wall.tex",
+        "sourceSha256": "8f7168489ca8e01846ac45193e0353b92a7eeb0efa2261df685f0553e2b19462",
+        "pngSha256": "f9a7729e10680d2eda4cd2c73cddfa2625f37f3f62bab41f6053a68068f73155",
+        "width": 512,
+        "height": 512,
+        "mex": [512, 512],
+        "hasAlpha": true
+      },
+      {
+        "url": "/assets/stages/layers/levels_stagea_badac_bump.png",
+        "source": "TexturesSV/Levels/StageA/Badac_bump.tex",
+        "sourceSha256": "cd613589dadba8f67773b24e0970feba2f03db7f7899f8b57488d60b11e5e22e",
+        "pngSha256": "e39be141e5c141dc9a0ea91e07d9be9f3e3fea976a7e64efabb4cf6bc73a371f",
+        "width": 512,
+        "height": 512,
+        "mex": [512, 512],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_stagea_cozy_rock.png",
+        "source": "TexturesSV/Levels/StageA/CozY_rock.tex",
+        "sourceSha256": "4da737d43a1d5921950ddd3dfb45eb9bf1d634e0f1b00742b72feb11929b711c",
+        "pngSha256": "7fbd28400fcf058357f2ecdc1f12e947b52e9bb49055ff43e167ea15ca3f5dd1",
+        "width": 256,
+        "height": 256,
+        "mex": [512, 512],
+        "hasAlpha": true
+      },
+      {
+        "url": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+        "source": "TexturesSV/Levels/StageA/Sa2_wall_alpha.tex",
+        "sourceSha256": "a9bf8490019e213b15a0951ad958baafc610c3d2d8e96ecd3ff823340397cdcd",
+        "pngSha256": "9b75572d9e99524b79f103f7c06064abc67f34806cdc36c7770aa0a6426ed091",
+        "width": 512,
+        "height": 512,
+        "mex": [512, 512],
+        "hasAlpha": true
+      },
+      {
+        "url": "/assets/stages/layers/levels_stagea_stagea_r2_wall1.png",
+        "source": "TexturesSV/Levels/StageA/StageA_R2_wall1.tex",
+        "sourceSha256": "f3b027b4d5d15dee459dcb7d4869873c2cf4b192389c6c8c40040d01964104c8",
+        "pngSha256": "69e8d84c91a645a8b8215581c533b2761544b86bce3ba4fcd6c81f1daec53fd6",
+        "width": 512,
+        "height": 512,
+        "mex": [512, 512],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_stagea_cliff.png",
+        "source": "TexturesSV/Levels/StageA/cliff.tex",
+        "sourceSha256": "dfa09aa8115d63caf6e05e753ae71cad0cfb6cf2f1be3579d25c40d92b324760",
+        "pngSha256": "ed51c7cf3b53787c7ae6878b38210b4be41f7e1a69e56f9173ecd170d966b390",
+        "width": 512,
+        "height": 512,
+        "mex": [512, 512],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_stagea_grass2.png",
+        "source": "TexturesSV/Levels/StageA/grass2.tex",
+        "sourceSha256": "19df545001950be5af67a0d931165315a86a84a9209371a4b58b7c17682f595b",
+        "pngSha256": "6dd6508c9bb8a69cd8af2d59a10abf441c8473ae421a35afd78dc8b5e2540a3c",
+        "width": 256,
+        "height": 512,
+        "mex": [512, 1024],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_stagea_sand.png",
+        "source": "TexturesSV/Levels/StageA/sand.tex",
+        "sourceSha256": "b589df91da3c4097b69ca05ec85fc908d5822f2ae84b764b9633f5743944bcf5",
+        "pngSha256": "1e7bf94bf570142f8af596e9c6ea247dafe6fa3657c5e88db7ca00eec934ac1e",
+        "width": 256,
+        "height": 512,
+        "mex": [512, 1024],
+        "hasAlpha": true
+      }
+    ],
+    "triangles": 324,
+    "skippedTriangles": {},
+    "polygons": [
+      {
+        "identity": [2, 1, 0, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb2",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.59994],
+              [0.00023003692, 0.0, -0.061303757, -8.314413]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 2, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff64",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057330165, 0.0, -0.025595801, 5.9375143],
+              [0.013675326, 0.0, -0.02822463, -5.6881824]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 2, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.083333336, 0.0, 0.0, -16.833334],
+              [0.0, -0.083333336, 0.0, -5.3333335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 2, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.083333336, 0.0, 0.0, 16.333334],
+              [0.0, -0.083333336, 0.0, -5.3333335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff64",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057330165, 0.0, -0.025595801, 5.9375143],
+              [0.013675326, 0.0, -0.02822463, -5.6881824]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.083333336, -17.833326],
+              [0.0, -0.083333336, 0.0, -5.333327]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.083333336, 17.166666],
+              [0.0, -0.083333336, 0.0, -5.3333335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff64",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057330165, 0.0, -0.025595801, 5.9375143],
+              [0.013675326, 0.0, -0.02822463, -5.6881824]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.026352314, 0.0, -0.07905694, -22.135944],
+              [0.0, -0.083333336, 0.0, -5.3333335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 8],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020211304, 0.0, 0.080845214, 20.736797],
+              [0.0, -0.08333335, 0.0, -5.333334]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 9],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff64",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057330165, 0.0, -0.025595801, 5.9375143],
+              [0.013675326, 0.0, -0.02822463, -5.6881824]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 11],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.058925565, 0.0, -0.058925565, -23.80593],
+              [0.0, -0.08333335, 0.0, -5.333334]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 12],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.058925565, 0.0, 0.058925565, 23.216673],
+              [0.0, -0.08333335, 0.0, -5.333334]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 13],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff64",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057330165, 0.0, -0.025595801, 5.9375143],
+              [0.013675326, 0.0, -0.02822463, -5.6881824]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 15],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.07905694, 0.0, -0.026352314, -20.765623],
+              [0.0, -0.083333336, 0.0, -5.3333335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 16],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.080845214, 0.0, 0.020211304, 19.200739],
+              [0.0, -0.08333335, 0.0, -5.333334]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 18],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff64",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057330165, 0.0, -0.025595801, 5.9375143],
+              [0.013675326, 0.0, -0.02822463, -5.6881824]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 20],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.083333336, 0.0, 0.0, -16.333334],
+              [0.0, -0.083333336, 0.0, -5.3333335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 5, 21],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.083333336, 0.0, 0.0, 15.666667],
+              [0.0, -0.083333336, 0.0, -5.3333335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 6, 2],
+        "triangles": 10,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_a1_center_wall.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffdc",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.028571429, 8.788065],
+              [0.0, -0.022727272, 0.0, -1.4485706]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 6, 3],
+        "triangles": 10,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_a1_center_wall.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffd2",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.028571429, 8.788065],
+              [0.0, -0.022727272, 0.0, -1.4485706]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 7, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb6",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.84776],
+              [0.00023003692, 0.0, -0.061303757, -8.350943]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_cozy_rock.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.125, 0.0, -1.6644757e-08, 38.01593],
+              [0.0, 0.0, -0.125, -42.238148]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 7, 8],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb6",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.84776],
+              [0.00023003692, 0.0, -0.061303757, -8.350943]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_cozy_rock.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12473237, 0.0, -0.008175408, 35.111103],
+              [0.008175392, 0.0, -0.12473237, -44.611115]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 7, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb6",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.84776],
+              [0.00023003692, 0.0, -0.061303757, -8.350943]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_cozy_rock.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.125, 0.0, 0.0, 38.045868],
+              [0.0, 0.0, -0.125, -41.87394]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 7, 19],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb6",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.84776],
+              [0.00023003692, 0.0, -0.061303757, -8.350943]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_cozy_rock.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.03550195, 0.0, 0.119852565, 30.173328],
+              [-0.11985255, 0.0, 0.035501946, 53.16224]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 7, 26],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb6",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.84776],
+              [0.00023003692, 0.0, -0.061303757, -8.350943]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_cozy_rock.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.125, 0.0, 0.0, 37.968147],
+              [0.0, 0.0, -0.125, -42.37963]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 7, 35],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb6",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.84776],
+              [0.00023003692, 0.0, -0.061303757, -8.350943]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_cozy_rock.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.125, 0.0, 0.0, 37.976173],
+              [0.0, 0.0, -0.125, -42.330353]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 8, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb6",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.84776],
+              [0.00023003692, 0.0, -0.061303757, -8.350943]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_cozy_rock.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.125, 0.0, 0.0, 37.97344],
+              [0.0, 0.0, -0.125, -42.242]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 11, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff97",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1075575, 0.0, -0.06292207, 14.414368],
+              [0.033468775, 0.0, -0.052715953, -20.053041]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 12, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff64",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12510087, 0.0, -0.0006266529, 25.666792],
+              [0.0004293083, 0.0, -0.06149382, -4.850663]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 13, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057330165, 0.0, -0.025595801, 5.9375143],
+              [0.013675326, 0.0, -0.02822463, -5.6881824]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 13, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.083333336, 16.666666],
+              [0.0, -0.083333336, 0.0, -5.3333335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 13, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sa2_wall_alpha.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.083333336, -17.166666],
+              [0.0, -0.083333336, 0.0, -5.3333335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 14, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb2",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.59994],
+              [0.00023003692, 0.0, -0.061303757, -8.314413]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 14, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb2",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.59994],
+              [0.00023003692, 0.0, -0.061303757, -8.314413]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 14, 14],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb2",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.59994],
+              [0.00023003692, 0.0, -0.061303757, -8.314413]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 14, 23],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb2",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.59994],
+              [0.00023003692, 0.0, -0.061303757, -8.314413]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 14, 32],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb2",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12491857, 0.0, -0.00080233125, 37.59994],
+              [0.00023003692, 0.0, -0.061303757, -8.314413]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 15, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff97",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1075575, 0.0, -0.06292207, 14.414368],
+              [0.033468775, 0.0, -0.052715953, -20.053041]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 15, 11],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff97",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1075575, 0.0, -0.06292207, 14.414368],
+              [0.033468775, 0.0, -0.052715953, -20.053041]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 15, 18],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff97",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1075575, 0.0, -0.06292207, 14.414368],
+              [0.033468775, 0.0, -0.052715953, -20.053041]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 15, 25],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff97",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1075575, 0.0, -0.06292207, 14.414368],
+              [0.033468775, 0.0, -0.052715953, -20.053041]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 15, 29],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff97",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1075575, 0.0, -0.06292207, 14.414368],
+              [0.033468775, 0.0, -0.052715953, -20.053041]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [2, 1, 15, 37],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff97",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1075575, 0.0, -0.06292207, 14.414368],
+              [0.033468775, 0.0, -0.052715953, -20.053041]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 0],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057269193, 0.0029385374, -0.025422905, -9.678739],
+              [0.013745531, 0.0011223361, -0.028094862, 6.0074716]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020817535, -0.0005726341, -3.0607604e-05, 3.731989],
+              [-1.6624976e-05, -0.0006051379, 0.011331295, -0.3677324]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 1],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05715795, 0.0042074025, -0.0253205, -9.663187],
+              [0.013790333, 0.0010961898, -0.028075982, 6.015149]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020789031, -0.0009578494, -5.9161106e-05, 3.7281694],
+              [-3.2229575e-05, -0.00069767726, 0.011320547, -0.370124]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05719109, 0.0039123236, -0.025339425, -9.6687765],
+              [0.0137806665, 0.001167466, -0.02807155, 6.0128365]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020798417, -0.0008505773, -5.251971e-05, 3.7296355],
+              [-2.8675584e-05, -0.000697776, 0.011320555, -0.36938205]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05608737, -0.008521776, -0.025460115, -9.425521],
+              [0.013250969, 0.0015620424, -0.028265856, 5.9147305]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020398814, 0.0029769333, -3.9191968e-05, 3.6438277],
+              [-2.1383701e-05, 0.00014644515, 0.011361709, -0.37087154]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05732354, 0.0008707838, -0.025601188, -9.677072],
+              [0.013674447, -0.0014366874, -0.028224556, 6.001529]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020813126, -0.0006480778, 2.3195684e-05, 3.7267537],
+              [1.2679967e-05, 0.000405866, 0.011349107, -0.362453]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057347246, 0.000110440174, -0.025573969, -9.684609],
+              [0.013677131, -0.0013563822, -0.028227355, 6.0023255]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020825665, -0.0003993544, 1.5470232e-05, 3.7300525],
+              [8.522061e-06, 0.0004394791, 0.011346607, -0.3630369]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057300176, -0.0021202532, -0.025494248, -9.683088],
+              [0.0136637315, -0.00072129414, -0.028250055, 6.001892]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020807987, 0.00043856332, -1.44758515e-05, 3.7294817],
+              [9.23378e-06, 0.00040575076, 0.011347812, -0.36301392]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0573032, 0.0015057874, -0.025590478, -10.35763],
+              [0.013695584, -0.00077867584, -0.028234323, 6.1103334]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020817399, -0.0006601442, 1.8649693e-05, 3.7279036],
+              [-1.0284398e-06, 0.0001384113, 0.011350277, -0.36551785]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.008256889, 0.003959033, -0.04640607, 3.141802],
+              [0.0023690246, -0.03905238, 0.00812099, -0.9878782]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 9],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0011954494, 0.003186652, -0.048081808, 1.2425745],
+              [-0.014909758, -0.04238115, 0.004070098, -4.4063134]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.003482998, 0.0005247502, -0.0508878, 2.439717],
+              [0.007234052, -0.04589792, 0.000981741, 0.534215]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0012665038, 0.00014586099, -0.051056843, 1.9752886],
+              [0.0034605125, -0.04754608, 0.00016968157, -0.213683]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0008281768, 0.0030557346, -0.04809962, 1.320847],
+              [-0.018443085, -0.041121665, 0.0042414204, -5.1593304]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 13],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0011760463, 0.0024923664, -0.048079796, 1.7444133],
+              [-0.0121024605, -0.042903952, 0.004304123, -3.8193228]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0009624551, 0.00012370448, -0.051064454, 1.910309],
+              [-0.008688849, -0.048431426, -0.00013422189, -2.8101885]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010028305, 0.0072256583, -0.047676295, -0.62375236],
+              [-0.023661794, -0.03875629, 0.0044815443, -6.2623935]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.019997552, -0.0051722373, 0.006380889, -3.617671],
+              [0.0027621195, -0.025504397, 0.00877491, -0.8682544]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff3d",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0005029789, -0.00023364283, -0.0510632, 1.8302974],
+              [0.01277821, -0.048759025, 0.00018356467, 1.5702035]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 18],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff3d",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0060668457, 0.00045437217, -0.050501924, 2.852147],
+              [0.0047377846, -0.050856687, 0.00010710371, 0.014512056]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 19],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0029666205, 0.00017395848, -0.050968625, 2.3010983],
+              [0.005061524, -0.050824765, 0.0001297972, 0.075378805]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 20],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0028853582, -0.001117145, -0.05078033, 1.1494594],
+              [0.0127144465, -0.048783515, -0.00038122057, 1.6029685]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 21],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff3d",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0056610275, 0.0013001452, -0.05055574, 2.7949085],
+              [0.014488817, -0.047887526, 0.0012762223, 1.8225373]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 22],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff3d",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.008084849, 0.0016056594, -0.04993749, 3.2008286],
+              [0.011578281, -0.04922641, 0.0012643449, 1.2379174]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 23],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.002819383, -0.0009949484, -0.050794907, 1.1653501],
+              [0.01164024, -0.04923041, -0.00029744068, 1.3845655]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 24],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.004823267, -0.0018777989, -0.050378334, 0.73615074],
+              [0.014360375, -0.04796847, -0.0009089751, 1.9720232]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 25],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057347044, -0.0009128858, -0.025537817, -9.685778],
+              [0.01367733, -0.001009466, -0.028239645, 6.0027213]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020833334, 0.0, -3.4061358e-09, 3.7331777],
+              [1.8555214e-09, 0.00040569092, 0.011349135, -0.3660124]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 26],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05609126, -0.008717329, -0.025317034, -9.4340515],
+              [0.013331196, 0.0010743674, -0.028298022, 5.9333334]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020420227, 0.0029032077, -8.439437e-05, 3.6507757],
+              [-4.6119858e-05, 0.00032348436, 0.011354233, -0.37565792]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 27],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05679435, -0.0057986598, -0.025461525, -9.57435],
+              [0.013482677, 0.0007214562, -0.028267065, 5.963555]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020652696, 0.0019311402, -3.6874975e-05, 3.6971445],
+              [-2.0134528e-05, 0.00021500596, 0.011359531, -0.37048793]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 28],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.002147803, 0.0019693908, -0.04801105, 1.942508],
+              [-0.01552818, -0.042185716, 0.004328173, -4.550427]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 29],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.01466839, 0.0018815149, -0.0428459, 4.3831344],
+              [-0.0060495036, -0.042060766, 0.0084431525, -2.7102263]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 30],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.015129638, -0.00060417206, -0.042345874, 4.415269],
+              [-0.012115864, -0.0425728, 0.0065227565, -3.932402]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 31],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020526685, 0.0016340335, -0.035981774, 5.343964],
+              [-0.008417242, -0.041789137, 0.009930597, -3.270527]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 32],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0012838361, 6.2976337e-06, -0.05105998, 1.9819714],
+              [0.005024904, -0.0508286, 0.00011999492, 0.06884924]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 33],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0014983075, 2.751295e-05, -0.05105459, 2.022976],
+              [0.004795539, -0.05085129, 0.000114225055, 0.024997123]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 34],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0075725075, -0.0021080875, -0.04957832, 0.1715977],
+              [0.011446044, -0.04928552, -0.00096813886, 1.382384]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 35],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.001208286, 1.2951963e-06, -0.051061448, 1.9675552],
+              [0.004595967, -0.05086933, 0.00010950205, -0.013139374]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 36],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff45",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.016671063, 0.000301553, 0.021242991, -4.4970965],
+              [0.0008202668, -0.02869929, 0.00010015045, -0.35494697]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 37],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff45",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.017606458, 0.00030132916, 0.020437159, -4.6639986],
+              [0.0002998204, -0.028699294, -0.00034802445, -0.44779405]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 38],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff45",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020215694, -0.00010582871, 0.017033659, -5.0974727],
+              [0.0017936839, -0.028587421, 0.001256114, -0.19007273]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 39],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff45",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.015751008, 0.0002450364, 0.02190519, -4.329438],
+              [-0.0009273922, -0.028591685, -0.0011575316, -0.673403]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 40],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05733031, 0.000706603, -0.025595468, -9.680391],
+              [0.01367498, -0.0014275413, -0.028224792, 6.001822]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.02081621, -0.0005965839, 2.1875267e-05, 3.728957],
+              [1.1888467e-05, 0.0004158411, 0.011348386, -0.36353418]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 41],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffa8",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057146642, 0.003236492, -0.025626363, -9.64324],
+              [0.013677665, -0.001349343, -0.028227368, 6.00242]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.020748015, -0.001330306, 2.2246928e-05, 3.715574],
+              [1.2074597e-05, 0.00018923772, 0.011360471, -0.36397195]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 42],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff45",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.012004316, -0.0018831776, -0.0022129521, -2.8486857],
+              [0.00030102866, -0.028456176, 0.0027103291, -0.53838116]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 43],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff45",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.016186552, 0.00030154738, -0.00036298076, -3.7097504],
+              [0.00082198984, -0.028699294, 1.8432986e-05, -0.35196912]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 44],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.019837974, 0.003811391, 0.0045333663, -3.225796],
+              [-0.0002355185, -0.027532468, -0.00545197, 0.088104494]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 45],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.008952065, -0.004201083, -0.0021805698, -0.25696784],
+              [-0.0008299856, -0.027746268, 0.005048202, -1.2560157]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 46],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02137176, -0.0030202009, 0.009097798, -4.140296],
+              [0.003169076, -0.027039452, 0.006168903, -0.5332338]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 47],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.009820742, -0.0015539268, -0.0026904587, -0.3361472],
+              [0.00019946847, -0.028531142, 0.0022690448, -0.73202056]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 48],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.019888492, -0.0002538935, 0.017637549, -4.7297564],
+              [0.0026204742, -0.028379558, 0.0021388826, -0.22093737]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 49],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff45",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.01667104, -0.0041660825, 0.00091561733, -3.9002054],
+              [0.0008203101, -0.027397914, 0.0060214675, -0.52881974]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 50],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.018288778, -0.0031734116, 0.0021242176, -4.24726],
+              [0.0012307805, -0.027817488, 0.0049518147, -0.418344]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 51],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff45",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.012714039, -0.0027464698, -0.0018185461, -3.0121894],
+              [0.00019212691, -0.02821528, 0.0037621863, -0.59073925]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 52],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff45",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0015655155, -0.004226865, 0.0025514576, -0.4688604],
+              [-0.0028935317, -0.027777113, 0.0039065047, -1.175269]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 0],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0034110732, 0.002868771, -0.047894318, 1.6020178],
+              [-0.00446457, -0.038823757, 0.004174122, -3.913903]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 1],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0010342032, 0.0031692397, -0.04803399, 1.3450546],
+              [-2.3447657e-05, -0.039594416, 0.004701264, -3.639211]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00032117797, 0.0031680411, -0.04806427, 1.3834443],
+              [-0.00011197824, -0.039592747, 0.0046611023, -3.6471767]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0023649354, 0.0030317532, -0.047996495, 1.5411814],
+              [-0.0032546353, -0.039133582, 0.0043747816, -3.8465488]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0042480305, 0.0040322184, -0.047679808, 1.6844146],
+              [0.008699478, -0.03815622, 0.0052936077, -3.078073]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00063097785, 0.003145759, -0.048073046, 1.4365966],
+              [0.013454997, -0.035485893, 0.0050510853, -2.7550285]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0050834897, 0.00015773794, -0.04715871, 1.0143539],
+              [0.013934064, -0.03524719, 0.0035438477, -2.872638]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00069955055, 0.0031395298, -0.04807239, 1.4330958],
+              [0.0060284454, -0.039144747, 0.004733498, -3.3308644]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0090871435, 0.0002217373, -0.009487059, -5.6848917],
+              [0.0015626443, -0.026259294, -0.0016314148, 0.052140683]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 9],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017018383, -0.0007463113, -0.0046530487, -4.6304507],
+              [0.0027595735, -0.024202684, 0.005384198, 0.8398696]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018099342, 0.00018972773, 7.0307833e-06, -4.0870056],
+              [0.00046345926, -0.026322635, -0.00097585446, 0.03779959]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017075988, 0.00017229904, -0.004630462, -4.6246414],
+              [0.0011963904, -0.026223872, 1.9460425e-05, 0.19127187]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.007068668, 0.0042277994, -0.008251596, -5.658611],
+              [-0.004721476, -0.024376357, -0.006160563, -0.8306394]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 13],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0028803307, 0.0029119668, -0.047985163, 1.1700484],
+              [0.0029481037, -0.039621837, 0.0030481261, -3.5874326]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0027412279, 0.0029139689, -0.04799897, 1.1796769],
+              [0.0030975582, -0.039522555, 0.0031081925, -3.5697632]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00067893876, 0.0031639875, -0.048071206, 1.439865],
+              [0.002750031, -0.039603204, 0.004640996, -3.4857173]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.000771428, 0.0030572766, -0.048100427, 1.3251915],
+              [0.0012611662, -0.04053589, 0.003962465, -3.6507165]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00024046682, 0.0027854205, -0.04810993, 1.3982855],
+              [-0.010847333, -0.043042995, 0.0041680704, -4.608911]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 18],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.003676326, 0.004232163, -0.047776252, 1.1498872],
+              [-0.016801905, -0.041799434, 0.004055137, -5.060822]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 19],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010290982, 0.007128042, -0.04530973, 0.88148504],
+              [-0.016873922, -0.04179695, 0.0037791664, -5.0864773]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 20],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00044580043, 0.0032019648, -0.048078068, 1.4223186],
+              [0.004331676, -0.038513944, 0.0046263747, -3.3453918]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 21],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0057532955, 0.001850124, -0.047340855, 1.0676956],
+              [0.008310825, -0.03846762, 0.0040096845, -3.1639736]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 22],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00937086, 0.0023097978, -0.046356738, 2.008349],
+              [-0.004456378, -0.038895216, 0.003219277, -3.957045]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 23],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0046305945, 0.0033787508, -0.047672156, 1.6802654],
+              [0.0016939882, -0.039660487, 0.004534572, -3.5499609]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 24],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0059390576, 0.0013191401, -0.047291562, 1.048104],
+              [0.010846507, -0.03734587, 0.0036874323, -3.0064325]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 25],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0016203457, 0.003236995, -0.048004746, 1.5146904],
+              [0.0027293216, -0.039555807, 0.005061772, -3.4831717]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 26],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00013888723, 0.0030843953, -0.048094988, 1.395796],
+              [0.0011670724, -0.040547226, 0.0043349923, -3.6395297]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 27],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0010869319, 0.0026703344, -0.048077736, 1.4619337],
+              [-0.008716585, -0.04307853, 0.004352435, -4.4427834]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 28],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.010033215, 0.004605898, -0.045550477, 2.30974],
+              [0.0032374898, -0.038027342, 0.0093301255, -3.1853805]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 29],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017368875, 0.00017229904, -0.0028378372, -4.562875],
+              [0.0011621858, -0.026223872, -0.0001898853, 0.1840588]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 30],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.016176945, 0.00033233507, -0.006770659, -4.731621],
+              [0.00031400638, -0.026066802, -0.0020810845, 0.08627397]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 31],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.015510997, 0.00017225849, -0.0077590193, -4.7998815],
+              [0.0009492881, -0.02622388, -0.00047451945, 0.16360253]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 32],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017075986, -0.00047959175, -6.853558e-05, -4.522981],
+              [0.0011963894, -0.025696374, -0.003671965, 0.10901089]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 33],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.011714187, 0.00070764887, 0.005918272, -4.751103],
+              [0.0004226235, -0.026146619, 0.0015417592, 0.17302214]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 34],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.01714382, -0.0004913851, -0.0003476889, -4.525481],
+              [0.0011329543, -0.025603227, -0.003985575, 0.09854236]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 35],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.016950944, 0.00017229906, 0.00041969787, -4.5124445],
+              [0.0011961387, -0.026223874, 2.9615863e-05, 0.19149758]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 36],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.014512965, -0.0010817102, 0.0041035567, -4.614615],
+              [0.0021068028, -0.025778431, -0.0030829587, 0.18771058]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 37],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.016757444, 0.00022174821, 0.004333862, -3.7398243],
+              [-0.000216093, -0.026259312, -5.588665e-05, 0.08705857]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 38],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.015483774, 0.00081656786, 0.005912638, -3.6563258],
+              [-0.0012633462, -0.02586668, 0.0017846037, 0.20878264]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 39],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.014794764, 0.00031367238, 0.006575781, -3.6401424],
+              [-0.00072985765, -0.026226157, -5.445592e-07, 0.060116928]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 40],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017573284, -0.00020318176, 0.0023298583, -3.8578966],
+              [0.00046944348, -0.02618702, -0.0033039406, -0.15490405]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 41],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11434434, 0.001724516, -0.050803978, -9.255851],
+              [0.027577257, 0.0012518491, -0.056174602, 4.9741483]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020755269, 0.00013029065, -0.0017241668, -2.977204],
+              [0.0010616217, 0.0003067909, -0.012772697, -0.8830546]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 42],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11322068, 0.0135677075, -0.050136536, -9.167931],
+              [0.027511436, 0.0005568747, -0.056213718, 4.9689894]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020573765, 0.0020431962, -0.0016163872, -2.9630034],
+              [0.0010908822, 0.0006151711, -0.012755323, -0.8807653]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 43],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11427291, -0.0015089852, -0.050868545, -9.252248],
+              [0.027565973, 0.0017409658, -0.05616498, 4.9736037]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020742968, -0.00042478307, -0.0017353352, -2.9765859],
+              [0.0010622035, 0.00028054172, -0.012773225, -0.8830252]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 44],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11386623, -0.0057859146, -0.05101933, -9.226587],
+              [0.027443567, 0.0033568176, -0.056114066, 4.965947]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02066643, -0.0012651385, -0.0017641942, -2.971767],
+              [0.0010535643, 0.00043335004, -0.012769069, -0.8835478]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 45],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1134556, 0.010143954, -0.051105857, -9.223766],
+              [0.02693368, -0.0048450953, -0.055956464, 4.9509144]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020546973, 0.0021041066, -0.0017948125, -2.9696827],
+              [0.000970313, -0.0005584411, -0.012741731, -0.88635176]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 46],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffb4",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11434822, 0.0012013084, -0.0508084, -9.256],
+              [0.027570626, 0.000279864, -0.05618276, 4.97389]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020755097, 0.00015564589, -0.0017239559, -2.9771974],
+              [0.0010602078, 9.9093115e-05, -0.0127744265, -0.8831098]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 47],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11320743, 0.011909026, -0.0509496, -9.197699],
+              [0.027010504, -0.003820869, -0.05610198, 4.9451838]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02051685, 0.002265618, -0.0017548073, -2.9650118],
+              [0.0009945186, -0.0002941982, -0.012764074, -0.8864861]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 48],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.114339106, 0.00032354635, -0.050824713, -9.257628],
+              [0.027577987, 0.0009637866, -0.056179203, 4.973783]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02075454, -5.5420962e-05, -0.0017269942, -2.9774399],
+              [0.0010620476, 0.00019864415, -0.012774344, -0.8831918]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 49],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.112828866, -0.012443549, -0.05069922, -9.136267],
+              [0.027441682, 0.0025211917, -0.056183856, 4.963435]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020505337, -0.0022061092, -0.0017069369, -2.9574838],
+              [0.0010920183, 2.2638822e-05, -0.012770602, -0.8806562]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 50],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11434621, 0.0012640627, -0.050811272, -9.256692],
+              [0.027575321, 0.0007329993, -0.056182325, 4.9732013]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020755332, 0.000115728006, -0.0017243878, -2.9772308],
+              [0.001061114, 0.00018914675, -0.012774482, -0.88326937]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 51],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11434444, -0.0012730497, -0.050728522, -9.248324],
+              [0.027577072, -0.0014080477, -0.056107953, 4.980826]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020755269, -4.3159394e-05, -0.001719814, -2.9767683],
+              [0.0010616217, -0.00032014024, -0.012756963, -0.88148063]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 52],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11429352, -0.0029726245, -0.05064297, -9.242059],
+              [0.027608259, -0.0016334922, -0.056075297, 4.9826207]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020750834, -0.00028204013, -0.0017099723, -2.975993],
+              [0.0010695171, -0.00042733314, -0.012747425, -0.88089895]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 53],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11279907, -0.012143687, -0.050919745, -9.149785],
+              [0.027325578, 0.0035107317, -0.056155864, 4.956872]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02048808, -0.0022680368, -0.0017440887, -2.9588614],
+              [0.0010706909, 0.00022538513, -0.012773374, -0.882432]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [4, 1, 0, 54],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffba",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.11434462, 0.0012656597, -0.05081482, -9.256124],
+              [0.02757743, 0.0013990635, -0.056170855, 4.9742365]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.020755272, 4.299856e-05, -0.0017263411, -2.977256],
+              [0.0010616218, 0.0003181262, -0.012772415, -0.8830478]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 0],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017278794, -0.0015526544, -0.0030808602, -4.215304],
+              [0.002866519, -0.021832362, 0.0070774355, 0.03221426]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 1],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018211227, 1.6076649e-05, 0.0012482061, -4.1416616],
+              [0.00035781023, -0.026035395, -0.0048857224, -0.16100234]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018205397, 1.146438e-11, 0.0013334495, -4.1438704],
+              [0.0003572036, -0.026037069, -0.00487685, -0.1612322]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018202178, 0.00013318301, -2.997505e-05, -4.1202073],
+              [0.00036266007, -0.026262773, -0.0025662747, -0.20133348]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017664464, -0.0011977849, -0.002259905, -4.168599],
+              [0.0021499565, -0.022067403, 0.007032152, -0.07927779]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017309353, -0.0017622289, -0.0029178313, -4.217226],
+              [0.0030596424, -0.020722257, 0.0079448465, 0.06000511]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017094167, -0.0019229053, -0.0033009625, -4.240174],
+              [0.0033980804, -0.020775057, 0.007805178, 0.10230173]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018228877, -7.039735e-05, 0.0007741814, -4.1338825],
+              [2.016103e-05, -0.025026567, 0.0031510424, -0.30459946]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.006850345, -0.0012093756, -0.04984422, 0.7677212],
+              [-8.0390106e-05, -0.048322324, -0.0005849293, 0.38021052]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 9],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.004529349, -0.0010870063, -0.05037927, 0.99053496],
+              [-0.001352769, -0.048328, -0.00040003215, 0.2580632]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-3.9079987e-05, -0.0012093756, -0.05078033, 1.4215969],
+              [-0.0015611647, -0.04832232, -0.00038141888, 0.23805739]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0008727946, -0.0011802859, -0.050766673, 1.3419101],
+              [-0.001692092, -0.04831775, -0.0003792741, 0.2255433]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.007008636, -0.0013027441, -0.04979696, 0.7514051],
+              [0.00055111054, -0.048294023, -0.00067944976, 0.44117358]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 13],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018223649, 9.907122e-05, 0.000347194, -4.1486216],
+              [0.0003154628, -0.02626257, -0.0026303944, -0.15041044]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018215325, 9.349275e-05, 0.00016179468, -4.150999],
+              [0.00033360336, -0.026259212, -0.0020913596, -0.14428428]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.01809934, 0.00022182595, -0.0008547594, -4.172801],
+              [0.00046357754, -0.026259325, -0.0026838488, -0.13223827]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018078338, 0.00025689704, -0.000968813, -4.17624],
+              [0.00046318947, -0.02625155, -0.0029543987, -0.1342052]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017285347, -0.00034288832, 0.0046954136, -4.2110524],
+              [-0.00022752624, -0.026254985, -0.0027408884, -0.20391618]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 18],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018215586, 0.0004102291, 0.00036565855, -4.144838],
+              [0.000412066, -0.023824928, -0.0100952815, -0.1664478]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 19],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017315092, 0.0017664176, -0.0029025935, -4.266053],
+              [-0.0006873919, -0.02396423, -0.009848003, -0.30461627]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 20],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018047156, 0.0006028352, -0.0010470226, -4.175345],
+              [0.0002491902, -0.025624849, -0.006504866, -0.18275714]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 21],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018064521, 0.00019520811, 0.0023846545, -4.184431],
+              [-0.0008855715, -0.024314996, 0.0043966, -0.5190453]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 22],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018224869, -0.00027419534, 0.00054637727, -4.1284957],
+              [4.948095e-05, -0.02170363, 0.007562199, -0.4042245]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 23],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017995913, 0.0003986036, 0.002680555, -4.198779],
+              [-0.0014103884, -0.022673734, 0.006489748, -0.62453765]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 24],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018095186, 0.00028930555, 0.0022013662, -4.1745095],
+              [-0.0011749872, -0.022015069, 0.0071891514, -0.5871812]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 25],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018227864, 0.000115640454, 0.000519562, -4.1450257],
+              [0.0003252653, -0.026202217, -0.0037147608, -0.15958312]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 26],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018226692, 4.9683385e-05, 0.00089891005, -4.1430607],
+              [0.00026420536, -0.026253344, -0.0029792434, -0.16476893]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 27],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018225798, 5.0876322e-05, 0.00093146437, -4.1429243],
+              [0.00027703555, -0.026236227, -0.0033004053, -0.16494206]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 28],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.01799802, 0.000661732, -0.0012669213, -4.1834545],
+              [0.000224852, -0.025615009, -0.006535583, -0.18648212]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 29],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0007108864, -0.0012090133, -0.050770927, 1.3046279],
+              [-5.6442054e-06, -0.048322324, -0.00040310455, 0.50889045]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 30],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.004489461, -0.001389688, -0.050429564, 0.64226055],
+              [0.0022505687, -0.048214447, -0.0006069355, 0.90439457]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 31],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0073505077, 0.00045078268, -0.049775403, 0.16129121],
+              [-0.011189869, -0.045526452, 0.0012738293, -1.4170227]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 32],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00084784214, -0.0014091793, -0.05073932, 1.5731905],
+              [-0.006094292, -0.04754044, -0.00052655954, -0.54015857]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 33],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017416997, -0.002255858, -0.04344998, 4.446293],
+              [-0.0022535888, -0.04819251, -0.0013109366, 0.11930887]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 34],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0028022507, -0.00087067095, -0.050582126, 1.91997],
+              [0.004619222, -0.047876913, -0.00015455365, 1.3189569]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 35],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0016674779, -0.0012090132, -0.050692692, 1.7184608],
+              [1.3239298e-05, -0.048322324, -0.00040248336, 0.5121761]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 36],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0040695667, -0.0010867916, -0.05038747, 2.1378882],
+              [0.0012588261, -0.048289996, -0.0003016763, 0.7292948]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 37],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018069316, 7.7347126e-05, -0.0010350336, -4.177928],
+              [0.00058461516, -0.02616659, -0.0009165739, -0.10391153]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 38],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017659815, -0.00019587358, -0.002502148, -4.239941],
+              [0.0012134494, -0.025729671, 0.0011415367, -0.01048182]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 39],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018217376, -2.610403e-06, 0.0011424426, -4.139067],
+              [2.9010307e-05, -0.025965542, 0.00035667946, -0.29284522]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 40],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018184885, 1.0458821e-05, 0.0015708399, -4.1507006],
+              [-0.0001611011, -0.025772791, 0.001121564, -0.33380902]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 41],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0022828355, -0.00096043514, -0.050680462, 1.643699],
+              [0.005108206, -0.047607277, -9.4556446e-05, 0.8760144]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 42],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00012052296, -0.0011932538, -0.05078033, 1.4369186],
+              [0.0048160115, -0.047678158, -0.00038141996, 0.85025936]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 43],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0043039587, -0.0017038874, -0.0503994, 1.0121728],
+              [0.00541936, -0.047512934, -0.0010048986, 0.9081808]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 44],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018217124, -5.811266e-05, 0.00018972388, -4.1506324],
+              [0.000293632, -0.025722874, 0.0013094597, -0.124656804]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 45],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018023543, -0.00012588727, 0.0025870414, -4.152889],
+              [2.220093e-05, -0.026265077, -0.0025804334, -0.1773977]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 46],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018207852, -0.00020739718, 6.062481e-05, -4.1214],
+              [0.0003418419, -0.024642361, 0.0036290172, -0.31935108]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 47],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017458808, -7.459348e-05, -0.0028462638, -4.160988],
+              [0.00125984, -0.025951551, 0.00022590444, -0.14159311]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 48],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018229183, 3.7195092e-05, 0.000568956, -4.144517],
+              [0.0002448883, -0.026213063, -0.0012721887, -0.15818441]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 49],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018211957, 3.8123013e-05, 0.00012780688, -4.1497383],
+              [0.0003365782, -0.026162043, -0.0008338324, -0.14186303]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 50],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018219803, -3.4041826e-05, 0.00024137963, -4.1246295],
+              [0.00028219662, -0.025859803, 0.00080982014, -0.26142433]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 51],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff47",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018225487, -2.773726e-05, 0.0009453524, -4.1344347],
+              [1.0197642e-05, -0.025557932, 0.0018271501, -0.32423595]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 52],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12502791, 0.0015921404, -0.0007492391, -9.632174],
+              [0.0003232484, -0.0018679322, -0.06130619, 6.131567]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [8.175129e-06, 0.0006326596, 0.020814098, -0.59890467],
+              [-0.012818377, 0.00016541523, -5.026659e-06, -1.2348406]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 53],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12495595, 0.0027830976, -0.0005673128, -9.654839],
+              [0.0003081828, 0.00032744912, -0.06154158, 6.072374]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-2.5130919e-06, -0.00011311138, 0.02083272, -0.58067346],
+              [-0.012814172, 0.00028508084, 1.5507093e-06, -1.2374734]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 54],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12503907, -0.0046687024, -0.0005754403, -9.469466],
+              [0.00064264506, -0.0011404983, -0.06139891, 6.1519456]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.468891e-05, 0.00039441753, 0.020825854, -0.59548646],
+              [-0.012802755, -0.0004767397, 9.043519e-06, -1.2160798]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 55],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12494578, 0.0029242048, -3.108734e-05, -9.65034],
+              [0.0004264446, 0.005643337, -0.061459947, 5.948134]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-4.440202e-05, -0.0018992177, 0.020658636, -0.5410639],
+              [-0.012813568, 0.00029707904, 2.7328495e-05, -1.2373812]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 56],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1251128, -0.0015553321, -0.0004496742, -9.559953],
+              [0.00040823, 0.005390169, -0.06148479, 5.9518433]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [2.3079741e-05, -0.0018104452, 0.02067477, -0.53326565],
+              [-0.012818447, -0.00016214322, -1.4198743e-05, -1.2262853]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 57],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.017548906, -0.0021462515, -0.043470517, 4.439652],
+              [-0.0019627973, -0.04822015, -0.0011990378, 0.15768857]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 58],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.001862608, -0.0015169568, -0.0506671, 1.7524136],
+              [-0.0056755617, -0.047643863, -0.0006318531, -0.47767]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 59],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00018048848, -0.0012894622, -0.050770927, 1.3943092],
+              [-0.0066223904, -0.047314335, -0.00040310354, -0.7380938]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 60],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.015426379, -0.00016608583, -0.045502074, -1.3881737],
+              [-0.0029475912, -0.048124712, 0.00059583917, -0.012769647]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 61],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00097608013, -0.0011870995, -0.050766338, 1.2584476],
+              [-0.003971724, -0.047994595, -0.00033451253, -0.18175262]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 62],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0077798977, -0.0025419365, -0.049031336, 3.051787],
+              [-0.0056545055, -0.047585823, -0.00133289, -0.5116231]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 63],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12511109, -0.0020150025, -0.0006229599, -9.54721],
+              [0.0005112209, -0.0011087983, -0.061404273, 6.131422]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-6.0623256e-06, 0.00037875012, 0.020826444, -0.59379846],
+              [-0.012817227, -0.00020520164, 3.7348534e-06, -1.2250996]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 64],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.124955505, 0.0027941715, -0.00013235075, -9.648012],
+              [0.0004060116, 0.0047370982, -0.06153889, 5.96833]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-3.556533e-05, -0.0015964679, 0.020710208, -0.5476537],
+              [-0.012814191, 0.0002838073, 2.1890535e-05, -1.2371122]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 65],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12509869, -0.00295162, -0.0005731079, -9.521887],
+              [0.00040491958, 0.0053277486, -0.0614906, 5.9530754]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [4.288361e-05, -0.0017873797, 0.020678753, -0.5308978],
+              [-0.012813195, -0.00030511347, -2.638574e-05, -1.2218183]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 66],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12509082, -0.0032794678, -0.0006008104, -9.512271],
+              [0.0004124314, 0.0050338004, -0.06151601, 5.961699]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [4.4935212e-05, -0.0016886032, 0.020695457, -0.5332629],
+              [-0.012811503, -0.000338642, -2.7648266e-05, -1.220728]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 67],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.124918394, 0.0032661564, -0.0008005685, -9.66254],
+              [0.00023005625, -0.0018859232, -0.06130382, 6.1205564]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.680501e-05, 0.0006378053, 0.020813774, -0.5979756],
+              [-0.012811631, 0.0003371778, -1.0337358e-05, -1.23851]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 68],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12506928, -0.003951921, -0.00065693905, -9.49188],
+              [0.00041021395, 0.005088427, -0.061511505, 5.960042]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [5.4635497e-05, -0.0017055877, 0.020692606, -0.5316172],
+              [-0.012807462, -0.00040746518, -3.3617678e-05, -1.2184143]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 69],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12511237, -0.0018807553, -0.00046102752, -9.551596],
+              [0.00039522725, 0.0061731488, -0.06140158, 5.9296656]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [3.190345e-05, -0.0020710775, 0.02062532, -0.52510285],
+              [-0.012817503, -0.00019545184, -1.9628726e-05, -1.225274]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 70],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_sand.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffffbe",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.12511186, -0.0019840875, -0.00046839917, -9.548865],
+              [0.00039197967, 0.0062811635, -0.061388515, 5.9264603]
+            ]
+          },
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_stagea_grass2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [3.4221972e-05, -0.0021069008, 0.020617977, -0.52381235],
+              [-0.01281717, -0.00020601382, -2.1055506e-05, -1.2249495]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 71],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0021800543, -0.0012093754, -0.05068488, 1.6338677],
+              [1.3492403e-05, -0.04832232, -0.00031368984, 0.38868102]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 72],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.014135234, -0.0044393498, -0.046125744, 2.706319],
+              [-0.009601646, -0.0464901, -0.003021766, -0.49071038]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 73],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0182613, -0.002719222, -0.04289348, 3.0971959],
+              [-0.0034573046, -0.048165884, -0.0011985912, 0.064445205]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 74],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.005075493, -0.0008226078, -0.05027027, 1.9309872],
+              [0.0036111881, -0.047931183, 0.00013440267, 0.7532024]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 75],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0034476419, -0.0016462402, -0.050499283, 1.0490543],
+              [0.0050902385, -0.047574922, -0.0008734568, 0.8943529]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 76],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.004648908, -0.0003886481, -0.050242875, 1.9632866],
+              [0.0062122885, -0.04720808, 0.00036315134, 1.0170277]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [5, 1, 0, 77],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00015979451, -0.0012779196, -0.05077093, 1.3996905],
+              [-0.005949119, -0.047579177, -0.00040310362, -0.5163512]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [7, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_badac_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.083333336, 0.0, 0.0, -9.0],
+              [0.0, -0.083333336, 0.0, 0.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [7, 1, 0, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_badac_bump.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.083333336, 0.0, 0.0, -9.0],
+              [0.0, -0.083333336, 0.0, 0.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 0],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.082098745, 0.002147733, -0.00405294, -7.6372614],
+              [-0.0036808492, 0.0020123187, -0.028810829, 5.691729]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 1],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08213597, -0.00046193664, -0.0041752476, -7.6408343],
+              [-0.0036140422, -2.0326766e-05, -0.028680936, 5.6981344]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018174475, -0.0005980813, -0.00070502755, -4.146842],
+              [6.945747e-05, -0.019882236, 0.002112959, -0.27158386]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018204918, -0.00065626565, -0.00021052739, -4.1436877],
+              [0.00026706854, -0.01961161, 0.0064074975, -0.25222442]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018001629, 9.748539e-05, -0.0009656906, -4.190967],
+              [0.0007005306, -0.02525232, -0.004672174, -0.009139561]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.01806466, -9.623454e-05, 0.00016047126, -4.1890326],
+              [0.00061268616, -0.019372033, -0.014820902, 0.049662635]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08141992, -0.0061150235, 0.00437052, -7.510701],
+              [0.0017459053, -0.011511513, -0.015099833, 6.6774673]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08232134, -0.001742816, -0.0008968653, -7.6601357],
+              [-0.0006525685, -0.008255034, -0.027298486, 6.2985926]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.081897646, -0.003853583, -0.005312364, -7.5640483],
+              [-0.001367993, 0.016454186, -0.031177396, 6.114392]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 9],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.082140364, -0.0017001664, -0.004932797, -7.6092806],
+              [-0.0015257888, 0.020053547, -0.02771958, 6.053884]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08214035, 0.0003887018, -0.0041702637, -7.6412797],
+              [-0.0036392908, 0.0019333959, -0.028816093, 5.6965885]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08214031, 0.00023128228, -0.0041819946, -7.641191],
+              [-0.0036345082, 0.0023567607, -0.028811768, 5.697162]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08219736, -0.0026684948, 0.0009731704, -7.637431],
+              [-6.831698e-05, -0.011633509, -0.018531717, 6.40359]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 13],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08212258, -0.0028909915, 0.0018654155, -7.627609],
+              [0.00023887785, -0.011632274, -0.015021517, 6.440349]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.080627844, 0.0116339065, 0.004760824, -7.5756044],
+              [0.0004628917, 0.02006109, -0.027714094, 6.284035]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08154633, 0.0092077805, 0.0013278993, -7.6407504],
+              [-0.0006014031, 0.015598073, -0.031779665, 6.2157936]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08206921, -0.002260401, -0.004174806, -7.628868],
+              [-0.0035248192, -9.708387e-05, -0.028680941, 5.7154]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08213429, 0.0010435957, -0.0041147387, -7.640664],
+              [-0.0036498986, 0.002413706, -0.028808217, 5.6947117]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 18],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.082077146, 0.0056069125, -0.0038550564, -7.657195],
+              [-0.003153226, -0.010878991, -0.02148487, 6.0424647]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 19],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08190501, 0.006444289, -0.0047465647, -7.640811],
+              [-0.0037185915, -0.011324634, -0.018725595, 5.979675]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 20],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08239148, 0.00073763874, -0.0025361343, -7.6734905],
+              [-0.0010165481, 0.010296992, -0.034024056, 6.2046165]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 21],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.08207109, -0.0027682667, -0.004739463, -7.5981536],
+              [-0.0012972273, 0.016493792, -0.031152908, 6.1252856]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 22],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.01815852, -0.00030341672, 0.0012111154, -4.1528845],
+              [0.00048427162, -0.01997601, 0.004130886, -0.2164414]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 23],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018160956, -0.00029347689, 0.0011907476, -4.1524873],
+              [0.00046147007, -0.019957272, 0.0044359826, -0.22033627]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 24],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018064894, -9.807552e-05, 0.00011226655, -4.1885824],
+              [0.0005044406, -0.025202231, -0.0053495937, -0.037893053]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 25],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018058479, -0.00025643533, 0.00037075265, -4.1915197],
+              [0.0007380385, -0.019439055, -0.014772353, 0.06914593]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 26],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018210707, -0.000576321, -0.00013858012, -4.143303],
+              [0.00024062379, -0.019989647, 0.0039091, -0.2546693]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 27],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018216131, -0.00054742047, 0.00012267375, -4.142698],
+              [0.00028416485, -0.019610025, 0.0064123375, -0.25024515]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 28],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018020751, 9.331244e-05, -0.0007890869, -4.186083],
+              [0.00063720695, -0.025195666, -0.0053805187, -0.022260007]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [19, 1, 0, 29],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_cliff.png",
+            "blend": "blend",
+            "colorRrggbbaa": "0xffffff46",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.018052412, -0.000113136375, -0.00038222218, -4.185866],
+              [0.00069072965, -0.024656903, -1.462476e-05, -0.061190706]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [40, 1, 0, 19],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagea_stagea_r2_wall1.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 2.0, 60.0],
+              [-2.0, 0.0, 0.0, -156.0]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "faceForward": {
+    "rule": "MDAT V010 md_Flags (u32 after 'MDATV010', Model.cpp CModelData::Read_t): MF_HALF_FACE_FORWARD (1<<3) keeps the model Y axis and turns it to the viewer; MF_FACE_FORWARD (1<<0) aligns the model with the view axes keeping only its banking (RenderModel.cpp PrepareView)",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Mdl/fire/001.mdl",
+        "sha256": "dabdfa75d46515412cc7100b586421044a92f9eba70c460fbf3cbf5429638c37",
+        "mdFlags": "0x00000019",
+        "mode": "half",
+        "entities": [711, 717, 720, 723]
+      },
+      {
+        "sourceModel": "ModelsSV/Mdl/tele01/001.mdl",
+        "sha256": "9a82f856a3a50f674af5190da1121dcd92207476eab7602db0ca21b9f6293ada",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [727, 736]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/StageA/warpzone/warpzone.mdl",
+        "sha256": "b1f5b31064138e8ba7fab114bf49895dc948e9ca89b24f6ceb64ad6eb614215e",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [731, 737]
+      }
+    ]
+  },
+  "litColor": {
+    "rule": "lit main-pass polygons (not full-bright/translucent/scrolling) whose opaque/shade base layer colour is not white: texture x bpt_colColor (RenCache.cpp SetOneTextureParameters spo_acolColors[0], DrawPort_RenderScene.cpp RSSetTextureColors); scrolling and translucent polygons apply the colour of their own style",
+    "triangles": 0,
+    "groups": []
+  },
+  "alphaKey": {
+    "rule": "only BPOF_TRANSPARENT polygons alpha-test their texture (RenCache.cpp:676 SPOF_TRANSPARENT -> GF_KEY -> gfxEnableAlphaTest, DrawPort_RenderScene.cpp:465/1597); the level GLB alpha-tests every polygon of an alpha texture (MASK), so the other lit polygons of those materials are drawn without the test",
+    "transparentPolygons": [],
+    "transparentTriangles": 0,
+    "opaqueTriangles": 0,
+    "opaqueTextures": {},
+    "keptBlendBaseLayerTriangles": {},
+    "keptBlendBaseLayerPolygons": [],
+    "keptBlendBaseLayerNote": "base layers with Blend/Add blending keep the GLB alpha test: the engine blends them in the opaque span-buffer pass (not reproduced)"
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed: Serious Engine Render.cpp background projection + ENF_BACKGROUND",
+    "backgroundEntitiesAndViewer": "source-backed: decoded WSTA/BGVW, ENT4 en_ulFlags, ENs2 placement",
+    "engineHiddenRule": "source-backed: RenCache.cpp portal/invisible handling (same rule as wld_build_glb --cull-engine-hidden)",
+    "fullBrightRule": "source-backed: RenCache.cpp:624 no shadow map for BPOF_FULLBRIGHT",
+    "layerColorAndBlend": "source-backed for blend 0-3 (Brush.h BPT_BLEND_*); rows >= 4 named from public WorldBase.es only",
+    "textureScroll": "applied: offsets 1-7/37-45 and rotations 17-25/27-35 byte-verified in CWorldBase_OnWorldRender (entitiesmp 0x1D8580; 17/18 are 0.25/0.5 deg/s in build 1026); water 11-15 follow the public WorldBase.es",
+    "extraTextureLayers": "background polygons: source-backed layer UV (CMappingDefinition + mex) and blend 1/3 (Shade = 2*src*dst, Add); other polygons: only the GLB base layer"
+  }
+}

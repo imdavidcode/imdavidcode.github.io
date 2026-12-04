@@ -1,0 +1,595 @@
+{
+  "schema": "rakion-objective-reaction-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_objective_reaction_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Fresh pure-static original decoding, reviewed control-flow spans, live imports/exports and declarative state-table resolution.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sourceSha256": {
+    "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+  },
+  "decodedCodeSha256": {
+    "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "decodedDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+  "nativePins": [
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xffeb0",
+      "bytes": 113,
+      "sha256": "d66504198bf3fcfe6017d630bf227dc28ae0ba86b002200a8dc28026af34aeb2",
+      "meaning": "Gold virtual HandleEvent: remote HP special case then CRational delegation"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x105aa0",
+      "bytes": 207,
+      "sha256": "54fc326708723ad39a8f73c294cdfa08eb00e4c7910dad8c727d8cf9c0de68f2",
+      "meaning": "Gold state1 initializes SKA then Jump into base MainLoop44d0064"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x117630",
+      "bytes": 207,
+      "sha256": "6182db84b7c77e9e828cd00baa4df9960f84875514e66a038636632bf76d2245",
+      "meaning": "Master state1 initializes SKA then Jump into base MainLoop44d0064"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdf090",
+      "bytes": 475,
+      "sha256": "385485417cd0c085c22393ba5a990cdf4ebd7741480004022c6571cc69c8e5f6",
+      "meaning": "MainLoop spawn-phase immediate/delayed branch into44d0067"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xef5d0",
+      "bytes": 437,
+      "sha256": "5870e0ccdb7282f0a74b2501b3f08b1dd3097127feba64479966e816089df767",
+      "meaning": "MainLoop spawn effect and Jump into recall state44d0078"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xef790",
+      "bytes": 802,
+      "sha256": "2f754816f66896d7f3a6b2eb9f3df1b407ce605b74b9ffeb1720ffdbd2968d07",
+      "meaning": "Recall animation, invulnerability field and timer into44d0079"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdfaf0",
+      "bytes": 396,
+      "sha256": "e82475834e2d44335cc1383791d665b36d3d95b8da72884c0078a6e7ff451344",
+      "meaning": "Recall wait, timer completion and death override jump"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdfc80",
+      "bytes": 219,
+      "sha256": "cb0647eb50a78a6b4d3d29d12ca4791acc4fd934e58b326251da821cbd7ccac3",
+      "meaning": "After recall: class-dependent extra procedure versus final ownership setup"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe8ec0",
+      "bytes": 222,
+      "sha256": "dd9de49dfa86c04e1d1cb2af2279969a8108585102dea59c0dab371313e8492e",
+      "meaning": "Post-recall ownership branch to local44d005e or remote44d0061"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xee7e0",
+      "bytes": 387,
+      "sha256": "93a3790ee05749d183fc8145e22a19027a86c468bb78eecacd16b29638d87cb8",
+      "meaning": "Local main setup and Jump into44d005f"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xee970",
+      "bytes": 1373,
+      "sha256": "38a2dd948d56fd3c3bd326a95de51d22fe0090c48795d44cd901eac9db0102a1",
+      "meaning": "Complete local main: target determines Active/Inactive; Gold death exception"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdef40",
+      "bytes": 128,
+      "sha256": "c19cc25afef3a749fd78dccef357717eea62875489a44f432300f3a783feda8f",
+      "meaning": "Active entry Jump44d0059 and consumed EBegin"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xee700",
+      "bytes": 223,
+      "sha256": "2cda3778b8d3e28dd15a903314976e5ebc3f2b8f5abd6ca1df5d7f03feab039f",
+      "meaning": "Inactive entry StopMoving, optional watcher notification and Jump44d005c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf01d0",
+      "bytes": 2048,
+      "sha256": "a690f5d3690f6c981287a6f2696b8e5d5a84d5990df90b4e2bcc4dbe0621bfda",
+      "meaning": "Complete Active handler including damage, reconsider and default fallthrough"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe8bb0",
+      "bytes": 769,
+      "sha256": "941e0dc456ce3e823ef0ccb1e538f011eb0416f9f5321a134a966f9d0956675f",
+      "meaning": "Complete Inactive handler including direct damage reaction and EReturn Active transition"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x100420",
+      "bytes": 1088,
+      "sha256": "00109827e0fbdfb04836ecbe0d69aaa688b86f9ca549b4c430b47b5818118461",
+      "meaning": "Gold attack procedure entries and timer waits pass damage/death upward"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x100870",
+      "bytes": 1049,
+      "sha256": "079d7bc128412c3985c70bd8f8e33505ea9e532187d9d141148dee791f43eca4",
+      "meaning": "Gold move/attack nested waits pass damage/death upward"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1012e0",
+      "bytes": 896,
+      "sha256": "aa71a1b9921a61674d7614f18591fb38b7cef2d2f20268537ca9a76a94516ccb",
+      "meaning": "Gold move/attack procedure control flow"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x114a80",
+      "bytes": 1104,
+      "sha256": "b2ba932b346caf1c39d4759e614b712f1dad4a96831964a59fa6a1bf09b53282",
+      "meaning": "Master attack procedure entries and timer waits pass damage/death upward"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x114ed0",
+      "bytes": 1049,
+      "sha256": "fec421bdcba73f9a046ed3f45a0b61cfb7262b840e5d126b6633111c2fe7a050",
+      "meaning": "Master move/attack nested waits pass damage/death upward"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1156e0",
+      "bytes": 885,
+      "sha256": "4c0bdc824bba37601e14d2592f028361eb139e86200d8e149b385d51ad75f28b",
+      "meaning": "Master move/attack procedure control flow"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x104ed0",
+      "bytes": 2560,
+      "sha256": "b93d62c53058e733e5ec771126659354884f20f211467ec6bc4cc9147fc52950",
+      "meaning": "Complete Gold death override ending timer disabled and death-wait state4690009"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1058d0",
+      "bytes": 451,
+      "sha256": "2d2ff07cc1ab107515019b9386878a2a0c9a74ae141d412428c8a91efdaac411",
+      "meaning": "Gold death wait consumes stale damage/reaction events; explicit rebirth events remain separate"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x116fc0",
+      "bytes": 1439,
+      "sha256": "55a77d94039d9bc562c5f813ad9c05e91f5cb91e4686f47e42290e7a8d84720b",
+      "meaning": "Complete Master death override ending timer disabled and death-wait state4650008"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x117560",
+      "bytes": 205,
+      "sha256": "e4ee216a886a0fdd0ee10866a1ce26c4f62180c02cf3664ac0ee12feb242a6e3",
+      "meaning": "Master death wait consumes stale damage/reaction events; explicit rebirth event remains separate"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xefac0",
+      "bytes": 241,
+      "sha256": "c875170701e3684c1349ffb6dc3a1f01b910ec72e6eec66e134e17b49f8bc78f",
+      "meaning": "Named Freeze reads protected handle38c8, stores1 and pauses current animation"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x120540",
+      "bytes": 258,
+      "sha256": "f95f2c051e8a0e7c643addc4681ed14cb59afb11f691fb2dc24e1c6710b89382",
+      "meaning": "Entity NewClearState model-1 root forwarding"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x10ac40",
+      "bytes": 265,
+      "sha256": "b8d4e42968bed75488e44fd65134b81fa48b166a3e5b50e80f947dc8fb63f267",
+      "meaning": "HandleTimers: inclusive time-plus-epsilon eligibility, queued ETimer and final event drain"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xa0ec0",
+      "bytes": 93,
+      "sha256": "dbb04f3ffe1c5ecb0813d047fd7cea609963a5518211195702588ce553ab510c",
+      "meaning": "EStart constructor event1"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x9fe50",
+      "bytes": 21,
+      "sha256": "5b5b78dba563135918209521e348edc75b6e33a5add09a33ae41b8d6c445c292",
+      "meaning": "EStop constructor event0"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x48a0",
+      "bytes": 18,
+      "sha256": "f866c574cbe96baae1b5c6ed63d79f727b29335a545640a758c22001ed9fd4b9",
+      "meaning": "CEntityEvent constructor stores supplied event code"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x4fb0",
+      "bytes": 27,
+      "sha256": "1f99e4f4e73e9dc5aaca4157c2fb0591d07017fdec72ec71d3ef1e2b53abf857",
+      "meaning": "ETimer copy constructor preserves event code"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x19d010",
+      "bytes": 70,
+      "sha256": "e68132b5fc13174c7051f23b5b81e12c8bd98b45522c31af1468da84ff17833b",
+      "meaning": "ETimer copy, size, constructor50004 and queue admission"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x2160fc",
+      "bytes": 16,
+      "sha256": "be4d0e38f6b0870021ebe1326a4f566c26fba90343afd1d73d18f0d0425265f1",
+      "meaning": "ETimer virtual copy/size/admission table"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x122360",
+      "bytes": 114,
+      "sha256": "eba7f7c0f8fd68249942a2f3733c642fd9c468bb12db8cd57972f2677611da11",
+      "meaning": "SetTimerAt writes deadline, links timers, and unlinks minus-one sentinel"
+    },
+    {
+      "module": "engine",
+      "source": "rdata",
+      "rva": "0x21b3c0",
+      "bytes": 4,
+      "sha256": "0f2f3591427956b004ca17393783192e0f81858c06bb5496aa2cea004f1ee863",
+      "meaning": "Native timer comparison epsilon f32"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b3024",
+      "name": "??0CEntityEvent@@QAE@J@Z",
+      "liveExportRva": "0x48a0"
+    },
+    {
+      "iatRva": "0x2b3540",
+      "name": "?NewClearState@CEntity@@QAEXMJ@Z",
+      "liveExportRva": "0x120540"
+    },
+    {
+      "iatRva": "0x2b3490",
+      "name": "?IsOfClass@@YAHPAVCEntity@@PBD@Z",
+      "liveExportRva": "0x11f850"
+    },
+    {
+      "iatRva": "0x2b3acc",
+      "name": "?PauseAnimation@CModelInstance@@QAEXJ@Z",
+      "liveExportRva": "0x1584c0"
+    },
+    {
+      "iatRva": "0x2b3ad0",
+      "name": "?GetCurrentAnimID@CModelInstance@@QAEJXZ",
+      "liveExportRva": "0x1579f0"
+    }
+  ],
+  "dependency": {
+    "generator": "tools/verify_objective_fear_native.py",
+    "artifactSha256": "cc0ebf0fc2a4f6b5bf6577318adb349643631fc50c4d9ff480f1834ca982b83d",
+    "claimIds": [
+      "objective.native-stat-initialization",
+      "objective.gold-two-team-pools",
+      "objective.gold-local-receiver-arithmetic",
+      "objective.master-local-receiver-arithmetic",
+      "objective.alive-terminal-intents",
+      "objective.gold-sword-resolved-owner",
+      "objective.fear-reaction-kick-boundary"
+    ],
+    "includes": [
+      "Fresh Fear state/queue/timing proof through admission prerequisite",
+      "Fresh objective receiver, selector, HP/AP and terminal construction"
+    ]
+  },
+  "concreteBindings": {
+    "gold": {
+      "descriptorRva": "0x38b0c8",
+      "vtableRva": "0x2d3380",
+      "slots": {
+        "0x2c": "0x24d998",
+        "0x5c": "0x24d95c",
+        "0x60": "0xffeb0"
+      },
+      "states": {
+        "0x1": {
+          "state": "0x1",
+          "handlerRva": "0x105aa0",
+          "declaringDescriptor": "0x38b0c8"
+        },
+        "0x44d0064": {
+          "state": "0x44d0064",
+          "handlerRva": "0xdf090",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d007d": {
+          "state": "0x44d007d",
+          "handlerRva": "0xe8ec0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d005e": {
+          "state": "0x44d005e",
+          "handlerRva": "0xee7e0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d005f": {
+          "state": "0x44d005f",
+          "handlerRva": "0xee970",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0058": {
+          "state": "0x44d0058",
+          "handlerRva": "0xdef40",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0059": {
+          "state": "0x44d0059",
+          "handlerRva": "0xf01d0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d005b": {
+          "state": "0x44d005b",
+          "handlerRva": "0xee700",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d005c": {
+          "state": "0x44d005c",
+          "handlerRva": "0xe8bb0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0046": {
+          "state": "0x44d0046",
+          "handlerRva": "0xedfd0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0047": {
+          "state": "0x44d0047",
+          "handlerRva": "0xde960",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0048": {
+          "state": "0x44d0048",
+          "handlerRva": "0xdea10",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0055": {
+          "state": "0x4690008",
+          "handlerRva": "0x104ed0",
+          "declaringDescriptor": "0x38b0c8"
+        },
+        "0x4690009": {
+          "state": "0x4690009",
+          "handlerRva": "0x1058d0",
+          "declaringDescriptor": "0x38b0c8"
+        }
+      }
+    },
+    "master": {
+      "descriptorRva": "0x38bf18",
+      "vtableRva": "0x2d6e08",
+      "slots": {
+        "0x2c": "0x24d998",
+        "0x5c": "0x24d95c",
+        "0x60": "0xecdb0"
+      },
+      "states": {
+        "0x1": {
+          "state": "0x1",
+          "handlerRva": "0x117630",
+          "declaringDescriptor": "0x38bf18"
+        },
+        "0x44d0064": {
+          "state": "0x44d0064",
+          "handlerRva": "0xdf090",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d007d": {
+          "state": "0x44d007d",
+          "handlerRva": "0xe8ec0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d005e": {
+          "state": "0x44d005e",
+          "handlerRva": "0xee7e0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d005f": {
+          "state": "0x44d005f",
+          "handlerRva": "0xee970",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0058": {
+          "state": "0x44d0058",
+          "handlerRva": "0xdef40",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0059": {
+          "state": "0x44d0059",
+          "handlerRva": "0xf01d0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d005b": {
+          "state": "0x44d005b",
+          "handlerRva": "0xee700",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d005c": {
+          "state": "0x44d005c",
+          "handlerRva": "0xe8bb0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0046": {
+          "state": "0x44d0046",
+          "handlerRva": "0xedfd0",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0047": {
+          "state": "0x44d0047",
+          "handlerRva": "0xde960",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0048": {
+          "state": "0x44d0048",
+          "handlerRva": "0xdea10",
+          "declaringDescriptor": "0x38a618"
+        },
+        "0x44d0055": {
+          "state": "0x4650007",
+          "handlerRva": "0x116fc0",
+          "declaringDescriptor": "0x38bf18"
+        },
+        "0x4650008": {
+          "state": "0x4650008",
+          "handlerRva": "0x117560",
+          "declaringDescriptor": "0x38bf18"
+        }
+      }
+    }
+  },
+  "reactionContract": {
+    "selectedAnimationField": "0x63c",
+    "frozenProtectedHandleField": "0x38c8",
+    "explicitClearBlendSeconds": 0.20000000298023224,
+    "animationFlags": 8,
+    "animationSpeed": 1,
+    "frozenStillSchedulesTimer": true,
+    "samePlayingClipReuse": false,
+    "returnIntent": {
+      "active": "enqueue44d0009",
+      "inactive": "jumpActiveThenEnqueue44d0009"
+    },
+    "duration": "f32((frames-1)*originalF32SecondsPerFrame)",
+    "deadline": "f32(nativeTimerCurrentTick + storedF32Duration)",
+    "timerEpsilon": 9.999999747378752e-05,
+    "timerEpsilonBits": "17b7d138",
+    "eligibility": "f32(timeArgument)+timerEpsilon >= storedF32Deadline"
+  },
+  "summary": {
+    "total": 7,
+    "proven": 7,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "objective.reaction-concrete-current-state-route",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Concrete Gold and Master HandleEvent slots reach CRational; Gold only intercepts remote HP notifications before forwarding. Both state1 handlers Jump into base MainLoop44d0064. After the spawn/recall phase,44d007d selects LocalEntityMain for IsLocalEntity. Local44d005f begins Active when target368 is nonnull and Inactive otherwise. Active EStop0 Jumps to Inactive; Inactive EStart1 Jumps to Active. Neither class overrides Active, Inactive or BeAttackedAnimation44d0046."
+    },
+    {
+      "id": "objective.reaction-damage-routing",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "In local Active44d0059, EDamage50010 resolves the owner identifier, calls SetTarget and WoundedNotify, then appends ENpcBaseDamage44d000d. That event Calls resolved inherited procedure44d0046. Inactive44d005c performs the same owner/notification calls and Calls44d0046 directly. 44d0046 is a procedure/state ID, not the queued damage-event ID. Reviewed objective attack waits and the reaction wait return false for damage/death so enclosing states can handle them."
+    },
+    {
+      "id": "objective.reaction-frozen-animation-contract",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Inherited BeAttackedAnimation first StopMoving, then reads the protected value addressed by handle38c8. When nonzero it skips both explicit NewClearState and ChangeAnimation, preserving the existing playback, but still schedules the selected63c clip timer. When zero the exact Gold/Master class branch calls entity NewClearState(f32(0.2),modelID=-1), then ChangeAnimation(selected63c,flags8,speed1). Engine AddAnimation flags8 itself adds another clear state with f32(0.2); it does not take the flags2 same-playing reuse branch. Named Freeze writes protected1 and pauses the current model animation. This does not prove all freeze producers or exact blended pixels."
+    },
+    {
+      "id": "objective.reaction-authored-timer-return",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "GetAnimLength passes includeLastFrame0 and reads the selected mutable63c clip. Duration is (frames-1)*original f32 SPF, stored f32 before SetTimerAfter. SetTimerAfter adds native Timer+0c and stores an f32 deadline. ETimer50004 unsets timer, Jumps47→48, then Return dispatches EReturn50002 synchronously. Active EReturn appends ENpcReconsiderBehavior44d0009. Inactive EReturn Jumps to Active, whose EBegin appends that same reconsider event. There is no unconditional Idle00 selection in this return chain."
+    },
+    {
+      "id": "objective.reaction-repeated-hit-interruption",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Reaction wait44d0047 does not consume EDamage50010, ENpcBaseDamage44d000d or death44d000a. A new admitted reaction Call unwinds the previous nested attack/reaction state to Active/Inactive and starts the selected current63c clip/timer again. Clip selection is mutable actor state at handling time, not an immutable per-packet snapshot. Frozen repeats reset the timer while preserving playback. Discarded native attack frames are not resumed by Return."
+    },
+    {
+      "id": "objective.reaction-local-terminal-order",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Local parent44d005f handles death44d000a when virtualGetHP<=0, or exact Gold class, or death payload type==-1. It Jumps through the concrete death override, unwinding nested reaction/attack frames. Each death procedure eventually sets timer=-1 and enters its class death wait; those waits consume stale damage and ENpcBaseDamage by default. Engine queue dispatch filters deleted flag4, not alive flag8. Consequently an admitted terminal EDamage queued before death can still be handled after SetDead: an Active handler appends its reaction trigger behind death, whereas Inactive starts the reaction synchronously before death interruption. This establishes bounded ordering, not the complete reward, rebirth, AI or network policy."
+    },
+    {
+      "id": "objective.reaction-native-timer-eligibility",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "HandleTimers(timeArgument) tests the live sum of the supplied f32 time plus f32 epsilon0x38d1b717 greater than or equal to the stored deadline. Eligible timer nodes are removed and their deadline set to-1 before ETimer is appended; HandleSentEvents then drains the queue. Additional existing session/ownership gates remain. This is not a proof of the caller cadence, timer/input interleaving, or immediate browser-frame delivery."
+    }
+  ],
+  "completeObjectiveRuntimeParity": false,
+  "limitations": [
+    "No original execution/emulation. Current browser behavior and native complete AI/state-stack parity are not demonstrated by this source artifact.",
+    "Active/Inactive is an explicit native-current-state input. Web idle/moving/attacking labels are not automatically equivalent; native target selection, reconsider results and all session/ownership transitions remain separate.",
+    "The local routes are bounded after native spawn/recall initialization. Recall immunity, source admission, NoAnimation, normal protected storage, owner lookup and terminal source gates remain effective.",
+    "Remote-state routing, full reward/rebirth/sword ownership effects, all freeze producers, sound, exact material/pose blending and complete scheduler cadence are not reproduced.",
+    "Original clip/resource identity is separate from the selected-clip arithmetic; the Golem asset proof/timing data must supply the actual clip metadata.",
+    "Timer eligibility is separate from delivery. Once queued, an ETimer event is interpreted against the then-current stack; this proof does not discard events using a fabricated generation token."
+  ]
+}

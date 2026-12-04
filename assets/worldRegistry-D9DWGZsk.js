@@ -1,0 +1,1 @@
+import{r as e,t}from"./worldRegistry-DnUvYlDo.js";export{t as WORLD_REGISTRY,e as resolveWorldRequest};

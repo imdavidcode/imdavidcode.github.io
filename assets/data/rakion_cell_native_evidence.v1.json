@@ -1,0 +1,1767 @@
+{
+  "schema": "rakion.cell-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_cell_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "entitiesmp.dll code section decoded in memory with tools/static_pe_unpack.py (--filter call-jump --filter-marker 0x4A); .rdata read in clear; no code executed",
+  "dll": {
+    "path": "app/Bin/entitiesmp.dll",
+    "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "bytes": 1684480
+  },
+  "codeSection": {
+    "rva": "0x1000",
+    "bytes": 2826240,
+    "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+  },
+  "rdataSection": {
+    "rva": "0x2B3000",
+    "bytes": 831488,
+    "sha256": "8d3bd8ca9e04751b30187caf4d3391b2084941d754c7816635e8762659d5eeda",
+    "storedInClear": true
+  },
+  "summary": {
+    "total": 61,
+    "proven": 61,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "get-cell-type",
+      "claim": "GetCellType(u16 itemId) = itemId - 0x1F40 (0x30 when itemId is 0): the creature index of a cell item",
+      "rva": "0x1DD800",
+      "bytes": "668b4424046685c07706b830000000c30fb7c02d401f0000c3",
+      "bytesRva": "0x1DD800",
+      "immediate": "",
+      "constant": "0x1F40 (8000); 0x30 = empty slot",
+      "status": "proven",
+      "note": "creature index == creaturelist.txt line == NPCData index == HUD icon index",
+      "checks": [
+        {
+          "rva": "0x1DD800",
+          "bytes": "668b4424046685c07706b830000000c30fb7c02d401f0000c3",
+          "asm": "mov ax, word ptr [esp + 4]; test ax, ax; ja 0x351dd810; mov eax, 0x30; ret; movzx eax, ax; sub eax, 0x1f40; ret",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "slot-count-3",
+      "claim": "The CPlayer cell table is initialised with exactly 3 slots",
+      "rva": "0x1DBFFF",
+      "bytes": "c70603000000",
+      "bytesRva": "0x1DBFFF",
+      "immediate": "",
+      "constant": "3",
+      "status": "proven",
+      "note": "count dword at CPlayer+0x26B0, 0x20-byte entries from +4; CP float at +0x64. Controls.ctl declares Spawn NPC 4..9 but only slots 0..2 exist",
+      "checks": [
+        {
+          "rva": "0x1DBFFF",
+          "bytes": "c70603000000",
+          "asm": "mov dword ptr [esi], 3",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "active-cap-9",
+      "claim": "Summoning is refused when the per-player live-creature byte[teamByte+0x2947] is >= 9",
+      "rva": "0x0E32B9",
+      "bytes": "0fb6904629000080bc0247290000090f83d7010000",
+      "bytesRva": "0x0E32B2",
+      "immediate": "",
+      "constant": "9",
+      "status": "proven",
+      "note": "CNpcBase summon function 0xE3260; byte index is the player's team byte (+0x2946)",
+      "checks": [
+        {
+          "rva": "0x0E32B2",
+          "bytes": "0fb6904629000080bc0247290000090f83d7010000",
+          "asm": "movzx edx, byte ptr [eax + 0x2946]; cmp byte ptr [edx + eax + 0x2947], 9; jae 0x350e349e",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "active-cap-counter-sites",
+      "claim": "Only two instructions of the decoded entitiesmp code reference the live-creature counter: the cap compare (0xE32B9) and ClearNpcID's decrement (0xDCDD3); there is no increment in entitiesmp",
+      "rva": "0x0DCDCC",
+      "bytes": "8d840247290000fe08",
+      "bytesRva": "0x0DCDCC",
+      "immediate": "",
+      "constant": "displacement 0x2947 occurs exactly twice (0xDCDCF, 0xE32BC)",
+      "status": "proven",
+      "note": "The increment (and who assigns creature id +0x265) must live outside entitiesmp (engine/session code or the exe); this is a scan of raw bytes 47 29 00 00 in the code section",
+      "checks": [
+        {
+          "rva": "0x0DCDC2",
+          "bytes": "0fb68164020000",
+          "asm": "movzx eax, byte ptr [ecx + 0x264]",
+          "ok": true
+        },
+        {
+          "rva": "0x0DCDCC",
+          "bytes": "8d840247290000fe08",
+          "asm": "lea eax, [edx + eax + 0x2947]; dec byte ptr [eax]",
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "47290000",
+          "expectedRvas": ["0x0DCDCF", "0x0E32BC"],
+          "foundRvas": ["0x0DCDCF", "0x0E32BC"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cost-column-6c",
+      "claim": "The cell cost builder reads NPCData[(creature*0x66 + slotLevel)*0xA0 + 0x6C] (Creatures.dat column +0x6C) as a u16 and converts it to float: the CP cost of the summon at that level",
+      "rva": "0x1DC207",
+      "bytes": "6bff660fb6cb03f98d14bfc1e2058d44106c",
+      "bytesRva": "0x1DC1F9",
+      "immediate": "",
+      "constant": "0x66 = 102 levels-stride, 0xA0 record stride, offset 0x6C",
+      "status": "proven",
+      "note": "0x1DC1F9 imul by 0x66, shl by 5 after lea*5 = x0xA0, 0x1DC207 lea +0x6C. tools/rakion_creatures_dat.py previously mislabelled this column as an unnamed percentage",
+      "checks": [
+        {
+          "rva": "0x1DC1F9",
+          "bytes": "6bff660fb6cb03f98d14bfc1e2058d44106c",
+          "asm": "imul edi, edi, 0x66; movzx ecx, bl; add edi, ecx; lea edx, [edi + edi*4]; shl edx, 5; lea eax, [eax + edx + 0x6c]",
+          "ok": true
+        },
+        {
+          "rva": "0x1DC21F",
+          "bytes": "0fb744242089442418db442418",
+          "asm": "movzx eax, word ptr [esp + 0x20]; mov dword ptr [esp + 0x18], eax; fild dword ptr [esp + 0x18]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cost-reduction-pu-15",
+      "claim": "A Power User account (AccountInfo+0x2D84 != 0) adds 15.0 percent to the CP-cost reduction",
+      "rva": "0x1DC0EF",
+      "bytes": "85c0740ed9442410d805544c2b35d95c2410",
+      "bytesRva": "0x1DC0E7",
+      "immediate": "15.0",
+      "constant": "15.0 (f32 @ VA 0x352B4C54)",
+      "status": "proven",
+      "note": "the flag's NAME (Power User) is inferred from item text 'decrease 15% of CP to summon' (PU Card 10000); the +15.0 and the account offset are proven",
+      "checks": [
+        {
+          "rva": "0x1DC0CC",
+          "bytes": "8b80842d0000",
+          "asm": "mov eax, dword ptr [eax + 0x2d84]",
+          "ok": true
+        },
+        {
+          "rva": "0x1DC0E7",
+          "bytes": "85c0740ed9442410d805544c2b35d95c2410",
+          "asm": "test eax, eax; je 0x351dc0f9; fld dword ptr [esp + 0x10]; fadd dword ptr [0x352b4c54]; fstp dword ptr [esp + 0x10]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4C54",
+          "type": "f32",
+          "expectedBits": "0x41700000",
+          "foundBits": "0x41700000",
+          "found": 15.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cost-reduction-mul-001",
+      "claim": "cost = base - base*r*0.01f (the 0.01 multiplies the reduction percent r, NOT the Creatures.dat column)",
+      "rva": "0x1DC230",
+      "bytes": "db442418d9442410d80d68442b35d8c9dee9",
+      "bytesRva": "0x1DC228",
+      "immediate": "0.009999999776482582",
+      "constant": "0.009999999776482582 (f32 0x3C23D70A @ VA 0x352B4468)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1DC228",
+          "bytes": "db442418d9442410d80d68442b35d8c9dee9",
+          "asm": "fild dword ptr [esp + 0x18]; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352b4468]; fmul st(1); fsubp st(1)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4468",
+          "type": "f32",
+          "expectedBits": "0x3C23D70A",
+          "foundBits": "0x3C23D70A",
+          "found": 0.009999999776482582,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cost-reduction-clamp",
+      "claim": "The summed reduction percent r is clamped to [0, 100] before it is applied",
+      "rva": "0x1DC0FD",
+      "bytes": "d9442410d81d304c2b35dfe0f6c401750ac74424100000c842eb19",
+      "bytesRva": "0x1DC0F9",
+      "immediate": "100.0 / 0.0",
+      "constant": "100.0 (f32 @ 0x352B4C30) and 0.0 (f32 @ 0x352B4478)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1DC0F9",
+          "bytes": "d9442410d81d304c2b35dfe0f6c401750ac74424100000c842eb19",
+          "asm": "fld dword ptr [esp + 0x10]; fcomp dword ptr [0x352b4c30]; fnstsw ax; test ah, 1; jne 0x351dc114; mov dword ptr [esp + 0x10], 0x42c80000; jmp 0x351dc12d",
+          "ok": true
+        },
+        {
+          "rva": "0x1DC114",
+          "bytes": "d9442410d81d78442b35dfe0f6c4417a08c744241000000000",
+          "asm": "fld dword ptr [esp + 0x10]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 0x41; jp 0x351dc12d; mov dword ptr [esp + 0x10], 0",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4C30",
+          "type": "f32",
+          "expectedBits": "0x42C80000",
+          "foundBits": "0x42C80000",
+          "found": 100.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B4478",
+          "type": "f32",
+          "expectedBits": "0x00000000",
+          "foundBits": "0x00000000",
+          "found": 0.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cost-zero-threshold",
+      "claim": "A resulting cost <= 0.01 becomes exactly 0 (the slot is free)",
+      "rva": "0x1DC23A",
+      "bytes": "d81568442b35dfe0f6c4417a08ddd8d90578442b35",
+      "bytesRva": "0x1DC23A",
+      "immediate": "0.01f -> 0.0",
+      "constant": "0.01f threshold, 0.0 replacement",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1DC23A",
+          "bytes": "d81568442b35dfe0f6c4417a08ddd8d90578442b35",
+          "asm": "fcom dword ptr [0x352b4468]; fnstsw ax; test ah, 0x41; jp 0x351dc24f; fstp st(0); fld dword ptr [0x352b4478]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4468",
+          "type": "f32",
+          "expectedBits": "0x3C23D70A",
+          "foundBits": "0x3C23D70A",
+          "found": 0.009999999776482582,
+          "ok": true
+        },
+        {
+          "va": "0x352B4478",
+          "type": "f32",
+          "expectedBits": "0x00000000",
+          "foundBits": "0x00000000",
+          "found": 0.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cost-reduction-bytetail0",
+      "claim": "r sums the signed byte at ItemInfo+0xB4 (Items.dat byteTail[0]) over the 19 equipped item slots",
+      "rva": "0x1DC079",
+      "bytes": "8b90b800000005b4000000",
+      "bytesRva": "0x1DC079",
+      "immediate": "",
+      "constant": "19 slots (0x13); byte at ItemInfo+0xB4",
+      "status": "proven",
+      "note": "the loop reads the item id from CharacterInfoInField+0xBC with stride 0x28; the +0xB4 offset is the protected 5-byte tail starting at byteTail[0] (Initialize layout, see items-category-branches)",
+      "checks": [
+        {
+          "rva": "0x1DC079",
+          "bytes": "8b90b800000005b4000000",
+          "asm": "mov edx, dword ptr [eax + 0xb8]; add eax, 0xb4",
+          "ok": true
+        },
+        {
+          "rva": "0x1DC04C",
+          "bytes": "c744241413000000",
+          "asm": "mov dword ptr [esp + 0x14], 0x13",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cell-trial-level-gate",
+      "claim": "When FieldInfo+0x1AB == 1 the equipment-reduction loop is skipped but Power User's 15% remains; the slot level is forced to 1 and only cell items with levelRequirement <= 1 are accepted",
+      "rva": "0x1DC160",
+      "bytes": "80b8ab010000017520",
+      "bytesRva": "0x1DC160",
+      "immediate": "",
+      "constant": "FieldInfo+0x1AB == 1; ItemInfo+0x1E (levelRequirement) <= 1",
+      "status": "proven",
+      "note": "The World0037 rule byte at packet offset10 reaches FieldInfo+0x1AB; tools/verify_openrakion_field_rules.py proves that separate packet-to-field join. Do not infer this byte from a tutorial map or the room-list level range.",
+      "checks": [
+        {
+          "rva": "0x1DC037",
+          "bytes": "80b8ab010000018b2dd8322b357478",
+          "asm": "cmp byte ptr [eax + 0x1ab], 1; mov ebp, dword ptr [0x352b32d8]; je 0x351dc0be",
+          "ok": true
+        },
+        {
+          "rva": "0x1DC0BE",
+          "bytes": "8b0d34362b358b09ff15203c2b358b80842d0000",
+          "asm": "mov ecx, dword ptr [0x352b3634]; mov ecx, dword ptr [ecx]; call dword ptr [0x352b3c20]; mov eax, dword ptr [eax + 0x2d84]",
+          "ok": true
+        },
+        {
+          "rva": "0x1DC160",
+          "bytes": "80b8ab010000017520",
+          "asm": "cmp byte ptr [eax + 0x1ab], 1; jne 0x351dc189",
+          "ok": true
+        },
+        {
+          "rva": "0x1DC17F",
+          "bytes": "80781e010f87cd000000",
+          "asm": "cmp byte ptr [eax + 0x1e], 1; ja 0x351dc256",
+          "ok": true
+        },
+        {
+          "rva": "0x1DC0E7",
+          "bytes": "85c0740ed9442410d805544c2b35d95c2410",
+          "asm": "test eax, eax; je 0x351dc0f9; fld dword ptr [esp + 0x10]; fadd dword ptr [0x352b4c54]; fstp dword ptr [esp + 0x10]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "slot-button-map",
+      "claim": "CPlayerAction button bits 0x200 / 0x400 / 0x800 select cell slot 0 / 1 / 2 (Controls.ctl Spawn NPC1..3)",
+      "rva": "0x1DBD90",
+      "bytes": "f6c402740333c0c3f6c4047406b801000000c32500080000f7d8",
+      "bytesRva": "0x1DBD90",
+      "immediate": "",
+      "constant": "0x200 -> 0, 0x400 -> 1, 0x800 -> 2, otherwise -1",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1DBD90",
+          "bytes": "f6c402740333c0c3f6c4047406b801000000c32500080000f7d8",
+          "asm": "test ah, 2; je 0x351dbd98; xor eax, eax; ret; test ah, 4; je 0x351dbda3; mov eax, 1; ret; and eax, 0x800; neg eax",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cell-level-from-slot",
+      "claim": "A summoned creature's level is the master's slot level byte (CPlayer+0x26CC + slot*0x20)",
+      "rva": "0x117D7A",
+      "bytes": "8b8e38060000c1e1050fb69401cc260000528bcee85d4efcff",
+      "bytesRva": "0x117D7A",
+      "immediate": "",
+      "constant": "ItemInfo slot level byte at CPlayer+0x26CC",
+      "status": "proven",
+      "note": "the source of that byte (server CharaData / script 'set cell') is not in the client",
+      "checks": [
+        {
+          "rva": "0x117D7A",
+          "bytes": "8b8e38060000c1e1050fb69401cc260000528bcee85d4efcff",
+          "asm": "mov ecx, dword ptr [esi + 0x638]; shl ecx, 5; movzx edx, byte ptr [ecx + eax + 0x26cc]; push edx; mov ecx, esi; call 0x350dcbf0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "slot-charge-0-to-1",
+      "claim": "Slot state 0 (uncharged) becomes 1 (charged) when CP >= cost (function 0x1DBDF0)",
+      "rva": "0x1DBE1C",
+      "bytes": "8b44240485c07518d944241cd85e14dfe0f6c401750ab801000000",
+      "bytesRva": "0x1DBE10",
+      "immediate": "",
+      "constant": "state 0 -> 1 iff !(CP < cost)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1DBE10",
+          "bytes": "8b44240485c07518d944241cd85e14dfe0f6c401750ab801000000",
+          "asm": "mov eax, dword ptr [esp + 4]; test eax, eax; jne 0x351dbe30; fld dword ptr [esp + 0x1c]; fcomp dword ptr [esi + 0x14]; fnstsw ax; test ah, 1; jne 0x351dbe30; mov eax, 1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "slot-uncharge-1-to-0",
+      "claim": "Slot state 1 becomes 0 again when cost > CP (function 0x1DBE40)",
+      "rva": "0x1DBE6A",
+      "bytes": "837c2404017518d94614d85c241cdfe0f6c441750ab801000000",
+      "bytesRva": "0x1DBE60",
+      "immediate": "",
+      "constant": "state 1 -> 0 iff cost > CP",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1DBE60",
+          "bytes": "837c2404017518d94614d85c241cdfe0f6c441750ab801000000",
+          "asm": "cmp dword ptr [esp + 4], 1; jne 0x351dbe7f; fld dword ptr [esi + 0x14]; fcomp dword ptr [esp + 0x1c]; fnstsw ax; test ah, 0x41; jne 0x351dbe7f; mov eax, 1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "slot-debit-and-run",
+      "claim": "Pressing a slot in state 1 subtracts its cost from CP immediately (CP -= slot+0x14) and the slot becomes 2 (running)",
+      "rva": "0x1DBEE5",
+      "bytes": "837c2408017511d947648bc6d86614d95f64",
+      "bytesRva": "0x1DBEDE",
+      "immediate": "",
+      "constant": "CP at CPlayer+0x64; cost float at slot+0x14; state 2",
+      "status": "proven",
+      "note": "native spends CP BEFORE the spawn checks; the port is transactional (documented adaptation)",
+      "checks": [
+        {
+          "rva": "0x1DBEDE",
+          "bytes": "837c2408017511d947648bc6d86614d95f64",
+          "asm": "cmp dword ptr [esp + 8], 1; jne 0x351dbef6; fld dword ptr [edi + 0x64]; mov eax, esi; fsub dword ptr [esi + 0x14]; fstp dword ptr [edi + 0x64]",
+          "ok": true
+        },
+        {
+          "rva": "0x1DBF7F",
+          "bytes": "c744242c02000000",
+          "asm": "mov dword ptr [esp + 0x2c], 2",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "spawn-ray-start",
+      "claim": "The spawn placement ray starts 0.2 above the player's position",
+      "rva": "0x0E2F3A",
+      "bytes": "d805284c2b35",
+      "bytesRva": "0x0E2F3A",
+      "immediate": "0.2",
+      "constant": "0.2 (f32 @ VA 0x352B4C28)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0E2F3A",
+          "bytes": "d805284c2b35",
+          "asm": "fadd dword ptr [0x352b4c28]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4C28",
+          "type": "f32",
+          "expectedBits": "0x3E4CCCCD",
+          "foundBits": "0x3E4CCCCD",
+          "found": 0.20000000298023224,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "spawn-ray-length",
+      "claim": "The spawn placement ray is 5.0 long (heading direction)",
+      "rva": "0x0E2FBA",
+      "bytes": "d80d584c2b35",
+      "bytesRva": "0x0E2FBA",
+      "immediate": "5.0",
+      "constant": "5.0 (f32 @ VA 0x352B4C58)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0E2FBA",
+          "bytes": "d80d584c2b35",
+          "asm": "fmul dword ptr [0x352b4c58]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4C58",
+          "type": "f32",
+          "expectedBits": "0x40A00000",
+          "foundBits": "0x40A00000",
+          "found": 5.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "spawn-ray-pullback",
+      "claim": "The hit point is pulled back 2.0 units along the ray (new length = len - 2)",
+      "rva": "0x0E316F",
+      "bytes": "d9052c4c2b35d8e9def1",
+      "bytesRva": "0x0E316F",
+      "immediate": "2.0",
+      "constant": "2.0 (f32 @ VA 0x352B4C2C)",
+      "status": "proven",
+      "note": "no hit -> the cast result is the end point (SE1 CCastRay semantics, not read from engine.dll)",
+      "checks": [
+        {
+          "rva": "0x0E316F",
+          "bytes": "d9052c4c2b35d8e9def1",
+          "asm": "fld dword ptr [0x352b4c2c]; fsubr st(1); fdivrp st(1)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4C2C",
+          "type": "f32",
+          "expectedBits": "0x40000000",
+          "foundBits": "0x40000000",
+          "found": 2.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "spawn-ray-radius",
+      "claim": "The cast ray's test radius is 0.25",
+      "rva": "0x0E30D7",
+      "bytes": "c78424d80000000000803e",
+      "bytesRva": "0x0E30D7",
+      "immediate": "0.25",
+      "constant": "0.25 (imm32 0x3E800000)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0E30D7",
+          "bytes": "c78424d80000000000803e",
+          "asm": "mov dword ptr [esp + 0xd8], 0x3e800000",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "recall-invulnerable-5b8",
+      "claim": "CNpcBase::IsValidReceiveDamage (both overloads) rejects damage while IsSummoning (+0x5B8) != 0",
+      "rva": "0x0E5148",
+      "bytes": "8b86b805000085c0756a",
+      "bytesRva": "0x0E5148",
+      "immediate": "",
+      "constant": "CNpcBase+0x5B8",
+      "status": "proven",
+      "note": "sites 0xE5130 and 0xDD3C0",
+      "checks": [
+        {
+          "rva": "0x0E5148",
+          "bytes": "8b86b805000085c0756a",
+          "asm": "mov eax, dword ptr [esi + 0x5b8]; test eax, eax; jne 0x350e51bc",
+          "ok": true
+        },
+        {
+          "rva": "0x0DD3D6",
+          "bytes": "8b86b805000085c07531",
+          "asm": "mov eax, dword ptr [esi + 0x5b8]; test eax, eax; jne 0x350dd411",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "is-summoning-set",
+      "claim": "MainLoop_20 changes to the 'Recall' clip, sets IsSummoning=1 and arms a timer of GetAnimLength(Recall)",
+      "rva": "0x0EFA2B",
+      "bytes": "c786b805000001000000",
+      "bytesRva": "0x0EFA2B",
+      "immediate": "'Recall'",
+      "constant": "IsSummoning = 1; clip name 'Recall'",
+      "status": "proven",
+      "note": "the matching clear happens in the 0x44D0079 handler (not decoded here)",
+      "checks": [
+        {
+          "rva": "0x0EFA2B",
+          "bytes": "c786b805000001000000",
+          "asm": "mov dword ptr [esi + 0x5b8], 1",
+          "ok": true
+        },
+        {
+          "rva": "0x0EFA48",
+          "bytes": "e823dffeffd95424108b442410",
+          "asm": "call 0x350dd970; fst dword ptr [esp + 0x10]; mov eax, dword ptr [esp + 0x10]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352D0C08",
+          "type": "cstr",
+          "expected": "Recall",
+          "found": "Recall",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "npc-mode-cell",
+      "claim": "A creature spawned by a player (mode field CNpcBase+0xFC == 2) uses the cell rules (idle disappear, refund, slot level)",
+      "rva": "0x0ED550",
+      "bytes": "83befc00000002755b",
+      "bytesRva": "0x0ED550",
+      "immediate": "",
+      "constant": "CNpcBase+0xFC == 2",
+      "status": "proven",
+      "note": "mode value 2 is also compared in Disappear (0xE9B61) and the class SetDefaultProperties bodies",
+      "checks": [
+        {
+          "rva": "0x0ED550",
+          "bytes": "83befc00000002755b",
+          "asm": "cmp dword ptr [esi + 0xfc], 2; jne 0x350ed5b4",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "idle-disappear-10s",
+      "claim": "A cell creature (+0xFC == 2) idle (BeIdle) for more than 10.0 seconds raises ENpcDisappear",
+      "rva": "0x0ED569",
+      "bytes": "e807f9feffd81d6c442b35dfe0f6c441753e",
+      "bytesRva": "0x0ED564",
+      "immediate": "10.0",
+      "constant": "10.0 (f32 @ VA 0x352B446C)",
+      "status": "proven",
+      "note": "an extra IAT predicate (call [0x352B35B4]) must also return non-zero; its name is not resolved here",
+      "checks": [
+        {
+          "rva": "0x0ED564",
+          "bytes": "e807f9feffd81d6c442b35dfe0f6c441753e",
+          "asm": "call 0x350dce70; fcomp dword ptr [0x352b446c]; fnstsw ax; test ah, 0x41; jne 0x350ed5b4",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B446C",
+          "type": "f32",
+          "expectedBits": "0x41200000",
+          "foundBits": "0x41200000",
+          "found": 10.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "leash-40",
+      "claim": "UpdateNpcDisappear: ENpcDisappear when the master is dead or CalcDist(master) > 40.0",
+      "rva": "0x0E9145",
+      "bytes": "e88bbbffffd81d44232c35dfe0f6c4417547",
+      "bytesRva": "0x0E9140",
+      "immediate": "40.0",
+      "constant": "40.0 (f32 @ VA 0x352C2344)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0E90E7",
+          "bytes": "e8b47a040085c07447",
+          "asm": "call 0x35130ba0; test eax, eax; je 0x350e9137",
+          "ok": true
+        },
+        {
+          "rva": "0x0E9140",
+          "bytes": "e88bbbffffd81d44232c35dfe0f6c4417547",
+          "asm": "call 0x350e4cd0; fcomp dword ptr [0x352c2344]; fnstsw ax; test ah, 0x41; jne 0x350e9199",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352C2344",
+          "type": "f32",
+          "expectedBits": "0x42200000",
+          "foundBits": "0x42200000",
+          "found": 40.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "disappear-refund-0.3",
+      "claim": "CNpcBase::Disappear refunds AddCP(master, 0.3 * the slot's stored (already reduced) cost)",
+      "rva": "0x0E9BBD",
+      "bytes": "d98408c826000051d80d8c7f2b35d91c24e805bc0400",
+      "bytesRva": "0x0E9BB5",
+      "immediate": "0.3",
+      "constant": "0.3 (f32 0x3E99999A @ VA 0x352B7F8C)",
+      "status": "proven",
+      "note": "Disappear also reads Creatures.dat +0x6C (0xE9B8A) but DISCARDS it: the refund uses slot+0x14. A creature killed in combat (Die -> EndCell) is not refunded",
+      "checks": [
+        {
+          "rva": "0x0E9BB5",
+          "bytes": "d98408c826000051d80d8c7f2b35d91c24e805bc0400",
+          "asm": "fld dword ptr [eax + ecx + 0x26c8]; push ecx; fmul dword ptr [0x352b7f8c]; fstp dword ptr [esp]; call 0x351357d0",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B7F8C",
+          "type": "f32",
+          "expectedBits": "0x3E99999A",
+          "foundBits": "0x3E99999A",
+          "found": 0.30000001192092896,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "effect-73-disappear",
+      "claim": "Disappear spawns ESpawnEffect type 73 ('Disappear Npc')",
+      "rva": "0x0E9C74",
+      "bytes": "c744242849000000",
+      "bytesRva": "0x0E9C74",
+      "immediate": "73",
+      "constant": "73 (0x49)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0E9C74",
+          "bytes": "c744242849000000",
+          "asm": "mov dword ptr [esp + 0x28], 0x49",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "effect-72-summon",
+      "claim": "MainLoop_03 spawns ESpawnEffect type 72 ('Summon Npc') when a cell creature appears",
+      "rva": "0x0EF70B",
+      "bytes": "c744241048000000",
+      "bytesRva": "0x0EF70B",
+      "immediate": "72",
+      "constant": "72 (0x48)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0EF70B",
+          "bytes": "c744241048000000",
+          "asm": "mov dword ptr [esp + 0x10], 0x48",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "summon-effect-team-colors",
+      "claim": "The summon effect tint is 0xFF7878FF for a red-team master and 0x9696FFFF otherwise",
+      "rva": "0x0EF618",
+      "bytes": "f7d81bc0250079e16805ffff969689442434",
+      "bytesRva": "0x0EF618",
+      "immediate": "",
+      "constant": "0xFF7878FF red / 0x9696FFFF blue",
+      "status": "proven",
+      "note": "red = 0x9696FFFF + 0x68E17900 (mod 2^32) when IsRedTeam(master)",
+      "checks": [
+        {
+          "rva": "0x0EF618",
+          "bytes": "f7d81bc0250079e16805ffff969689442434",
+          "asm": "neg eax; sbb eax, eax; and eax, 0x68e17900; add eax, 0x9696ffff; mov dword ptr [esp + 0x34], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x0EF636",
+          "bytes": "c7442434ff7878ff",
+          "asm": "mov dword ptr [esp + 0x34], 0xff7878ff",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cp-npc-hit-double",
+      "claim": "A player's hit on an NPC grants AddCP(2*(hpDamage + apDamage)) (CNpcBase::ReceiveDamage)",
+      "rva": "0x0F1319",
+      "bytes": "d94424348bcdd844242cdcc0d95c242c8b44242c50e89d440400",
+      "bytesRva": "0x0F1319",
+      "immediate": "",
+      "constant": "x2 (fadd st0,st0 at 0xF1323)",
+      "status": "proven",
+      "note": "DamageInfo words +2 (HP) and +4 (AP); repeated in the NPC subclasses",
+      "checks": [
+        {
+          "rva": "0x0F12E2",
+          "bytes": "0fb74f020fb75704",
+          "asm": "movzx ecx, word ptr [edi + 2]; movzx edx, word ptr [edi + 4]",
+          "ok": true
+        },
+        {
+          "rva": "0x0F1319",
+          "bytes": "d94424348bcdd844242cdcc0d95c242c8b44242c50e89d440400",
+          "asm": "fld dword ptr [esp + 0x34]; mov ecx, ebp; fadd dword ptr [esp + 0x2c]; fadd st(0), st(0); fstp dword ptr [esp + 0x2c]; mov eax, dword ptr [esp + 0x2c]; push eax; call 0x351357d0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cp-player-hit-0.3",
+      "claim": "A player's hit on an enemy player grants AddCP(0.3*(final hp + ap damage)) (CPlayer::ReceiveDamage)",
+      "rva": "0x153404",
+      "bytes": "d9442428d8442418d80d8c7f2b35d95c24148b4c2414518bcde8b623feff",
+      "bytesRva": "0x1533FC",
+      "immediate": "0.3",
+      "constant": "0.3 (f32 @ VA 0x352B7F8C)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1533FC",
+          "bytes": "d9442428d8442418d80d8c7f2b35d95c24148b4c2414518bcde8b623feff",
+          "asm": "fld dword ptr [esp + 0x28]; fadd dword ptr [esp + 0x18]; fmul dword ptr [0x352b7f8c]; fstp dword ptr [esp + 0x14]; mov ecx, dword ptr [esp + 0x14]; push ecx; mov ecx, ebp; call 0x351357d0",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B7F8C",
+          "type": "f32",
+          "expectedBits": "0x3E99999A",
+          "foundBits": "0x3E99999A",
+          "found": 0.30000001192092896,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cp-combo-window",
+      "claim": "AddHitCount only counts a hit when (now - lastHit) < 2.5 seconds (strictly)",
+      "rva": "0x153D62",
+      "bytes": "d9c0d8a6440b0000d81d98942b35dfe0f6c4057a69",
+      "bytesRva": "0x153D5A",
+      "immediate": "2.5",
+      "constant": "2.5 (f32 @ VA 0x352B9498)",
+      "status": "proven",
+      "note": "no explicit reset when the window lapses was found in this function",
+      "checks": [
+        {
+          "rva": "0x153D5A",
+          "bytes": "d9c0d8a6440b0000d81d98942b35dfe0f6c4057a69",
+          "asm": "fld st(0); fsub dword ptr [esi + 0xb44]; fcomp dword ptr [0x352b9498]; fnstsw ax; test ah, 5; jp 0x35153dd8",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B9498",
+          "type": "f32",
+          "expectedBits": "0x40200000",
+          "foundBits": "0x40200000",
+          "found": 2.5,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cp-combo-bonuses",
+      "claim": "The 4th / 7th / 10th counted hit grants AddCP 100 / 150 / 200",
+      "rva": "0x153D94",
+      "bytes": "83f804ddd87511680000c8428bcee8291afeff",
+      "bytesRva": "0x153D94",
+      "immediate": "100 / 150 / 200",
+      "constant": "4->100.0 (0x42C80000), 7->150.0 (0x43160000), 10->200.0 (0x43480000)",
+      "status": "proven",
+      "note": "damage types 10 and 13 share a counter group (value 10), every other type uses group 1; the group names are unrecovered",
+      "checks": [
+        {
+          "rva": "0x153D94",
+          "bytes": "83f804ddd87511680000c8428bcee8291afeff",
+          "asm": "cmp eax, 4; fstp st(0); jne 0x35153dac; push 0x42c80000; mov ecx, esi; call 0x351357d0",
+          "ok": true
+        },
+        {
+          "rva": "0x153DAC",
+          "bytes": "83f807751168000016438bcee8131afeff",
+          "asm": "cmp eax, 7; jne 0x35153dc2; push 0x43160000; mov ecx, esi; call 0x351357d0",
+          "ok": true
+        },
+        {
+          "rva": "0x153DC2",
+          "bytes": "83f80a751368000048438bcee8fd19feff",
+          "asm": "cmp eax, 0xa; jne 0x35153dda; push 0x43480000; mov ecx, esi; call 0x351357d0",
+          "ok": true
+        },
+        {
+          "rva": "0x153D1D",
+          "bytes": "83ff0a",
+          "asm": "cmp edi, 0xa",
+          "ok": true
+        },
+        {
+          "rva": "0x153D2D",
+          "bytes": "83ff0d",
+          "asm": "cmp edi, 0xd",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cp-death-loss-10pct",
+      "claim": "A player's death does ReduceCP(GetCP() * 0.1)",
+      "rva": "0x15E9E6",
+      "bytes": "e87a21fdffd80dcc492b3551d91c24e8fb6dfdff",
+      "bytesRva": "0x15E9E1",
+      "immediate": "0.1",
+      "constant": "0.1 (f32 0x3DCCCCCD @ VA 0x352B49CC)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x15E9E1",
+          "bytes": "e87a21fdffd80dcc492b3551d91c24e8fb6dfdff",
+          "asm": "call 0x35130b60; fmul dword ptr [0x352b49cc]; push ecx; fstp dword ptr [esp]; call 0x351357f0",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B49CC",
+          "type": "f32",
+          "expectedBits": "0x3DCCCCCD",
+          "foundBits": "0x3DCCCCCD",
+          "found": 0.10000000149011612,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cp-player-kill",
+      "claim": "Killing a player grants the killer AddCP(0.3 * victim MaxHP [+200.0 on a flagged condition])",
+      "rva": "0x15EFCC",
+      "bytes": "8b44245885c0740ed9442428d8059c942b35d95c242885ff744b8b542428528bcfe8ff67fdff",
+      "bytesRva": "0x15EFAB",
+      "immediate": "0.3 / 200.0",
+      "constant": "0.3 (VA 0x352B7F8C) and +200.0 (f32 @ VA 0x352B949C)",
+      "status": "proven",
+      "note": "what the +200 flag at [esp+0x58] means (gold-sword holder?) is not decoded",
+      "checks": [
+        {
+          "rva": "0x15EF80",
+          "bytes": "ff9254010000d80d8c7f2b35",
+          "asm": "call dword ptr [edx + 0x154]; fmul dword ptr [0x352b7f8c]",
+          "ok": true
+        },
+        {
+          "rva": "0x15EFAB",
+          "bytes": "8b44245885c0740ed9442428d8059c942b35d95c242885ff744b8b542428528bcfe8ff67fdff",
+          "asm": "mov eax, dword ptr [esp + 0x58]; test eax, eax; je 0x3515efc1; fld dword ptr [esp + 0x28]; fadd dword ptr [0x352b949c]; fstp dword ptr [esp + 0x28]; test edi, edi; je 0x3515f010; mov edx, dword ptr [esp + 0x28]; push edx; mov ecx, edi; call 0x351357d0",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B7F8C",
+          "type": "f32",
+          "expectedBits": "0x3E99999A",
+          "foundBits": "0x3E99999A",
+          "found": 0.30000001192092896,
+          "ok": true
+        },
+        {
+          "va": "0x352B949C",
+          "type": "f32",
+          "expectedBits": "0x43480000",
+          "foundBits": "0x43480000",
+          "found": 200.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cp-npc-kill-reward",
+      "claim": "CNpcBase::Die grants AddCP(Creatures.dat column +0x60 at the victim's level) to the killer",
+      "rva": "0x0EE50A",
+      "bytes": "8d4402608b50046a018d4c243c5152ff15d8322b358bc8e8cea1f1ff0fb744243889442454db442454d95c24548b4c2454518bcfe8c1720400",
+      "bytesRva": "0x0EE4D6",
+      "immediate": "",
+      "constant": "column +0x60 (cp_reward); AddCP call at 0xEE50A",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0EE4D6",
+          "bytes": "8d4402608b50046a018d4c243c5152ff15d8322b358bc8e8cea1f1ff0fb744243889442454db442454d95c24548b4c2454518bcfe8c1720400",
+          "asm": "lea eax, [edx + eax + 0x60]; mov edx, dword ptr [eax + 4]; push 1; lea ecx, [esp + 0x3c]; push ecx; push edx; call dword ptr [0x352b32d8]; mov ecx, eax; call 0x350086c0; movzx eax, word ptr [esp + 0x38]; mov dword ptr [esp + 0x54], eax; fild dword ptr [esp + 0x54]; fstp dword ptr [esp + 0x54]; mov ecx, dword ptr [esp + 0x54]; push ecx; mov ecx, edi; call 0x351357d0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "cp-mapitem-pickup",
+      "claim": "Picking a CP map item (type 1) grants AddCP(item+0x374); type 0 heals HP instead (CMapItem 0xC0E50 and the CBoxItem site 0x2BECD)",
+      "rva": "0x0C0E70",
+      "bytes": "8b816403000083e800741548752a8b8174030000508bcee85b490700",
+      "bytesRva": "0x0C0E59",
+      "immediate": "",
+      "constant": "item field +0x374; type at +0x364",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C0E59",
+          "bytes": "8b816403000083e800741548752a8b8174030000508bcee85b490700",
+          "asm": "mov eax, dword ptr [ecx + 0x364]; sub eax, 0; je 0x350c0e79; dec eax; jne 0x350c0e91; mov eax, dword ptr [ecx + 0x374]; push eax; mov ecx, esi; call 0x351357d0",
+          "ok": true
+        },
+        {
+          "rva": "0x02BEC4",
+          "bytes": "8b8774030000508bcee8fe981000",
+          "asm": "mov eax, dword ptr [edi + 0x374]; push eax; mov ecx, esi; call 0x351357d0",
+          "ok": true
+        },
+        {
+          "rva": "0x0C0E70",
+          "bytes": "e85b490700",
+          "asm": "call 0x351357d0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "battle-mode-0.65",
+      "claim": "SetStateData scales creature max HP and max AP by 0.65 when FieldInfo+0x1A3 is 2, 3 or 4",
+      "rva": "0x0E92B6",
+      "bytes": "db442410dc0d480b2d35",
+      "bytesRva": "0x0E92B2",
+      "immediate": "0.65",
+      "constant": "0.65 (f64 @ VA 0x352D0B48)",
+      "status": "proven",
+      "note": "the mode NAMES behind 2/3/4 are inferred; the values and branch are proven",
+      "checks": [
+        {
+          "rva": "0x0E9224",
+          "bytes": "0fb680a301000083f8027447",
+          "asm": "movzx eax, byte ptr [eax + 0x1a3]; cmp eax, 2; je 0x350e9277",
+          "ok": true
+        },
+        {
+          "rva": "0x0E9230",
+          "bytes": "83f803744283f804743d",
+          "asm": "cmp eax, 3; je 0x350e9277; cmp eax, 4; je 0x350e9277",
+          "ok": true
+        },
+        {
+          "rva": "0x0E92B2",
+          "bytes": "db442410dc0d480b2d35",
+          "asm": "fild dword ptr [esp + 0x10]; fmul qword ptr [0x352d0b48]",
+          "ok": true
+        },
+        {
+          "rva": "0x0E92F7",
+          "bytes": "db442410dc0d480b2d35",
+          "asm": "fild dword ptr [esp + 0x10]; fmul qword ptr [0x352d0b48]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352D0B48",
+          "type": "f64",
+          "expectedBits": "0x3FE4CCCCCCCCCCCD",
+          "foundBits": "0x3FE4CCCCCCCCCCCD",
+          "found": 0.65,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "creatures-column-destinations",
+      "claim": "CNpcNak1's SetDefaultProperties copies Creatures.dat columns +0x34/+0x38/+0x3C/+0x40/+0x44/+0x48/+0x4C/+0x50/+0x58 to CNpcBase +0x580/+0x56C/+0x574/+0x588/+0x584/+0x570/+0x578/+0x58C/+0x7DC",
+      "rva": "0x117DAE",
+      "bytes": "8b4407388bce89866c050000",
+      "bytesRva": "0x117DAE",
+      "immediate": "",
+      "constant": "+0x580 outer range, +0x56C/+0x570 speeds, +0x588 cooldown",
+      "status": "proven",
+      "note": "the same field copies are present in every creature class body",
+      "checks": [
+        {
+          "rva": "0x117DAE",
+          "bytes": "8b4407388bce89866c050000",
+          "asm": "mov eax, dword ptr [edi + eax + 0x38]; mov ecx, esi; mov dword ptr [esi + 0x56c], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x117DCC",
+          "bytes": "8b4c073c898e74050000",
+          "asm": "mov ecx, dword ptr [edi + eax + 0x3c]; mov dword ptr [esi + 0x574], ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x117DEA",
+          "bytes": "8b5407488bce899670050000",
+          "asm": "mov edx, dword ptr [edi + eax + 0x48]; mov ecx, esi; mov dword ptr [esi + 0x570], edx",
+          "ok": true
+        },
+        {
+          "rva": "0x117E08",
+          "bytes": "8b44074c8bce898678050000",
+          "asm": "mov eax, dword ptr [edi + eax + 0x4c]; mov ecx, esi; mov dword ptr [esi + 0x578], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x117E41",
+          "bytes": "8b4c0734898e80050000",
+          "asm": "mov ecx, dword ptr [edi + eax + 0x34]; mov dword ptr [esi + 0x580], ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x117E5F",
+          "bytes": "8b5407448bce",
+          "asm": "mov edx, dword ptr [edi + eax + 0x44]; mov ecx, esi",
+          "ok": true
+        },
+        {
+          "rva": "0x117E7D",
+          "bytes": "8b4407508bce89868c050000",
+          "asm": "mov eax, dword ptr [edi + eax + 0x50]; mov ecx, esi; mov dword ptr [esi + 0x58c], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x117E9B",
+          "bytes": "8b4c0740898e88050000",
+          "asm": "mov ecx, dword ptr [edi + eax + 0x40]; mov dword ptr [esi + 0x588], ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x117EB9",
+          "bytes": "8b5407585f8996dc070000",
+          "asm": "mov edx, dword ptr [edi + eax + 0x58]; pop edi; mov dword ptr [esi + 0x7dc], edx",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "speed-consumer",
+      "claim": "SetSpeedsToDesiredPosition is the consumer of the speed/turn fields: +0x56C/+0x574 or +0x570/+0x578 are copied to +0x5A0 (move speed) and +0x5A4 (turn speed)",
+      "rva": "0x0EA6BB",
+      "bytes": "8b866c0500008b96740500008986a00500008996a4050000",
+      "bytesRva": "0x0EA6BB",
+      "immediate": "",
+      "constant": "+0x56C->+0x5A0, +0x574->+0x5A4 | +0x570->+0x5A0, +0x578->+0x5A4",
+      "status": "proven",
+      "note": "which branch is taken (inner<dist<outer vs dist>=outer) is a reading of 0xEA660..0xEA6D5, not a byte-level fact; the walk/run naming is reconstructed",
+      "checks": [
+        {
+          "rva": "0x0EA6BB",
+          "bytes": "8b866c0500008b96740500008986a00500008996a4050000",
+          "asm": "mov eax, dword ptr [esi + 0x56c]; mov edx, dword ptr [esi + 0x574]; mov dword ptr [esi + 0x5a0], eax; mov dword ptr [esi + 0x5a4], edx",
+          "ok": true
+        },
+        {
+          "rva": "0x0EA6D5",
+          "bytes": "8b86700500008986a00500008b96780500008996a4050000eb3c",
+          "asm": "mov eax, dword ptr [esi + 0x570]; mov dword ptr [esi + 0x5a0], eax; mov edx, dword ptr [esi + 0x578]; mov dword ptr [esi + 0x5a4], edx; jmp 0x350ea72b",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-use-event-types",
+      "claim": "The CPlayer::Use*Potion hooks called by the Lua potion scripts only raise EUsePotion with type 0 HP, 1 Steam, 2 Horro1, 3 Horro2, 4 AP, 5 Scouter, 6 CP, 7 Chaos (chaos gauge argument 2)",
+      "rva": "0x135445",
+      "bytes": "c744241407000000c744241802000000",
+      "bytesRva": "0x135445",
+      "immediate": "",
+      "constant": "EUsePotion type 0..7; UseChaosPotion argument 2",
+      "status": "proven",
+      "note": "exports: UseHPPotion 0x135180, UseSteamPotion 0x1351E0, UseHorroPotion1/2 0x135250/0x1352C0, UseAPPotion 0x135330, UseCPPotion 0x1353A0, UseChaosPotion 0x135410, UseScouterPotion 0x1408D0; the event CONSUMERS (durations, bonuses) are not decoded",
+      "checks": [
+        {
+          "rva": "0x1351A4",
+          "bytes": "33c08944241c8944240c",
+          "asm": "xor eax, eax; mov dword ptr [esp + 0x1c], eax; mov dword ptr [esp + 0xc], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x135215",
+          "bytes": "c744241401000000",
+          "asm": "mov dword ptr [esp + 0x14], 1",
+          "ok": true
+        },
+        {
+          "rva": "0x135285",
+          "bytes": "c744241402000000",
+          "asm": "mov dword ptr [esp + 0x14], 2",
+          "ok": true
+        },
+        {
+          "rva": "0x1352F5",
+          "bytes": "c744241403000000",
+          "asm": "mov dword ptr [esp + 0x14], 3",
+          "ok": true
+        },
+        {
+          "rva": "0x135365",
+          "bytes": "c744241404000000",
+          "asm": "mov dword ptr [esp + 0x14], 4",
+          "ok": true
+        },
+        {
+          "rva": "0x1353D5",
+          "bytes": "c744241406000000",
+          "asm": "mov dword ptr [esp + 0x14], 6",
+          "ok": true
+        },
+        {
+          "rva": "0x135445",
+          "bytes": "c744241407000000c744241802000000",
+          "asm": "mov dword ptr [esp + 0x14], 7; mov dword ptr [esp + 0x18], 2",
+          "ok": true
+        },
+        {
+          "rva": "0x140906",
+          "bytes": "c744241c05000000",
+          "asm": "mov dword ptr [esp + 0x1c], 5",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "items-name-16",
+      "claim": "CConstItemData::Initialize copies the item name with strncpy(dst, src, 16)",
+      "rva": "0x2278EE",
+      "bytes": "6a108d8c24cc100000518d9424a007000052ffd783c40c",
+      "bytesRva": "0x2278EE",
+      "immediate": "",
+      "constant": "16 bytes",
+      "status": "proven",
+      "note": "names longer than 16 bytes are truncated (44 items)",
+      "checks": [
+        {
+          "rva": "0x2278EE",
+          "bytes": "6a108d8c24cc100000518d9424a007000052ffd783c40c",
+          "asm": "push 0x10; lea ecx, [esp + 0x10cc]; push ecx; lea edx, [esp + 0x7a0]; push edx; call edi; add esp, 0xc",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "items-category-branches",
+      "claim": "Initialize branches on the category byte: 10 = SET reads 8 x u16 member ids, 12 = POTION keeps 4 stats",
+      "rva": "0x227AA3",
+      "bytes": "8a8424b60700003c0a7530",
+      "bytesRva": "0x227AA3",
+      "immediate": "",
+      "constant": "cmp al,0xA (set) / cmp al,0xC (potion); 8-iteration u16 loop",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x227AA3",
+          "bytes": "8a8424b60700003c0a7530",
+          "asm": "mov al, byte ptr [esp + 0x7b6]; cmp al, 0xa; jne 0x35227ade",
+          "ok": true
+        },
+        {
+          "rva": "0x227AD4",
+          "bytes": "83fe087cd7",
+          "asm": "cmp esi, 8; jl 0x35227ab0",
+          "ok": true
+        },
+        {
+          "rva": "0x227ADE",
+          "bytes": "3c0c8d4c241c0f85bb000000",
+          "asm": "cmp al, 0xc; lea ecx, [esp + 0x1c]; jne 0x35227ba5",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-0",
+      "claim": "CNpcNak1 (creature index 0) writes AI inner range 1.0 to CNpcBase+0x57C",
+      "rva": "0x117E25",
+      "bytes": "c7867c0500000000803f",
+      "bytesRva": "0x117E25",
+      "immediate": "1.0",
+      "constant": "1.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x117D49",
+          "bytes": "c7864c3800000000000089be10060000",
+          "asm": "CNpcNak1::SetDefaultProperties body stores creature index 0 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x117E25",
+          "bytes": "c7867c0500000000803f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f800000   ; inner range = 1.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-1",
+      "claim": "CNpcPanzer1 (creature index 1) writes AI inner range 2.0 to CNpcBase+0x57C",
+      "rva": "0x11B971",
+      "bytes": "c7867c05000000000040",
+      "bytesRva": "0x11B971",
+      "immediate": "2.0",
+      "constant": "2.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x11B8A3",
+          "bytes": "b8010000005789864c38000089861006",
+          "asm": "CNpcPanzer1::SetDefaultProperties body stores creature index 1 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x11B971",
+          "bytes": "c7867c05000000000040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40000000   ; inner range = 2.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-2",
+      "claim": "CNpcCrossBow1 (creature index 2) writes AI inner range 0.5 to CNpcBase+0x57C",
+      "rva": "0x0F8250",
+      "bytes": "c7867c0500000000003f",
+      "bytesRva": "0x0F8250",
+      "immediate": "0.5",
+      "constant": "0.5 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column; the earlier 2.0 write is overwritten by the final 0.5 write",
+      "checks": [
+        {
+          "rva": "0x0F80D4",
+          "bytes": "bf0200000089be4c38000089be100600",
+          "asm": "CNpcCrossBow1::SetDefaultProperties body stores creature index 2 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x0F81B1",
+          "bytes": "c7867c05000000000040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40000000   ; inner range = 2.0",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8250",
+          "bytes": "c7867c0500000000003f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f000000   ; inner range = 0.5",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-3",
+      "claim": "CNpcBlazer1 (creature index 3) writes AI inner range 5.0 to CNpcBase+0x57C",
+      "rva": "0x111285",
+      "bytes": "c7867c0500000000a040",
+      "bytesRva": "0x111285",
+      "immediate": "5.0",
+      "constant": "5.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x1111B5",
+          "bytes": "c7864c38000003000000c78610060000",
+          "asm": "CNpcBlazer1::SetDefaultProperties body stores creature index 3 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x111285",
+          "bytes": "c7867c0500000000a040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40a00000   ; inner range = 5.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-4",
+      "claim": "CNpcGolem1 (creature index 4) writes AI inner range 3.0 to CNpcBase+0x57C",
+      "rva": "0x106461",
+      "bytes": "c7867c05000000004040",
+      "bytesRva": "0x106461",
+      "immediate": "3.0",
+      "constant": "3.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x106393",
+          "bytes": "b8040000005789864c38000089861006",
+          "asm": "CNpcGolem1::SetDefaultProperties body stores creature index 4 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x106461",
+          "bytes": "c7867c05000000004040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40400000   ; inner range = 3.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-5",
+      "claim": "CNpcSoulCannon1 (creature index 5) writes AI inner range 1.0 to CNpcBase+0x57C",
+      "rva": "0x12091E",
+      "bytes": "c7867c0500000000803f",
+      "bytesRva": "0x12091E",
+      "immediate": "1.0",
+      "constant": "1.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x12084E",
+          "bytes": "c7864c38000005000000c78610060000",
+          "asm": "CNpcSoulCannon1::SetDefaultProperties body stores creature index 5 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x12091E",
+          "bytes": "c7867c0500000000803f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f800000   ; inner range = 1.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-6",
+      "claim": "CNpcLongBow1 (creature index 6) writes AI inner range 0.0 to CNpcBase+0x57C",
+      "rva": "0x10E43E",
+      "bytes": "89be7c050000",
+      "bytesRva": "0x10E43E",
+      "immediate": "0.0",
+      "constant": "0.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column; value is the zero held in edi",
+      "checks": [
+        {
+          "rva": "0x10E35A",
+          "bytes": "c7864c3800000600000089be10060000",
+          "asm": "CNpcLongBow1::SetDefaultProperties body stores creature index 6 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x10E43E",
+          "bytes": "89be7c050000",
+          "asm": "mov dword ptr [esi + 0x57c], edi   ; inner range = 0.0",
+          "ok": true
+        },
+        {
+          "rva": "0x10E3A4",
+          "bytes": "33ff",
+          "asm": "xor edi, edi   ; edi = 0 is later stored as the inner range",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-7",
+      "claim": "CNpcTaurus1 (creature index 7) writes AI inner range 1.0 to CNpcBase+0x57C",
+      "rva": "0x126194",
+      "bytes": "c7867c0500000000803f",
+      "bytesRva": "0x126194",
+      "immediate": "1.0",
+      "constant": "1.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x1260C4",
+          "bytes": "c7864c38000007000000c78610060000",
+          "asm": "CNpcTaurus1::SetDefaultProperties body stores creature index 7 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x126194",
+          "bytes": "c7867c0500000000803f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f800000   ; inner range = 1.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-8",
+      "claim": "CNpcIceWind1 (creature index 8) writes AI inner range 5.0 to CNpcBase+0x57C",
+      "rva": "0x10A795",
+      "bytes": "c7867c0500000000a040",
+      "bytesRva": "0x10A795",
+      "immediate": "5.0",
+      "constant": "5.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x10A6C5",
+          "bytes": "c7864c38000008000000c78610060000",
+          "asm": "CNpcIceWind1::SetDefaultProperties body stores creature index 8 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x10A795",
+          "bytes": "c7867c0500000000a040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40a00000   ; inner range = 5.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-9",
+      "claim": "CNpcDragon1 (creature index 9) writes AI inner range 10.0 to CNpcBase+0x57C",
+      "rva": "0x0FC384",
+      "bytes": "c7867c05000000002041",
+      "bytesRva": "0x0FC384",
+      "immediate": "10.0",
+      "constant": "10.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x0FC2B4",
+          "bytes": "c7864c38000009000000c78610060000",
+          "asm": "CNpcDragon1::SetDefaultProperties body stores creature index 9 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x0FC384",
+          "bytes": "c7867c05000000002041",
+          "asm": "mov dword ptr [esi + 0x57c], 0x41200000   ; inner range = 10.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-13",
+      "claim": "CNpcNak3 (creature index 13) writes AI inner range 1.0 to CNpcBase+0x57C",
+      "rva": "0x118565",
+      "bytes": "c7867c0500000000803f",
+      "bytesRva": "0x118565",
+      "immediate": "1.0",
+      "constant": "1.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x118489",
+          "bytes": "c7864c3800000d00000089be10060000",
+          "asm": "CNpcNak3::SetDefaultProperties body stores creature index 13 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x118565",
+          "bytes": "c7867c0500000000803f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f800000   ; inner range = 1.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-15",
+      "claim": "CNpcPanzer2 (creature index 15) writes AI inner range 2.0 to CNpcBase+0x57C",
+      "rva": "0x11BCD4",
+      "bytes": "c7867c05000000000040",
+      "bytesRva": "0x11BCD4",
+      "immediate": "2.0",
+      "constant": "2.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x11BC04",
+          "bytes": "c7864c3800000f000000c78610060000",
+          "asm": "CNpcPanzer2::SetDefaultProperties body stores creature index 15 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x11BCD4",
+          "bytes": "c7867c05000000000040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40000000   ; inner range = 2.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-16",
+      "claim": "CNpcPanzer3 (creature index 16) writes AI inner range 2.0 to CNpcBase+0x57C",
+      "rva": "0x11C034",
+      "bytes": "c7867c05000000000040",
+      "bytesRva": "0x11C034",
+      "immediate": "2.0",
+      "constant": "2.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x11BF64",
+          "bytes": "c7864c38000010000000c78610060000",
+          "asm": "CNpcPanzer3::SetDefaultProperties body stores creature index 16 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x11C034",
+          "bytes": "c7867c05000000000040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40000000   ; inner range = 2.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-18",
+      "claim": "CNpcCrossBow2 (creature index 18) writes AI inner range 0.5 to CNpcBase+0x57C",
+      "rva": "0x0F85B4",
+      "bytes": "c7867c0500000000003f",
+      "bytesRva": "0x0F85B4",
+      "immediate": "0.5",
+      "constant": "0.5 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column; the earlier 2.0 write is overwritten by the final 0.5 write",
+      "checks": [
+        {
+          "rva": "0x0F8439",
+          "bytes": "c7864c3800001200000089be10060000",
+          "asm": "CNpcCrossBow2::SetDefaultProperties body stores creature index 18 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8515",
+          "bytes": "c7867c05000000000040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40000000   ; inner range = 2.0",
+          "ok": true
+        },
+        {
+          "rva": "0x0F85B4",
+          "bytes": "c7867c0500000000003f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f000000   ; inner range = 0.5",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-21",
+      "claim": "CNpcBlazer2 (creature index 21) writes AI inner range 5.0 to CNpcBase+0x57C",
+      "rva": "0x111615",
+      "bytes": "c7867c0500000000a040",
+      "bytesRva": "0x111615",
+      "immediate": "5.0",
+      "constant": "5.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x111545",
+          "bytes": "c7864c38000015000000c78610060000",
+          "asm": "CNpcBlazer2::SetDefaultProperties body stores creature index 21 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x111615",
+          "bytes": "c7867c0500000000a040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40a00000   ; inner range = 5.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-22",
+      "claim": "CNpcBlazer3 (creature index 22) writes AI inner range 5.0 to CNpcBase+0x57C",
+      "rva": "0x111EE5",
+      "bytes": "c7867c0500000000a040",
+      "bytesRva": "0x111EE5",
+      "immediate": "5.0",
+      "constant": "5.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x111E15",
+          "bytes": "c7864c38000016000000c78610060000",
+          "asm": "CNpcBlazer3::SetDefaultProperties body stores creature index 22 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x111EE5",
+          "bytes": "c7867c0500000000a040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40a00000   ; inner range = 5.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-25",
+      "claim": "CNpcGolem3 (creature index 25) writes AI inner range 3.0 to CNpcBase+0x57C",
+      "rva": "0x106CA4",
+      "bytes": "c7867c05000000004040",
+      "bytesRva": "0x106CA4",
+      "immediate": "3.0",
+      "constant": "3.0 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x106BD4",
+          "bytes": "c7864c38000019000000c78610060000",
+          "asm": "CNpcGolem3::SetDefaultProperties body stores creature index 25 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x106CA4",
+          "bytes": "c7867c05000000004040",
+          "asm": "mov dword ptr [esi + 0x57c], 0x40400000   ; inner range = 3.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "inner-range-33",
+      "claim": "CNpcTaurus2 (creature index 33) writes AI inner range 0.9 to CNpcBase+0x57C",
+      "rva": "0x1264F4",
+      "bytes": "c7867c0500006666663f",
+      "bytesRva": "0x1264F4",
+      "immediate": "0.9",
+      "constant": "0.9 (this+0x57C)",
+      "status": "proven",
+      "note": "inner range is a class-code immediate, not a Creatures.dat column",
+      "checks": [
+        {
+          "rva": "0x126424",
+          "bytes": "c7864c38000021000000c78610060000",
+          "asm": "CNpcTaurus2::SetDefaultProperties body stores creature index 33 in this+0x384C",
+          "ok": true
+        },
+        {
+          "rva": "0x1264F4",
+          "bytes": "c7867c0500006666663f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f666666   ; inner range = 0.9",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}

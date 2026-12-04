@@ -1,0 +1,1874 @@
+{
+  "schema": "rakion.deathmatch-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_deathmatch_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "entitiesmp.dll code section decoded in memory with tools/static_pe_unpack.py (--filter call-jump --filter-marker 0x4A); .rdata read in clear; no code executed",
+  "dll": {
+    "path": "app/Bin/entitiesmp.dll",
+    "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "bytes": 1684480
+  },
+  "codeSection": {
+    "rva": "0x1000",
+    "bytes": 2826240,
+    "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+  },
+  "rdataSection": {
+    "rva": "0x2B3000",
+    "bytes": 831488,
+    "sha256": "8d3bd8ca9e04751b30187caf4d3391b2084941d754c7816635e8762659d5eeda",
+    "storedInClear": true
+  },
+  "summary": {
+    "total": 37,
+    "proven": 37,
+    "notReproduced": 0,
+    "dataOk": true
+  },
+  "claims": [
+    {
+      "id": "msgmgr-ten-slots",
+      "claim": "CMessageManager keeps ten static 0x3C-byte message slots (VA 0x353A1818..0x353A1A70); AddMessage (0xC6BC0) shifts every slot one place older and writes the new message into slot 0 (active=1, state=0, row=0, bar file, title file, text)",
+      "rva": "0x0C6A01",
+      "fidelity": "source-backed",
+      "constant": "10 slots x 0x3C",
+      "status": "proven",
+      "note": "slot layout: +0 active, +4 state, +8 row, +0xC start time, +0x10 bar CTFileName, +0x18 bar alpha, +0x1C/+0x20 bar x/y, +0x24 title CTFileName, +0x2C title alpha, +0x30/+0x34 title x/y, +0x38 text (copy operator 0xC7BC0); Death passes the BG_* file first, then Msg_* (stack order at 0x15F158)",
+      "checks": [
+        {
+          "rva": "0x0C6A00",
+          "bytes": "56be18183a358bcee8b310000083c63c81fe701a3a357cee",
+          "asm": "push esi; mov esi, 0x353a1818; mov ecx, esi; call 0x350c7ac0; add esi, 0x3c; cmp esi, 0x353a1a70; jl 0x350c6a06",
+          "ok": true
+        },
+        {
+          "rva": "0x0C6C00",
+          "bytes": "b9341a3a358d71c456e8b20f00008bce81f918183a357fed8d44241450b928183a35c70518183a3501000000c7051c183a3500000000c70520183a3500000000ff151c342b358d4c241c",
+          "asm": "mov ecx, 0x353a1a34; lea esi, [ecx - 0x3c]; push esi; call 0x350c7bc0; mov ecx, esi; cmp ecx, 0x353a1818; jg 0x350c6c05; lea eax, [esp + 0x14]; push eax; mov ecx, 0x353a1828; mov dword ptr [0x353a1818], 1; mov dword ptr [0x353a181c], 0; mov dword ptr [0x353a1820], 0; call dword ptr [0x352b341c]; lea ecx, [esp + 0x1c]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-full-drop",
+      "claim": "While slot 9 is still active a new message is dropped with only a console warning",
+      "rva": "0x0C6BD6",
+      "fidelity": "source-backed",
+      "constant": "slot 9 active flag VA 0x353A1A34",
+      "status": "proven",
+      "note": "the CPrintF text is the EUC-KR '[warning] message slot exceeded!' string",
+      "checks": [
+        {
+          "rva": "0x0C6BD6",
+          "bytes": "a1341a3a3585c0c744240c0200000074196a0468b4de2c35ff1548302b3550ff1580332b3583c40ceb7a",
+          "asm": "mov eax, dword ptr [0x353a1a34]; test eax, eax; mov dword ptr [esp + 0xc], 2; je 0x350c6c00; push 4; push 0x352cdeb4; call dword ptr [0x352b3048]; push eax; call dword ptr [0x352b3380]; add esp, 0xc; jmp 0x350c6c7a",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CDEB4",
+          "type": "bytes",
+          "expected": "455452535bb0e6b0ed5d20b8debdc3c1f620bdbdb7d420c3cab0fa21200a",
+          "found": "455452535bb0e6b0ed5d20b8debdc3c1f620bdbdb7d420c3cab0fa21200a",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-texture-prefix",
+      "claim": "Message textures are loaded from 'TexturesSV\\UI\\GameMessage\\' + the stored file name",
+      "rva": "0x295195",
+      "fidelity": "source-backed",
+      "constant": "static CTString VA 0x353A1814",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x295190",
+          "bytes": "68e4df2c35b914183a35ff1530302b35",
+          "asm": "push 0x352cdfe4; mov ecx, 0x353a1814; call dword ptr [0x352b3030]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CDFE4",
+          "type": "cstr",
+          "expected": "TexturesSV\\UI\\GameMessage\\",
+          "found": "TexturesSV\\UI\\GameMessage\\",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-enter",
+      "claim": "State 0 waits until slot index 9, an inactive next slot, or a next slot past state 1; it then enters state 1 at y=(H-0xC0)/H with the bar at x 0.6 and the title at x 0.02, and every older active slot moves down one row",
+      "rva": "0x0C75E3",
+      "fidelity": "source-backed",
+      "constant": "0xC0 px, 0.6, 0.02",
+      "status": "proven",
+      "note": "0.6 = imm32 0x3F19999A, 0.02 = imm32 0x3CA3D70A",
+      "checks": [
+        {
+          "rva": "0x0C7400",
+          "bytes": "8bf36bf63c398e18183a350f84720200008b861c183a352bc10f849e010000480f8426010000480f8556020000",
+          "asm": "mov esi, ebx; imul esi, esi, 0x3c; cmp dword ptr [esi + 0x353a1818], ecx; je 0x350c7683; mov eax, dword ptr [esi + 0x353a181c]; sub eax, ecx; je 0x350c75bd; dec eax; je 0x350c754c; dec eax; jne 0x350c7683",
+          "ok": true
+        },
+        {
+          "rva": "0x0C75BD",
+          "bytes": "83fb09898e30183a35898e44183a357415398e54183a35740d83be58183a35010f8ea00000008bcfc7861c183a3501000000ff1574372b352dc0000000",
+          "asm": "cmp ebx, 9; mov dword ptr [esi + 0x353a1830], ecx; mov dword ptr [esi + 0x353a1844], ecx; je 0x350c75e3; cmp dword ptr [esi + 0x353a1854], ecx; je 0x350c75e3; cmp dword ptr [esi + 0x353a1858], 1; jle 0x350c7683; mov ecx, edi; mov dword ptr [esi + 0x353a181c], 1; call dword ptr [0x352b3774]; sub eax, 0xc0",
+          "ok": true
+        },
+        {
+          "rva": "0x0C7608",
+          "bytes": "ff1574372b3589442424db442424c74424349a99193f8b542434899634183a35d87c2420c744242c0ad7a33c8b4c242c898e48183a35d9542438d95c24308b4424388b542430898638183a358d430183f80a89964c183a35",
+          "asm": "call dword ptr [0x352b3774]; mov dword ptr [esp + 0x24], eax; fild dword ptr [esp + 0x24]; mov dword ptr [esp + 0x34], 0x3f19999a; mov edx, dword ptr [esp + 0x34]; mov dword ptr [esi + 0x353a1834], edx; fdivr dword ptr [esp + 0x20]; mov dword ptr [esp + 0x2c], 0x3ca3d70a; mov ecx, dword ptr [esp + 0x2c]; mov dword ptr [esi + 0x353a1848], ecx; fst dword ptr [esp + 0x38]; fstp dword ptr [esp + 0x30]; mov eax, dword ptr [esp + 0x38]; mov edx, dword ptr [esp + 0x30]; mov dword ptr [esi + 0x353a1838], eax; lea eax, [ebx + 1]; cmp eax, 0xa; mov dword ptr [esi + 0x353a184c], edx",
+          "ok": true
+        },
+        {
+          "rva": "0x0C7662",
+          "bytes": "6bc03c0520183a358d9b000000008b48f885c97402ff0083c03c3d781a3a357ced",
+          "asm": "imul eax, eax, 0x3c; add eax, 0x353a1820; lea ebx, [ebx]; mov ecx, dword ptr [eax - 8]; test ecx, ecx; je 0x350c7679; inc dword ptr [eax]; add eax, 0x3c; cmp eax, 0x353a1a78; jl 0x350c7670",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-slide-in",
+      "claim": "State 1: bar alpha += dt and bar x -= 1.5*dt; once x < 0.02 the slot timestamps, snaps to 0.02 and enters state 2",
+      "rva": "0x0C755C",
+      "fidelity": "source-backed",
+      "constant": "1.5 per second, stop at 0.02",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C754C",
+          "bytes": "d9442410d88630183a35d99e30183a35d9442410d80d3c9d2b35d8ae34183a35d99e34183a35d98634183a35d81d54eb2b35dfe0f6c4050f8afa000000a180302b358b0de8322b35c7861c183a35020000008b00d94010d809d8400cd99e24183a35c78634183a350ad7a33c",
+          "asm": "fld dword ptr [esp + 0x10]; fadd dword ptr [esi + 0x353a1830]; fstp dword ptr [esi + 0x353a1830]; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352b9d3c]; fsubr dword ptr [esi + 0x353a1834]; fstp dword ptr [esi + 0x353a1834]; fld dword ptr [esi + 0x353a1834]; fcomp dword ptr [0x352beb54]; fnstsw ax; test ah, 5; jp 0x350c7683; mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [0x352b32e8]; mov dword ptr [esi + 0x353a181c], 2; mov eax, dword ptr [eax]; fld dword ptr [eax + 0x10]; fmul dword ptr [ecx]; fadd dword ptr [eax + 0xc]; fstp dword ptr [esi + 0x353a1824]; mov dword ptr [esi + 0x353a1834], 0x3ca3d70a",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B9D3C",
+          "type": "f32",
+          "expectedBits": "0x3FC00000",
+          "foundBits": "0x3FC00000",
+          "found": 1.5,
+          "ok": true
+        },
+        {
+          "va": "0x352BEB54",
+          "type": "f32",
+          "expectedBits": "0x3CA3D70A",
+          "foundBits": "0x3CA3D70A",
+          "found": 0.019999999552965164,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-rise",
+      "claim": "State 2 row target y = (H-0xDE)/H - row*47/H; bar and title rise 0.14*dt and snap to the target",
+      "rva": "0x0C742D",
+      "fidelity": "source-backed",
+      "constant": "0xDE px base, 47 px rows, 0.14 per second",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C742D",
+          "bytes": "8bcfff1574372b3589442424db4424248bcfd83de0df2c35d95c241cff1574372b352dde00000089442424db4424248bcfd95c2420ff1574372b3589442424db4424248b8620183a3589442424d87c2420db442424d84c241cdee9d89638183a35dfe0f6c4057a28d9442410d80ddcdf2c35d98638183a35d8e1d99e38183a35d9864c183a35d8e1d99e4c183a35ddd8d89638183a35dfe0f6c401750ed99638183a35d99e4c183a35eb02ddd8",
+          "asm": "mov ecx, edi; call dword ptr [0x352b3774]; mov dword ptr [esp + 0x24], eax; fild dword ptr [esp + 0x24]; mov ecx, edi; fdivr dword ptr [0x352cdfe0]; fstp dword ptr [esp + 0x1c]; call dword ptr [0x352b3774]; sub eax, 0xde; mov dword ptr [esp + 0x24], eax; fild dword ptr [esp + 0x24]; mov ecx, edi; fstp dword ptr [esp + 0x20]; call dword ptr [0x352b3774]; mov dword ptr [esp + 0x24], eax; fild dword ptr [esp + 0x24]; mov eax, dword ptr [esi + 0x353a1820]; mov dword ptr [esp + 0x24], eax; fdivr dword ptr [esp + 0x20]; fild dword ptr [esp + 0x24]; fmul dword ptr [esp + 0x1c]; fsubp st(1); fcom dword ptr [esi + 0x353a1838]; fnstsw ax; test ah, 5; jp 0x350c74bd; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352cdfdc]; fld dword ptr [esi + 0x353a1838]; fsub st(1); fstp dword ptr [esi + 0x353a1838]; fld dword ptr [esi + 0x353a184c]; fsub st(1); fstp dword ptr [esi + 0x353a184c]; fstp st(0); fcom dword ptr [esi + 0x353a1838]; fnstsw ax; test ah, 1; jne 0x350c74d8; fst dword ptr [esi + 0x353a1838]; fstp dword ptr [esi + 0x353a184c]; jmp 0x350c74da; fstp st(0)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CDFE0",
+          "type": "f32",
+          "expectedBits": "0x423C0000",
+          "foundBits": "0x423C0000",
+          "found": 47.0,
+          "ok": true
+        },
+        {
+          "va": "0x352CDFDC",
+          "type": "f32",
+          "expectedBits": "0x3E0F5C29",
+          "foundBits": "0x3E0F5C29",
+          "found": 0.14000000059604645,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-hold-fade",
+      "claim": "For 7 s after arrival the title alpha grows by 4*dt; afterwards bar and title alpha both fall by 2*dt",
+      "rva": "0x0C74FF",
+      "fidelity": "source-backed",
+      "constant": "7 s hold, 4/s fade-in, 2/s fade-out",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C74E3",
+          "bytes": "8b0d80302b358b01d940108b15e8322b35d80ad8400cd8a624183a35d81dd8df2c35d9442410dfe0f6c4057a17d80da4822b35d88644183a35d99e44183a35e95c010000dcc0d98630183a35d8e1d99e30183a35d98644183a35d8e1d99e44183a35ddd8",
+          "asm": "mov ecx, dword ptr [0x352b3080]; mov eax, dword ptr [ecx]; fld dword ptr [eax + 0x10]; mov edx, dword ptr [0x352b32e8]; fmul dword ptr [edx]; fadd dword ptr [eax + 0xc]; fsub dword ptr [esi + 0x353a1824]; fcomp dword ptr [0x352cdfd8]; fld dword ptr [esp + 0x10]; fnstsw ax; test ah, 5; jp 0x350c7527; fmul dword ptr [0x352b82a4]; fadd dword ptr [esi + 0x353a1844]; fstp dword ptr [esi + 0x353a1844]; jmp 0x350c7683; fadd st(0), st(0); fld dword ptr [esi + 0x353a1830]; fsub st(1); fstp dword ptr [esi + 0x353a1830]; fld dword ptr [esi + 0x353a1844]; fsub st(1); fstp dword ptr [esi + 0x353a1844]; fstp st(0)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CDFD8",
+          "type": "f32",
+          "expectedBits": "0x40E00000",
+          "foundBits": "0x40E00000",
+          "found": 7.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B82A4",
+          "type": "f32",
+          "expectedBits": "0x40800000",
+          "foundBits": "0x40800000",
+          "found": 4.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-remove",
+      "claim": "A state-2 slot whose bar and title alpha are both <= 0 is reset (0xC7AC0) before drawing",
+      "rva": "0x0C768D",
+      "fidelity": "source-backed",
+      "constant": "alpha <= 0",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C768D",
+          "bytes": "be30183a358b46ec83f8028d4ee87529d906d81d78442b35dfe0f6c4057a1ad94614d81d78442b35dfe0f6c4057a0ae8ff030000e9b0030000",
+          "asm": "mov esi, 0x353a1830; mov eax, dword ptr [esi - 0x14]; cmp eax, 2; lea ecx, [esi - 0x18]; jne 0x350c76c6; fld dword ptr [esi]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 5; jp 0x350c76c6; fld dword ptr [esi + 0x14]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 5; jp 0x350c76c6; call 0x350c7ac0; jmp 0x350c7a76",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4478",
+          "type": "f32",
+          "expectedBits": "0x00000000",
+          "foundBits": "0x00000000",
+          "found": 0.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-arrival-flash",
+      "claim": "0xC6CC0: during the first 0.5 s of state 2 the bar texture is drawn again, padded by (2t-0)*h*0.5 on every side, with alpha (1-2t)*255",
+      "rva": "0x0C6CFB",
+      "fidelity": "source-backed",
+      "constant": "0.5 s, scale 1+2t",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C6CC0",
+          "bytes": "64a1000000008b0de8322b356aff680b40263550a180302b35648925000000008b00d9401083ec38d809568b7424506bf63cd8400cd8a624183a35d815d0492b35dfe0f6c4050f8af9010000dcc053d90574442b3555578b7c2458d8e18bcfd95c245cd80574442b35d95c2410",
+          "asm": "mov eax, dword ptr fs:[0]; mov ecx, dword ptr [0x352b32e8]; push -1; push 0x3526400b; push eax; mov eax, dword ptr [0x352b3080]; mov dword ptr fs:[0], esp; mov eax, dword ptr [eax]; fld dword ptr [eax + 0x10]; sub esp, 0x38; fmul dword ptr [ecx]; push esi; mov esi, dword ptr [esp + 0x50]; imul esi, esi, 0x3c; fadd dword ptr [eax + 0xc]; fsub dword ptr [esi + 0x353a1824]; fcom dword ptr [0x352b49d0]; fnstsw ax; test ah, 5; jp 0x350c6f05; fadd st(0), st(0); push ebx; fld dword ptr [0x352b4474]; push ebp; push edi; mov edi, dword ptr [esp + 0x58]; fsub st(1); mov ecx, edi; fstp dword ptr [esp + 0x5c]; fadd dword ptr [0x352b4474]; fstp dword ptr [esp + 0x10]",
+          "ok": true
+        },
+        {
+          "rva": "0x0C6E36",
+          "bytes": "d9442410d82574442b35d8c9d80dd0492b35d95c245cdb442414d84c2424d9542410d844245cd8c1",
+          "asm": "fld dword ptr [esp + 0x10]; fsub dword ptr [0x352b4474]; fmul st(1); fmul dword ptr [0x352b49d0]; fstp dword ptr [esp + 0x5c]; fild dword ptr [esp + 0x14]; fmul dword ptr [esp + 0x24]; fst dword ptr [esp + 0x10]; fadd dword ptr [esp + 0x5c]; fadd st(1)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B49D0",
+          "type": "f32",
+          "expectedBits": "0x3F000000",
+          "foundBits": "0x3F000000",
+          "found": 0.5,
+          "ok": true
+        },
+        {
+          "va": "0x352B4474",
+          "type": "f32",
+          "expectedBits": "0x3F800000",
+          "foundBits": "0x3F800000",
+          "found": 1.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-draw",
+      "claim": "Bar and title are drawn at 0.8 x their texture pixel size at (W*x, H*y), white with alpha*255",
+      "rva": "0x0C77B4",
+      "fidelity": "source-backed",
+      "constant": "0.8 x 512x32",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0C773A",
+          "bytes": "8d46f8508d4c242c51b914183a3581cf00ffffffff1510372b35508d4c2440c684249000000001ff150c372b35508d4c2470c684249000000002ff15f4342b358d4c243cc684248c00000001ff1550332b358d4c2428c684248c00000000ff153c302b358d4c246cff15a8352b3589442420db4424208d4c246cd80d48e72b35d95c2410ff15a4352b358b560489442420db4424208b46088944243889542434d80d48e72b35",
+          "asm": "lea eax, [esi - 8]; push eax; lea ecx, [esp + 0x2c]; push ecx; mov ecx, 0x353a1814; or edi, 0xffffff00; call dword ptr [0x352b3710]; push eax; lea ecx, [esp + 0x40]; mov byte ptr [esp + 0x90], 1; call dword ptr [0x352b370c]; push eax; lea ecx, [esp + 0x70]; mov byte ptr [esp + 0x90], 2; call dword ptr [0x352b34f4]; lea ecx, [esp + 0x3c]; mov byte ptr [esp + 0x8c], 1; call dword ptr [0x352b3350]; lea ecx, [esp + 0x28]; mov byte ptr [esp + 0x8c], 0; call dword ptr [0x352b303c]; lea ecx, [esp + 0x6c]; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x20], eax; fild dword ptr [esp + 0x20]; lea ecx, [esp + 0x6c]; fmul dword ptr [0x352be748]; fstp dword ptr [esp + 0x10]; call dword ptr [0x352b35a4]; mov edx, dword ptr [esi + 4]; mov dword ptr [esp + 0x20], eax; fild dword ptr [esp + 0x20]; mov eax, dword ptr [esi + 8]; mov dword ptr [esp + 0x38], eax; mov dword ptr [esp + 0x34], edx; fmul dword ptr [0x352be748]",
+          "ok": true
+        },
+        {
+          "rva": "0x0C78B0",
+          "bytes": "0fb6f88d460c508d4c243051b914183a3581cf00ffffffff1510372b35508d4c2448c684249000000003ff150c372b35508d4c2470c684249000000004ff15f4342b358d4c2444c684248c00000003ff1550332b358d4c242cc684248c00000000ff153c302b358d4c246cff15a8352b3589442420db4424208d4c246cd80d48e72b35d95c2410ff15a4352b358b561889442420db4424208b461c8944243889542434d80d48e72b35d95c2420",
+          "asm": "movzx edi, al; lea eax, [esi + 0xc]; push eax; lea ecx, [esp + 0x30]; push ecx; mov ecx, 0x353a1814; or edi, 0xffffff00; call dword ptr [0x352b3710]; push eax; lea ecx, [esp + 0x48]; mov byte ptr [esp + 0x90], 3; call dword ptr [0x352b370c]; push eax; lea ecx, [esp + 0x70]; mov byte ptr [esp + 0x90], 4; call dword ptr [0x352b34f4]; lea ecx, [esp + 0x44]; mov byte ptr [esp + 0x8c], 3; call dword ptr [0x352b3350]; lea ecx, [esp + 0x2c]; mov byte ptr [esp + 0x8c], 0; call dword ptr [0x352b303c]; lea ecx, [esp + 0x6c]; call dword ptr [0x352b35a8]; mov dword ptr [esp + 0x20], eax; fild dword ptr [esp + 0x20]; lea ecx, [esp + 0x6c]; fmul dword ptr [0x352be748]; fstp dword ptr [esp + 0x10]; call dword ptr [0x352b35a4]; mov edx, dword ptr [esi + 0x18]; mov dword ptr [esp + 0x20], eax; fild dword ptr [esp + 0x20]; mov eax, dword ptr [esi + 0x1c]; mov dword ptr [esp + 0x38], eax; mov dword ptr [esp + 0x34], edx; fmul dword ptr [0x352be748]; fstp dword ptr [esp + 0x20]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352BE748",
+          "type": "f32",
+          "expectedBits": "0x3F4CCCCD",
+          "foundBits": "0x3F4CCCCD",
+          "found": 0.800000011920929,
+          "ok": true
+        },
+        {
+          "va": "0x352B790C",
+          "type": "f32",
+          "expectedBits": "0x437F0000",
+          "foundBits": "0x437F0000",
+          "found": 255.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "msgmgr-text",
+      "claim": "Message text: _pfdGulimFont at text scaling 0.64, colour 0xC8C8F0 with alpha 220*titleAlpha, at x = W*titleX, y = H*titleY + 0.8*titleHeight + 0.006*H",
+      "rva": "0x0C7A1D",
+      "fidelity": "source-backed",
+      "constant": "0.64, 0xC8C8F0, 220, 0.006",
+      "status": "proven",
+      "note": "0.64 = push 0x3F23D70B",
+      "checks": [
+        {
+          "rva": "0x0C79EA",
+          "bytes": "a15c392b358b08518bcfff156c372b35680bd7233f8bcfff1564372b35d9442414d84e18d9442418d84e1cd8442420db442424dc0dd0df2c35dec1d94614d80dc8df2c35e8119718000fb6c08d5424180d00f0c8c852c744241c0000000050e8f696180050e8f0961800508d4620508bcfff1558372b35",
+          "asm": "mov eax, dword ptr [0x352b395c]; mov ecx, dword ptr [eax]; push ecx; mov ecx, edi; call dword ptr [0x352b376c]; push 0x3f23d70b; mov ecx, edi; call dword ptr [0x352b3764]; fld dword ptr [esp + 0x14]; fmul dword ptr [esi + 0x18]; fld dword ptr [esp + 0x18]; fmul dword ptr [esi + 0x1c]; fadd dword ptr [esp + 0x20]; fild dword ptr [esp + 0x24]; fmul qword ptr [0x352cdfd0]; faddp st(1); fld dword ptr [esi + 0x14]; fmul dword ptr [0x352cdfc8]; call 0x35251144; movzx eax, al; lea edx, [esp + 0x18]; or eax, 0xc8c8f000; push edx; mov dword ptr [esp + 0x1c], 0; push eax; call 0x35251144; push eax; call 0x35251144; push eax; lea eax, [esi + 0x20]; push eax; mov ecx, edi; call dword ptr [0x352b3758]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352CDFC8",
+          "type": "f32",
+          "expectedBits": "0x435C0000",
+          "foundBits": "0x435C0000",
+          "found": 220.0,
+          "ok": true
+        },
+        {
+          "va": "0x352CDFD0",
+          "type": "f64",
+          "expectedBits": "0x3F789374BC6A7EFA",
+          "foundBits": "0x3F789374BC6A7EFA",
+          "found": 0.006,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "death-relation-bar",
+      "claim": "CPlayer::Death sets enemyDied = IsEnemy(victim, local player) and picks BG_Blue.tex for an enemy death, BG_Red.tex for an ally",
+      "rva": "0x15EA1F",
+      "fidelity": "source-backed",
+      "constant": "BG_Blue / BG_Red",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x15EA0E",
+          "bytes": "568bce8954243089442450e87222fdff50e8acf3070083c40885c00f85d0000000",
+          "asm": "push esi; mov ecx, esi; mov dword ptr [esp + 0x30], edx; mov dword ptr [esp + 0x50], eax; call 0x35130c90; push eax; call 0x351dddd0; add esp, 8; test eax, eax; jne 0x3515eaff",
+          "ok": true
+        },
+        {
+          "rva": "0x15EAB7",
+          "bytes": "8b6c242085ed896c2418b828362d357505b8c40b2d35508d4c2454",
+          "asm": "mov ebp, dword ptr [esp + 0x20]; test ebp, ebp; mov dword ptr [esp + 0x18], ebp; mov eax, 0x352d3628; jne 0x3515eacd; mov eax, 0x352d0bc4; push eax; lea ecx, [esp + 0x54]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352D3628",
+          "type": "cstr",
+          "expected": "BG_Blue.tex",
+          "found": "BG_Blue.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352D0BC4",
+          "type": "cstr",
+          "expected": "BG_Red.tex",
+          "found": "BG_Red.tex",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "death-team-labels",
+      "claim": "Victim label = 'Enemy' (language 154) when enemyDied, otherwise 'Your team' (155); the killer label is the opposite one",
+      "rva": "0x15EAE5",
+      "fidelity": "source-backed",
+      "constant": "language 154 / 155",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x15EAD8",
+          "bytes": "85edc64424700274248d442438689a00000050e8906e080083c408c644247003bb01000000eb25896c2420ebb28d4c2434689b00000051e86c6e080083c408c744247004000000bb02000000",
+          "asm": "test ebp, ebp; mov byte ptr [esp + 0x70], 2; je 0x3515eb05; lea eax, [esp + 0x38]; push 0x9a; push eax; call 0x351e5980; add esp, 8; mov byte ptr [esp + 0x70], 3; mov ebx, 1; jmp 0x3515eb24; mov dword ptr [esp + 0x20], ebp; jmp 0x3515eab7; lea ecx, [esp + 0x34]; push 0x9b; push ecx; call 0x351e5980; add esp, 8; mov dword ptr [esp + 0x70], 4; mov ebx, 2",
+          "ok": true
+        },
+        {
+          "rva": "0x15EB6F",
+          "bytes": "85ed741c8d542440689b00000052e8fe6d080083c408c64424700883cb04eb1d8d44243c689a00000050e8e26d080083c408c74424700900000083cb08508d4c2420895c2414",
+          "asm": "test ebp, ebp; je 0x3515eb8f; lea edx, [esp + 0x40]; push 0x9b; push edx; call 0x351e5980; add esp, 8; mov byte ptr [esp + 0x70], 8; or ebx, 4; jmp 0x3515ebac; lea eax, [esp + 0x3c]; push 0x9a; push eax; call 0x351e5980; add esp, 8; mov dword ptr [esp + 0x70], 9; or ebx, 8; push eax; lea ecx, [esp + 0x20]; mov dword ptr [esp + 0x14], ebx",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "death-gametype2-labels",
+      "claim": "GAMETYPE 2 overrides: BG_Blue.tex, killer label 'Enemy', and an empty victim label when the victim is the local entity or carries the +0x2980 flag",
+      "rva": "0x15EBFF",
+      "fidelity": "source-backed",
+      "constant": "empty string VA 0x352B42D5",
+      "status": "proven",
+      "note": "a later branch for local FieldCharInfo+8 == 1 (spectator-like) switches to team names and BG_Red.tex; it is not reachable by a playing participant",
+      "checks": [
+        {
+          "rva": "0x15EBF8",
+          "bytes": "8bcee8011efdff83f8020f85e70000006828362d358d4c242cff1530302b35508d4c2454c64424740d",
+          "asm": "mov ecx, esi; call 0x35130a00; cmp eax, 2; jne 0x3515ecef; push 0x352d3628; lea ecx, [esp + 0x2c]; call dword ptr [0x352b3030]; push eax; lea ecx, [esp + 0x54]; mov byte ptr [esp + 0x74], 0xd",
+          "ok": true
+        },
+        {
+          "rva": "0x15EC36",
+          "bytes": "8bceff15b4352b3585c07407b8d5422b35eb508b9680290000",
+          "asm": "mov ecx, esi; call dword ptr [0x352b35b4]; test eax, eax; je 0x3515ec49; mov eax, 0x352b42d5; jmp 0x3515ec99; mov edx, dword ptr [esi + 0x2980]",
+          "ok": true
+        },
+        {
+          "rva": "0x15EC73",
+          "bytes": "8d442428689a00000050e8fe6c080083c40883cb10",
+          "asm": "lea eax, [esp + 0x28]; push 0x9a; push eax; call 0x351e5980; add esp, 8; or ebx, 0x10",
+          "ok": true
+        },
+        {
+          "rva": "0x15ECBE",
+          "bytes": "8d4c2428689a00000051e8b36c080083c408508d4c2420c64424740f",
+          "asm": "lea ecx, [esp + 0x28]; push 0x9a; push ecx; call 0x351e5980; add esp, 8; push eax; lea ecx, [esp + 0x20]; mov byte ptr [esp + 0x74], 0xf",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B42D5",
+          "type": "cstr",
+          "expected": "",
+          "found": "",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "death-local-killer-158",
+      "claim": "Cause 1 (killed by a player) with the killer's slot equal to the local player's: Message_good.wav and language 158 with the victim name, Msg_KilledPlayer.tex, queued in this+0xE38 (CMessageManager)",
+      "rva": "0x15F2B4",
+      "fidelity": "source-backed",
+      "constant": "language 158",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x15EF36",
+          "bytes": "8b44243083f801",
+          "asm": "mov eax, dword ptr [esp + 0x30]; cmp eax, 1",
+          "ok": true
+        },
+        {
+          "rva": "0x15F2AD",
+          "bytes": "0fb685640200003bd88d4c24580f85380300006850362d35ff15bc342b358d4c2458518bcec644247424",
+          "asm": "movzx eax, byte ptr [ebp + 0x264]; cmp ebx, eax; lea ecx, [esp + 0x58]; jne 0x3515f5f8; push 0x352d3650; call dword ptr [0x352b34bc]; lea ecx, [esp + 0x58]; push ecx; mov ecx, esi; mov byte ptr [esp + 0x74], 0x24",
+          "ok": true
+        },
+        {
+          "rva": "0x15F545",
+          "bytes": "8d44242c508bcee8df14fdff8bf88d4c2430689e00000051c644247831",
+          "asm": "lea eax, [esp + 0x2c]; push eax; mov ecx, esi; call 0x35130a30; mov edi, eax; lea ecx, [esp + 0x30]; push 0x9e; push ecx; mov byte ptr [esp + 0x78], 0x31",
+          "ok": true
+        },
+        {
+          "rva": "0x15F594",
+          "bytes": "68ecdc2d35c684248000000033",
+          "asm": "push 0x352ddcec; mov byte ptr [esp + 0x80], 0x33",
+          "ok": true
+        },
+        {
+          "rva": "0x15F5C3",
+          "bytes": "8b8e380e0000889c2484000000e8eb75f6ff",
+          "asm": "mov ecx, dword ptr [esi + 0xe38]; mov byte ptr [esp + 0x84], bl; call 0x350c6bc0",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DDCEC",
+          "type": "cstr",
+          "expected": "Msg_KilledPlayer.tex",
+          "found": "Msg_KilledPlayer.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352D3650",
+          "type": "cstr",
+          "expected": "SoundsSV\\UI\\Message_good.wav",
+          "found": "SoundsSV\\UI\\Message_good.wav",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "death-third-party-159",
+      "claim": "Any other viewer: Message_good.wav if enemyDied else Message_bad.wav, then language 159 formatted with (killer label, killer name, victim label, victim name) and Msg_KilledPlayer.tex",
+      "rva": "0x15F8E0",
+      "fidelity": "source-backed",
+      "constant": "language 159",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x15F5F8",
+          "bytes": "8b44241885c074176850362d35ff15bc342b358d4c2458c64424703551eb1568ec0b2d35ff15bc342b358d542458c644247036528bce",
+          "asm": "mov eax, dword ptr [esp + 0x18]; test eax, eax; je 0x3515f617; push 0x352d3650; call dword ptr [0x352b34bc]; lea ecx, [esp + 0x58]; mov byte ptr [esp + 0x70], 0x35; push ecx; jmp 0x3515f62c; push 0x352d0bec; call dword ptr [0x352b34bc]; lea edx, [esp + 0x58]; mov byte ptr [esp + 0x70], 0x36; push edx; mov ecx, esi",
+          "ok": true
+        },
+        {
+          "rva": "0x15F8D5",
+          "bytes": "e85611fdff8bf88d542430689f00000052c64424784ee89060080083c4088b0f8b542414518b4c2414528b54242451528bc8c68424800000004fff1534382b35508d4424406a0050ff1560392b35",
+          "asm": "call 0x35130a30; mov edi, eax; lea edx, [esp + 0x30]; push 0x9f; push edx; mov byte ptr [esp + 0x78], 0x4e; call 0x351e5980; add esp, 8; mov ecx, dword ptr [edi]; mov edx, dword ptr [esp + 0x14]; push ecx; mov ecx, dword ptr [esp + 0x14]; push edx; mov edx, dword ptr [esp + 0x24]; push ecx; push edx; mov ecx, eax; mov byte ptr [esp + 0x80], 0x4f; call dword ptr [0x352b3834]; push eax; lea eax, [esp + 0x40]; push 0; push eax; call dword ptr [0x352b3960]",
+          "ok": true
+        },
+        {
+          "rva": "0x15F960",
+          "bytes": "68ecdc2d35c684248000000053",
+          "asm": "push 0x352ddcec; mov byte ptr [esp + 0x80], 0x53",
+          "ok": true
+        },
+        {
+          "rva": "0x15F98C",
+          "bytes": "8b8e380e0000889c2484000000e82272f6ff",
+          "asm": "mov ecx, dword ptr [esi + 0xe38]; mov byte ptr [esp + 0x84], bl; call 0x350c6bc0",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352D0BEC",
+          "type": "cstr",
+          "expected": "SoundsSV\\UI\\Message_bad.wav",
+          "found": "SoundsSV\\UI\\Message_bad.wav",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "boss-flag-gametype4-only",
+      "claim": "The boss/TOP flag (CPlayer+0x297C) that switches Death to languages 720-723 is raised only in GAMETYPE 4 by CPlayer::Update for the red/blue TeamInfo boss slots; a Deathmatch kill therefore always takes the 158/159 branch",
+      "rva": "0x165260",
+      "fidelity": "source-backed",
+      "constant": "GAMETYPE 4 only",
+      "status": "proven",
+      "note": "the other +0x297C writers are the constructor/Respawn resets and readers (radar, boss HP, status bar)",
+      "checks": [
+        {
+          "rva": "0x16525B",
+          "bytes": "e8a0b7fcff83f8040f85f7000000",
+          "asm": "call 0x35130a00; cmp eax, 4; jne 0x35165360",
+          "ok": true
+        },
+        {
+          "rva": "0x1652A6",
+          "bytes": "8bcee8a3b9fcff8bc8ff15443c2b35",
+          "asm": "mov ecx, esi; call 0x35130c50; mov ecx, eax; call dword ptr [0x352b3c44]",
+          "ok": true
+        },
+        {
+          "rva": "0x1652EA",
+          "bytes": "8b4c24148d4424105081c17c290000c744241401000000e89a41f5ff",
+          "asm": "mov ecx, dword ptr [esp + 0x14]; lea eax, [esp + 0x10]; push eax; add ecx, 0x297c; mov dword ptr [esp + 0x14], 1; call 0x350b94a0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "death-suicide-167",
+      "claim": "Cause 8 (no killer) prints language 166 for a Golden Sword holder, otherwise 167 '<%s> committed suicide.'",
+      "rva": "0x15FBCC",
+      "fidelity": "source-backed",
+      "constant": "language 166 / 167",
+      "status": "proven",
+      "note": "which game event produces cause 8 is not decoded; the web maps a self-kill to it (reconstructed)",
+      "checks": [
+        {
+          "rva": "0x15F9D6",
+          "bytes": "83f8080f85c6060000",
+          "asm": "cmp eax, 8; jne 0x351600a5",
+          "ok": true
+        },
+        {
+          "rva": "0x15FBBA",
+          "bytes": "8d44242c508bcee86a0efdff8bf88d4c243068a700000051c644247874",
+          "asm": "lea eax, [esp + 0x2c]; push eax; mov ecx, esi; call 0x35130a30; mov edi, eax; lea ecx, [esp + 0x30]; push 0xa7; push ecx; mov byte ptr [esp + 0x78], 0x74",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "death-creature-names",
+      "claim": "Creature kills (cause 2) name the killer 'language 160 %s <%s's creature>'; Gold Golem (5), Master Golem (4) and Creature (3) use 161/162/163",
+      "rva": "0x15FCA7",
+      "fidelity": "source-backed",
+      "constant": "language 160..163",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x15FC87",
+          "bytes": "8b6c243083fd02c644247055",
+          "asm": "mov ebp, dword ptr [esp + 0x30]; cmp ebp, 2; mov byte ptr [esp + 0x70], 0x55",
+          "ok": true
+        },
+        {
+          "rva": "0x15FCA3",
+          "bytes": "8d44242868a000000050c644247856",
+          "asm": "lea eax, [esp + 0x28]; push 0xa0; push eax; mov byte ptr [esp + 0x78], 0x56",
+          "ok": true
+        },
+        {
+          "rva": "0x15FD10",
+          "bytes": "83bc24800000000575198d4c244468a100000051",
+          "asm": "cmp dword ptr [esp + 0x80], 5; jne 0x3515fd33; lea ecx, [esp + 0x44]; push 0xa1; push ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x15FD33",
+          "bytes": "83fd0475198d54244468a200000052",
+          "asm": "cmp ebp, 4; jne 0x3515fd51; lea edx, [esp + 0x44]; push 0xa2; push edx",
+          "ok": true
+        },
+        {
+          "rva": "0x15FD51",
+          "bytes": "83fd0375318d44244468a300000050",
+          "asm": "cmp ebp, 3; jne 0x3515fd87; lea eax, [esp + 0x44]; push 0xa3; push eax",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "death-voice",
+      "claim": "The dying player plays its class Death_Voice.wav",
+      "rva": "0x160330",
+      "fidelity": "source-backed",
+      "constant": "Death_Voice.wav",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x160330",
+          "bytes": "6838d92d358d4c2434ff1530302b35",
+          "asm": "push 0x352dd938; lea ecx, [esp + 0x34]; call dword ptr [0x352b3030]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DD938",
+          "type": "cstr",
+          "expected": "Death_Voice.wav",
+          "found": "Death_Voice.wav",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "killcount-font",
+      "claim": "The KILLS counter texture is img_chaosfont.tex (CPlayer+0x28A8)",
+      "rva": "0x135E57",
+      "fidelity": "source-backed",
+      "constant": "img_chaosfont.tex",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x135E57",
+          "bytes": "68e8bf2d358d4ddcff15bc342b35508d8ea8280000c645fc23",
+          "asm": "push 0x352dbfe8; lea ecx, [ebp - 0x24]; call dword ptr [0x352b34bc]; push eax; lea ecx, [esi + 0x28a8]; mov byte ptr [ebp - 4], 0x23",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DBFE8",
+          "type": "cstr",
+          "expected": "TexturesSV\\UI\\GameInterface\\img_chaosfont.tex",
+          "found": "TexturesSV\\UI\\GameInterface\\img_chaosfont.tex",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "killcount-pop",
+      "claim": "For 0.7 s after a kill (CPlayer+0x2958) the counter scale is GetNLLerpValue(1, 2.4, 1 at 0, 0.4, 0.9) of age/0.7; afterwards the timestamp resets to -1",
+      "rva": "0x13C42E",
+      "fidelity": "source-backed",
+      "constant": "0.7 s, 1 -> 2.4 -> 1",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x13C405",
+          "bytes": "d9410cd8a658290000d815286f2b35dfe0f6c4417a1fd98658290000d81d78442b35dfe0f6c401750cd80d64c82d35d95c2418eb2ad81d286f2b35dfe0f6c441751dd98658290000d81d78442b35dfe0f6c401750ac78658290000000080bf8b54241852686666663f68cdcccc3e6a00680000803f689a991940680000803f8bcee85558ffff",
+          "asm": "fld dword ptr [ecx + 0xc]; fsub dword ptr [esi + 0x2958]; fcom dword ptr [0x352b6f28]; fnstsw ax; test ah, 0x41; jp 0x3513c43a; fld dword ptr [esi + 0x2958]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 1; jne 0x3513c43a; fmul dword ptr [0x352dc864]; fstp dword ptr [esp + 0x18]; jmp 0x3513c464; fcomp dword ptr [0x352b6f28]; fnstsw ax; test ah, 0x41; jne 0x3513c464; fld dword ptr [esi + 0x2958]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 1; jne 0x3513c464; mov dword ptr [esi + 0x2958], 0xbf800000; mov edx, dword ptr [esp + 0x18]; push edx; push 0x3f666666; push 0x3ecccccd; push 0; push 0x3f800000; push 0x4019999a; push 0x3f800000; mov ecx, esi; call 0x35131ce0",
+          "ok": true
+        },
+        {
+          "rva": "0x131D24",
+          "bytes": "d944241cd8642410d9442414d8642410def9d9442408d8642404dec9d8442404",
+          "asm": "fld dword ptr [esp + 0x1c]; fsub dword ptr [esp + 0x10]; fld dword ptr [esp + 0x14]; fsub dword ptr [esp + 0x10]; fdivp st(1); fld dword ptr [esp + 8]; fsub dword ptr [esp + 4]; fmulp st(1); fadd dword ptr [esp + 4]",
+          "ok": true
+        },
+        {
+          "rva": "0x131D65",
+          "bytes": "d944241cd8642414d9442418d8642414def9d944240cd8642408dec9d8442408",
+          "asm": "fld dword ptr [esp + 0x1c]; fsub dword ptr [esp + 0x14]; fld dword ptr [esp + 0x18]; fsub dword ptr [esp + 0x14]; fdivp st(1); fld dword ptr [esp + 0xc]; fsub dword ptr [esp + 8]; fmulp st(1); fadd dword ptr [esp + 8]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B6F28",
+          "type": "f32",
+          "expectedBits": "0x3F333333",
+          "foundBits": "0x3F333333",
+          "found": 0.699999988079071,
+          "ok": true
+        },
+        {
+          "va": "0x352DC864",
+          "type": "f32",
+          "expectedBits": "0x3FB6DB6E",
+          "foundBits": "0x3FB6DB6E",
+          "found": 1.4285714626312256,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "killcount-label",
+      "claim": "The KILLS label is source (0,38)-(63,63) drawn at (846,673) with size (61,23) on the 1024x768 reference; CPlayer::DrawTexture adds 1 to the far corners and GetScaleValue truncates v*s",
+      "rva": "0x13C494",
+      "fidelity": "source-backed",
+      "constant": "846,673 61x23",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x13C48F",
+          "bytes": "8b5c241c536800805344e8625bffff8be88b4424105068004028448bcee84f5bffff5368000074428bce89442424e83e5bffff8b4c2410518bf8680000b8418bce03fde8295bffff8b54241c68cb0000006aff6a3f6a3f6a266a0003c25057528b54246c558d8ea828000051528bcee80d5bffff",
+          "asm": "mov ebx, dword ptr [esp + 0x1c]; push ebx; push 0x44538000; call 0x35132000; mov ebp, eax; mov eax, dword ptr [esp + 0x10]; push eax; push 0x44284000; mov ecx, esi; call 0x35132000; push ebx; push 0x42740000; mov ecx, esi; mov dword ptr [esp + 0x24], eax; call 0x35132000; mov ecx, dword ptr [esp + 0x10]; push ecx; mov edi, eax; push 0x41b80000; mov ecx, esi; add edi, ebp; call 0x35132000; mov edx, dword ptr [esp + 0x1c]; push 0xcb; push -1; push 0x3f; push 0x3f; push 0x26; push 0; add eax, edx; push eax; push edi; push edx; mov edx, dword ptr [esp + 0x6c]; push ebp; lea ecx, [esi + 0x28a8]; push ecx; push edx; mov ecx, esi; call 0x35132010",
+          "ok": true
+        },
+        {
+          "rva": "0x132010",
+          "bytes": "8b4424308b4c242c8b542428508b442428518b4c242842528b54242840508b442428518b4c2428528b54242840508b44242841518b4c24285250518b4c2430ff15343b2b35c23000",
+          "asm": "mov eax, dword ptr [esp + 0x30]; mov ecx, dword ptr [esp + 0x2c]; mov edx, dword ptr [esp + 0x28]; push eax; mov eax, dword ptr [esp + 0x28]; push ecx; mov ecx, dword ptr [esp + 0x28]; inc edx; push edx; mov edx, dword ptr [esp + 0x28]; inc eax; push eax; mov eax, dword ptr [esp + 0x28]; push ecx; mov ecx, dword ptr [esp + 0x28]; push edx; mov edx, dword ptr [esp + 0x28]; inc eax; push eax; mov eax, dword ptr [esp + 0x28]; inc ecx; push ecx; mov ecx, dword ptr [esp + 0x28]; push edx; push eax; push ecx; mov ecx, dword ptr [esp + 0x30]; call dword ptr [0x352b3b34]; ret 0x30",
+          "ok": true
+        },
+        {
+          "rva": "0x132000",
+          "bytes": "d9442404d84c2408e837f11100c20800",
+          "asm": "fld dword ptr [esp + 4]; fmul dword ptr [esp + 8]; call 0x35251144; ret 8",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DBA78",
+          "type": "f32",
+          "expectedBits": "0x3A800000",
+          "foundBits": "0x3A800000",
+          "found": 0.0009765625,
+          "ok": true
+        },
+        {
+          "va": "0x352CDF04",
+          "type": "f32",
+          "expectedBits": "0x3AAAAAAB",
+          "foundBits": "0x3AAAAAAB",
+          "found": 0.0013020833721384406,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "killcount-digits",
+      "claim": "The value is decrypted CPlayer+0x2BBC printed with '%d'; digits go right to left from x=847 every 20 px around y=683 (scaled with W/1024), half-extent 10*scale, from 20x19 cells in 6 columns",
+      "rva": "0x13C579",
+      "fidelity": "source-backed",
+      "constant": "847/683, step 20, 6x 20x19 cells",
+      "status": "proven",
+      "note": "the web keeps the row on screen with H/768 for that Y (adaptation; equal on 4:3 drawports)",
+      "checks": [
+        {
+          "rva": "0x13C503",
+          "bytes": "8b8ebc2b00006a018d44242c5051ff15d8322b358bc8e8a2c1ecff8b542428526850ba2d358d44241c6a0150ff1560392b35",
+          "asm": "mov ecx, dword ptr [esi + 0x2bbc]; push 1; lea eax, [esp + 0x2c]; push eax; push ecx; call dword ptr [0x352b32d8]; mov ecx, eax; call 0x350086c0; mov edx, dword ptr [esp + 0x28]; push edx; push 0x352dba50; lea eax, [esp + 0x1c]; push 1; push eax; call dword ptr [0x352b3960]",
+          "ok": true
+        },
+        {
+          "rva": "0x13C54A",
+          "bytes": "d9442418d80d6c442b35538bce8bf8d95c24208b6c242055e8995affff",
+          "asm": "fld dword ptr [esp + 0x18]; fmul dword ptr [0x352b446c]; push ebx; mov ecx, esi; mov edi, eax; fstp dword ptr [esp + 0x20]; mov ebp, dword ptr [esp + 0x20]; push ebp; call 0x35132000",
+          "ok": true
+        },
+        {
+          "rva": "0x13C578",
+          "bytes": "536800c053448bce8be8e8795affff536800c02a448bce89442420e8685affff85ff89442410",
+          "asm": "push ebx; push 0x4453c000; mov ecx, esi; mov ebp, eax; call 0x35132000; push ebx; push 0x442ac000; mov ecx, esi; mov dword ptr [esp + 0x20], eax; call 0x35132000; test edi, edi; mov dword ptr [esp + 0x10], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x13C5A4",
+          "bytes": "53680000a0418bcee84f5affff",
+          "asm": "push ebx; push 0x41a00000; mov ecx, esi; call 0x35132000",
+          "ok": true
+        },
+        {
+          "rva": "0x13C5D6",
+          "bytes": "8b4c24140fbe440fff4f83e83099b906000000f7f968cb0000006aff8d0c926bc013c1e1028d5113895424248b5424282bda2bea8d5012",
+          "asm": "mov ecx, dword ptr [esp + 0x14]; movsx eax, byte ptr [edi + ecx - 1]; dec edi; sub eax, 0x30; cdq; mov ecx, 6; idiv ecx; push 0xcb; push -1; lea ecx, [edx + edx*4]; imul eax, eax, 0x13; shl ecx, 2; lea edx, [ecx + 0x13]; mov dword ptr [esp + 0x24], edx; mov edx, dword ptr [esp + 0x28]; sub ebx, edx; sub ebp, edx; lea edx, [eax + 0x12]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DBA50",
+          "type": "cstr",
+          "expected": "%d",
+          "found": "%d",
+          "ok": true
+        },
+        {
+          "va": "0x352B446C",
+          "type": "f32",
+          "expectedBits": "0x41200000",
+          "foundBits": "0x41200000",
+          "found": 10.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "addkillcount-player-kill",
+      "claim": "AddKillCount type 1 increments the player-kill word (+0x277C), the kill-point counter that RenderKillCount shows (object +0x2BB8, value +0x2BBC) and the total (+0x2BC4) by 1, stamps the pop time (+0x2958) and adds 1 EXP; type 6 does the same with 2 points/EXP",
+      "rva": "0x1436A5",
+      "fidelity": "source-backed",
+      "constant": "+1 (type 1) / +2 (type 6)",
+      "status": "proven",
+      "note": "which kill produces type 6 rather than 1 is not decoded (the server sends it); the web counts one point per confirmed kill",
+      "checks": [
+        {
+          "rva": "0x143470",
+          "bytes": "83ec088b44240c5333db83f806568bf1895c24080f878703000057ff248520381435",
+          "asm": "sub esp, 8; mov eax, dword ptr [esp + 0xc]; push ebx; xor ebx, ebx; cmp eax, 6; push esi; mov esi, ecx; mov dword ptr [esp + 8], ebx; ja 0x35143811; push edi; jmp dword ptr [eax*4 + 0x35143820]",
+          "ok": true
+        },
+        {
+          "rva": "0x1436A5",
+          "bytes": "66ff867c2700008d8eb82b0000e8d9f8faff8b0d80302b358b118b420c8d8ec42b0000898658290000e8bdf8faff6a018bcee814f6ffff8bce8944240ce8d9f6ffff",
+          "asm": "inc word ptr [esi + 0x277c]; lea ecx, [esi + 0x2bb8]; call 0x350f2f90; mov ecx, dword ptr [0x352b3080]; mov edx, dword ptr [ecx]; mov eax, dword ptr [edx + 0xc]; lea ecx, [esi + 0x2bc4]; mov dword ptr [esi + 0x2958], eax; call 0x350f2f90; push 1; mov ecx, esi; call 0x35142cf0; mov ecx, esi; mov dword ptr [esp + 0xc], eax; call 0x35142dc0",
+          "ok": true
+        },
+        {
+          "rva": "0x143573",
+          "bytes": "66ff867c2700008d4c241851bf020000008d8eb82b0000897c241ce8fd5802008b1580302b358b028b480c8d542418898e58290000528d8ec42b0000897c241ce8d8580200578bcee830f7ffff8bce8944240ce8f5f7ffff",
+          "asm": "inc word ptr [esi + 0x277c]; lea ecx, [esp + 0x18]; push ecx; mov edi, 2; lea ecx, [esi + 0x2bb8]; mov dword ptr [esp + 0x1c], edi; call 0x35168e90; mov edx, dword ptr [0x352b3080]; mov eax, dword ptr [edx]; mov ecx, dword ptr [eax + 0xc]; lea edx, [esp + 0x18]; mov dword ptr [esi + 0x2958], ecx; push edx; lea ecx, [esi + 0x2bc4]; mov dword ptr [esp + 0x1c], edi; call 0x35168e90; push edi; mov ecx, esi; call 0x35142cf0; mov ecx, esi; mov dword ptr [esp + 0xc], eax; call 0x35142dc0",
+          "ok": true
+        },
+        {
+          "rva": "0x143820",
+          "bytes": "5b361435a53614355d37143579371435103814359234143573351435",
+          "asm": "AddKillCount jump table: types 0..6 -> 0x14365B, 0x1436A5, 0x14375D, 0x143779, 0x143810, 0x143492, 0x143573",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "killcount-battle-modes",
+      "claim": "RenderChaosGuage calls RenderKillCount for every GAMETYPE except 0",
+      "rva": "0x15C2E5",
+      "fidelity": "source-backed",
+      "constant": "GAMETYPE != 0",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x15C2DE",
+          "bytes": "8bcfe81b47fdff85c07408568bcfe8af00feff",
+          "asm": "mov ecx, edi; call 0x35130a00; test eax, eax; je 0x3515c2f1; push esi; mov ecx, edi; call 0x3513c3a0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "respawn-time",
+      "claim": "GetRespawnTime: GAMETYPE 1 = 25/30/35/40 s by the death count (+0x2BB0); GAMETYPE 2/3/4 = 7 s; otherwise -1",
+      "rva": "0x14AEF5",
+      "fidelity": "source-backed",
+      "constant": "7 s for GAMETYPE 2",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x14AE36",
+          "bytes": "e8155efeff0fb680a301000083f801",
+          "asm": "call 0x35130c50; movzx eax, byte ptr [eax + 0x1a3]; cmp eax, 1",
+          "ok": true
+        },
+        {
+          "rva": "0x14AE68",
+          "bytes": "837c240801770cd905e8672b35",
+          "asm": "cmp dword ptr [esp + 8], 1; ja 0x3514ae7b; fld dword ptr [0x352b67e8]",
+          "ok": true
+        },
+        {
+          "rva": "0x14AE92",
+          "bytes": "837c240802750cd90590502b35",
+          "asm": "cmp dword ptr [esp + 8], 2; jne 0x3514aea5; fld dword ptr [0x352b5090]",
+          "ok": true
+        },
+        {
+          "rva": "0x14AEBC",
+          "bytes": "837c240803750cd9054cd72d35",
+          "asm": "cmp dword ptr [esp + 8], 3; jne 0x3514aecf; fld dword ptr [0x352dd74c]",
+          "ok": true
+        },
+        {
+          "rva": "0x14AECF",
+          "bytes": "d90544232c35",
+          "asm": "fld dword ptr [0x352c2344]",
+          "ok": true
+        },
+        {
+          "rva": "0x14AEDB",
+          "bytes": "83f802741583f803741083f804740bd90570442b355e83c410c3d905d8df2c35",
+          "asm": "cmp eax, 2; je 0x3514aef5; cmp eax, 3; je 0x3514aef5; cmp eax, 4; je 0x3514aef5; fld dword ptr [0x352b4470]; pop esi; add esp, 0x10; ret; fld dword ptr [0x352cdfd8]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B67E8",
+          "type": "f32",
+          "expectedBits": "0x41C80000",
+          "foundBits": "0x41C80000",
+          "found": 25.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B5090",
+          "type": "f32",
+          "expectedBits": "0x41F00000",
+          "foundBits": "0x41F00000",
+          "found": 30.0,
+          "ok": true
+        },
+        {
+          "va": "0x352DD74C",
+          "type": "f32",
+          "expectedBits": "0x420C0000",
+          "foundBits": "0x420C0000",
+          "found": 35.0,
+          "ok": true
+        },
+        {
+          "va": "0x352C2344",
+          "type": "f32",
+          "expectedBits": "0x42200000",
+          "foundBits": "0x42200000",
+          "found": 40.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B4470",
+          "type": "f32",
+          "expectedBits": "0xBF800000",
+          "foundBits": "0xBF800000",
+          "found": -1.0,
+          "ok": true
+        },
+        {
+          "va": "0x352CDFD8",
+          "type": "f32",
+          "expectedBits": "0x40E00000",
+          "foundBits": "0x40E00000",
+          "found": 7.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "respawn-work",
+      "claim": "RespawnWork respawns a dead player (GAMETYPE 2/3/4, round state 1) once now-deathTime > GetRespawnTime",
+      "rva": "0x164E93",
+      "fidelity": "source-backed",
+      "constant": "elapsed > GetRespawnTime",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x164E14",
+          "bytes": "e837befcff80b8a30100000274208bcee827befcff80b8a30100000374108bcee817befcff80b8a301000004",
+          "asm": "call 0x35130c50; cmp byte ptr [eax + 0x1a3], 2; je 0x35164e42; mov ecx, esi; call 0x35130c50; cmp byte ptr [eax + 0x1a3], 3; je 0x35164e42; mov ecx, esi; call 0x35130c50; cmp byte ptr [eax + 0x1a3], 4",
+          "ok": true
+        },
+        {
+          "rva": "0x164E8E",
+          "bytes": "e89d5ffeffd85c2404dfe0f6c4057a148d4c2404518bcec744240801000000e8bed4ffff",
+          "asm": "call 0x3514ae30; fcomp dword ptr [esp + 4]; fnstsw ax; test ah, 5; jp 0x35164eb2; lea ecx, [esp + 4]; push ecx; mov ecx, esi; mov dword ptr [esp + 8], 1; call 0x35162370",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "respawn-gauge-textures",
+      "claim": "The gauge textures are img_Respawn_BG, img_Respawn_Guage1..4 and img_Respawn_Number (CPlayer+0x2A38/+0x2A50/+0x2A68/+0x2A80/+0x2A98/+0x2AB0)",
+      "rva": "0x135ECF",
+      "fidelity": "source-backed",
+      "constant": "six textures",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x135ECF",
+          "bytes": "6858bf2d358d4ddcff15bc342b35508d8e382a0000",
+          "asm": "push 0x352dbf58; lea ecx, [ebp - 0x24]; call dword ptr [0x352b34bc]; push eax; lea ecx, [esi + 0x2a38]",
+          "ok": true
+        },
+        {
+          "rva": "0x135EF7",
+          "bytes": "6824bf2d358d4ddcff15bc342b35508d8e502a0000",
+          "asm": "push 0x352dbf24; lea ecx, [ebp - 0x24]; call dword ptr [0x352b34bc]; push eax; lea ecx, [esi + 0x2a50]",
+          "ok": true
+        },
+        {
+          "rva": "0x135F1F",
+          "bytes": "68f0be2d358d4ddcff15bc342b35508d8e682a0000",
+          "asm": "push 0x352dbef0; lea ecx, [ebp - 0x24]; call dword ptr [0x352b34bc]; push eax; lea ecx, [esi + 0x2a68]",
+          "ok": true
+        },
+        {
+          "rva": "0x135F47",
+          "bytes": "68bcbe2d358d4ddcff15bc342b35508d8e802a0000",
+          "asm": "push 0x352dbebc; lea ecx, [ebp - 0x24]; call dword ptr [0x352b34bc]; push eax; lea ecx, [esi + 0x2a80]",
+          "ok": true
+        },
+        {
+          "rva": "0x135F6F",
+          "bytes": "6888be2d358d4ddcff15bc342b35508d8e982a0000",
+          "asm": "push 0x352dbe88; lea ecx, [ebp - 0x24]; call dword ptr [0x352b34bc]; push eax; lea ecx, [esi + 0x2a98]",
+          "ok": true
+        },
+        {
+          "rva": "0x135F97",
+          "bytes": "6854be2d358d4ddcff15bc342b35508d8eb02a0000",
+          "asm": "push 0x352dbe54; lea ecx, [ebp - 0x24]; call dword ptr [0x352b34bc]; push eax; lea ecx, [esi + 0x2ab0]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DBF58",
+          "type": "cstr",
+          "expected": "TexturesSV\\UI\\GameInterface\\img_Respawn_BG.tex",
+          "found": "TexturesSV\\UI\\GameInterface\\img_Respawn_BG.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DBF24",
+          "type": "cstr",
+          "expected": "TexturesSV\\UI\\GameInterface\\img_Respawn_Guage1.tex",
+          "found": "TexturesSV\\UI\\GameInterface\\img_Respawn_Guage1.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DBEF0",
+          "type": "cstr",
+          "expected": "TexturesSV\\UI\\GameInterface\\img_Respawn_Guage2.tex",
+          "found": "TexturesSV\\UI\\GameInterface\\img_Respawn_Guage2.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DBEBC",
+          "type": "cstr",
+          "expected": "TexturesSV\\UI\\GameInterface\\img_Respawn_Guage3.tex",
+          "found": "TexturesSV\\UI\\GameInterface\\img_Respawn_Guage3.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DBE88",
+          "type": "cstr",
+          "expected": "TexturesSV\\UI\\GameInterface\\img_Respawn_Guage4.tex",
+          "found": "TexturesSV\\UI\\GameInterface\\img_Respawn_Guage4.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352DBE54",
+          "type": "cstr",
+          "expected": "TexturesSV\\UI\\GameInterface\\img_Respawn_Number.tex",
+          "found": "TexturesSV\\UI\\GameInterface\\img_Respawn_Number.tex",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "respawn-gauge-layout",
+      "claim": "The ring is drawn unscaled with its centre at (512,200)*W/1024; the digit n = min(trunc(remaining+1), trunc(T)) comes from 20x16 cells and covers (centre-5, centre-8) to (centre+15, centre+8)",
+      "rva": "0x14B1E4",
+      "fidelity": "source-backed",
+      "constant": "512/200, 20x16",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x14B1C7",
+          "bytes": "894424248bc6992bc28b54241c8bf0d1fe8974241852db44241c518bcbd82d4cc62d35d91c24e80e6efeff894424148b442424992bc2d1f8894424188b44241cdb44241850518bcbd82d9c942b35d91c24e8e36dfeff8b4c24246aff8d14088b4c2418528b54242803d1525051558b2d64392b358bcf89442428",
+          "asm": "mov dword ptr [esp + 0x24], eax; mov eax, esi; cdq; sub eax, edx; mov edx, dword ptr [esp + 0x1c]; mov esi, eax; sar esi, 1; mov dword ptr [esp + 0x18], esi; push edx; fild dword ptr [esp + 0x1c]; push ecx; mov ecx, ebx; fsubr dword ptr [0x352dc64c]; fstp dword ptr [esp]; call 0x35132000; mov dword ptr [esp + 0x14], eax; mov eax, dword ptr [esp + 0x24]; cdq; sub eax, edx; sar eax, 1; mov dword ptr [esp + 0x18], eax; mov eax, dword ptr [esp + 0x1c]; fild dword ptr [esp + 0x18]; push eax; push ecx; mov ecx, ebx; fsubr dword ptr [0x352b949c]; fstp dword ptr [esp]; call 0x35132000; mov ecx, dword ptr [esp + 0x24]; push -1; lea edx, [eax + ecx]; mov ecx, dword ptr [esp + 0x18]; push edx; mov edx, dword ptr [esp + 0x28]; add edx, ecx; push edx; push eax; push ecx; push ebp; mov ebp, dword ptr [0x352b3964]; mov ecx, edi; mov dword ptr [esp + 0x28], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x14B2C7",
+          "bytes": "8b4c241068cb0000006aff8d04806a10c1e0028d5014526a00508b4424308d5408088b44242c528d54060f528b5424388d4c0af8518d5406fb528d83b02a0000508bcfff15343b2b35",
+          "asm": "mov ecx, dword ptr [esp + 0x10]; push 0xcb; push -1; lea eax, [eax + eax*4]; push 0x10; shl eax, 2; lea edx, [eax + 0x14]; push edx; push 0; push eax; mov eax, dword ptr [esp + 0x30]; lea edx, [eax + ecx + 8]; mov eax, dword ptr [esp + 0x2c]; push edx; lea edx, [esi + eax + 0xf]; push edx; mov edx, dword ptr [esp + 0x38]; lea ecx, [edx + ecx - 8]; push ecx; lea edx, [esi + eax - 5]; push edx; lea eax, [ebx + 0x2ab0]; push eax; mov ecx, edi; call dword ptr [0x352b3b34]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DC64C",
+          "type": "f32",
+          "expectedBits": "0x44000000",
+          "foundBits": "0x44000000",
+          "found": 512.0,
+          "ok": true
+        },
+        {
+          "va": "0x352B949C",
+          "type": "f32",
+          "expectedBits": "0x43480000",
+          "foundBits": "0x43480000",
+          "found": 200.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "respawn-gauge-sweep",
+      "claim": "Swept angle = trunc(360 - remaining*360/T); octant = angle/45; Guage1..4 fill clockwise from 12 o'clock as 32x32 quarters around (bg+64, bg+62), the current quarter cut along the swept ray",
+      "rva": "0x14B268",
+      "fidelity": "source-backed",
+      "constant": "360/T, 45-degree octants",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x14B243",
+          "bytes": "a180302b358b088b51088bcb8954241ce8d8fbffffd883ec0000008bcbd864241cd954241cd80d7c442b35d95c2424e8b9fbffffd87c2424d82d7c442b35e8be5e100099b92d000000f7f98bcb89542424db4424248944242cd95c2424e88bfbffffe89a5e1000d944241cd80574442b3589442420e8875e10008b4c24203bc17e028bc1",
+          "asm": "mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; mov edx, dword ptr [ecx + 8]; mov ecx, ebx; mov dword ptr [esp + 0x1c], edx; call 0x3514ae30; fadd dword ptr [ebx + 0xec]; mov ecx, ebx; fsub dword ptr [esp + 0x1c]; fst dword ptr [esp + 0x1c]; fmul dword ptr [0x352b447c]; fstp dword ptr [esp + 0x24]; call 0x3514ae30; fdivr dword ptr [esp + 0x24]; fsubr dword ptr [0x352b447c]; call 0x35251144; cdq; mov ecx, 0x2d; idiv ecx; mov ecx, ebx; mov dword ptr [esp + 0x24], edx; fild dword ptr [esp + 0x24]; mov dword ptr [esp + 0x2c], eax; fstp dword ptr [esp + 0x24]; call 0x3514ae30; call 0x35251144; fld dword ptr [esp + 0x1c]; fadd dword ptr [0x352b4474]; mov dword ptr [esp + 0x20], eax; call 0x35251144; mov ecx, dword ptr [esp + 0x20]; cmp eax, ecx; jle 0x3514b2c7; mov eax, ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x14B310",
+          "bytes": "8b4424148b74241083c0408d8b502a000083c61e89442414",
+          "asm": "mov eax, dword ptr [esp + 0x14]; mov esi, dword ptr [esp + 0x10]; add eax, 0x40; lea ecx, [ebx + 0x2a50]; add esi, 0x1e; mov dword ptr [esp + 0x14], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x14B6FE",
+          "bytes": "8b4424108b4c24146aff8d1406528d140e52508b44243051508bcfffd5d94424248b442410dd0580442b35",
+          "asm": "mov eax, dword ptr [esp + 0x10]; mov ecx, dword ptr [esp + 0x14]; push -1; lea edx, [esi + eax]; push edx; lea edx, [esi + ecx]; push edx; push eax; mov eax, dword ptr [esp + 0x30]; push ecx; push eax; mov ecx, edi; call ebp; fld dword ptr [esp + 0x24]; mov eax, dword ptr [esp + 0x10]; fld qword ptr [0x352b4480]",
+          "ok": true
+        },
+        {
+          "rva": "0x14B856",
+          "bytes": "81c3682a0000",
+          "asm": "add ebx, 0x2a68",
+          "ok": true
+        },
+        {
+          "rva": "0x14BC68",
+          "bytes": "81c3802a0000",
+          "asm": "add ebx, 0x2a80",
+          "ok": true
+        },
+        {
+          "rva": "0x14C10D",
+          "bytes": "81c3982a0000",
+          "asm": "add ebx, 0x2a98",
+          "ok": true
+        },
+        {
+          "rva": "0x14C428",
+          "bytes": "6eb314359bb41435feb6143572b81435ebba143584bc14353abf143529c11435",
+          "asm": "DrawRespawnGuage octant jump table: eight cases 0x14B36E..0x14C129",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B447C",
+          "type": "f32",
+          "expectedBits": "0x43B40000",
+          "foundBits": "0x43B40000",
+          "found": 360.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "respawn-gauge-gating",
+      "claim": "RenderGameMessage draws the gauge for the dead local player in GAMETYPE 2/3/4 while 0 < now-deathTime < GetRespawnTime, then renders the CMessageManager feed",
+      "rva": "0x14F056",
+      "fidelity": "source-backed",
+      "constant": "GAMETYPE 2/3/4",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x14EF70",
+          "bytes": "8bcde8291cfeff85c0",
+          "asm": "mov ecx, ebp; call 0x35130ba0; test eax, eax",
+          "ok": true
+        },
+        {
+          "rva": "0x14EF9A",
+          "bytes": "0f85bb000000d941088bcdd8a5ec000000d95c2414e87cbeffffd85c2414dfe0f6c4410f85980000008bcde8861cfeff0fb680a301000083f801",
+          "asm": "jne 0x3514f05b; fld dword ptr [ecx + 8]; mov ecx, ebp; fsub dword ptr [ebp + 0xec]; fstp dword ptr [esp + 0x14]; call 0x3514ae30; fcomp dword ptr [esp + 0x14]; fnstsw ax; test ah, 0x41; jne 0x3514f05b; mov ecx, ebp; call 0x35130c50; movzx eax, byte ptr [eax + 0x1a3]; cmp eax, 1",
+          "ok": true
+        },
+        {
+          "rva": "0x14F044",
+          "bytes": "83f802740a83f803740583f8047508568bcde8e5c0ffff8b8d380e000056e84983f7ff",
+          "asm": "cmp eax, 2; je 0x3514f053; cmp eax, 3; je 0x3514f053; cmp eax, 4; jne 0x3514f05b; push esi; mov ecx, ebp; call 0x3514b140; mov ecx, dword ptr [ebp + 0xe38]; push esi; call 0x350c73b0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "gametype2-free-for-all",
+      "claim": "IsEnemy is 1 for any two different players when FieldInfo+0x1A3 (GAMETYPE) is 2",
+      "rva": "0x1DDDF5",
+      "fidelity": "source-backed",
+      "constant": "GAMETYPE 2 = free-for-all",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1DDDE8",
+          "bytes": "8b0d34362b358b098b11ff520880b8a301000002",
+          "asm": "mov ecx, dword ptr [0x352b3634]; mov ecx, dword ptr [ecx]; mov edx, dword ptr [ecx]; call dword ptr [edx + 8]; cmp byte ptr [eax + 0x1a3], 2",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "gametype2-dm-result",
+      "claim": "GAMETYPE 2 round results use 0x1EE540, which sorts players with qsortCompareDMRank (kills at CPlayer+0x2BBC first)",
+      "rva": "0x14EF2F",
+      "fidelity": "source-backed",
+      "constant": "qsortCompareDMRank 0x1ED610",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x14EF28",
+          "bytes": "8bcde8d11afeff83f802750b56e806f60900",
+          "asm": "mov ecx, ebp; call 0x35130a00; cmp eax, 2; jne 0x3514ef3f; push esi; call 0x351ee540",
+          "ok": true
+        },
+        {
+          "rva": "0x1EE866",
+          "bytes": "6810d61e356a048d4c2448e82a95f7ff508b44245050ff1500412b35",
+          "asm": "push 0x351ed610; push 4; lea ecx, [esp + 0x48]; call 0x35167da0; push eax; mov eax, dword ptr [esp + 0x50]; push eax; call dword ptr [0x352b4100]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "dm-result-table",
+      "claim": "The GAMETYPE 2 ranking table: header 'Rank    User            Kills   Exp'; rank '%2d' in FFC42B for ranks <= 3 else CE9191; local row 9199CE; name '%-10s' at +0x32, kills '%-3d' at +0x84, Exp at +0xA5; rows every 14 px; black 0x78 panel W/2-100..W/2+100 from y 250*W/1024, 305 px tall",
+      "rva": "0x1EE8CA",
+      "fidelity": "source-backed",
+      "constant": "Rank/User/Kills/Exp",
+      "status": "proven",
+      "note": "the web shows this layout while TAB is held, with Deaths instead of Exp (adaptation)",
+      "checks": [
+        {
+          "rva": "0x1EE8CA",
+          "bytes": "687cc72e358d4c24288974242cff1530302b35",
+          "asm": "push 0x352ec77c; lea ecx, [esp + 0x28]; mov dword ptr [esp + 0x2c], esi; call dword ptr [0x352b3030]",
+          "ok": true
+        },
+        {
+          "rva": "0x1EE98B",
+          "bytes": "83bc248000000003c644247806c7442420ff9191ce7f08c7442420ff2bc4ff",
+          "asm": "cmp dword ptr [esp + 0x80], 3; mov byte ptr [esp + 0x78], 6; mov dword ptr [esp + 0x20], 0xce9191ff; jg 0x351ee9aa; mov dword ptr [esp + 0x20], 0xffc42bff",
+          "ok": true
+        },
+        {
+          "rva": "0x1EE9D7",
+          "bytes": "8b84248000000050683cc72e358d4c242c6a0051c744243801000000",
+          "asm": "mov eax, dword ptr [esp + 0x80]; push eax; push 0x352ec73c; lea ecx, [esp + 0x2c]; push 0; push ecx; mov dword ptr [esp + 0x38], 1",
+          "ok": true
+        },
+        {
+          "rva": "0x1EEA0D",
+          "bytes": "8d550b",
+          "asm": "lea edx, [ebp + 0xb]",
+          "ok": true
+        },
+        {
+          "rva": "0x1EEA61",
+          "bytes": "beff9191ce8b83dc03000050",
+          "asm": "mov esi, 0xce9191ff; mov eax, dword ptr [ebx + 0x3dc]; push eax",
+          "ok": true
+        },
+        {
+          "rva": "0x1EEA91",
+          "bytes": "8d4d32",
+          "asm": "lea ecx, [ebp + 0x32]",
+          "ok": true
+        },
+        {
+          "rva": "0x1EEAE8",
+          "bytes": "8d9584000000",
+          "asm": "lea edx, [ebp + 0x84]",
+          "ok": true
+        },
+        {
+          "rva": "0x1EEB36",
+          "bytes": "8d8da5000000",
+          "asm": "lea ecx, [ebp + 0xa5]",
+          "ok": true
+        },
+        {
+          "rva": "0x1EEBB8",
+          "bytes": "83c70e",
+          "asm": "add edi, 0xe",
+          "ok": true
+        },
+        {
+          "rva": "0x1EE62E",
+          "bytes": "d9842480000000d805304c2b35e8042b0600d9842480000000d825304c2b358bf8897c241ce8ec2a06005368fa0000008be8e8fbb9ffff8bf0",
+          "asm": "fld dword ptr [esp + 0x80]; fadd dword ptr [0x352b4c30]; call 0x35251144; fld dword ptr [esp + 0x80]; fsub dword ptr [0x352b4c30]; mov edi, eax; mov dword ptr [esp + 0x1c], edi; call 0x35251144; push ebx; push 0xfa; mov ebp, eax; call 0x351ea060; mov esi, eax",
+          "ok": true
+        },
+        {
+          "rva": "0x1EE7D8",
+          "bytes": "8b4c24286a78518b0de8424b35575655ff15683b2b35",
+          "asm": "mov ecx, dword ptr [esp + 0x28]; push 0x78; push ecx; mov ecx, dword ptr [0x354b42e8]; push edi; push esi; push ebp; call dword ptr [0x352b3b68]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352EC77C",
+          "type": "cstr",
+          "expected": "Rank    User            Kills   Exp",
+          "found": "Rank    User            Kills   Exp",
+          "ok": true
+        },
+        {
+          "va": "0x352EC73C",
+          "type": "cstr",
+          "expected": "%2d",
+          "found": "%2d",
+          "ok": true
+        },
+        {
+          "va": "0x352EC72C",
+          "type": "cstr",
+          "expected": "%-10s",
+          "found": "%-10s",
+          "ok": true
+        },
+        {
+          "va": "0x352EC724",
+          "type": "cstr",
+          "expected": "%-3d",
+          "found": "%-3d",
+          "ok": true
+        },
+        {
+          "va": "0x352B4C30",
+          "type": "f32",
+          "expectedBits": "0x42C80000",
+          "foundBits": "0x42C80000",
+          "found": 100.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "endroundpoint-gametype2",
+      "claim": "EndRoundPoint dispatches on GAMETYPE-1; GAMETYPE 2 ranks all players (comparator 0x158CF0), rewards the first (if it has kills), the second only with >= 6 players, and the rest from runtime tables via AddCP 0x15AFC6, AddExp 0x15B04A and AddGold 0x15B072",
+      "rva": "0x15ACE4",
+      "fidelity": "source-backed",
+      "constant": "1st / 2nd (>= 6 players) / others",
+      "status": "proven",
+      "note": "the reward values live in runtime tables (CPlayer+0x292C/+0x2914/+0x291C/+0x2924) that are not in the client data; not presented online",
+      "checks": [
+        {
+          "rva": "0x15ABAC",
+          "bytes": "8d43ff83f8030f87f2030000ff248548b81535",
+          "asm": "lea eax, [ebx - 1]; cmp eax, 3; ja 0x3515afaa; jmp dword ptr [eax*4 + 0x3515b848]",
+          "ok": true
+        },
+        {
+          "rva": "0x15AC99",
+          "bytes": "8d4c241ce85eee0000a12c302b358b088b492433ed896c2474",
+          "asm": "lea ecx, [esp + 0x1c]; call 0x35169b00; mov eax, dword ptr [0x352b302c]; mov ecx, dword ptr [eax]; mov ecx, dword ptr [ecx + 0x24]; xor ebp, ebp; mov dword ptr [esp + 0x74], ebp",
+          "ok": true
+        },
+        {
+          "rva": "0x15ACE4",
+          "bytes": "68f08c15356a048d4c2424e8acd000008b4c24285051ff1500412b35",
+          "asm": "push 0x35158cf0; push 4; lea ecx, [esp + 0x24]; call 0x35167da0; mov ecx, dword ptr [esp + 0x28]; push eax; push ecx; call dword ptr [0x352b4100]",
+          "ok": true
+        },
+        {
+          "rva": "0x15ADA1",
+          "bytes": "837c247c06",
+          "asm": "cmp dword ptr [esp + 0x7c], 6",
+          "ok": true
+        },
+        {
+          "rva": "0x15AE74",
+          "bytes": "bd0a000000",
+          "asm": "mov ebp, 0xa",
+          "ok": true
+        },
+        {
+          "rva": "0x15AFC3",
+          "bytes": "508bcee805a8fdff",
+          "asm": "push eax; mov ecx, esi; call 0x351357d0",
+          "ok": true
+        },
+        {
+          "rva": "0x15B043",
+          "bytes": "8b4c242c518bcee8a17cfeff",
+          "asm": "mov ecx, dword ptr [esp + 0x2c]; push ecx; mov ecx, esi; call 0x35142cf0",
+          "ok": true
+        },
+        {
+          "rva": "0x15B06B",
+          "bytes": "8b4c242c518bcee8e97cfeff",
+          "asm": "mov ecx, dword ptr [esp + 0x2c]; push ecx; mov ecx, esi; call 0x35142d60",
+          "ok": true
+        },
+        {
+          "rva": "0x15B848",
+          "bytes": "bfab153599ac153594ae153528af1535",
+          "asm": "EndRoundPoint GAMETYPE-1 jump table: 1->0x15ABBF, 2->0x15AC99, 3->0x15AE94, 4->0x15AF28",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "team-slots",
+      "claim": "IsRedTeam = slot <= 9, IsBlueTeam = slot 10..19",
+      "rva": "0x1DDD3C",
+      "fidelity": "source-backed",
+      "constant": "slots 0-9 red, 10-19 blue",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1DDD30",
+          "bytes": "8b4c24048a916402000033c0b0093ac21bc040c3",
+          "asm": "mov ecx, dword ptr [esp + 4]; mov dl, byte ptr [ecx + 0x264]; xor eax, eax; mov al, 9; cmp al, dl; sbb eax, eax; inc eax; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x1DDD60",
+          "bytes": "8b4424048a80640200003c0a720a3c137706b801000000c333c0c3",
+          "asm": "mov eax, dword ptr [esp + 4]; mov al, byte ptr [eax + 0x264]; cmp al, 0xa; jb 0x351ddd78; cmp al, 0x13; ja 0x351ddd78; mov eax, 1; ret; xor eax, eax; ret",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "data": {
+    "language": {
+      "path": "work/extracted/datasetup/datasetup/language.txt (DataSetup.xfs)",
+      "sha256": "4aba25138fae5f64767bbcb2db45cd447320a683becbfcdfb19dff351f844909",
+      "encoding": "latin1 view of the single-byte file",
+      "lines": {
+        "104": "Blue Team",
+        "105": "Red Team",
+        "127": "When you press <tab>,",
+        "128": "You can see other players status.",
+        "129": "<Spectator Mode> : Please wait until the next round starts.",
+        "139": ": Time over - Your team has the highest kill point. You win.",
+        "140": ": Time over - %s has the highest kill point. %s wins.",
+        "141": ": Your team has the highest kill point. You win.",
+        "142": ": %s has the highest kill point. %s wins.",
+        "143": ": Time over",
+        "144": ": Time over - Your Master Golem has received more damage. You lose.",
+        "145": ": Time over - %s Master Golem has received more damage. %s wins.",
+        "146": ": Your team completely crushed. You lose.",
+        "147": ": %s completely crushed. %s wins.",
+        "148": ": Your Master Golem destroyed. You lose.",
+        "149": ": %s's Master Golem destroyed. %s wins.",
+        "150": ": Time over - Enemy has the highest kill point. You lose.",
+        "151": ": Time over - %s has the highest point. %s wins.",
+        "152": ": Enemy has the highest kill point. You lose.",
+        "153": ": %s has the highest kill point. %s wins.",
+        "154": "Enemy",
+        "155": "Your team",
+        "156": ": You defeated enemy¡¯s <%s> who has the Golden Sword!",
+        "157": ": %s <%s> defeated %s <%s> who has Golden Sword.",
+        "158": ": You defeated enemy <%s>!",
+        "159": ": %s <%s>defeated %s <%s>.",
+        "160": "%s <%s's creature>",
+        "161": "Gold Golem",
+        "162": "Master Golem",
+        "163": "Creature",
+        "164": ": %s defeated %s <%s> who has the Golden Sword.",
+        "165": ": %s %s <%s> got defeated.",
+        "166": ": %s <%s>, who has Golden Sword, committed suicide.",
+        "167": ": <%s> committed suicide.",
+        "461": "Kill point.",
+        "462": "Round ranking.",
+        "507": "1st in round - %s",
+        "522": "Goal Point ",
+        "523": "Game over ",
+        "524": "Round %d/%d over ",
+        "545": "Enter field round number.",
+        "546": "ROUND: Enter between %u~%u.",
+        "547": "Enter play title.",
+        "548": "ROUND PLAY TIME: Enter between %u~%u(Minutes).",
+        "549": "Enter your Kill Points.",
+        "550": "Kill Points: Enter between %u~%u."
+      },
+      "missing": []
+    },
+    "battleScripts": {
+      "path": "work/extracted/datasetup/datasetup/leveldata/battle_*.txt (DataSetup.xfs)",
+      "scripts": [
+        {
+          "file": "battle_200_icefield.txt",
+          "sha256": "b011583d1cb2cb13c7d3e54aaae1be808a5c91b69d02576dce82ceb7f1adbeca",
+          "name": "Icefield",
+          "mapid": 200,
+          "usablemode": ["GOLEM", "TEAMDEATH"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_201_tomb.txt",
+          "sha256": "9b893f4373c1bb60c336f4bc64e2d84e757ad5342ff306dde76001207c31b3f8",
+          "name": "The Tomb of the King",
+          "mapid": 201,
+          "usablemode": ["GOLEM", "DEATHMATCH", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_202_draco.txt",
+          "sha256": "3380ec577d52c1b7254a4fb0ff40f4b9e06c4ea2170906bed45d4b19b6fd434b",
+          "name": "Draco Valley",
+          "mapid": 202,
+          "usablemode": ["GOLEM"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_203_snake.txt",
+          "sha256": "64d8271b9485e982ba14389810b95bb59c2900c15c43e1457b7b00590f7afa92",
+          "name": "Snake Temple",
+          "mapid": 203,
+          "usablemode": ["GOLEM", "DEATHMATCH", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_204_altar.txt",
+          "sha256": "56c01a480dad5f2d71aef1b198a3d137aa90b272a6a5dd39b46e89e62a2b03c8",
+          "name": "Underground Altar",
+          "mapid": 204,
+          "usablemode": ["GOLEM", "DEATHMATCH", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_205_covolt.txt",
+          "sha256": "4933d982c09937048889ffec80fef4dacdd3d80ab1c6de30317da8a3037757e3",
+          "name": "Covolt Peak",
+          "mapid": 205,
+          "usablemode": ["GOLEM", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_206_castle.txt",
+          "sha256": "1872713c5987fa0607c75c2664b598e94407234e3a9578faa92321428f85b5d8",
+          "name": "Twin Castle",
+          "mapid": 206,
+          "usablemode": ["GOLEM", "TEAMDEATH"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_207_lava.txt",
+          "sha256": "75ee6ecb899968b9a150ea4d5914605fdce08d74c8578fc927cdb9e2c34d2f00",
+          "name": "Lava War 1",
+          "mapid": 207,
+          "usablemode": ["DEATHMATCH", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_208_lava2.txt",
+          "sha256": "34d508e22e40fe2f95a6201fb350d51c7d3940203776b62db8870143e475f09d",
+          "name": "Lava War 2",
+          "mapid": 208,
+          "usablemode": ["DEATHMATCH", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_209_cage.txt",
+          "sha256": "d7f98f4103b00575716d7510e42ec157dd2eec422b23c43c2b89d827fb8719d7",
+          "name": "Cage",
+          "mapid": 209,
+          "usablemode": ["DEATHMATCH", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_210_gravity.txt",
+          "sha256": "55e8c513634df5c84acdc6735eabb500c8abc4a6a2b75e29f029ff6465a0676b",
+          "name": "Gravity",
+          "mapid": 210,
+          "usablemode": ["GOLEM", "DEATHMATCH", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_211_mammoth.txt",
+          "sha256": "5422e36d64e14192b6da2ea90788ac035fa389ff2d1213b50593bf45a71953d2",
+          "name": "Mammoth",
+          "mapid": 211,
+          "usablemode": ["DEATHMATCH", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_212_underground.txt",
+          "sha256": "352e878e368e0727ab11c7ee2ab5bb865c8ef366d135269d84092f222d7c063f",
+          "name": "Underground",
+          "mapid": 212,
+          "usablemode": ["DEATHMATCH", "TEAMDEATH", "BOSS"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        },
+        {
+          "file": "battle_213_eightarenas.txt",
+          "sha256": "04b41ce3cb042ae6cf4852a011411134552b6c097e04a0afec83260fa209f436",
+          "name": "Eight Arenas",
+          "mapid": 213,
+          "usablemode": ["GOLEM"],
+          "time_limit": 600,
+          "player_min_number": 2,
+          "player_max_number": 10,
+          "prize_gold": 1000,
+          "prize_exp": 1000,
+          "prize_item": 1000
+        }
+      ],
+      "deathmatchMapIds": [201, 203, 204, 207, 208, 209, 210, 211, 212],
+      "timeLimitsSeconds": [600],
+      "keywordTable": "CLevelScriptor keyword strings 'usablemode' (VA 0x352ED778) and 'time_limit' (VA 0x352ED6DC) are stored by the init at RVA 0x230AC6 / 0x230B8A"
+    },
+    "hudTextures": [
+      {
+        "tex": "TexturesSV/ui/gamemessage/msg_killedplayer.tex",
+        "texSha256": "dda62cedcc83236253d788b2a8696d0ad2eeee22c119c95bb1fdd95592343505",
+        "size": [512, 32],
+        "rgbaSha256": "ef39661914216cc206f7025e4f4a76fbfb3ceca07ff2ef56b989bab9d03da0c5",
+        "png": "public/assets/ui/deathmatch/msg_killedplayer.png",
+        "pngRgbaSha256": "ef39661914216cc206f7025e4f4a76fbfb3ceca07ff2ef56b989bab9d03da0c5",
+        "pixelIdentical": true
+      },
+      {
+        "tex": "TexturesSV/ui/gamemessage/bg_blue.tex",
+        "texSha256": "4f639061a9661323bf2598c6931193df91591d551abd0900440eb658676af95e",
+        "size": [512, 32],
+        "rgbaSha256": "51b78e2171b86ca4b0514a530ad3de81e1848254a74b54639139a5e7d4697b50",
+        "png": "public/assets/ui/deathmatch/bg_blue.png",
+        "pngRgbaSha256": "51b78e2171b86ca4b0514a530ad3de81e1848254a74b54639139a5e7d4697b50",
+        "pixelIdentical": true
+      },
+      {
+        "tex": "TexturesSV/ui/gamemessage/bg_red.tex",
+        "texSha256": "63636758e062de6b8d86b6c41c99bb06b481192ea2a89eaf2832c1050de061ff",
+        "size": [512, 32],
+        "rgbaSha256": "2b8a43e8b8c183125b5c8eb8ab8628227c2c294c03a212f634924fdc3182caeb",
+        "png": "public/assets/ui/deathmatch/bg_red.png",
+        "pngRgbaSha256": "2b8a43e8b8c183125b5c8eb8ab8628227c2c294c03a212f634924fdc3182caeb",
+        "pixelIdentical": true
+      },
+      {
+        "tex": "TexturesSV/ui/gameinterface/img_chaosfont.tex",
+        "texSha256": "91f43f0afb0554085852ab7c958b5c02525be0dfda45a521452010d9ad260704",
+        "size": [128, 64],
+        "rgbaSha256": "8d947721b2ed4a34e57bd76a32b26703d93674d288ab8039a681b093e5749c20",
+        "png": "public/assets/ui/gameinterface/img_chaosfont.png",
+        "pngRgbaSha256": "8d947721b2ed4a34e57bd76a32b26703d93674d288ab8039a681b093e5749c20",
+        "pixelIdentical": true
+      },
+      {
+        "tex": "TexturesSV/ui/gameinterface/img_respawn_bg.tex",
+        "texSha256": "f10b47e000528fb33a800a0737fbd7de90205a5ff69ff72c01a599b5d14abaf1",
+        "size": [128, 128],
+        "rgbaSha256": "85b2c7395867a37212f9e7112b436f33b7f3de2f1fb84203c00dd7ad18191706",
+        "png": "public/assets/ui/deathmatch/img_respawn_bg.png",
+        "pngRgbaSha256": "85b2c7395867a37212f9e7112b436f33b7f3de2f1fb84203c00dd7ad18191706",
+        "pixelIdentical": true
+      },
+      {
+        "tex": "TexturesSV/ui/gameinterface/img_respawn_guage1.tex",
+        "texSha256": "010e2cdbd61f094fbc657be43c3ad0e8fb365e0f1a3d5af635d0fae433529eac",
+        "size": [32, 32],
+        "rgbaSha256": "ab82c4b69a3d5f3e6184b3cdcdab59eb346fb62cc9178e926bea99de8f681a69",
+        "png": "public/assets/ui/deathmatch/img_respawn_guage1.png",
+        "pngRgbaSha256": "ab82c4b69a3d5f3e6184b3cdcdab59eb346fb62cc9178e926bea99de8f681a69",
+        "pixelIdentical": true
+      },
+      {
+        "tex": "TexturesSV/ui/gameinterface/img_respawn_guage2.tex",
+        "texSha256": "b35be91558389f6e79a5943c4c53619c35507e8146b2568ecb71b41eb6529927",
+        "size": [32, 32],
+        "rgbaSha256": "be0cdeaa9c9aadc402f17e6aadaae0d0df4502647542a68a5faa8d6dcb07a687",
+        "png": "public/assets/ui/deathmatch/img_respawn_guage2.png",
+        "pngRgbaSha256": "be0cdeaa9c9aadc402f17e6aadaae0d0df4502647542a68a5faa8d6dcb07a687",
+        "pixelIdentical": true
+      },
+      {
+        "tex": "TexturesSV/ui/gameinterface/img_respawn_guage3.tex",
+        "texSha256": "52e624be10ca5e6268833088138dfce05a5867d939860431626da0188be7f3aa",
+        "size": [32, 32],
+        "rgbaSha256": "1575d31772b2992cd805c011fe34da209aab17abe7c4d16e154e2162083663ac",
+        "png": "public/assets/ui/deathmatch/img_respawn_guage3.png",
+        "pngRgbaSha256": "1575d31772b2992cd805c011fe34da209aab17abe7c4d16e154e2162083663ac",
+        "pixelIdentical": true
+      },
+      {
+        "tex": "TexturesSV/ui/gameinterface/img_respawn_guage4.tex",
+        "texSha256": "c40860d76f55ac3a3ad65570508fd0edacf8bd330932782e03775135a28e2787",
+        "size": [32, 32],
+        "rgbaSha256": "4bc3e8849170a86dd49e413e66ef8ea3ab47b2a26d253f80631d55ea523eca89",
+        "png": "public/assets/ui/deathmatch/img_respawn_guage4.png",
+        "pngRgbaSha256": "4bc3e8849170a86dd49e413e66ef8ea3ab47b2a26d253f80631d55ea523eca89",
+        "pixelIdentical": true
+      },
+      {
+        "tex": "TexturesSV/ui/gameinterface/img_respawn_number.tex",
+        "texSha256": "4c4273fadae99fe9d1ac8465fb259041269d30e840a1585d07c05ea632422d50",
+        "size": [256, 16],
+        "rgbaSha256": "eb4bee0f62e5f0c050ad06b376041d5250aa25ac536acffe3ef527d2b009beed",
+        "png": "public/assets/ui/deathmatch/img_respawn_number.png",
+        "pngRgbaSha256": "eb4bee0f62e5f0c050ad06b376041d5250aa25ac536acffe3ef527d2b009beed",
+        "pixelIdentical": true
+      }
+    ]
+  }
+}

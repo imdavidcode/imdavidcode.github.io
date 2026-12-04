@@ -1,0 +1,1200 @@
+{
+  "schema": "RAKION_WLD_WORLD_RENDER_V1",
+  "generator": "tools/build_world_render_passes.py",
+  "worldKey": "eightarenas",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/eightarenas/eightarenas.wld",
+    "bytes": 771926,
+    "sha256": "d6b6a4f3831ccadbc57c52f69936be149847f47aaf1446020e5e24f6ccafc026"
+  },
+  "level": {
+    "url": "/assets/models/eightarenas_current.glb",
+    "bytes": 3143220,
+    "sha256": "5aa0053e07d1fa2fbcb2fb3c764c61f8aa3d6cb80eb5f9d2b7f7803aa415d510",
+    "triangles": 1378,
+    "identityAttribute": "_RAKION_SHAL_ID",
+    "identityComponents": ["brush", "mip", "sector", "polygon"]
+  },
+  "worldState": {
+    "chunk": "WSTA",
+    "version": 9,
+    "byteOffset": 413154,
+    "colBackground": "0xff000000",
+    "nextEntityId": 1122,
+    "backgroundViewerId": 317,
+    "colBackgroundRgb": [255, 0, 0],
+    "colBackgroundNote": "Serious COLOR 0xRRGGBBAA. With a background viewer the far sentinel is a dummy polygon (RSRemoveDummyPolygons drops it) so it is not drawn; without one RenderSceneBackground fills the view with it."
+  },
+  "backgroundViewer": {
+    "entityId": 317,
+    "entityClass": "Classes/BackgroundViewer.ecl",
+    "source": "WSTA/BGVW entity id + ENs2 CPlacement3D",
+    "positionNative": [-84.0, 7.0, -20.0],
+    "anglesDegrees": [0.0, 0.0, 0.0]
+  },
+  "background": {
+    "entityFlag": "ENF_BACKGROUND (1<<9)",
+    "brushes": [
+      {
+        "brushIndex": 35,
+        "entityId": 319,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000202",
+        "zoning": true,
+        "renderedPolygons": 6,
+        "renderedTriangles": 12,
+        "textures": {
+          "g_sky01.tex": 1,
+          "g_sky02.tex": 1,
+          "g_sky03.tex": 1,
+          "g_sky04.tex": 1,
+          "g_sky_top.tex": 2
+        }
+      }
+    ],
+    "models": [],
+    "lightEntityIds": [320],
+    "triangles": 12,
+    "groups": [
+      {
+        "style": {
+          "texture": "g_sky01.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xbae2faff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [35, 1, 0, 2]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "g_sky02.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xbae2faff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [35, 1, 0, 3]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "g_sky03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xbae2faff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [35, 1, 0, 4]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "g_sky04.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xbae2faff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [35, 1, 0, 5]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "g_sky_top.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xbae2faff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 65536],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [35, 1, 0, 1]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "g_sky_top.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 65536],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [35, 1, 0, 0]
+        ],
+        "triangles": 2
+      }
+    ],
+    "layerTextures": [],
+    "overlays": []
+  },
+  "engineHidden": {
+    "rule": "BPOF_INVISIBLE | BPOF_OCCLUDER | (BPOF_PORTAL without BPOF_TRANSLUCENT/BPOF_TRANSPARENT)",
+    "triangles": 0,
+    "groups": []
+  },
+  "fullBright": {
+    "rule": "BPOF_FULLBRIGHT outside background brushes: no shadow map (RenCache.cpp:624), texture x layer colour",
+    "triangles": 144,
+    "groups": [
+      {
+        "style": {
+          "texture": "snake_wall01.tex",
+          "layer": 0,
+          "blend": "blend",
+          "blendIndex": 2,
+          "colorRrggbbaa": "0x13278182",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [2048, 2048],
+          "transparent": true,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [11, 1, 0, 0],
+          [11, 1, 0, 1],
+          [11, 1, 0, 2],
+          [11, 1, 0, 3],
+          [11, 1, 0, 4],
+          [11, 1, 0, 5]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "snake_wall01.tex",
+          "layer": 0,
+          "blend": "blend",
+          "blendIndex": 2,
+          "colorRrggbbaa": "0x77414282",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [2048, 2048],
+          "transparent": true,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [9, 1, 0, 0],
+          [9, 1, 0, 1],
+          [9, 1, 0, 2],
+          [9, 1, 0, 3],
+          [9, 1, 0, 4],
+          [9, 1, 0, 5]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "snake_wall01.tex",
+          "layer": 0,
+          "blend": "blend",
+          "blendIndex": 2,
+          "colorRrggbbaa": "0xa2d0ff82",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [2048, 2048],
+          "transparent": true,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [7, 1, 0, 0],
+          [7, 1, 0, 1],
+          [7, 1, 0, 2],
+          [7, 1, 0, 3],
+          [7, 1, 0, 4],
+          [7, 1, 0, 5],
+          [10, 1, 0, 0],
+          [10, 1, 0, 1],
+          [10, 1, 0, 2],
+          [10, 1, 0, 3],
+          [10, 1, 0, 4],
+          [10, 1, 0, 5],
+          [13, 1, 0, 0],
+          [13, 1, 0, 1],
+          [13, 1, 0, 2],
+          [13, 1, 0, 3],
+          [13, 1, 0, 4],
+          [13, 1, 0, 5],
+          [16, 1, 0, 0],
+          [16, 1, 0, 1],
+          [16, 1, 0, 2],
+          [16, 1, 0, 3],
+          [16, 1, 0, 4],
+          [16, 1, 0, 5],
+          [36, 1, 0, 0],
+          [36, 1, 0, 1],
+          [36, 1, 0, 2],
+          [36, 1, 0, 3],
+          [36, 1, 0, 4],
+          [36, 1, 0, 5],
+          [38, 1, 0, 0],
+          [38, 1, 0, 1],
+          [38, 1, 0, 2],
+          [38, 1, 0, 3],
+          [38, 1, 0, 4],
+          [38, 1, 0, 5],
+          [57, 1, 0, 0],
+          [57, 1, 0, 1],
+          [57, 1, 0, 2],
+          [57, 1, 0, 3],
+          [57, 1, 0, 4],
+          [57, 1, 0, 5],
+          [117, 1, 0, 0],
+          [117, 1, 0, 1],
+          [117, 1, 0, 2],
+          [117, 1, 0, 3],
+          [117, 1, 0, 4],
+          [117, 1, 0, 5],
+          [118, 1, 0, 0],
+          [118, 1, 0, 1],
+          [118, 1, 0, 2],
+          [118, 1, 0, 3],
+          [118, 1, 0, 4],
+          [118, 1, 0, 5],
+          [119, 1, 0, 0],
+          [119, 1, 0, 1],
+          [119, 1, 0, 2],
+          [119, 1, 0, 3],
+          [119, 1, 0, 4],
+          [119, 1, 0, 5]
+        ],
+        "triangles": 120
+      }
+    ]
+  },
+  "translucentPortals": {
+    "rule": "BPOF_PORTAL + BPOF_TRANSLUCENT with a Blend/Add base layer: drawn in the translucent pass (RenCache.cpp MakeScreenPolygon BPOF_RENDERTRANSLUCENT) with the layer alpha/add",
+    "triangles": 0,
+    "groups": []
+  },
+  "scrolling": {
+    "rule": "lit polygons whose base layer has bpt_ubScroll != 0 (wo_attTextureTransformations, CWorldBase_OnWorldRender entitiesmp 0x1D8580)",
+    "triangles": 0,
+    "groups": []
+  },
+  "propTranslucentSurfaces": {
+    "rule": "SKA surfaces with Shaders/Translucent.sha: lit, SRC_ALPHA/INV_SRC_ALPHA blend, depth test, no depth write (SE1 Shaders/Translucent.cpp); the props GLB alpha-tests them",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Objects/icefield/main_deco01/main_deco01.smc",
+        "surfaces": [
+          {
+            "surface": "ddd",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "main_deco01op",
+            "doubleSided": false,
+            "fullBright": false,
+            "colorRrggbbaa": "0xffffffff"
+          }
+        ]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/ko/deco01/deco01.smc",
+        "surfaces": [
+          {
+            "surface": "1 - Default",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "deco01",
+            "doubleSided": true,
+            "fullBright": false,
+            "colorRrggbbaa": "0xbebebeff"
+          }
+        ]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/ko/pole_deco01/pole_deco01.smc",
+        "surfaces": [
+          {
+            "surface": "2 - Default",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "pole_deco02",
+            "doubleSided": true,
+            "fullBright": false,
+            "colorRrggbbaa": "0xd1d1d1ff"
+          }
+        ]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/ko/torch01/torch10.smc",
+        "surfaces": [
+          {
+            "surface": "2 - Default",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "dragon_torch02",
+            "doubleSided": false,
+            "fullBright": false,
+            "colorRrggbbaa": "0xafafafff"
+          }
+        ]
+      }
+    ]
+  },
+  "animatedTextures": {
+    "rule": "base textures with td_ctFrames > 1 play their first CAnimData animation (frame sequence, seconds per frame) on every polygon that uses them; the level GLB embeds frame 0 only",
+    "textures": []
+  },
+  "detailLayers": {
+    "rule": "texture layers 1/2 of lit main-pass polygons: drawn after layer 0 and before the shadow map (DrawPort_RenderScene.cpp RSRenderGroupInternal GF_TX1/GF_TX2 before GF_SHD), each with its own CMappingDefinition (uv = row . [x,y,z,1] over the exact texture mex), bpt_colColor and blending (Shade = 2*src*dst, Blend = src alpha, Add, Opaque) evaluated on 8-bit values",
+    "textures": [
+      {
+        "url": "/assets/stages/layers/levels_castle_c_metal.png",
+        "source": "TexturesSV/Levels/Castle/C_metal.tex",
+        "sourceSha256": "cb6b5db324692c8c04b939a4f9e1a4d850ec1ece125179307615489b12992b66",
+        "pngSha256": "eea14bd94eebab0d9ace809f888bfcfb51e94711fd3af2a2d6722e6ca8a456c3",
+        "width": 64,
+        "height": 64,
+        "mex": [4096, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_stagee_e_room_floor03.png",
+        "source": "TexturesSV/Levels/StageE/e_room_floor03.tex",
+        "sourceSha256": "0b58e69c2b266c3bcd7770e6b7244821cc18bbd407aa6b781ea7db58eb7c661e",
+        "pngSha256": "8dee51500c45531c2d773cf1baf9fbd8c3edf24cfe0d6a075e0bd3586528316b",
+        "width": 256,
+        "height": 256,
+        "mex": [4096, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_draco_dragon_floor03.png",
+        "source": "TexturesSV/Levels/draco/dragon_floor03.tex",
+        "sourceSha256": "0794a03b6574a08feae7455fc84bc3d4cbf9dffdeb519e81af19d5d458592aef",
+        "pngSha256": "af74a645d51eb3f38d6be5b6934a75843b116153bdc865a4f38131407e02b255",
+        "width": 256,
+        "height": 256,
+        "mex": [4096, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_icefield_main_wall04.png",
+        "source": "TexturesSV/levels/icefield/main_wall04.tex",
+        "sourceSha256": "5141a2a21f5c271f2114d454633840aa6ae8943fa32558aee494094586f4bab4",
+        "pngSha256": "9c981a4420d78671e6d0f4ee81b535c1c5d97280cead586372c23f8404bcd018",
+        "width": 256,
+        "height": 256,
+        "mex": [4096, 4096],
+        "hasAlpha": false
+      }
+    ],
+    "triangles": 88,
+    "skippedTriangles": {},
+    "polygons": [
+      {
+        "identity": [0, 1, 1, 2],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor03.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.25, 8.5],
+              [0.25, 0.0, 0.0, 2.375]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 4, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.25, -13.5],
+              [0.25, 0.0, 0.0, 11.625]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 4, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.25, 13.5],
+              [0.05486811, -0.24390468, 0.0, 2.5388167]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 4, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [6.0412194e-06, -1.3908484e-12, -0.25, 13.508062],
+              [0.054876927, -0.2439027, 1.3260927e-06, 2.5482748]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 4, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.25, 13.5],
+              [0.054878045, -0.24390243, 0.0, 2.551829]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 4, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.25, 13.5],
+              [0.05490123, -0.2438972, 0.0, 2.5821342]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 4, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-8.23199e-06, -2.0493867e-12, -0.25, 13.489218],
+              [0.054868117, -0.24390471, -1.8066975e-06, 2.5415397]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.25, 4.5],
+              [-0.25, 0.0, 0.0, -3.875]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.25, -4.5],
+              [-0.05238227, -0.2444506, 0.0, -0.81192523]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0020160635, 0.0, 0.24999186, -4.4686046],
+              [-0.049405895, -0.24506918, 0.00039843464, -0.77296317]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.25, -4.5],
+              [-0.049029034, -0.24514517, 0.0, -0.75995004]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.25, -4.5],
+              [-0.041099746, -0.24659848, 0.0, -0.6370461]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0027470868, 0.0, 0.2499849, -4.5423083],
+              [-0.052376088, -0.24445125, -0.00057556137, -0.8014692]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 6, 25],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_icefield_main_wall04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.5, 9.061852],
+              [-0.5, 0.0, 0.0, -12.900228]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 11, 2],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor03.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.25, -9.489689],
+              [-0.25, 0.0, 0.0, -12.485367]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagee_e_room_floor03.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, -0.25, 4.1192503],
+              [0.0, -0.25, 0.0, -0.010629088]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [3, 1, 0, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagee_e_room_floor03.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.25, -4.1307497],
+              [0.0, -0.25, 0.0, -0.0106291]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [25, 1, 0, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.5, -7.522135],
+              [-0.13736056, -0.48076198, 0.0, 3.1444058]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [26, 1, 0, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.5, -9.494374],
+              [-0.13736056, -0.48076198, 0.0, 2.4781487]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [29, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5, 0.0, 0.0, 5.104495],
+              [0.0, -0.49029034, 0.09805807, -1.2164701]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [30, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5, 0.0, 0.0, 7.1342254],
+              [0.0, -0.49029034, 0.09805807, -1.1580446]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [31, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5, 0.0, 0.0, 9.123484],
+              [0.0, -0.49029034, 0.09805807, -1.2080894]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [32, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5, 0.0, 0.0, 11.129076],
+              [0.0, -0.49029034, 0.09805807, -1.2217486]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [47, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5, 0.0, 0.0, -5.386164],
+              [0.0, -0.49029034, -0.09805807, 2.291283]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [48, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5, 0.0, 0.0, -7.386653],
+              [0.0, -0.49029034, -0.09805807, 2.135634]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [49, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5, 0.0, 0.0, -9.379954],
+              [0.0, -0.49029034, -0.09805807, 1.7039387]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [50, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5, 0.0, 0.0, -11.378364],
+              [0.0, -0.49029034, -0.09805807, 2.3775625]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [74, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5, 0.0, -1.2167964e-08, 7.1342254],
+              [2.3863342e-09, -0.49029034, -0.09805807, -1.1703019]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [75, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5, 0.0, -1.2167964e-08, 9.123484],
+              [2.3863342e-09, -0.49029034, -0.09805807, -1.2203466]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [76, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5, 0.0, -1.2167964e-08, 5.104495],
+              [2.3863342e-09, -0.49029034, -0.09805807, -1.2287275]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [77, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.5, 0.0, -1.2167964e-08, 11.129076],
+              [2.3863342e-09, -0.49029034, -0.09805807, -1.2340059]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [80, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5, 0.0, 1.2167964e-08, -5.3861637],
+              [-2.3863342e-09, -0.49029034, 0.09805807, 2.3035402]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [81, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5, 0.0, 1.2167964e-08, -7.3866525],
+              [-2.3863342e-09, -0.49029034, 0.09805807, 2.147891]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [82, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5, 0.0, 1.2167964e-08, -9.379954],
+              [-2.3863342e-09, -0.49029034, 0.09805807, 1.7161961]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [83, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.5, 0.0, 1.2167964e-08, -11.378364],
+              [-2.3863342e-09, -0.49029034, 0.09805807, 2.3898199]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [98, 1, 0, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagee_e_room_floor03.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-6.083982e-09, 0.0, 0.25, 4.1505003],
+              [0.0, -0.25, 0.0, -0.010629088]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [98, 1, 0, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_stagee_e_room_floor03.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [6.083982e-09, 0.0, -0.25, -4.1619997],
+              [0.0, -0.25, 0.0, -0.0106291]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [101, 1, 0, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.2167964e-08, 0.0, -0.5, -7.5846343],
+              [0.13736056, -0.48076198, 3.342797e-09, 3.1444058]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [102, 1, 0, 1],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_castle_c_metal.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [1.2167964e-08, 0.0, -0.5, -9.556874],
+              [0.13736056, -0.48076198, 3.342797e-09, 2.478149]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "faceForward": {
+    "rule": "MDAT V010 md_Flags (u32 after 'MDATV010', Model.cpp CModelData::Read_t): MF_HALF_FACE_FORWARD (1<<3) keeps the model Y axis and turns it to the viewer; MF_FACE_FORWARD (1<<0) aligns the model with the view axes keeping only its banking (RenderModel.cpp PrepareView)",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Mdl/fire/fire.mdl",
+        "sha256": "4c1468bf87f79de0577a7f63aab1ad2906127c67194d82188557e17de43c61cd",
+        "mdFlags": "0x00000019",
+        "mode": "half",
+        "entities": [31, 168, 171, 192, 195, 348, 349, 353, 356, 363, 388, 460, 812, 814, 816, 818, 996, 997, 1001, 1003, 1005, 1007, 1009, 1011]
+      }
+    ]
+  },
+  "litColor": {
+    "rule": "lit main-pass polygons (not full-bright/translucent/scrolling) whose opaque/shade base layer colour is not white: texture x bpt_colColor (RenCache.cpp SetOneTextureParameters spo_acolColors[0], DrawPort_RenderScene.cpp RSSetTextureColors); scrolling and translucent polygons apply the colour of their own style",
+    "triangles": 0,
+    "groups": []
+  },
+  "alphaKey": {
+    "rule": "only BPOF_TRANSPARENT polygons alpha-test their texture (RenCache.cpp:676 SPOF_TRANSPARENT -> GF_KEY -> gfxEnableAlphaTest, DrawPort_RenderScene.cpp:465/1597); the level GLB alpha-tests every polygon of an alpha texture (MASK), so the other lit polygons of those materials are drawn without the test",
+    "transparentPolygons": [],
+    "transparentTriangles": 0,
+    "opaqueTriangles": 0,
+    "opaqueTextures": {},
+    "keptBlendBaseLayerTriangles": {},
+    "keptBlendBaseLayerPolygons": [],
+    "keptBlendBaseLayerNote": "base layers with Blend/Add blending keep the GLB alpha test: the engine blends them in the opaque span-buffer pass (not reproduced)"
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed: Serious Engine Render.cpp background projection + ENF_BACKGROUND",
+    "backgroundEntitiesAndViewer": "source-backed: decoded WSTA/BGVW, ENT4 en_ulFlags, ENs2 placement",
+    "engineHiddenRule": "source-backed: RenCache.cpp portal/invisible handling (same rule as wld_build_glb --cull-engine-hidden)",
+    "fullBrightRule": "source-backed: RenCache.cpp:624 no shadow map for BPOF_FULLBRIGHT",
+    "layerColorAndBlend": "source-backed for blend 0-3 (Brush.h BPT_BLEND_*); rows >= 4 named from public WorldBase.es only",
+    "textureScroll": "applied: offsets 1-7/37-45 and rotations 17-25/27-35 byte-verified in CWorldBase_OnWorldRender (entitiesmp 0x1D8580; 17/18 are 0.25/0.5 deg/s in build 1026); water 11-15 follow the public WorldBase.es",
+    "extraTextureLayers": "background polygons: source-backed layer UV (CMappingDefinition + mex) and blend 1/3 (Shade = 2*src*dst, Add); other polygons: only the GLB base layer"
+  }
+}

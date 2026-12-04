@@ -1,0 +1,3250 @@
+{
+  "schema": "rakion.potion-effects",
+  "schemaVersion": 1,
+  "generator": "tools/build_potion_effects.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "legend": "Each potion item (Items.dat category 12) names a Lua script in strings[2]; ten scripts serve all 84 items. quickSlot (stats[0], 1..3) is source-backed as the contiguous physical slot footprint: the anchor has no link, and following covered children link to that anchor. Covered-slot input redirects to the anchor. packSize (stats[1]) is source-backed for successful category 12 purchase-slot initialization under normal protected-memory reads: /assets/data/rakion_inventory_settlement_native_evidence.v1.json, claim inventory.potion-pack-initialization. It matches the EA count in all 84 item names; the special reader state returns 1. effectId (stats[3]) is source-backed as a Box merge compatibility value: the native consumer compares its full low16 without modulo1000. All 84 rows form 28 groups (1..14 and 1001..1014), each with three pack variants; the latter match flags[1]==1 (powerVariant). Broader effect-ID semantics remain unproved. Any nonzero flags[1] requires Power User for the original purchase path, as proved by /assets/data/rakion_shop_native_evidence.v1.json, claim shop.power-user-gate; equip/use eligibility is outside that purchase claim. A script has two functions: checkPotion() decides whether the potion may be consumed (check.rules lists the conditions that deny or allow it; check.default is the result when no rule matches) and usePotion() lists the actions, parsed one-to-one from the Lua calls: AddHP/AddAP/AddCP restore a fraction of the MAX value, ReduceHP consumes a fraction of max HP, Send_HP_AP broadcasts HP/AP to other players, and UseXxxPotion calls hand over to native code in entitiesmp.dll (they only raise an EUsePotion event, type 0..7 per euseEventType; their effects - Steam attack bonus, Fear knock-down, Scouter duration, chaos gauge - are not in the scripts and are reported under unparsed with the item text). The scripts contain NO durations, cooldowns or stacking rules. The decoded EXE caller has a shared 500 ms attempt interval across six slots, stamped before slot eligibility; empty or rejected downstream attempts spend the interval. See /assets/data/rakion_potion_use_gate_native_evidence.v1.json, claims potion.use-attempt-interval and potion.use-attempt-before-eligibility. The bounded consumption proof in /assets/data/rakion_potion_consumption_native_evidence.v1.json traces successful checkPotion to usePotion, FieldGamePotion(slot+13,itemId), then one-unit local count decrements; depletion disables the anchor without clearing its item identity in that update block. StackPotion sends source/destination slots; its status-only success response triggers a local count addition and source-record clearing (the first protected field only has a defined zero low byte). Server validation/persistence, every input mode, and the complete physical inventory lifecycle remain unproved; automatic pack aggregation and local profile migration are Web adaptations.",
+  "provenance": {
+    "itemsDat": {
+      "path": "DataSetup/Items.dat",
+      "sha256": "57cbab82c3eaf2ff7789a674d8e60121f0ccf5923d0da8f37fbedc86a0297372",
+      "bytes": 222825
+    },
+    "scriptsXfs": {
+      "path": "Scripts.xfs",
+      "sha256": "759460f3cb5d69f09ca30eb4e5005ab22ac14c5662d3e3cd5b9e0bcdec85dc72",
+      "bytes": 35944,
+      "itemScriptsFound": 22
+    },
+    "scripts": {
+      "Scripts/item/12000.lua": {
+        "xfsEntry": "scripts/item/12000.lua",
+        "sha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+        "bytes": 449
+      },
+      "Scripts/item/12001.lua": {
+        "xfsEntry": "scripts/item/12001.lua",
+        "sha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+        "bytes": 449
+      },
+      "Scripts/item/12010.lua": {
+        "xfsEntry": "scripts/item/12010.lua",
+        "sha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+        "bytes": 444
+      },
+      "Scripts/item/12011.lua": {
+        "xfsEntry": "scripts/item/12011.lua",
+        "sha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+        "bytes": 444
+      },
+      "Scripts/item/12020.lua": {
+        "xfsEntry": "scripts/item/12020.lua",
+        "sha256": "e4ab403330258beb8d949240494bafb1311c798bdf8f7e9cc05200603b38a813",
+        "bytes": 503
+      },
+      "Scripts/item/12030.lua": {
+        "xfsEntry": "scripts/item/12030.lua",
+        "sha256": "d7a822bea88441b368013b5919ae3589985818672bce56a71853a23a10920e59",
+        "bytes": 242
+      },
+      "Scripts/item/12040.lua": {
+        "xfsEntry": "scripts/item/12040.lua",
+        "sha256": "e75f76ccfa6a52fb3e17ff3d8567b7a60464d7c990d173e748eb1272d13febd4",
+        "bytes": 242
+      },
+      "Scripts/item/12050.lua": {
+        "xfsEntry": "scripts/item/12050.lua",
+        "sha256": "6c1a91fa57c3c0700b02c6ef3d52015aca6a5b70873ed6ecf0a35df43f75ec0b",
+        "bytes": 153
+      },
+      "Scripts/item/12060.lua": {
+        "xfsEntry": "scripts/item/12060.lua",
+        "sha256": "aa76c07ca32fe1ee6a9cccb1192ae8cd1e463f37b6fe217012fd15073c449e63",
+        "bytes": 248
+      },
+      "Scripts/item/12070.lua": {
+        "xfsEntry": "scripts/item/12070.lua",
+        "sha256": "459e78dc54df60c987908f359914e5986933127331f2bb6c3fc4233c21ee89db",
+        "bytes": 362
+      }
+    },
+    "nativeExports": {
+      "UseAPPotion": {
+        "symbol": "?UseAPPotion@CPlayer@@QAEXXZ",
+        "rva": "0x135330"
+      },
+      "UseCPPotion": {
+        "symbol": "?UseCPPotion@CPlayer@@QAEXXZ",
+        "rva": "0x1353A0"
+      },
+      "UseChaosPotion": {
+        "symbol": "?UseChaosPotion@CPlayer@@QAEXJ@Z",
+        "rva": "0x135410"
+      },
+      "UseHPPotion": {
+        "symbol": "?UseHPPotion@CPlayer@@QAEXXZ",
+        "rva": "0x135180"
+      },
+      "UseHorroPotion1": {
+        "symbol": "?UseHorroPotion1@CPlayer@@QAEXXZ",
+        "rva": "0x135250"
+      },
+      "UseHorroPotion2": {
+        "symbol": "?UseHorroPotion2@CPlayer@@QAEXXZ",
+        "rva": "0x1352C0"
+      },
+      "UseScouterPotion": {
+        "symbol": "?UseScouterPotion@CPlayer@@QAEXXZ",
+        "rva": "0x1408D0"
+      },
+      "UseSteamPotion": {
+        "symbol": "?UseSteamPotion@CPlayer@@QAEXXZ",
+        "rva": "0x1351E0"
+      }
+    },
+    "nonPotionItemScripts": ["Scripts/item/aqua.lua", "Scripts/item/aquahelmet.lua", "Scripts/item/aquawrist.lua", "Scripts/item/curse.lua", "Scripts/item/cursehelmet.lua", "Scripts/item/cursewrist.lua", "Scripts/item/meteo.lua", "Scripts/item/meteohelmet.lua", "Scripts/item/meteowrist.lua", "Scripts/item/violentgale.lua", "Scripts/item/violentgalehelmet.lua", "Scripts/item/violentgalewrist.lua"]
+  },
+  "counts": {
+    "potionItems": 84,
+    "scripts": 10,
+    "effectKinds": {
+      "chaos": 6,
+      "fear": 12,
+      "restore": 54,
+      "scouter": 6,
+      "steam": 6
+    }
+  },
+  "scripts": {
+    "Scripts/item/12000.lua": {
+      "xfsEntry": "scripts/item/12000.lua",
+      "sha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "bytes": 449,
+      "comments": [
+        {
+          "line": 1,
+          "text": "HP 포션"
+        },
+        {
+          "line": 3,
+          "text": "에너지가 가득 차 있는 경우 발동되지 않음"
+        },
+        {
+          "line": 11,
+          "text": "맥스 값의 20%를 채운다."
+        },
+        {
+          "line": 14,
+          "text": "다른 플레이어들에게 나의 HP값을 업데이트 한다."
+        },
+        {
+          "line": 17,
+          "text": "이펙트(나중에 바뀔 수 있음)"
+        }
+      ],
+      "check": {
+        "default": "allow",
+        "rules": [
+          {
+            "when": {
+              "left": {
+                "stat": "hp"
+              },
+              "op": "==",
+              "right": {
+                "stat": "maxHp"
+              }
+            },
+            "result": "deny",
+            "line": 4
+          }
+        ],
+        "blockedWhen": [
+          {
+            "left": {
+              "stat": "hp"
+            },
+            "op": "==",
+            "right": {
+              "stat": "maxHp"
+            }
+          }
+        ],
+        "allowedWhen": []
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "AddHP",
+            "line": 12,
+            "kind": "restore",
+            "stat": "hp",
+            "amount": {
+              "stat": "maxHp",
+              "multiplier": 0.2
+            }
+          },
+          {
+            "op": "Send_HP_AP",
+            "line": 15,
+            "kind": "network-sync"
+          },
+          {
+            "op": "UseHPPotion",
+            "line": 18,
+            "kind": "native-hook",
+            "hook": "hp",
+            "nativeExport": {
+              "symbol": "?UseHPPotion@CPlayer@@QAEXXZ",
+              "rva": "0x135180"
+            },
+            "euseEventType": 0
+          }
+        ]
+      },
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      },
+      "unparsed": []
+    },
+    "Scripts/item/12001.lua": {
+      "xfsEntry": "scripts/item/12001.lua",
+      "sha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "bytes": 449,
+      "comments": [
+        {
+          "line": 1,
+          "text": "HP 포션"
+        },
+        {
+          "line": 3,
+          "text": "에너지가 가득 차 있는 경우 발동되지 않음"
+        },
+        {
+          "line": 11,
+          "text": "맥스 값의 40%를 채운다."
+        },
+        {
+          "line": 14,
+          "text": "다른 플레이어들에게 나의 HP값을 업데이트 한다."
+        },
+        {
+          "line": 17,
+          "text": "이펙트(나중에 바뀔 수 있음)"
+        }
+      ],
+      "check": {
+        "default": "allow",
+        "rules": [
+          {
+            "when": {
+              "left": {
+                "stat": "hp"
+              },
+              "op": "==",
+              "right": {
+                "stat": "maxHp"
+              }
+            },
+            "result": "deny",
+            "line": 4
+          }
+        ],
+        "blockedWhen": [
+          {
+            "left": {
+              "stat": "hp"
+            },
+            "op": "==",
+            "right": {
+              "stat": "maxHp"
+            }
+          }
+        ],
+        "allowedWhen": []
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "AddHP",
+            "line": 12,
+            "kind": "restore",
+            "stat": "hp",
+            "amount": {
+              "stat": "maxHp",
+              "multiplier": 0.4
+            }
+          },
+          {
+            "op": "Send_HP_AP",
+            "line": 15,
+            "kind": "network-sync"
+          },
+          {
+            "op": "UseHPPotion",
+            "line": 18,
+            "kind": "native-hook",
+            "hook": "hp",
+            "nativeExport": {
+              "symbol": "?UseHPPotion@CPlayer@@QAEXXZ",
+              "rva": "0x135180"
+            },
+            "euseEventType": 0
+          }
+        ]
+      },
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      },
+      "unparsed": []
+    },
+    "Scripts/item/12010.lua": {
+      "xfsEntry": "scripts/item/12010.lua",
+      "sha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "bytes": 444,
+      "comments": [
+        {
+          "line": 1,
+          "text": "AP포션"
+        },
+        {
+          "line": 3,
+          "text": "AP가 가득 차 있는 경우 발동되지 않음"
+        },
+        {
+          "line": 11,
+          "text": "맥스 값의 20%를 채운다."
+        },
+        {
+          "line": 14,
+          "text": "다른 플레이어들에게 나의 AP값을 업데이트 한다."
+        },
+        {
+          "line": 17,
+          "text": "이펙트(나중에 바뀔 수 있음)"
+        }
+      ],
+      "check": {
+        "default": "allow",
+        "rules": [
+          {
+            "when": {
+              "left": {
+                "stat": "ap"
+              },
+              "op": "==",
+              "right": {
+                "stat": "maxAp"
+              }
+            },
+            "result": "deny",
+            "line": 4
+          }
+        ],
+        "blockedWhen": [
+          {
+            "left": {
+              "stat": "ap"
+            },
+            "op": "==",
+            "right": {
+              "stat": "maxAp"
+            }
+          }
+        ],
+        "allowedWhen": []
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "AddAP",
+            "line": 12,
+            "kind": "restore",
+            "stat": "ap",
+            "amount": {
+              "stat": "maxAp",
+              "multiplier": 0.2
+            }
+          },
+          {
+            "op": "Send_HP_AP",
+            "line": 15,
+            "kind": "network-sync"
+          },
+          {
+            "op": "UseAPPotion",
+            "line": 18,
+            "kind": "native-hook",
+            "hook": "ap",
+            "nativeExport": {
+              "symbol": "?UseAPPotion@CPlayer@@QAEXXZ",
+              "rva": "0x135330"
+            },
+            "euseEventType": 4
+          }
+        ]
+      },
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      },
+      "unparsed": []
+    },
+    "Scripts/item/12011.lua": {
+      "xfsEntry": "scripts/item/12011.lua",
+      "sha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "bytes": 444,
+      "comments": [
+        {
+          "line": 1,
+          "text": "AP포션"
+        },
+        {
+          "line": 3,
+          "text": "AP가 가득 차 있는 경우 발동되지 않음"
+        },
+        {
+          "line": 11,
+          "text": "맥스 값의 40%를 채운다."
+        },
+        {
+          "line": 14,
+          "text": "다른 플레이어들에게 나의 AP값을 업데이트 한다."
+        },
+        {
+          "line": 17,
+          "text": "이펙트(나중에 바뀔 수 있음)"
+        }
+      ],
+      "check": {
+        "default": "allow",
+        "rules": [
+          {
+            "when": {
+              "left": {
+                "stat": "ap"
+              },
+              "op": "==",
+              "right": {
+                "stat": "maxAp"
+              }
+            },
+            "result": "deny",
+            "line": 4
+          }
+        ],
+        "blockedWhen": [
+          {
+            "left": {
+              "stat": "ap"
+            },
+            "op": "==",
+            "right": {
+              "stat": "maxAp"
+            }
+          }
+        ],
+        "allowedWhen": []
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "AddAP",
+            "line": 12,
+            "kind": "restore",
+            "stat": "ap",
+            "amount": {
+              "stat": "maxAp",
+              "multiplier": 0.4
+            }
+          },
+          {
+            "op": "Send_HP_AP",
+            "line": 15,
+            "kind": "network-sync"
+          },
+          {
+            "op": "UseAPPotion",
+            "line": 18,
+            "kind": "native-hook",
+            "hook": "ap",
+            "nativeExport": {
+              "symbol": "?UseAPPotion@CPlayer@@QAEXXZ",
+              "rva": "0x135330"
+            },
+            "euseEventType": 4
+          }
+        ]
+      },
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      },
+      "unparsed": []
+    },
+    "Scripts/item/12020.lua": {
+      "xfsEntry": "scripts/item/12020.lua",
+      "sha256": "e4ab403330258beb8d949240494bafb1311c798bdf8f7e9cc05200603b38a813",
+      "bytes": 503,
+      "comments": [
+        {
+          "line": 1,
+          "text": "스팀팩"
+        },
+        {
+          "line": 3,
+          "text": "현재 에너지가 맥스 값의 30% 이하인 경우 발동되지 않는다."
+        },
+        {
+          "line": 11,
+          "text": "현재 에너지에서 맥스 값의 30%에 해당하는 값을 뺀다"
+        },
+        {
+          "line": 14,
+          "text": "다른 플레이어들에게 나의 HP값을 업데이트 한다."
+        },
+        {
+          "line": 17,
+          "text": "이펙트(나중에 바뀔 수 있음)"
+        }
+      ],
+      "check": {
+        "default": "allow",
+        "rules": [
+          {
+            "when": {
+              "left": {
+                "stat": "hp"
+              },
+              "op": "<=",
+              "right": {
+                "stat": "maxHp",
+                "multiplier": 0.3
+              }
+            },
+            "result": "deny",
+            "line": 4
+          }
+        ],
+        "blockedWhen": [
+          {
+            "left": {
+              "stat": "hp"
+            },
+            "op": "<=",
+            "right": {
+              "stat": "maxHp",
+              "multiplier": 0.3
+            }
+          }
+        ],
+        "allowedWhen": []
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "ReduceHP",
+            "line": 12,
+            "kind": "consume",
+            "stat": "hp",
+            "amount": {
+              "stat": "maxHp",
+              "multiplier": 0.3
+            }
+          },
+          {
+            "op": "Send_HP_AP",
+            "line": 15,
+            "kind": "network-sync"
+          },
+          {
+            "op": "UseSteamPotion",
+            "line": 18,
+            "kind": "native-hook",
+            "hook": "steam",
+            "nativeExport": {
+              "symbol": "?UseSteamPotion@CPlayer@@QAEXXZ",
+              "rva": "0x1351E0"
+            },
+            "euseEventType": 1
+          }
+        ]
+      },
+      "effect": {
+        "kind": "steam",
+        "hpCostFractionOfMax": 0.3,
+        "deniedWhenHpAtOrBelowFractionOfMax": 0.3,
+        "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds"
+      },
+      "unparsed": []
+    },
+    "Scripts/item/12030.lua": {
+      "xfsEntry": "scripts/item/12030.lua",
+      "sha256": "d7a822bea88441b368013b5919ae3589985818672bce56a71853a23a10920e59",
+      "bytes": 242,
+      "comments": [
+        {
+          "line": 1,
+          "text": "공포포션(캐쉬)"
+        },
+        {
+          "line": 3,
+          "text": "잡혔거나 잡고 있다면 공포 포션을 사용하지 않는다."
+        }
+      ],
+      "check": {
+        "default": "deny",
+        "rules": [
+          {
+            "when": {
+              "left": {
+                "call": "IsHoldAttack"
+              },
+              "op": "==",
+              "right": {
+                "value": 0
+              }
+            },
+            "result": "allow",
+            "line": 4
+          }
+        ],
+        "blockedWhen": [],
+        "allowedWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ]
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "UseHorroPotion1",
+            "line": 12,
+            "kind": "native-hook",
+            "hook": "fear1",
+            "nativeExport": {
+              "symbol": "?UseHorroPotion1@CPlayer@@QAEXXZ",
+              "rva": "0x135250"
+            },
+            "euseEventType": 2
+          }
+        ]
+      },
+      "effect": {
+        "kind": "fear",
+        "variant": 1,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      },
+      "unparsed": []
+    },
+    "Scripts/item/12040.lua": {
+      "xfsEntry": "scripts/item/12040.lua",
+      "sha256": "e75f76ccfa6a52fb3e17ff3d8567b7a60464d7c990d173e748eb1272d13febd4",
+      "bytes": 242,
+      "comments": [
+        {
+          "line": 1,
+          "text": "공포포션(골드)"
+        },
+        {
+          "line": 3,
+          "text": "잡혔거나 잡고 있다면 공포 포션을 사용하지 않는다."
+        }
+      ],
+      "check": {
+        "default": "deny",
+        "rules": [
+          {
+            "when": {
+              "left": {
+                "call": "IsHoldAttack"
+              },
+              "op": "==",
+              "right": {
+                "value": 0
+              }
+            },
+            "result": "allow",
+            "line": 4
+          }
+        ],
+        "blockedWhen": [],
+        "allowedWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ]
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "UseHorroPotion2",
+            "line": 12,
+            "kind": "native-hook",
+            "hook": "fear2",
+            "nativeExport": {
+              "symbol": "?UseHorroPotion2@CPlayer@@QAEXXZ",
+              "rva": "0x1352C0"
+            },
+            "euseEventType": 3
+          }
+        ]
+      },
+      "effect": {
+        "kind": "fear",
+        "variant": 2,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      },
+      "unparsed": []
+    },
+    "Scripts/item/12050.lua": {
+      "xfsEntry": "scripts/item/12050.lua",
+      "sha256": "6c1a91fa57c3c0700b02c6ef3d52015aca6a5b70873ed6ecf0a35df43f75ec0b",
+      "bytes": 153,
+      "comments": [
+        {
+          "line": 1,
+          "text": "스카우터"
+        },
+        {
+          "line": 3,
+          "text": "발동 되지 않는 조건은 없다."
+        }
+      ],
+      "check": {
+        "default": "allow",
+        "rules": [],
+        "blockedWhen": [],
+        "allowedWhen": []
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "UseScouterPotion",
+            "line": 8,
+            "kind": "native-hook",
+            "hook": "scouter",
+            "nativeExport": {
+              "symbol": "?UseScouterPotion@CPlayer@@QAEXXZ",
+              "rva": "0x1408D0"
+            },
+            "euseEventType": 5
+          }
+        ]
+      },
+      "effect": {
+        "kind": "scouter",
+        "alwaysUsable": true,
+        "itemText": "Scouter item can search enemy  Energy for 1minute."
+      },
+      "unparsed": []
+    },
+    "Scripts/item/12060.lua": {
+      "xfsEntry": "scripts/item/12060.lua",
+      "sha256": "aa76c07ca32fe1ee6a9cccb1192ae8cd1e463f37b6fe217012fd15073c449e63",
+      "bytes": 248,
+      "comments": [
+        {
+          "line": 1,
+          "text": "카오스"
+        },
+        {
+          "line": 3,
+          "text": "카오스 포인트를 올릴 수 있는지 검사한다."
+        },
+        {
+          "line": 8,
+          "text": "카오스 포인트를 1칸 채운다. (1은 반칸. 2는 한칸)"
+        }
+      ],
+      "check": {
+        "default": {
+          "predicate": {
+            "call": "IsChargeChaosPoint"
+          }
+        },
+        "rules": [],
+        "blockedWhen": [],
+        "allowedWhen": []
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "UseChaosPotion",
+            "line": 9,
+            "kind": "native-hook",
+            "hook": "chaos",
+            "args": [
+              {
+                "value": 2
+              }
+            ],
+            "nativeExport": {
+              "symbol": "?UseChaosPotion@CPlayer@@QAEXJ@Z",
+              "rva": "0x135410"
+            },
+            "euseEventType": 7
+          }
+        ]
+      },
+      "effect": {
+        "kind": "chaos",
+        "chaosGaugeArgument": 2,
+        "usableWhen": {
+          "predicate": {
+            "call": "IsChargeChaosPoint"
+          }
+        },
+        "itemText": "Able to earn 1 chaos point"
+      },
+      "unparsed": []
+    },
+    "Scripts/item/12070.lua": {
+      "xfsEntry": "scripts/item/12070.lua",
+      "sha256": "459e78dc54df60c987908f359914e5986933127331f2bb6c3fc4233c21ee89db",
+      "bytes": 362,
+      "comments": [
+        {
+          "line": 1,
+          "text": "CP 포션"
+        },
+        {
+          "line": 3,
+          "text": "에너지가 가득 차 있는 경우 발동되지 않음"
+        },
+        {
+          "line": 11,
+          "text": "맥스 값의 20%를 채운다."
+        },
+        {
+          "line": 14,
+          "text": "이펙트(나중에 바뀔 수 있음)"
+        }
+      ],
+      "check": {
+        "default": "allow",
+        "rules": [
+          {
+            "when": {
+              "left": {
+                "stat": "cp"
+              },
+              "op": "==",
+              "right": {
+                "stat": "maxCp"
+              }
+            },
+            "result": "deny",
+            "line": 4
+          }
+        ],
+        "blockedWhen": [
+          {
+            "left": {
+              "stat": "cp"
+            },
+            "op": "==",
+            "right": {
+              "stat": "maxCp"
+            }
+          }
+        ],
+        "allowedWhen": []
+      },
+      "use": {
+        "actions": [
+          {
+            "op": "AddCP",
+            "line": 12,
+            "kind": "restore",
+            "stat": "cp",
+            "amount": {
+              "stat": "maxCp",
+              "multiplier": 0.3
+            }
+          },
+          {
+            "op": "UseCPPotion",
+            "line": 15,
+            "kind": "native-hook",
+            "hook": "cp",
+            "nativeExport": {
+              "symbol": "?UseCPPotion@CPlayer@@QAEXXZ",
+              "rva": "0x1353A0"
+            },
+            "euseEventType": 6
+          }
+        ]
+      },
+      "effect": {
+        "kind": "restore",
+        "stat": "cp",
+        "fractionOfMax": 0.3,
+        "blockedWhen": "full",
+        "itemText": "Fill up 30% of CP by using  CP potion"
+      },
+      "unparsed": []
+    }
+  },
+  "items": {
+    "12000": {
+      "name": "HP(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 1,
+      "effectIdBase": 1,
+      "powerVariant": false,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 0,
+      "cashPrice": 700,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12001": {
+      "name": "HP(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 1,
+      "effectIdBase": 1,
+      "powerVariant": false,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 0,
+      "cashPrice": 1900,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12002": {
+      "name": "HP(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 1,
+      "effectIdBase": 1,
+      "powerVariant": false,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 0,
+      "cashPrice": 5500,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12003": {
+      "name": "HP+1(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 9,
+      "effectIdBase": 9,
+      "powerVariant": false,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 0,
+      "cashPrice": 1100,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12004": {
+      "name": "HP+1(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 9,
+      "effectIdBase": 9,
+      "powerVariant": false,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 0,
+      "cashPrice": 3000,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12005": {
+      "name": "HP+1(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 9,
+      "effectIdBase": 9,
+      "powerVariant": false,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 0,
+      "cashPrice": 8800,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12006": {
+      "name": "AP(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 6,
+      "effectIdBase": 6,
+      "powerVariant": false,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 0,
+      "cashPrice": 700,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12007": {
+      "name": "AP(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 6,
+      "effectIdBase": 6,
+      "powerVariant": false,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 0,
+      "cashPrice": 1900,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12008": {
+      "name": "AP(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 6,
+      "effectIdBase": 6,
+      "powerVariant": false,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 0,
+      "cashPrice": 5500,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12010": {
+      "name": "HP+1(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 10,
+      "effectIdBase": 10,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40_slot2.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 5000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12011": {
+      "name": "HP(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 2,
+      "effectIdBase": 2,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_slot2.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 2800,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12012": {
+      "name": "HP(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 2,
+      "effectIdBase": 2,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_slot2.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 7600,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12013": {
+      "name": "HP(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 2,
+      "effectIdBase": 2,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_slot2.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 16400,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12014": {
+      "name": "HP+1(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 10,
+      "effectIdBase": 10,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40_slot2.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 14000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12015": {
+      "name": "HP+1(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 10,
+      "effectIdBase": 10,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40_slot2.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 40000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12016": {
+      "name": "AP(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 7,
+      "effectIdBase": 7,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_slot2.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 2800,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12017": {
+      "name": "AP(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 7,
+      "effectIdBase": 7,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_slot2.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 7600,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12018": {
+      "name": "AP(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 7,
+      "effectIdBase": 7,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_slot2.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 16400,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12020": {
+      "name": "SteamPack(1EA)",
+      "quickSlot": 2,
+      "packSize": 1,
+      "effectId": 3,
+      "effectIdBase": 3,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/steam_postion_slot2.tex",
+      "script": "Scripts/item/12020.lua",
+      "scriptSha256": "e4ab403330258beb8d949240494bafb1311c798bdf8f7e9cc05200603b38a813",
+      "goldPrice": 400,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds",
+      "effect": {
+        "kind": "steam",
+        "hpCostFractionOfMax": 0.3,
+        "deniedWhenHpAtOrBelowFractionOfMax": 0.3,
+        "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds"
+      }
+    },
+    "12021": {
+      "name": "SteamPack(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 3,
+      "effectIdBase": 3,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/steam_postion_slot2.tex",
+      "script": "Scripts/item/12020.lua",
+      "scriptSha256": "e4ab403330258beb8d949240494bafb1311c798bdf8f7e9cc05200603b38a813",
+      "goldPrice": 3600,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds",
+      "effect": {
+        "kind": "steam",
+        "hpCostFractionOfMax": 0.3,
+        "deniedWhenHpAtOrBelowFractionOfMax": 0.3,
+        "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds"
+      }
+    },
+    "12022": {
+      "name": "SteamPack(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 3,
+      "effectIdBase": 3,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/steam_postion_slot2.tex",
+      "script": "Scripts/item/12020.lua",
+      "scriptSha256": "e4ab403330258beb8d949240494bafb1311c798bdf8f7e9cc05200603b38a813",
+      "goldPrice": 34000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds",
+      "effect": {
+        "kind": "steam",
+        "hpCostFractionOfMax": 0.3,
+        "deniedWhenHpAtOrBelowFractionOfMax": 0.3,
+        "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds"
+      }
+    },
+    "12030": {
+      "name": "Fear(5EA)",
+      "quickSlot": 1,
+      "packSize": 5,
+      "effectId": 4,
+      "effectIdBase": 4,
+      "powerVariant": false,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion.tex",
+      "script": "Scripts/item/12030.lua",
+      "scriptSha256": "d7a822bea88441b368013b5919ae3589985818672bce56a71853a23a10920e59",
+      "goldPrice": 0,
+      "cashPrice": 600,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 1,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12031": {
+      "name": "Fear(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 4,
+      "effectIdBase": 4,
+      "powerVariant": false,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion.tex",
+      "script": "Scripts/item/12030.lua",
+      "scriptSha256": "d7a822bea88441b368013b5919ae3589985818672bce56a71853a23a10920e59",
+      "goldPrice": 0,
+      "cashPrice": 3200,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 1,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12032": {
+      "name": "Fear(100 EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 4,
+      "effectIdBase": 4,
+      "powerVariant": false,
+      "unknownStat2": 4000,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion.tex",
+      "script": "Scripts/item/12030.lua",
+      "scriptSha256": "d7a822bea88441b368013b5919ae3589985818672bce56a71853a23a10920e59",
+      "goldPrice": 0,
+      "cashPrice": 10200,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 1,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12041": {
+      "name": "Fear(5EA)",
+      "quickSlot": 3,
+      "packSize": 5,
+      "effectId": 5,
+      "effectIdBase": 5,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion_slot3.tex",
+      "script": "Scripts/item/12040.lua",
+      "scriptSha256": "e75f76ccfa6a52fb3e17ff3d8567b7a60464d7c990d173e748eb1272d13febd4",
+      "goldPrice": 2400,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 2,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12042": {
+      "name": "Fear(30EA)",
+      "quickSlot": 3,
+      "packSize": 30,
+      "effectId": 5,
+      "effectIdBase": 5,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion_slot3.tex",
+      "script": "Scripts/item/12040.lua",
+      "scriptSha256": "e75f76ccfa6a52fb3e17ff3d8567b7a60464d7c990d173e748eb1272d13febd4",
+      "goldPrice": 12800,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 2,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12043": {
+      "name": "Fear(100 EA)",
+      "quickSlot": 3,
+      "packSize": 100,
+      "effectId": 5,
+      "effectIdBase": 5,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion_slot3.tex",
+      "script": "Scripts/item/12040.lua",
+      "scriptSha256": "e75f76ccfa6a52fb3e17ff3d8567b7a60464d7c990d173e748eb1272d13febd4",
+      "goldPrice": 40800,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 2,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12050": {
+      "name": "Scouter(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 8,
+      "effectIdBase": 8,
+      "powerVariant": false,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/scout_postion.tex",
+      "script": "Scripts/item/12050.lua",
+      "scriptSha256": "6c1a91fa57c3c0700b02c6ef3d52015aca6a5b70873ed6ecf0a35df43f75ec0b",
+      "goldPrice": 0,
+      "cashPrice": 500,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Scouter item can search enemy  Energy for 1minute.",
+      "effect": {
+        "kind": "scouter",
+        "alwaysUsable": true,
+        "itemText": "Scouter item can search enemy  Energy for 1minute."
+      }
+    },
+    "12051": {
+      "name": "Scouter(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 8,
+      "effectIdBase": 8,
+      "powerVariant": false,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/scout_postion.tex",
+      "script": "Scripts/item/12050.lua",
+      "scriptSha256": "6c1a91fa57c3c0700b02c6ef3d52015aca6a5b70873ed6ecf0a35df43f75ec0b",
+      "goldPrice": 0,
+      "cashPrice": 1400,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Scouter item can search enemy  Energy for 1minute.",
+      "effect": {
+        "kind": "scouter",
+        "alwaysUsable": true,
+        "itemText": "Scouter item can search enemy  Energy for 1minute."
+      }
+    },
+    "12052": {
+      "name": "Scouter(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 8,
+      "effectIdBase": 8,
+      "powerVariant": false,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/scout_postion.tex",
+      "script": "Scripts/item/12050.lua",
+      "scriptSha256": "6c1a91fa57c3c0700b02c6ef3d52015aca6a5b70873ed6ecf0a35df43f75ec0b",
+      "goldPrice": 0,
+      "cashPrice": 4000,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Scouter item can search enemy  Energy for 1minute.",
+      "effect": {
+        "kind": "scouter",
+        "alwaysUsable": true,
+        "itemText": "Scouter item can search enemy  Energy for 1minute."
+      }
+    },
+    "12060": {
+      "name": "AP+1(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 11,
+      "effectIdBase": 11,
+      "powerVariant": false,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 0,
+      "cashPrice": 1100,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12061": {
+      "name": "AP+1(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 11,
+      "effectIdBase": 11,
+      "powerVariant": false,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 0,
+      "cashPrice": 3000,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12062": {
+      "name": "AP+1(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 11,
+      "effectIdBase": 11,
+      "powerVariant": false,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 0,
+      "cashPrice": 8800,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12070": {
+      "name": "AP+1(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 12,
+      "effectIdBase": 12,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40_slot2.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 5000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12071": {
+      "name": "AP+1(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 12,
+      "effectIdBase": 12,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40_slot2.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 14000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12072": {
+      "name": "AP+1(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 12,
+      "effectIdBase": 12,
+      "powerVariant": false,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40_slot2.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 40000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12080": {
+      "name": "Chaos+1(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 13,
+      "effectIdBase": 13,
+      "powerVariant": false,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/chaos_postion_slot2.tex",
+      "script": "Scripts/item/12060.lua",
+      "scriptSha256": "aa76c07ca32fe1ee6a9cccb1192ae8cd1e463f37b6fe217012fd15073c449e63",
+      "goldPrice": 0,
+      "cashPrice": 800,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Able to earn 1 chaos point",
+      "effect": {
+        "kind": "chaos",
+        "chaosGaugeArgument": 2,
+        "usableWhen": {
+          "predicate": {
+            "call": "IsChargeChaosPoint"
+          }
+        },
+        "itemText": "Able to earn 1 chaos point"
+      }
+    },
+    "12081": {
+      "name": "Chaos+1(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 13,
+      "effectIdBase": 13,
+      "powerVariant": false,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/chaos_postion_slot2.tex",
+      "script": "Scripts/item/12060.lua",
+      "scriptSha256": "aa76c07ca32fe1ee6a9cccb1192ae8cd1e463f37b6fe217012fd15073c449e63",
+      "goldPrice": 0,
+      "cashPrice": 2200,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Able to earn 1 chaos point",
+      "effect": {
+        "kind": "chaos",
+        "chaosGaugeArgument": 2,
+        "usableWhen": {
+          "predicate": {
+            "call": "IsChargeChaosPoint"
+          }
+        },
+        "itemText": "Able to earn 1 chaos point"
+      }
+    },
+    "12082": {
+      "name": "Chaos+1(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 13,
+      "effectIdBase": 13,
+      "powerVariant": false,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/chaos_postion_slot2.tex",
+      "script": "Scripts/item/12060.lua",
+      "scriptSha256": "aa76c07ca32fe1ee6a9cccb1192ae8cd1e463f37b6fe217012fd15073c449e63",
+      "goldPrice": 0,
+      "cashPrice": 7200,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Able to earn 1 chaos point",
+      "effect": {
+        "kind": "chaos",
+        "chaosGaugeArgument": 2,
+        "usableWhen": {
+          "predicate": {
+            "call": "IsChargeChaosPoint"
+          }
+        },
+        "itemText": "Able to earn 1 chaos point"
+      }
+    },
+    "12090": {
+      "name": "CP(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 14,
+      "effectIdBase": 14,
+      "powerVariant": false,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Cp_postion_slot2.tex",
+      "script": "Scripts/item/12070.lua",
+      "scriptSha256": "459e78dc54df60c987908f359914e5986933127331f2bb6c3fc4233c21ee89db",
+      "goldPrice": 0,
+      "cashPrice": 900,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Fill up 30% of CP by using  CP potion",
+      "effect": {
+        "kind": "restore",
+        "stat": "cp",
+        "fractionOfMax": 0.3,
+        "blockedWhen": "full",
+        "itemText": "Fill up 30% of CP by using  CP potion"
+      }
+    },
+    "12091": {
+      "name": "CP(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 14,
+      "effectIdBase": 14,
+      "powerVariant": false,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Cp_postion_slot2.tex",
+      "script": "Scripts/item/12070.lua",
+      "scriptSha256": "459e78dc54df60c987908f359914e5986933127331f2bb6c3fc4233c21ee89db",
+      "goldPrice": 0,
+      "cashPrice": 2500,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Fill up 30% of CP by using  CP potion",
+      "effect": {
+        "kind": "restore",
+        "stat": "cp",
+        "fractionOfMax": 0.3,
+        "blockedWhen": "full",
+        "itemText": "Fill up 30% of CP by using  CP potion"
+      }
+    },
+    "12092": {
+      "name": "CP(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 14,
+      "effectIdBase": 14,
+      "powerVariant": false,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Cp_postion_slot2.tex",
+      "script": "Scripts/item/12070.lua",
+      "scriptSha256": "459e78dc54df60c987908f359914e5986933127331f2bb6c3fc4233c21ee89db",
+      "goldPrice": 0,
+      "cashPrice": 7200,
+      "shopType": 2,
+      "powerOnly": false,
+      "levelRequirement": 1,
+      "itemText": "Fill up 30% of CP by using  CP potion",
+      "effect": {
+        "kind": "restore",
+        "stat": "cp",
+        "fractionOfMax": 0.3,
+        "blockedWhen": "full",
+        "itemText": "Fill up 30% of CP by using  CP potion"
+      }
+    },
+    "12200": {
+      "name": "HP(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 1001,
+      "effectIdBase": 1,
+      "powerVariant": true,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 0,
+      "cashPrice": 400,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12201": {
+      "name": "HP(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 1001,
+      "effectIdBase": 1,
+      "powerVariant": true,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 0,
+      "cashPrice": 1000,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12202": {
+      "name": "HP(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 1001,
+      "effectIdBase": 1,
+      "powerVariant": true,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 0,
+      "cashPrice": 2300,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12203": {
+      "name": "HP+1(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 1009,
+      "effectIdBase": 9,
+      "powerVariant": true,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 0,
+      "cashPrice": 600,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12204": {
+      "name": "HP+1(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 1009,
+      "effectIdBase": 9,
+      "powerVariant": true,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 0,
+      "cashPrice": 1500,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12205": {
+      "name": "HP+1(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 1009,
+      "effectIdBase": 9,
+      "powerVariant": true,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 0,
+      "cashPrice": 4400,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12206": {
+      "name": "AP(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 1006,
+      "effectIdBase": 6,
+      "powerVariant": true,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 0,
+      "cashPrice": 400,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12207": {
+      "name": "AP(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 1006,
+      "effectIdBase": 6,
+      "powerVariant": true,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 0,
+      "cashPrice": 1000,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12208": {
+      "name": "AP(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 1006,
+      "effectIdBase": 6,
+      "powerVariant": true,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 0,
+      "cashPrice": 2300,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12210": {
+      "name": "HP+1(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 1010,
+      "effectIdBase": 10,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40_slot2.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 2300,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12211": {
+      "name": "HP(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 1002,
+      "effectIdBase": 2,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_slot2.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 1400,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12212": {
+      "name": "HP(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 1002,
+      "effectIdBase": 2,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_slot2.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 3800,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12213": {
+      "name": "HP(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 1002,
+      "effectIdBase": 2,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_slot2.tex",
+      "script": "Scripts/item/12000.lua",
+      "scriptSha256": "da4ebb9513a643e36ad26b15a7dd2b33a95128aeb145c70a9da3d0891bbf3374",
+      "goldPrice": 8200,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of HP by using  HP potion."
+      }
+    },
+    "12214": {
+      "name": "HP+1(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 1010,
+      "effectIdBase": 10,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40_slot2.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 6000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12215": {
+      "name": "HP+1(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 1010,
+      "effectIdBase": 10,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Hp_postion_40_slot2.tex",
+      "script": "Scripts/item/12001.lua",
+      "scriptSha256": "43c400f6b2d9b91f49a2b2406a31ef8dfd4424f7738378eee8335c44af715974",
+      "goldPrice": 17600,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of HP by using  HP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "hp",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of HP by using  HP potion."
+      }
+    },
+    "12216": {
+      "name": "AP(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 1007,
+      "effectIdBase": 7,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_slot2.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 1400,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12217": {
+      "name": "AP(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 1007,
+      "effectIdBase": 7,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_slot2.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 3800,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12218": {
+      "name": "AP(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 1007,
+      "effectIdBase": 7,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_slot2.tex",
+      "script": "Scripts/item/12010.lua",
+      "scriptSha256": "f7258ead22ed47b14f5882c512baca94e9835fb37a558084ac881dcfa56195d9",
+      "goldPrice": 8200,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 20% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.2,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 20% of AP by using  AP potion."
+      }
+    },
+    "12220": {
+      "name": "SteamPack(1EA)",
+      "quickSlot": 2,
+      "packSize": 1,
+      "effectId": 1003,
+      "effectIdBase": 3,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/steam_postion_slot2.tex",
+      "script": "Scripts/item/12020.lua",
+      "scriptSha256": "e4ab403330258beb8d949240494bafb1311c798bdf8f7e9cc05200603b38a813",
+      "goldPrice": 200,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds",
+      "effect": {
+        "kind": "steam",
+        "hpCostFractionOfMax": 0.3,
+        "deniedWhenHpAtOrBelowFractionOfMax": 0.3,
+        "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds"
+      }
+    },
+    "12221": {
+      "name": "SteamPack(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 1003,
+      "effectIdBase": 3,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/steam_postion_slot2.tex",
+      "script": "Scripts/item/12020.lua",
+      "scriptSha256": "e4ab403330258beb8d949240494bafb1311c798bdf8f7e9cc05200603b38a813",
+      "goldPrice": 1800,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds",
+      "effect": {
+        "kind": "steam",
+        "hpCostFractionOfMax": 0.3,
+        "deniedWhenHpAtOrBelowFractionOfMax": 0.3,
+        "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds"
+      }
+    },
+    "12222": {
+      "name": "SteamPack(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 1003,
+      "effectIdBase": 3,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/steam_postion_slot2.tex",
+      "script": "Scripts/item/12020.lua",
+      "scriptSha256": "e4ab403330258beb8d949240494bafb1311c798bdf8f7e9cc05200603b38a813",
+      "goldPrice": 17000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds",
+      "effect": {
+        "kind": "steam",
+        "hpCostFractionOfMax": 0.3,
+        "deniedWhenHpAtOrBelowFractionOfMax": 0.3,
+        "itemText": "consume 30% energy and boost  up 30% attack power in 30 seconds"
+      }
+    },
+    "12230": {
+      "name": "Fear(5EA)",
+      "quickSlot": 1,
+      "packSize": 5,
+      "effectId": 1004,
+      "effectIdBase": 4,
+      "powerVariant": true,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion.tex",
+      "script": "Scripts/item/12030.lua",
+      "scriptSha256": "d7a822bea88441b368013b5919ae3589985818672bce56a71853a23a10920e59",
+      "goldPrice": 0,
+      "cashPrice": 300,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 1,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12231": {
+      "name": "Fear(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 1004,
+      "effectIdBase": 4,
+      "powerVariant": true,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion.tex",
+      "script": "Scripts/item/12030.lua",
+      "scriptSha256": "d7a822bea88441b368013b5919ae3589985818672bce56a71853a23a10920e59",
+      "goldPrice": 0,
+      "cashPrice": 1600,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 1,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12232": {
+      "name": "Fear(100 EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 1004,
+      "effectIdBase": 4,
+      "powerVariant": true,
+      "unknownStat2": 4000,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion.tex",
+      "script": "Scripts/item/12030.lua",
+      "scriptSha256": "d7a822bea88441b368013b5919ae3589985818672bce56a71853a23a10920e59",
+      "goldPrice": 0,
+      "cashPrice": 5100,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 1,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12241": {
+      "name": "Fear(5EA)",
+      "quickSlot": 3,
+      "packSize": 5,
+      "effectId": 1005,
+      "effectIdBase": 5,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion_slot3.tex",
+      "script": "Scripts/item/12040.lua",
+      "scriptSha256": "e75f76ccfa6a52fb3e17ff3d8567b7a60464d7c990d173e748eb1272d13febd4",
+      "goldPrice": 1200,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 2,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12242": {
+      "name": "Fear(30EA)",
+      "quickSlot": 3,
+      "packSize": 30,
+      "effectId": 1005,
+      "effectIdBase": 5,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion_slot3.tex",
+      "script": "Scripts/item/12040.lua",
+      "scriptSha256": "e75f76ccfa6a52fb3e17ff3d8567b7a60464d7c990d173e748eb1272d13febd4",
+      "goldPrice": 6400,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 2,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12243": {
+      "name": "Fear(100 EA)",
+      "quickSlot": 3,
+      "packSize": 100,
+      "effectId": 1005,
+      "effectIdBase": 5,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/horro_postion_slot3.tex",
+      "script": "Scripts/item/12040.lua",
+      "scriptSha256": "e75f76ccfa6a52fb3e17ff3d8567b7a60464d7c990d173e748eb1272d13febd4",
+      "goldPrice": 20400,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Knock down surrounded enemy",
+      "effect": {
+        "kind": "fear",
+        "variant": 2,
+        "onlyWhen": [
+          {
+            "left": {
+              "call": "IsHoldAttack"
+            },
+            "op": "==",
+            "right": {
+              "value": 0
+            }
+          }
+        ],
+        "itemText": "Knock down surrounded enemy"
+      }
+    },
+    "12250": {
+      "name": "Scouter(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 1008,
+      "effectIdBase": 8,
+      "powerVariant": true,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/scout_postion.tex",
+      "script": "Scripts/item/12050.lua",
+      "scriptSha256": "6c1a91fa57c3c0700b02c6ef3d52015aca6a5b70873ed6ecf0a35df43f75ec0b",
+      "goldPrice": 0,
+      "cashPrice": 300,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Scouter item can search enemy  Energy for 1minute.",
+      "effect": {
+        "kind": "scouter",
+        "alwaysUsable": true,
+        "itemText": "Scouter item can search enemy  Energy for 1minute."
+      }
+    },
+    "12251": {
+      "name": "Scouter(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 1008,
+      "effectIdBase": 8,
+      "powerVariant": true,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/scout_postion.tex",
+      "script": "Scripts/item/12050.lua",
+      "scriptSha256": "6c1a91fa57c3c0700b02c6ef3d52015aca6a5b70873ed6ecf0a35df43f75ec0b",
+      "goldPrice": 0,
+      "cashPrice": 700,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Scouter item can search enemy  Energy for 1minute.",
+      "effect": {
+        "kind": "scouter",
+        "alwaysUsable": true,
+        "itemText": "Scouter item can search enemy  Energy for 1minute."
+      }
+    },
+    "12252": {
+      "name": "Scouter(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 1008,
+      "effectIdBase": 8,
+      "powerVariant": true,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/scout_postion.tex",
+      "script": "Scripts/item/12050.lua",
+      "scriptSha256": "6c1a91fa57c3c0700b02c6ef3d52015aca6a5b70873ed6ecf0a35df43f75ec0b",
+      "goldPrice": 0,
+      "cashPrice": 2000,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Scouter item can search enemy  Energy for 1minute.",
+      "effect": {
+        "kind": "scouter",
+        "alwaysUsable": true,
+        "itemText": "Scouter item can search enemy  Energy for 1minute."
+      }
+    },
+    "12260": {
+      "name": "AP+1(10EA)",
+      "quickSlot": 1,
+      "packSize": 10,
+      "effectId": 1011,
+      "effectIdBase": 11,
+      "powerVariant": true,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 0,
+      "cashPrice": 600,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12261": {
+      "name": "AP+1(30EA)",
+      "quickSlot": 1,
+      "packSize": 30,
+      "effectId": 1011,
+      "effectIdBase": 11,
+      "powerVariant": true,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 0,
+      "cashPrice": 1500,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12262": {
+      "name": "AP+1(100EA)",
+      "quickSlot": 1,
+      "packSize": 100,
+      "effectId": 1011,
+      "effectIdBase": 11,
+      "powerVariant": true,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 0,
+      "cashPrice": 4400,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12270": {
+      "name": "AP+1(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 1012,
+      "effectIdBase": 12,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40_slot2.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 2300,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12271": {
+      "name": "AP+1(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 1012,
+      "effectIdBase": 12,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40_slot2.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 6000,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12272": {
+      "name": "AP+1(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 1012,
+      "effectIdBase": 12,
+      "powerVariant": true,
+      "unknownStat2": 0,
+      "hudIcon": "TexturesSV/ui/Potion/Ap_postion_40_slot2.tex",
+      "script": "Scripts/item/12011.lua",
+      "scriptSha256": "5fb43c1112baa38c3c0c24b018785b0c4b11fbf0b756ce0c62cf0ca73662a85e",
+      "goldPrice": 17600,
+      "cashPrice": 0,
+      "shopType": 1,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Re-charge 40% of AP by using  AP potion.",
+      "effect": {
+        "kind": "restore",
+        "stat": "ap",
+        "fractionOfMax": 0.4,
+        "blockedWhen": "full",
+        "itemText": "Re-charge 40% of AP by using  AP potion."
+      }
+    },
+    "12280": {
+      "name": "Chaos+1(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 1013,
+      "effectIdBase": 13,
+      "powerVariant": true,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/chaos_postion_slot2.tex",
+      "script": "Scripts/item/12060.lua",
+      "scriptSha256": "aa76c07ca32fe1ee6a9cccb1192ae8cd1e463f37b6fe217012fd15073c449e63",
+      "goldPrice": 0,
+      "cashPrice": 400,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Able to earn 1 chaos point",
+      "effect": {
+        "kind": "chaos",
+        "chaosGaugeArgument": 2,
+        "usableWhen": {
+          "predicate": {
+            "call": "IsChargeChaosPoint"
+          }
+        },
+        "itemText": "Able to earn 1 chaos point"
+      }
+    },
+    "12281": {
+      "name": "Chaos+1(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 1013,
+      "effectIdBase": 13,
+      "powerVariant": true,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/chaos_postion_slot2.tex",
+      "script": "Scripts/item/12060.lua",
+      "scriptSha256": "aa76c07ca32fe1ee6a9cccb1192ae8cd1e463f37b6fe217012fd15073c449e63",
+      "goldPrice": 0,
+      "cashPrice": 1100,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Able to earn 1 chaos point",
+      "effect": {
+        "kind": "chaos",
+        "chaosGaugeArgument": 2,
+        "usableWhen": {
+          "predicate": {
+            "call": "IsChargeChaosPoint"
+          }
+        },
+        "itemText": "Able to earn 1 chaos point"
+      }
+    },
+    "12282": {
+      "name": "Chaos+1(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 1013,
+      "effectIdBase": 13,
+      "powerVariant": true,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/chaos_postion_slot2.tex",
+      "script": "Scripts/item/12060.lua",
+      "scriptSha256": "aa76c07ca32fe1ee6a9cccb1192ae8cd1e463f37b6fe217012fd15073c449e63",
+      "goldPrice": 0,
+      "cashPrice": 3600,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Able to earn 1 chaos point",
+      "effect": {
+        "kind": "chaos",
+        "chaosGaugeArgument": 2,
+        "usableWhen": {
+          "predicate": {
+            "call": "IsChargeChaosPoint"
+          }
+        },
+        "itemText": "Able to earn 1 chaos point"
+      }
+    },
+    "12290": {
+      "name": "CP(10EA)",
+      "quickSlot": 2,
+      "packSize": 10,
+      "effectId": 1014,
+      "effectIdBase": 14,
+      "powerVariant": true,
+      "unknownStat2": 100,
+      "hudIcon": "TexturesSV/ui/Potion/Cp_postion_slot2.tex",
+      "script": "Scripts/item/12070.lua",
+      "scriptSha256": "459e78dc54df60c987908f359914e5986933127331f2bb6c3fc4233c21ee89db",
+      "goldPrice": 0,
+      "cashPrice": 500,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Fill up 30% of CP by using  CP potion",
+      "effect": {
+        "kind": "restore",
+        "stat": "cp",
+        "fractionOfMax": 0.3,
+        "blockedWhen": "full",
+        "itemText": "Fill up 30% of CP by using  CP potion"
+      }
+    },
+    "12291": {
+      "name": "CP(30EA)",
+      "quickSlot": 2,
+      "packSize": 30,
+      "effectId": 1014,
+      "effectIdBase": 14,
+      "powerVariant": true,
+      "unknownStat2": 1000,
+      "hudIcon": "TexturesSV/ui/Potion/Cp_postion_slot2.tex",
+      "script": "Scripts/item/12070.lua",
+      "scriptSha256": "459e78dc54df60c987908f359914e5986933127331f2bb6c3fc4233c21ee89db",
+      "goldPrice": 0,
+      "cashPrice": 1300,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Fill up 30% of CP by using  CP potion",
+      "effect": {
+        "kind": "restore",
+        "stat": "cp",
+        "fractionOfMax": 0.3,
+        "blockedWhen": "full",
+        "itemText": "Fill up 30% of CP by using  CP potion"
+      }
+    },
+    "12292": {
+      "name": "CP(100EA)",
+      "quickSlot": 2,
+      "packSize": 100,
+      "effectId": 1014,
+      "effectIdBase": 14,
+      "powerVariant": true,
+      "unknownStat2": 3000,
+      "hudIcon": "TexturesSV/ui/Potion/Cp_postion_slot2.tex",
+      "script": "Scripts/item/12070.lua",
+      "scriptSha256": "459e78dc54df60c987908f359914e5986933127331f2bb6c3fc4233c21ee89db",
+      "goldPrice": 0,
+      "cashPrice": 3600,
+      "shopType": 2,
+      "powerOnly": true,
+      "levelRequirement": 1,
+      "itemText": "Fill up 30% of CP by using  CP potion",
+      "effect": {
+        "kind": "restore",
+        "stat": "cp",
+        "fractionOfMax": 0.3,
+        "blockedWhen": "full",
+        "itemText": "Fill up 30% of CP by using  CP potion"
+      }
+    }
+  },
+  "consistency": {
+    "potionItems": 84,
+    "everyPotionHasScript": true,
+    "packSizeEqualsNameEaCount": true,
+    "quickSlotEqualsHudIconSlotSuffix": true,
+    "powerVariantEqualsPowerOnly": true,
+    "scriptCommentVsCodeMismatches": [
+      {
+        "script": "Scripts/item/12070.lua",
+        "note": "comment says 20% but the code multiplies by 0.3 (item text says 30%)"
+      }
+    ]
+  },
+  "unparsed": [
+    {
+      "kind": "native-effect-body",
+      "call": "UseAPPotion",
+      "nativeExport": {
+        "symbol": "?UseAPPotion@CPlayer@@QAEXXZ",
+        "rva": "0x135330"
+      },
+      "euseEventType": 4,
+      "reason": "raises EUsePotion type 4 (proven by evidence claim potion-use-event-types); the event consumer is not decoded in this data layer; effect hook; the AP change itself is done by the preceding AddAP"
+    },
+    {
+      "kind": "native-effect-body",
+      "call": "UseCPPotion",
+      "nativeExport": {
+        "symbol": "?UseCPPotion@CPlayer@@QAEXXZ",
+        "rva": "0x1353A0"
+      },
+      "euseEventType": 6,
+      "reason": "raises EUsePotion type 6 (proven by evidence claim potion-use-event-types); the event consumer is not decoded in this data layer; effect hook; the CP change itself is done by the preceding AddCP"
+    },
+    {
+      "kind": "native-effect-body",
+      "call": "UseChaosPotion",
+      "nativeExport": {
+        "symbol": "?UseChaosPotion@CPlayer@@QAEXJ@Z",
+        "rva": "0x135410"
+      },
+      "euseEventType": 7,
+      "reason": "raises EUsePotion type 7 (proven by evidence claim potion-use-event-types); the event consumer is not decoded in this data layer; gauge argument 2; the Lua comment says 1 = half slot, 2 = one slot"
+    },
+    {
+      "kind": "native-effect-body",
+      "call": "UseHPPotion",
+      "nativeExport": {
+        "symbol": "?UseHPPotion@CPlayer@@QAEXXZ",
+        "rva": "0x135180"
+      },
+      "euseEventType": 0,
+      "reason": "raises EUsePotion type 0 (proven by evidence claim potion-use-event-types); the event consumer is not decoded in this data layer; effect/animation hook; the HP change itself is done by the preceding AddHP"
+    },
+    {
+      "kind": "native-effect-body",
+      "call": "UseHorroPotion1",
+      "nativeExport": {
+        "symbol": "?UseHorroPotion1@CPlayer@@QAEXXZ",
+        "rva": "0x135250"
+      },
+      "euseEventType": 2,
+      "reason": "raises EUsePotion type 2 (proven by evidence claim potion-use-event-types); the event consumer is not decoded in this data layer; the knock-down radius/duration are not in the script"
+    },
+    {
+      "kind": "native-effect-body",
+      "call": "UseHorroPotion2",
+      "nativeExport": {
+        "symbol": "?UseHorroPotion2@CPlayer@@QAEXXZ",
+        "rva": "0x1352C0"
+      },
+      "euseEventType": 3,
+      "reason": "raises EUsePotion type 3 (proven by evidence claim potion-use-event-types); the event consumer is not decoded in this data layer; radius/duration not in the script"
+    },
+    {
+      "kind": "native-effect-body",
+      "call": "UseScouterPotion",
+      "nativeExport": {
+        "symbol": "?UseScouterPotion@CPlayer@@QAEXXZ",
+        "rva": "0x1408D0"
+      },
+      "euseEventType": 5,
+      "reason": "raises EUsePotion type 5 (proven by evidence claim potion-use-event-types); the event consumer is not decoded in this data layer; also writes a protected CPlayer flag (+0x2C5C); the '1 minute' duration appears only in the item text"
+    },
+    {
+      "kind": "native-effect-body",
+      "call": "UseSteamPotion",
+      "nativeExport": {
+        "symbol": "?UseSteamPotion@CPlayer@@QAEXXZ",
+        "rva": "0x1351E0"
+      },
+      "euseEventType": 1,
+      "reason": "raises EUsePotion type 1 (proven by evidence claim potion-use-event-types); the event consumer is not decoded in this data layer; the +30% attack bonus and its 30 s duration appear only in the item text"
+    },
+    {
+      "kind": "use-cooldown",
+      "reason": "no cooldown/duration/stack-limit field exists in the scripts or in Items.dat; the caller of checkPotion/usePotion is not in entitiesmp.dll (strings absent from every client DLL)"
+    }
+  ]
+}

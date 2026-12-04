@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="es" class="rk-booting">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="canonical" href="https://openrakion.com/" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="description"
+      content="OpenRakion"
+    />
+    <title>OpenRakion</title>
+    <link rel="preload" as="image" href="/assets/ui/lobby/original/titleBackground.webp" />
+    <link rel="preload" as="image" href="/assets/ui/lobby/original/rakionLogo.webp" />
+    <!-- Until the route's stylesheet arrives (it loads with its JS chunk) show only a black page with the
+         original startup splash until the route is ready; main.js / the lobby drop rk-booting. -->
+    <style>
+      html, body { margin: 0; background: #000; color: #f0eee7; }
+      .rk-booting #app > :not(#loading) { display: none !important; }
+      .rk-boot-transition, .rk-booting #loading { position: fixed; inset: 0;
+        background: #000 url(/assets/ui/lobby/original/titleBackground.webp) center / cover no-repeat; }
+      .rk-boot-transition { z-index: 20000; pointer-events: none; }
+      /* The classic logo in the middle while "Cargando…" is shown (owner, 2026-11-13). */
+      .rk-boot-transition::before, .rk-booting #loading::before { content: ""; position: absolute; left: 50%; top: 46%;
+        width: min(85vw, calc(min(300px, 44vh) * 512 / 284)); aspect-ratio: 512 / 284; transform: translate(-50%, -50%);
+        background: url(/assets/ui/lobby/original/rakionLogo.webp) center / contain no-repeat;
+        filter: drop-shadow(0 0 18px rgba(0, 0, 0, .85)); }
+      .rk-boot-transition > img, .rk-booting #loading > img { display: none; }
+      .rk-boot-transition > :not(.rk-boot-label), .rk-booting #loading > :not(img):not(.rk-boot-label) { display: none; }
+      /* "Cargando juego…" over the boot image (owner 2026-11-10: the bare image looked like a frozen page while the
+         remembered login reaches the game server). Only while rk-booting; the match has its own readout afterwards. */
+      #loading > .rk-boot-label { display: none; }
+      .rk-boot-transition > .rk-boot-label, .rk-booting #loading > .rk-boot-label { position: absolute; left: 50%; bottom: 24px; transform: translateX(-50%); display: flex;
+        align-items: center; gap: 10px; padding: 10px 20px; white-space: nowrap; color: #f3d9a0; font: 15px Arial, Helvetica, sans-serif;
+        background: rgba(9, 12, 13, .94); border: 1px solid #92988e; box-shadow: inset 0 0 0 1px #1d292d, 0 6px 20px rgba(0, 0, 0, .6); }
+      .rk-boot-label i { width: 18px; height: 18px; border: 2px solid #6d5a2c; border-top-color: #edcf6c; border-radius: 50%; animation: rk-boot-spin .8s linear infinite; }
+      @keyframes rk-boot-spin { to { transform: rotate(360deg); } }
+      /* bootstrap.js showBootFailure: the server or a route chunk did not answer. */
+      .rk-boot-failure { position: fixed; inset: 0; z-index: 20000; display: flex; flex-direction: column; align-items: center;
+        justify-content: center; gap: 16px; padding: 16px; box-sizing: border-box; color: #f0eee7; text-align: center;
+        font: 15px/1.4 Arial, Helvetica, sans-serif; background: linear-gradient(rgba(0, 0, 0, .78), rgba(0, 0, 0, .78)), #000 url(/assets/ui/lobby/original/titleBackground.webp) center / cover no-repeat; }
+      .rk-boot-failure p { margin: 0; max-width: 480px; padding: 12px 18px; background: rgba(9, 12, 13, .9); border: 1px solid #92988e; }
+      .rk-boot-failure small { color: #c9c4b4; font-size: 12px; }
+      .rk-boot-failure button { min-width: 160px; min-height: 44px; padding: 0 18px 2px; border: 0; cursor: pointer; color: #f2eee0;
+        font: 15px Arial, sans-serif; text-shadow: 1px 1px 2px #000; background: #2a2418 url(/assets/ui/lobby/original/buttonNormal.png) center / 100% 100% no-repeat; }
+      .rk-boot-failure button:focus-visible { outline: 2px solid #b8913f; }
+    </style>
+    <script type="module" crossorigin src="/assets/index-DgnuURv6.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/preload-helper-Czpn1I53.js">
+    <link rel="modulepreload" crossorigin href="/assets/rakionAndroidMode-MB3W9u2h.js">
+    <link rel="modulepreload" crossorigin href="/assets/rakionI18n-Dpxglzg0.js">
+    <link rel="modulepreload" crossorigin href="/assets/fpsMeter-Nu2XugmH.js">
+    <link rel="modulepreload" crossorigin href="/assets/rakionServerOrigin-kXGvYFHn.js">
+    <link rel="modulepreload" crossorigin href="/assets/config-B6tKurOZ.js">
+    <script defer src="https://cloud.umami.is/script.js" data-website-id="53414639-4f02-48ec-9b0c-6c12a4b88f36"></script>
+  </head>
+  <body>
+    <main id="app">
+      <canvas id="scene" aria-label="Rakion"></canvas>
+      <canvas id="rakion-game-hud" class="game-hud" aria-hidden="true"></canvas>
+      <canvas id="mage-aim-hud" class="mage-aim-hud" aria-hidden="true"></canvas>
+
+      <nav id="mobile-controls" class="mobile-controls" aria-label="Controles táctiles de juego"
+        aria-hidden="true" hidden>
+        <div class="mobile-look-pad" data-mobile-look role="group"
+          aria-label="Desliza para orientar la cámara"></div>
+        <div class="mobile-move-zone" data-mobile-move-zone aria-hidden="true"></div>
+        <div class="mobile-stick" data-mobile-joystick role="group" aria-label="Joystick de movimiento">
+          <span class="mobile-stick-knob" data-mobile-joystick-knob aria-hidden="true"></span>
+        </div>
+        <div class="mobile-action-cluster" aria-label="Acciones de combate">
+          <button type="button" data-mobile-action="weapon" aria-label="Cambiar arma" aria-pressed="false">ARMA</button>
+          <button type="button" data-mobile-action="chaos" aria-label="Activar modo Chaos" aria-pressed="false">CHAOS</button>
+          <button type="button" data-mobile-action="guard" aria-label="Mantener guardia" aria-pressed="false">GUARD</button>
+          <button type="button" data-mobile-action="both" aria-label="Ataque con ambos botones" aria-pressed="false">A1+A2</button>
+          <button type="button" data-mobile-action="secondary" aria-label="Ataque secundario" aria-pressed="false">A2</button>
+          <button type="button" data-mobile-action="forward-primary" aria-label="Avanzar y golpear: W más A1" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-7 7 7-7 7 7"/></svg><span>A1</span></button>
+          <button type="button" data-mobile-action="jump" aria-label="Saltar" aria-pressed="false">JUMP</button>
+          <button type="button" data-mobile-action="primary" aria-label="Ataque primario" aria-pressed="false">A1</button>
+        </div>
+      </nav>
+
+      <a id="lobby-return" class="lobby-return" href="/" hidden>LOBBY</a>
+
+      <button id="debug-open" class="debug-open" type="button" hidden>DEBUG</button>
+
+      <aside id="debug-panel" class="debug-modal" role="dialog" aria-modal="true"
+        aria-labelledby="debug-title" hidden>
+        <header class="debug-header">
+          <div>
+            <span class="debug-kicker">RAKION</span>
+            <h1 id="debug-title">Control de depuración</h1>
+          </div>
+          <button id="debug-close" class="debug-close" type="button" aria-label="Cerrar panel">×</button>
+        </header>
+
+        <div class="debug-runtime">
+          <span class="debug-pulse" aria-hidden="true"></span>
+          <strong id="runtime-status">INICIALIZANDO</strong>
+          <span id="map-badge">LEYENDO</span>
+        </div>
+
+        <section>
+          <p class="section-label">PERSONAJE</p>
+          <div class="segmented" role="group" aria-label="Seleccionar personaje">
+            <button class="active" data-character="mage" aria-pressed="true">MAGE</button>
+            <button data-character="blacksmith" aria-pressed="false">FERRO</button>
+            <button data-character="swordman" aria-pressed="false">SWORDMAN</button>
+            <button data-character="archer" aria-pressed="false">ARCHER</button>
+            <button data-character="ninja" aria-pressed="false">NINJA</button>
+          </div>
+          <p class="asset-note" id="character-detail">Mage · cargando cierre nativo…</p>
+        </section>
+
+        <section>
+          <p class="section-label">CÁMARA</p>
+          <div class="action-grid two">
+            <button id="focus-character" class="active" aria-pressed="true">JUGADOR</button>
+            <button id="overview-map" aria-pressed="false">VISTA AÉREA</button>
+            <button id="toggle-wireframe" aria-pressed="false">WIREFRAME</button>
+            <button id="reset-position">REAPARECER</button>
+          </div>
+        </section>
+
+        <section>
+          <p class="section-label">ANIMACIÓN</p>
+          <div class="action-grid">
+            <button data-action="idle">IDLE</button>
+            <button data-action="walk">CAMINAR</button>
+            <button data-action="golpe1">ATAQUE</button>
+            <button data-action="jump">SALTO</button>
+          </div>
+        </section>
+
+        <section>
+          <p class="section-label">ESCENA</p>
+          <dl class="telemetry">
+            <div><dt>TRIÁNGULOS</dt><dd id="stat-polygons">—</dd></div>
+            <div><dt>TEXTURAS</dt><dd id="stat-textures">—</dd></div>
+            <div><dt>SECTORES</dt><dd id="stat-sectors">—</dd></div>
+            <div><dt>ESCALA</dt><dd>1 : 3</dd></div>
+          </dl>
+        </section>
+
+        <section id="mage-hud" class="debug-state">
+          <div><span>ARMA</span><strong id="mage-weapon">WAND</strong></div>
+          <div><span>ACCIÓN</span><strong id="mage-action">IDLE</strong></div>
+          <div class="mage-meter"><span>VIDA</span><b><i id="mage-health"></i></b></div>
+          <div class="mage-meter"><span>CARGA / LOCK</span><b><i id="mage-charge"></i></b></div>
+        </section>
+
+        <div class="coordinates">
+          <span>POS</span>
+          <strong id="coordinates">X — · Y — · Z —</strong>
+        </div>
+        <div class="controls" id="controls-legend"></div>
+      </aside>
+
+      <div id="stage-message" class="stage-message" aria-live="polite" hidden></div>
+
+      <div id="loading" class="loading-screen" role="status" aria-live="polite" aria-busy="true">
+        <img src="/assets/ui/loading/img_loading_2.png" alt="" aria-hidden="true" />
+        <div class="rk-boot-label"><i aria-hidden="true"></i><span id="rk-boot-text">Cargando juego…</span></div>
+        <script>
+          // Same language choice as src/rakionI18n.js (?lang, then localStorage rakion.lang, then Spanish), before any chunk loads.
+          try { if ((new URLSearchParams(location.search).get('lang') || localStorage.getItem('rakion.lang')) === 'en') document.getElementById('rk-boot-text').textContent = 'Loading game…'; } catch (e) {}
+        </script>
+        <div class="loading-readout">
+          <h2 id="loading-title">Cargando Stage 2</h2>
+          <div class="loading-track"><div id="loading-bar"></div></div>
+          <p id="loading-detail">Cargando…</p>
+        </div>
+      </div>
+
+      <div id="fatal-error" class="fatal-error" hidden></div>
+    </main>
+
+  </body>
+</html>

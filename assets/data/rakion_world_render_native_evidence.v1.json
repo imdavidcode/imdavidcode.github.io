@@ -1,0 +1,709 @@
+{
+  "schema": "rakion.world-render-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_world_render_native.py",
+  "build": "1026",
+  "method": "engine.dll first code section decoded in memory (tools/static_pe_unpack.py); claims pin byte ranges at RVAs relative to image base 0x36000000; world facts re-parsed from the original .wld by tools/build_world_render_passes.py",
+  "dlls": {
+    "engine.dll": {
+      "fileSha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+      "firstSectionSha256": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "entitiesmp.dll": {
+      "fileSha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+    }
+  },
+  "summary": {
+    "claims": 5,
+    "proven": 5,
+    "worlds": 23,
+    "worldsProven": 23,
+    "worldsWithBackgroundViewer": 20
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed (eng.background-viewer-projection, eng.background-brush-projection)",
+    "infiniteFarClip": "adaptation: finite 1e5 far plane (engine: FarClipDistance -1)",
+    "depthRange": "adaptation: depth buffer cleared between passes (engine: background depth range 0.9..1.0)",
+    "uncoveredBackgroundPixels": "adaptation: Web clear colour (engine: game drawport fill, not decoded)",
+    "fullBrightAndHiddenRules": "source-backed from the public SE1 RenCache.cpp lineage; not yet pinned by an RVA",
+    "textureScroll": "source-backed: ent.world-base-on-world-render (offsets and rotations); water movements 11-15 by the public formula"
+  },
+  "claims": [
+    {
+      "id": "eng.background-viewer-projection",
+      "fidelity": "source-backed",
+      "claim": "CRenderer background setup (SE1 Render.cpp 347-369): calls CWorld::GetBackgroundViewer, sets re_bBackgroundEnabled, copies the view projection, zeroes the viewer position, composes it with the background viewer's lerped placement (RelativeToAbsoluteSmooth), zeroes the object placement, then FarClipDistance = -1.0f (infinite), DepthBufferNear = 0.9f, DepthBufferFar = 1.0f",
+      "status": "proven",
+      "web": "src/rakionWorldBackground.js RakionBackgroundPass.syncCamera/render (viewer position, camera orientation, separate pass drawn first, depth cleared, large finite far clip)",
+      "checks": [
+        {
+          "module": "engine",
+          "rva": "0x1191A2",
+          "end": "0x11933F",
+          "bytesSha256": "9e2dffa840d7d78bd78b843e2f58caa9f4dae7f4a7f02df073494e7d83ec93e9",
+          "bytes": "8b4e04e8c6a4faff8bf83bfd0f84970100008d563c528d8ec8060000c786c00600000100000089bec4060000e83da5eeff8b869406000083c0288b08894c24288b50048954242c8b4808894c24308b500c895424348b4810894c24388b5014c7442414000000008b4c2414894c242cc7442410000000008b4424108d4c24408954243cc7442418000000008b542418894424288b07518bcf89542434ff50648b869406000039687c74138d54244052058400000050e8a4adf3ff83c4088d442440508d4c242ce8338ff3ff8b86200d00008b4c242883c02889088b54242c8950048b4c24308948088b54243489500c8b4c24388948108b54243c8950148bae200d000083c504c7442410000000008b442410894500c7442414000000008b4c2414894d04c7442418000000008b542418895508c744241c000000008b7c241c897d0cc7442420000000008b5c2420895d10c7442424000000008b4424248945148b86200d0000c74050000080bf8b86200d0000c7803c0100006666663f8b86200d0000c780400100000000803f8b86200d0000c7808000000000000000",
+          "asm": "mov ecx, dword ptr [esi + 4]; call 0xc3670; mov edi, eax; cmp edi, ebp; je 0x11934b; lea edx, [esi + 0x3c]; push edx; lea ecx, [esi + 0x6c8]; mov dword ptr [esi + 0x6c0], 1; mov dword ptr [esi + 0x6c4], edi; call 0x3710; mov eax, dword ptr [esi + 0x694]; add eax, 0x28; mov ecx, dword ptr [eax]; mov dword ptr [esp + 0x28], ecx; mov edx, dword ptr [eax + 4]; mov dword ptr [esp + 0x2c], edx; mov ecx, dword ptr [eax + 8]; mov dword ptr [esp + 0x30], ecx; mov edx, dword ptr [eax + 0xc]; mov dword ptr [esp + 0x34], edx; mov ecx, dword ptr [eax + 0x10]; mov dword ptr [esp + 0x38], ecx; mov edx, dword ptr [eax + 0x14]; mov dword ptr [esp + 0x14], 0; mov ecx, dword ptr [esp + 0x14]; mov dword ptr [esp + 0x2c], ecx; mov dword ptr [esp + 0x10], 0; mov eax, dword ptr [esp + 0x10]; lea ecx, [esp + 0x40]; mov dword ptr [esp + 0x3c], edx; mov dword ptr [esp + 0x18], 0; mov edx, dword ptr [esp + 0x18]; mov dword ptr [esp + 0x28], eax; mov eax, dword ptr [edi]; push ecx; mov ecx, edi; mov dword ptr [esp + 0x34], edx; call dword ptr [eax + 0x64]; mov eax, dword ptr [esi + 0x694]; cmp dword ptr [eax + 0x7c], ebp; je 0x11925f; lea edx, [esp + 0x40]; push edx; add eax, 0x84; push eax; call 0x54000; add esp, 8; lea eax, [esp + 0x40]; push eax; lea ecx, [esp + 0x2c]; call 0x521a0; mov eax, dword ptr [esi + 0xd20]; mov ecx, dword ptr [esp + 0x28]; add eax, 0x28; mov dword ptr [eax], ecx; mov edx, dword ptr [esp + 0x2c]; mov dword ptr [eax + 4], edx; mov ecx, dword ptr [esp + 0x30]; mov dword ptr [eax + 8], ecx; mov edx, dword ptr [esp + 0x34]; mov dword ptr [eax + 0xc], edx; mov ecx, dword ptr [esp + 0x38]; mov dword ptr [eax + 0x10], ecx; mov edx, dword ptr [esp + 0x3c]; mov dword ptr [eax + 0x14], edx; mov ebp, dword ptr [esi + 0xd20]; add ebp, 4; mov dword ptr [esp + 0x10], 0; mov eax, dword ptr [esp + 0x10]; mov dword ptr [ebp], eax; mov dword ptr [esp + 0x14], 0; mov ecx, dword ptr [esp + 0x14]; mov dword ptr [ebp + 4], ecx; mov dword ptr [esp + 0x18], 0; mov edx, dword ptr [esp + 0x18]; mov dword ptr [ebp + 8], edx; mov dword ptr [esp + 0x1c], 0; mov edi, dword ptr [esp + 0x1c]; mov dword ptr [ebp + 0xc], edi; mov dword ptr [esp + 0x20], 0; mov ebx, dword ptr [esp + 0x20]; mov dword ptr [ebp + 0x10], ebx; mov dword ptr [esp + 0x24], 0; mov eax, dword ptr [esp + 0x24]; mov dword ptr [ebp + 0x14], eax; mov eax, dword ptr [esi + 0xd20]; mov dword ptr [eax + 0x50], 0xbf800000; mov eax, dword ptr [esi + 0xd20]; mov dword ptr [eax + 0x13c], 0x3f666666; mov eax, dword ptr [esi + 0xd20]; mov dword ptr [eax + 0x140], 0x3f800000; mov eax, dword ptr [esi + 0xd20]; mov dword ptr [eax + 0x80], 0",
+          "required": ["call 0xc3670", "mov dword ptr [esi + 0x6c0], 1", "call 0x3710", "call 0x521a0", "mov dword ptr [eax + 0x50], 0xbf800000", "mov dword ptr [eax + 0x13c], 0x3f666666", "mov dword ptr [eax + 0x140], 0x3f800000"],
+          "missing": [],
+          "callTargets": {
+            "0xc3670": "?GetBackgroundViewer@CWorld@@QAEPAVCEntity@@XZ",
+            "0x3710": "??4CAnyProjection3D@@QAEXABV0@@Z",
+            "0x521a0": "?RelativeToAbsoluteSmooth@CPlacement3D@@QAEXABV1@@Z"
+          },
+          "callTargetsNotExported": [],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "eng.background-brush-projection",
+      "fidelity": "source-backed",
+      "claim": "CRenderer::PrepareBrush (SE1 RenderBrushes.cpp 261): when background rendering is enabled ([this+0x6c0]) and the brush entity's en_ulFlags (+0x10) has ENF_BACKGROUND (0x200), the brush uses the background projection (+0x6c8) instead of the view projection (+0x3c)",
+      "status": "proven",
+      "web": "tools/build_world_render_passes.py ENF_BACKGROUND brushes -> background pass only",
+      "checks": [
+        {
+          "module": "engine",
+          "rva": "0x1170B5",
+          "end": "0x1170DD",
+          "bytesSha256": "5723155b135f9ff4bbb139d357566d7673ff8a0c4c2441ebadec08e5e16b2322",
+          "bytes": "8b86c006000085c0bf00020000740d857d10740881c6c8060000eb0383c63c8d4b0c56e833c6eeff",
+          "asm": "mov eax, dword ptr [esi + 0x6c0]; test eax, eax; mov edi, 0x200; je 0x1170d1; test dword ptr [ebp + 0x10], edi; je 0x1170d1; add esi, 0x6c8; jmp 0x1170d4; add esi, 0x3c; lea ecx, [ebx + 0xc]; push esi; call 0x3710",
+          "required": ["mov eax, dword ptr [esi + 0x6c0]", "mov edi, 0x200", "test dword ptr [ebp + 0x10], edi", "add esi, 0x6c8", "add esi, 0x3c", "call 0x3710"],
+          "missing": [],
+          "callTargets": {
+            "0x3710": "??4CAnyProjection3D@@QAEXABV0@@Z"
+          },
+          "callTargetsNotExported": [],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "eng.get-background-viewer",
+      "fidelity": "source-backed",
+      "claim": "CWorld::GetBackgroundViewer (SE1 World.cpp 454-461) returns wo_penBackgroundViewer (+0x9c) and drops it when the entity has ENF_DELETED (en_ulFlags +0x10 bit 2)",
+      "status": "proven",
+      "web": "a world whose WSTA BGVW is -1 (lava, lava2, underground) keeps the single-pass presentation",
+      "checks": [
+        {
+          "module": "engine",
+          "rva": "0x0C3670",
+          "end": "0x0C369D",
+          "bytesSha256": "871a04406419309aa0c3b69659dfc0b47b3bc5cf6b1aa34823e0780b3bd0d67c",
+          "bytes": "568bf18b869c00000085c07420f6401004741a8bc885c9740aff49187505e82dc30500c7869c00000000000000",
+          "asm": "push esi; mov esi, ecx; mov eax, dword ptr [esi + 0x9c]; test eax, eax; je 0xc369d; test byte ptr [eax + 0x10], 4; je 0xc369d; mov ecx, eax; test ecx, ecx; je 0xc3693; dec dword ptr [ecx + 0x18]; jne 0xc3693; call 0x11f9c0; mov dword ptr [esi + 0x9c], 0",
+          "required": ["mov eax, dword ptr [esi + 0x9c]", "test byte ptr [eax + 0x10], 4"],
+          "missing": [],
+          "callTargets": {},
+          "callTargetsNotExported": [],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "ent.world-base-on-world-render",
+      "fidelity": "source-backed",
+      "claim": "CWorldBase_OnWorldRender (build 1026) wraps the lerped tick with fmod(t, 600.0) and writes the 28-byte wo_attTextureTransformations: md_fUOffset of 1-7 = t*{0.125,0.25,0.5,1,2,4,8} (+0x30..+0xD8), md_fVOffset of 37-45 = t*{0.125,0.25,0.5,1,2,4,8,16,32} (+0x424..+0x504), FromUI rotations of 17-25 = t*{0.25,0.5,32,64,128,256,512,1024,2048} deg (17/18 differ from the public 8/16) and 27-35 = t*{-8,...,-2048} deg",
+      "status": "proven",
+      "web": "src/rakionWorldBackground.js textureTransformation/TextureScroller (sky domes 17/18, lava 39/40, clouds 5/6)",
+      "checks": [
+        {
+          "module": "entitiesmp",
+          "rva": "0x1D8580",
+          "end": "0x1D8916",
+          "bytesSha256": "cb95bbb1fb50a043b17f2aee8f0ce239169757020884745daf8e02c3da807b90",
+          "bytes": "83ec20a180302b358b00d940108b0de8322b35d809535556d8400c57dd0520a32e35e8458b07008b7424348b5604d9542410d80d900b2c35d952308b4604d9442410d80d484c2b35d9504c8b4e04d94424108b442410d80dd0492b35d951688b5604898284000000d95424348b4e04d9442410dcc0d991a00000008b5604d9442410d80da4822b35d992bc0000008b4604d9442410d80d086f2b35d9542414d998d80000008b4e04d9ccd999240400008b5604d9c2d99a400400008b46048b542410d9c9d9985c0400008b4e048991780400008b4604d998940400008b4e048b442414d9c9d999b00400008b5604d94424108982cc040000d80db8682c358b4e048d442418d999e80400008b5604d9442410d80d20bd2b35d9542414d99a04050000c74424200000803fc74424240000803fd9542418c744242800000000d95c241cc744242c000000008b4e048b3ddc3d2b355081c1e0010000ffd78b4c24348bd1894c24188b4e048d4424185081c1fc01000089542420ffd78b4c24148bd1894c24188b4e048d4424185081c11802000089542420ffd7d9442410d80d94132d358d4c2418518b4e04d954241c81c134020000d95c2420ffd7d94424108b4e04d80d18bd2b358d5424185281c150020000d954241cd95c2420ffd7d94424108b4e04d80d1ca32e358d4424185081c16c020000d954241cd95c2420ffd7d94424108d4c2418d80d4cc62d35518b4e0481c188020000d954241cd95c2420ffd7d94424108b4e04d80d18a32e358d5424185281c1a4020000d954241cd95c2420ffd7d94424108b4e04d80d14a32e358d4424185081c1c0020000d954241cd95c2420ffd7d9442410d80d10a32e35d9542418d95c241c8d4c2418518b4e0481c1f8020000ffd7d9442410d80d0ca32e358b4e048d54241852d954241c81c114030000d95c2420ffd7d94424108b4e04d80d08a32e358d4424185081c130030000d954241cd95c2420ffd7d94424108d4c2418d80d04a32e35518b4e0481c14c030000d954241cd95c2420ffd7d94424108b4e04d80d00a32e358d5424185281c168030000d954241cd95c2420ffd7d94424108b4e04d80dfca22e358d4424185081c184030000d954241cd95c2420ffd7d94424108d4c2418d80df8a22e35518b4e0481c1a0030000d954241cd95c2420ffd7d94424108b4e04d80df4a22e358d5424185281c1bc030000d954241cd95c2420ffd7d94424108b4e04d80df0a22e358d4424185081c1d8030000d954241cd95c2420ffd7",
+          "asm": "sub esp, 0x20; mov eax, dword ptr [0x352b3080]; mov eax, dword ptr [eax]; fld dword ptr [eax + 0x10]; mov ecx, dword ptr [0x352b32e8]; fmul dword ptr [ecx]; push ebx; push ebp; push esi; fadd dword ptr [eax + 0xc]; push edi; fld qword ptr [0x352ea320]; call 0x2510ec; mov esi, dword ptr [esp + 0x34]; mov edx, dword ptr [esi + 4]; fst dword ptr [esp + 0x10]; fmul dword ptr [0x352c0b90]; fst dword ptr [edx + 0x30]; mov eax, dword ptr [esi + 4]; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352b4c48]; fst dword ptr [eax + 0x4c]; mov ecx, dword ptr [esi + 4]; fld dword ptr [esp + 0x10]; mov eax, dword ptr [esp + 0x10]; fmul dword ptr [0x352b49d0]; fst dword ptr [ecx + 0x68]; mov edx, dword ptr [esi + 4]; mov dword ptr [edx + 0x84], eax; fst dword ptr [esp + 0x34]; mov ecx, dword ptr [esi + 4]; fld dword ptr [esp + 0x10]; fadd st(0), st(0); fst dword ptr [ecx + 0xa0]; mov edx, dword ptr [esi + 4]; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352b82a4]; fst dword ptr [edx + 0xbc]; mov eax, dword ptr [esi + 4]; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352b6f08]; fst dword ptr [esp + 0x14]; fstp dword ptr [eax + 0xd8]; mov ecx, dword ptr [esi + 4]; fxch st(4); fstp dword ptr [ecx + 0x424]; mov edx, dword ptr [esi + 4]; fld st(2); fstp dword ptr [edx + 0x440]; mov eax, dword ptr [esi + 4]; mov edx, dword ptr [esp + 0x10]; fxch st(1); fstp dword ptr [eax + 0x45c]; mov ecx, dword ptr [esi + 4]; mov dword ptr [ecx + 0x478], edx; mov eax, dword ptr [esi + 4]; fstp dword ptr [eax + 0x494]; mov ecx, dword ptr [esi + 4]; mov eax, dword ptr [esp + 0x14]; fxch st(1); fstp dword ptr [ecx + 0x4b0]; mov edx, dword ptr [esi + 4]; fld dword ptr [esp + 0x10]; mov dword ptr [edx + 0x4cc], eax; fmul dword ptr [0x352c68b8]; mov ecx, dword ptr [esi + 4]; lea eax, [esp + 0x18]; fstp dword ptr [ecx + 0x4e8]; mov edx, dword ptr [esi + 4]; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352bbd20]; fst dword ptr [esp + 0x14]; fstp dword ptr [edx + 0x504]; mov dword ptr [esp + 0x20], 0x3f800000; mov dword ptr [esp + 0x24], 0x3f800000; fst dword ptr [esp + 0x18]; mov dword ptr [esp + 0x28], 0; fstp dword ptr [esp + 0x1c]; mov dword ptr [esp + 0x2c], 0; mov ecx, dword ptr [esi + 4]; mov edi, dword ptr [0x352b3ddc]; push eax; add ecx, 0x1e0; call edi; mov ecx, dword ptr [esp + 0x34]; mov edx, ecx; mov dword ptr [esp + 0x18], ecx; mov ecx, dword ptr [esi + 4]; lea eax, [esp + 0x18]; push eax; add ecx, 0x1fc; mov dword ptr [esp + 0x20], edx; call edi; mov ecx, dword ptr [esp + 0x14]; mov edx, ecx; mov dword ptr [esp + 0x18], ecx; mov ecx, dword ptr [esi + 4]; lea eax, [esp + 0x18]; push eax; add ecx, 0x218; mov dword ptr [esp + 0x20], edx; call edi; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352d1394]; lea ecx, [esp + 0x18]; push ecx; mov ecx, dword ptr [esi + 4]; fst dword ptr [esp + 0x1c]; add ecx, 0x234; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esi + 4]; fmul dword ptr [0x352bbd18]; lea edx, [esp + 0x18]; push edx; add ecx, 0x250; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esi + 4]; fmul dword ptr [0x352ea31c]; lea eax, [esp + 0x18]; push eax; add ecx, 0x26c; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; lea ecx, [esp + 0x18]; fmul dword ptr [0x352dc64c]; push ecx; mov ecx, dword ptr [esi + 4]; add ecx, 0x288; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esi + 4]; fmul dword ptr [0x352ea318]; lea edx, [esp + 0x18]; push edx; add ecx, 0x2a4; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esi + 4]; fmul dword ptr [0x352ea314]; lea eax, [esp + 0x18]; push eax; add ecx, 0x2c0; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352ea310]; fst dword ptr [esp + 0x18]; fstp dword ptr [esp + 0x1c]; lea ecx, [esp + 0x18]; push ecx; mov ecx, dword ptr [esi + 4]; add ecx, 0x2f8; call edi; fld dword ptr [esp + 0x10]; fmul dword ptr [0x352ea30c]; mov ecx, dword ptr [esi + 4]; lea edx, [esp + 0x18]; push edx; fst dword ptr [esp + 0x1c]; add ecx, 0x314; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esi + 4]; fmul dword ptr [0x352ea308]; lea eax, [esp + 0x18]; push eax; add ecx, 0x330; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; lea ecx, [esp + 0x18]; fmul dword ptr [0x352ea304]; push ecx; mov ecx, dword ptr [esi + 4]; add ecx, 0x34c; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esi + 4]; fmul dword ptr [0x352ea300]; lea edx, [esp + 0x18]; push edx; add ecx, 0x368; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esi + 4]; fmul dword ptr [0x352ea2fc]; lea eax, [esp + 0x18]; push eax; add ecx, 0x384; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; lea ecx, [esp + 0x18]; fmul dword ptr [0x352ea2f8]; push ecx; mov ecx, dword ptr [esi + 4]; add ecx, 0x3a0; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esi + 4]; fmul dword ptr [0x352ea2f4]; lea edx, [esp + 0x18]; push edx; add ecx, 0x3bc; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi; fld dword ptr [esp + 0x10]; mov ecx, dword ptr [esi + 4]; fmul dword ptr [0x352ea2f0]; lea eax, [esp + 0x18]; push eax; add ecx, 0x3d8; fst dword ptr [esp + 0x1c]; fstp dword ptr [esp + 0x20]; call edi",
+          "required": ["fld qword ptr [0x352ea320]", "fst dword ptr [edx + 0x30]", "fst dword ptr [eax + 0x4c]", "fst dword ptr [ecx + 0x68]", "mov dword ptr [edx + 0x84], eax", "fst dword ptr [ecx + 0xa0]", "fst dword ptr [edx + 0xbc]", "fstp dword ptr [eax + 0xd8]", "fstp dword ptr [ecx + 0x424]", "fstp dword ptr [edx + 0x440]", "fstp dword ptr [eax + 0x45c]", "mov dword ptr [ecx + 0x478], edx", "fstp dword ptr [eax + 0x494]", "fstp dword ptr [ecx + 0x4b0]", "mov dword ptr [edx + 0x4cc], eax", "fstp dword ptr [ecx + 0x4e8]", "fstp dword ptr [edx + 0x504]", "fst dword ptr [esp + 0x34]", "fst dword ptr [esp + 0x18]", "fstp dword ptr [esp + 0x1c]", "add ecx, 0x1e0", "mov ecx, dword ptr [esp + 0x34]", "add ecx, 0x1fc", "mov ecx, dword ptr [esp + 0x14]", "add ecx, 0x218", "add ecx, 0x234", "add ecx, 0x250", "add ecx, 0x26c", "add ecx, 0x288", "add ecx, 0x2a4", "add ecx, 0x2c0", "add ecx, 0x2f8", "add ecx, 0x314", "add ecx, 0x3d8"],
+          "missing": [],
+          "callTargets": {},
+          "callTargetsNotExported": [],
+          "ok": true,
+          "rdataFloats": [
+            {
+              "va": "0x352ea320",
+              "type": "f64",
+              "expected": 600.0,
+              "actual": 600.0,
+              "ok": true
+            },
+            {
+              "va": "0x352c0b90",
+              "type": "f32",
+              "expected": 0.125,
+              "actual": 0.125,
+              "ok": true
+            },
+            {
+              "va": "0x352b4c48",
+              "type": "f32",
+              "expected": 0.25,
+              "actual": 0.25,
+              "ok": true
+            },
+            {
+              "va": "0x352b49d0",
+              "type": "f32",
+              "expected": 0.5,
+              "actual": 0.5,
+              "ok": true
+            },
+            {
+              "va": "0x352b82a4",
+              "type": "f32",
+              "expected": 4.0,
+              "actual": 4.0,
+              "ok": true
+            },
+            {
+              "va": "0x352b6f08",
+              "type": "f32",
+              "expected": 8.0,
+              "actual": 8.0,
+              "ok": true
+            },
+            {
+              "va": "0x352c68b8",
+              "type": "f32",
+              "expected": 16.0,
+              "actual": 16.0,
+              "ok": true
+            },
+            {
+              "va": "0x352bbd20",
+              "type": "f32",
+              "expected": 32.0,
+              "actual": 32.0,
+              "ok": true
+            },
+            {
+              "va": "0x352d1394",
+              "type": "f32",
+              "expected": 64.0,
+              "actual": 64.0,
+              "ok": true
+            },
+            {
+              "va": "0x352bbd18",
+              "type": "f32",
+              "expected": 128.0,
+              "actual": 128.0,
+              "ok": true
+            },
+            {
+              "va": "0x352ea31c",
+              "type": "f32",
+              "expected": 256.0,
+              "actual": 256.0,
+              "ok": true
+            },
+            {
+              "va": "0x352dc64c",
+              "type": "f32",
+              "expected": 512.0,
+              "actual": 512.0,
+              "ok": true
+            },
+            {
+              "va": "0x352ea318",
+              "type": "f32",
+              "expected": 1024.0,
+              "actual": 1024.0,
+              "ok": true
+            },
+            {
+              "va": "0x352ea314",
+              "type": "f32",
+              "expected": 2048.0,
+              "actual": 2048.0,
+              "ok": true
+            },
+            {
+              "va": "0x352ea310",
+              "type": "f32",
+              "expected": -8.0,
+              "actual": -8.0,
+              "ok": true
+            },
+            {
+              "va": "0x352ea30c",
+              "type": "f32",
+              "expected": -16.0,
+              "actual": -16.0,
+              "ok": true
+            },
+            {
+              "va": "0x352ea2f0",
+              "type": "f32",
+              "expected": -2048.0,
+              "actual": -2048.0,
+              "ok": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pe.background-exports",
+      "fidelity": "source-backed",
+      "claim": "the live export tables name the background-viewer accessors, RenderView and CBackgroundViewer",
+      "status": "proven",
+      "web": "naming/cross-reference evidence for the claims above",
+      "checks": [
+        {
+          "module": "engine",
+          "rva": "0x0C3670",
+          "name": "?GetBackgroundViewer@CWorld@@QAEPAVCEntity@@XZ",
+          "ok": true
+        },
+        {
+          "module": "engine",
+          "rva": "0x0C3640",
+          "name": "?SetBackgroundViewer@CWorld@@QAEXPAVCEntity@@@Z",
+          "ok": true
+        },
+        {
+          "module": "engine",
+          "rva": "0x0C3430",
+          "name": "?GetBackgroundColor@CWorld@@QAEKXZ",
+          "ok": true
+        },
+        {
+          "module": "engine",
+          "rva": "0x119CD0",
+          "name": "?RenderView@@YAXAAVCWorld@@AAVCEntity@@AAVCAnyProjection3D@@AAVCDrawPort@@@Z",
+          "ok": true
+        },
+        {
+          "module": "entitiesmp",
+          "rva": "0x37FAE8",
+          "name": "CBackgroundViewer_DLLClass",
+          "ok": true
+        },
+        {
+          "module": "entitiesmp",
+          "rva": "0x010170",
+          "name": "?SetDefaultProperties@CBackgroundViewer@@UAEXXZ",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "worldData": [
+    {
+      "world": "altar",
+      "wldSha256": "6991dd76f3f8ea537b74a9efde779b6ca018353d174eee7ec0520e222ca7f404",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 531,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-72.0, 3.5, -86.0],
+      "backgroundBrushes": [57],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 168
+      },
+      "status": "proven"
+    },
+    {
+      "world": "cage",
+      "wldSha256": "642499a3448daacf6a71ffc35cafb52c57a80d03e276497024b8ebe63398c68d",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 303,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [72.0, 20.0, -40.0],
+      "backgroundBrushes": [42],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 0
+      },
+      "status": "proven"
+    },
+    {
+      "world": "castle",
+      "wldSha256": "acd7e8ac633a60fee42dc43a88fceea46a8de2153b387a54c137e46e9eafa7ac",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 121,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-160.0, -15.5, 108.0],
+      "backgroundBrushes": [2],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [120],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 0
+      },
+      "status": "proven"
+    },
+    {
+      "world": "covolt",
+      "wldSha256": "54a06f76f0b25832bff1e4148e919906269df25439fef2981981c7808f27ef8f",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 103,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-148.0, 3.5, -12.0],
+      "backgroundBrushes": [4],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [102],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 0
+      },
+      "status": "proven"
+    },
+    {
+      "world": "draco",
+      "wldSha256": "2a79bee19d997df758fe619434ade24fc010ce2e7d38d2cda4008714a370c8fb",
+      "wstaVersion": 9,
+      "colBackground": "0xbfbfbf00",
+      "backgroundViewerId": 87,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [96.0, 131.5, -288.0],
+      "backgroundBrushes": [15, 16],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [88],
+      "trianglesInLevelGlb": {
+        "background": 50,
+        "engineHidden": 0,
+        "fullBright": 2
+      },
+      "status": "proven"
+    },
+    {
+      "world": "eightarenas",
+      "wldSha256": "d6b6a4f3831ccadbc57c52f69936be149847f47aaf1446020e5e24f6ccafc026",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 317,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-84.0, 7.0, -20.0],
+      "backgroundBrushes": [35],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [320],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 144
+      },
+      "status": "proven"
+    },
+    {
+      "world": "gravity",
+      "wldSha256": "b4d8b91b3df2b99818099bd021fd98615b339bef90dc0f72c035ceb078429501",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 206,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-129.5, 16.75, 59.5],
+      "backgroundBrushes": [3],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [87],
+      "trianglesInLevelGlb": {
+        "background": 56,
+        "engineHidden": 0,
+        "fullBright": 0
+      },
+      "status": "proven"
+    },
+    {
+      "world": "icefield",
+      "wldSha256": "074d0bfdb8bf5a240695643b334836ec7f9d6a6a78ef9391d7d6e08c3e76651e",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 178,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [288.0, 96.125, -352.0],
+      "backgroundBrushes": [45, 46],
+      "backgroundModelEntities": [4344],
+      "backgroundLightEntities": [179],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 268
+      },
+      "status": "proven"
+    },
+    {
+      "world": "lava",
+      "wldSha256": "bb42b63c8f372954b1772e75a60edbf70d8b20d82212a61f46b59265d7f1945c",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": -1,
+      "backgroundViewerClass": null,
+      "backgroundViewerPositionNative": null,
+      "backgroundBrushes": [],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [],
+      "trianglesInLevelGlb": {
+        "background": 0,
+        "engineHidden": 0,
+        "fullBright": 0
+      },
+      "status": "proven"
+    },
+    {
+      "world": "lava2",
+      "wldSha256": "eaf3707fd440d6a783f88dd3d1cde260d93e0071c8b3e25e378ecca0f16ea142",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": -1,
+      "backgroundViewerClass": null,
+      "backgroundViewerPositionNative": null,
+      "backgroundBrushes": [],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [],
+      "trianglesInLevelGlb": {
+        "background": 0,
+        "engineHidden": 120,
+        "fullBright": 0
+      },
+      "status": "proven"
+    },
+    {
+      "world": "mammoth",
+      "wldSha256": "be2284e925fff68a5982a0506793f2bafd52b636c5c0e832ef1e4f7ed8341438",
+      "wstaVersion": 9,
+      "colBackground": "0x1e404f00",
+      "backgroundViewerId": 329,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [80.0, 4.0, -48.0],
+      "backgroundBrushes": [],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [],
+      "trianglesInLevelGlb": {
+        "background": 0,
+        "engineHidden": 0,
+        "fullBright": 12
+      },
+      "status": "proven"
+    },
+    {
+      "world": "snake",
+      "wldSha256": "151a77445751d6b6f2465fb6e00f99b9ac1f1d6eb4fb3f42a1094c2b64b0ebf0",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 639,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-96.0, 8.0, -64.0],
+      "backgroundBrushes": [130],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [638],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 24
+      },
+      "status": "proven"
+    },
+    {
+      "world": "stagea",
+      "wldSha256": "94724f8a0ec1e705f3cf7ddab6fafccf68be187f40a32dd2ad7eee1bbbf619d7",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 109,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-400.0, 24.0, -16.0],
+      "backgroundBrushes": [13],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 108
+      },
+      "status": "proven"
+    },
+    {
+      "world": "stageb",
+      "wldSha256": "42ed92bef353ac3d41b1c14af1df333d7d01349f18f6f8ca6b891f3902d2e1ea",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 780,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-172.5, 16.5, -137.5],
+      "backgroundBrushes": [162],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [777],
+      "trianglesInLevelGlb": {
+        "background": 56,
+        "engineHidden": 130,
+        "fullBright": 222
+      },
+      "status": "proven"
+    },
+    {
+      "world": "stagec",
+      "wldSha256": "567c6201fa191e75e604448fa43a5e2d4b6410cbfd6b0b8a383c8e1b67cd7e41",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 16,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [192.0, 36.0, -96.0],
+      "backgroundBrushes": [6, 53],
+      "backgroundModelEntities": [895],
+      "backgroundLightEntities": [15],
+      "trianglesInLevelGlb": {
+        "background": 52,
+        "engineHidden": 0,
+        "fullBright": 0
+      },
+      "status": "proven"
+    },
+    {
+      "world": "staged",
+      "wldSha256": "d320d4ec31e92e2dac9f7621d325f9e76d5cad150c7d60e0a05e7bfdca2bbaea",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 1847,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-106.0, 10.0, 2.0],
+      "backgroundBrushes": [178],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 891
+      },
+      "status": "proven"
+    },
+    {
+      "world": "stagee",
+      "wldSha256": "5dd3dea5b6d4ba55ff37a349e76e26cc77d35b54d66c8521bde3306e26aef3c7",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 5,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [128.0, 73.0, -64.0],
+      "backgroundBrushes": [2],
+      "backgroundModelEntities": [788],
+      "backgroundLightEntities": [4],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 0
+      },
+      "status": "proven"
+    },
+    {
+      "world": "stagef",
+      "wldSha256": "683bfd1af7a0c0d670d69b020b6172ac1d1c062fa771bb4e631a8178d6c2f206",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 983,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-63.75, 190.5, -1.75],
+      "backgroundBrushes": [54],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [982],
+      "trianglesInLevelGlb": {
+        "background": 56,
+        "engineHidden": 0,
+        "fullBright": 360
+      },
+      "status": "proven"
+    },
+    {
+      "world": "stageg",
+      "wldSha256": "dc70acfe650aa5e6ab93af61fe155ac17e88893575f310005042b2f6e88eaf36",
+      "wstaVersion": 9,
+      "colBackground": "0x93783900",
+      "backgroundViewerId": 249,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [160.0, 33.0, -32.0],
+      "backgroundBrushes": [71],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [251],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 228
+      },
+      "status": "proven"
+    },
+    {
+      "world": "stageh",
+      "wldSha256": "b6a938639409ea2dd52b1215baac9f11fb95c06dab216d96aa956ea6e7fb9ccb",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 17,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-92.0, -28.0, 100.0],
+      "backgroundBrushes": [2],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [18],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 72
+      },
+      "status": "proven"
+    },
+    {
+      "world": "stagei",
+      "wldSha256": "15de25aa9ebc2b63cd266bfe67291afb15f884647111603a25f2a32301aa12f4",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": 509,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-224.0, 22.0, -32.0],
+      "backgroundBrushes": [1],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [508],
+      "trianglesInLevelGlb": {
+        "background": 12,
+        "engineHidden": 0,
+        "fullBright": 90
+      },
+      "status": "proven"
+    },
+    {
+      "world": "tomb",
+      "wldSha256": "6a8c12c7c385b0fd9b0dfefa7f707d6798f7be2d5bbf4976017961876cceafff",
+      "wstaVersion": 9,
+      "colBackground": "0xbfbfbf00",
+      "backgroundViewerId": 504,
+      "backgroundViewerClass": "Classes/BackgroundViewer.ecl",
+      "backgroundViewerPositionNative": [-91.5, 24.75, -8.5],
+      "backgroundBrushes": [8, 27],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [3879],
+      "trianglesInLevelGlb": {
+        "background": 68,
+        "engineHidden": 0,
+        "fullBright": 72
+      },
+      "status": "proven"
+    },
+    {
+      "world": "underground",
+      "wldSha256": "a1188298e2bc857dad2a382b319068bc1dbb57eafefee18aaa351a4293d7311b",
+      "wstaVersion": 9,
+      "colBackground": "0xff000000",
+      "backgroundViewerId": -1,
+      "backgroundViewerClass": null,
+      "backgroundViewerPositionNative": null,
+      "backgroundBrushes": [],
+      "backgroundModelEntities": [],
+      "backgroundLightEntities": [],
+      "trianglesInLevelGlb": {
+        "background": 0,
+        "engineHidden": 0,
+        "fullBright": 0
+      },
+      "status": "proven"
+    }
+  ]
+}

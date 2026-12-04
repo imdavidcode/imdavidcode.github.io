@@ -1,0 +1,1903 @@
+{
+  "schema": "rakion.world-environment",
+  "schemaVersion": 1,
+  "generator": "tools/build_world_environment.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "metadata": {
+    "fidelityLabels": {
+      "source-backed": "a byte signature of the decoded build-1026 DLLs or a .wld/.smc/.txt byte range proves it",
+      "reconstructed": "derived from source-backed facts plus SE1 source semantics, without a byte proof of every step",
+      "unknown": "not established"
+    },
+    "sources": {
+      "dlls": "app/Bin/engine.dll, app/Bin/entitiesmp.dll (code sections decoded in memory by tools/static_pe_unpack.py)",
+      "evidence": "public/assets/data/rakion_world_environment_native_evidence.v1.json (python3 tools/verify_world_environment_native.py --check)",
+      "spec": "docs/WORLD-ENVIRONMENT.md"
+    },
+    "rules": {
+      "sectorSet": {
+        "fidelity": "source-backed",
+        "rule": "en_rdSectors holds sectors of ENF_ZONING brushes only (FindSectorsAroundEntity engine 0x125F65); TestFields keeps sectors of the brush's FIRST mip whose entity render type is RT_BRUSH (engine 0x1A21C2).",
+        "rvas": {
+          "engine": ["0x125F65", "0x1A21C2"]
+        },
+        "claims": ["eng.find-sectors-zoning", "eng.testfields-sector-filter"]
+      },
+      "segment": {
+        "fidelity": "source-backed",
+        "rule": "vMin = pos + (0, ci_fMinHeight, 0)*R and vMax = pos + (0, ci_fMaxHeight, 0)*R, from en_pciCollisionInfo (+0x84) +8/+0xC; players rotate about +Y only, so the segment is vertical from the feet. Heights per class: collisionHeights (reconstructed).",
+        "rvas": {
+          "engine": ["0x1A1F52"]
+        },
+        "claims": ["eng.testfields-segment", "eng.premoving-fields"]
+      },
+      "lineTest": {
+        "fidelity": "source-backed",
+        "rule": "BSPTree<double,3>::FindLineMinMax(vMin, vMax) -> [dMin, dMax] in double precision, started at +1e308/-1e308 from the root with t0 = 0, t1 = 1; node distance (n.y*y + n.z*z) + n.x*x - d; both ends >= 0 -> front, both < 0 -> back, else split at d0/(d0 - d1); inside leaf: dMin = min(dMin, t0), dMax = max(dMax, t1); an empty result has dMin > dMax.",
+        "rvas": {
+          "engine": ["0x0DB9C0", "0x0DB4A0", "0x1A2245"]
+        },
+        "claims": ["eng.bsp-find-line-min-max"]
+      },
+      "content": {
+        "fidelity": "source-backed",
+        "rule": "content byte bsc_ulFlags+0x47; a sector counts if dMax > 0 && dMin < 1; dMin < (double)0.01f -> iDn = content, fDn = max(fDn, (float)dMax); dMax > (double)0.99f -> iUp = content, fUp = max(fUp, (float)(1 - dMin)).",
+        "rvas": {
+          "engine": ["0x1A224A"]
+        },
+        "claims": ["eng.testfields-content", "eng.brush-sector-bytes"],
+        "constants": {
+          "dMinBelow": 0.009999999776482582,
+          "dMaxAbove": 0.9900000095367432
+        }
+      },
+      "immersion": {
+        "fidelity": "source-backed",
+        "rule": "iUp == iDn -> 1; iUp == 0 -> fDn; iDn == 0 -> 1 - fUp; else max(fDn, 1 - fUp); result < 0.01f -> 1 and iDn = iUp; result > 0.99f -> 1 and iUp = iDn (float32).",
+        "rvas": {
+          "engine": ["0x1A22EF"]
+        },
+        "claims": ["eng.testfields-immersion"]
+      },
+      "forces": {
+        "fidelity": "source-backed",
+        "rule": "every listed sector adds (float)(dMax - dMin) to the entry keyed by (brush entity, force byte +0x46) unless it is < 0.01f (UpdateOneSectorForce 0x1A1E40); each entry's GetForce is evaluated at the entity position (feet); vGravityA = sum(dir*acc*w)/sum(w), vGravityV = sum(dir*vel*w)/sum(w) in float32; en_fGravityA = |vGravityA|; < 0.01f -> 0 keeping the previous direction and velocity, else en_vGravityDir = vGravityA/|vGravityA| and en_fGravityV = |vGravityV|. No entry at all gives gravity 0 in the engine.",
+        "rvas": {
+          "engine": ["0x1A1E40", "0x1A2366..0x1A2A8A"],
+          "entitiesmp": ["0x1D8C70", "0x0A37F0", "0x0A3FB0"]
+        },
+        "claims": ["eng.update-one-sector-force", "eng.testfields-force-average", "ent.worldbase-getforce", "ent.gravitymarker-getforce", "ent.gravitymarker-parallel-distance"],
+        "parallelMarker": "dir = -(R[0][1], R[1][1], R[2][1]) * m_fSign; distance = f32((d.y*dir.y + d.x*dir.x) + d.z*dir.z) with d = f32(P - markerPos); acc = clamp((m_rFallOff - distance) * m_fStep, 0, m_fAcc); velocity 70; field force 0.",
+        "doNotPort": "Rakion's TestFields tail (engine 0x1A2A8A) negates en_vGravityDir when sys_iCPUMisc == 0, the clock > 60 s and |t - f(t)| < 0.05: an anti-tamper trap, never gameplay."
+      },
+      "contentDamage": {
+        "fidelity": "source-backed",
+        "rule": "TestContentDamage(ctDn) runs once per mover pass right after TestFields (PreMoving 0x1A4BDB): requires ct_fSwimDamageAmount > 0; if ct_tmSwimDamageDelay > 0 and now - last > delay + 0.05f -> last = now + delay, return; fires only if now - last > ct_tmSwimDamageFrequency (STRICT, float32 clock); the hit needs ENF_ALIVE and EntityClassType 1/2/3 and is a FIXED 1.0 of damage type 50 (ct_iSwimDamageType, ct_fSwimDamageAmount and the immersion are ignored); then last = now, also when the hit was blocked by death or class.",
+        "rvas": {
+          "engine": ["0x1A0050", "0x1A006B..0x1A02C9", "0x1A4BDB"]
+        },
+        "claims": ["eng.test-content-damage", "eng.entity-class-type", "eng.movable-defaults", "eng.breathing-surface-damage-stubbed"]
+      },
+      "clock": {
+        "fidelity": "source-backed",
+        "rule": "CSessionState::UpdateLocalTime (engine 0x109B6D) adds nTicks * 0.05f to a float32 clock (CurrentTick); SessionStateLoop (0x10CD38) runs the movers once per frame with >= 1 tick. One tick per pass: t = Math.fround(t + Math.fround(0.05)).",
+        "rvas": {
+          "engine": ["0x109B6D", "0x10CD38"]
+        },
+        "claims": ["eng.session-clock"]
+      },
+      "playerDamage": {
+        "fidelity": "source-backed",
+        "rule": "CPlayer::ReceiveDamage(DamageType, float) 0x13C880: HP, AP, guard HP and guard AP lanes are (short)ftol(1.0) = 1 with guard bypass; ReceiveDamage(DamageInfo) 0x152DA0: x0.5 in Chaos form, x(100 - Defense) * 0.01, blocked when dead/observer/NoDamage_Switch (unless cursed)/damage state 3; type 50 has no hit reaction; WorkReduce_HP_AP 0x147140: ReduceAP(ap), ReduceHP(hp), AP < 0 -> HP -= 1.2 * |AP|, AP = 0. Death at HP <= 1e-7 (environment inflictor). Red FlashEffect(300, 0xFF4040FF) on the victim (ApplyReceiveDamage 0x150770).",
+        "rvas": {
+          "entitiesmp": ["0x13C880", "0x152DA0", "0x150770", "0x147140"]
+        },
+        "claims": ["ent.player-receive-damage-dmt", "ent.player-receive-damage-info", "ent.apply-receive-damage", "ent.work-reduce-hp-ap", "ent.player-vtable-receive-damage"]
+      }
+    },
+    "tables": {
+      "contentTypes": {
+        "fidelity": "source-backed",
+        "source": "CWorldBase_OnWorldInit (entitiesmp 0x1D9060..0x1DA655): 'writtenAt' is the RVA of the write instruction of each field; 'defaulted' fields keep the engine CContentType() defaults (engine 0x997E0); register writes use ebx=0, edi=1.0f, ebp=2.0f",
+        "claims": ["ent.content-table-writes", "eng.content-type-ctor", "ent.onworldinit-registers", "ent.onworldinit-hash", "ent.lava-content-name"]
+      },
+      "fixedForces": {
+        "fidelity": "source-backed",
+        "source": "entitiesmp affFixedForces initializer 0x2AB1B0",
+        "claims": ["ent.fixed-forces", "ent.worldbase-getforce"]
+      },
+      "entityProperties": {
+        "fidelity": "source-backed",
+        "source": "CEntityProperty ids from the entitiesmp property constructors: WorldBase(100) 1 Name, 3 Zoning, 10..19 Gravity 0..9; GravityMarker(212) 1 Type, 2 Strength, 3 FallOff, 4 HotSpot, 10 m_fAcc, 11 m_fSign, 12 m_fStep, 21/22 field acceleration/velocity; PRPS blocks decode to the payload end",
+        "claims": ["ent.property-tables"]
+      },
+      "zoning": {
+        "fidelity": "source-backed",
+        "source": "a brush is zoning when its serialized en_ulFlags (ENT4 payload +16, CEntity+0x10) has ENF_ZONING 0x2, the bit FindSectorsAroundEntity tests; it equals the WorldBase 'Zoning' property for every WorldBase brush of the 29 worlds, and no MovingBrush is zoning",
+        "claims": ["eng.find-sectors-zoning"],
+        "worldData": "zone entity ENT4 payload bytes in the evidence worldData"
+      }
+    },
+    "bspNodeFormat": "branch [nx, ny, nz, d, front, back] (distance n.p - d >= 0 goes to front); leaf [1] inside or [2] outside; node 0 is the root and children always follow their parent (pre-order)",
+    "bbox": "[minX, minY, minZ, maxX, maxY, maxZ] of the placed sector vertices (float32 nearest)",
+    "rounding": "world-space values are float32 shortest decimals; BSP planes were computed by the editor from float32 data (|n| = 1 +- 4e-8), so this keeps the source precision",
+    "worldSelection": "every <key>/<key>.wld whose first-mip sectors of zoning RT_BRUSH entities carry a non-zero content or force byte; contentSectors = non-zero content (they carry their own force when forceModel is 'averaged'); forceSectors = the zero-content zoning sectors of 'averaged' worlds (force 0 is the fixed 'Normal D' entry that dilutes non-normal forces)"
+  },
+  "contentDamage": {
+    "fidelity": "source-backed",
+    "damageType": 50,
+    "amount": 1.0,
+    "tickQuantum": 0.05,
+    "tickQuantumFloat32Bits": "0x3D4CCCCD",
+    "frequencyCompare": "strict >",
+    "clock": "float32",
+    "initialLastSwimDamage": 0,
+    "damagedEntityClassTypes": [1, 2, 3],
+    "playerLanes": {
+      "hp": 1,
+      "ap": 1,
+      "chaosMultiplier": 0.5,
+      "defenseScale": "(100 - Defense) * 0.01",
+      "apOverflowHpFactor": 1.2,
+      "deathHpAtOrBelow": 1e-07
+    },
+    "flash": {
+      "duration": 300,
+      "rgba": "0xFF4040FF",
+      "durationUnits": "unknown (FlashEffect argument)"
+    },
+    "rvas": {
+      "engine": {
+        "TestContentDamage": "0x1A0050",
+        "TickQuantum": "VA 0x3621A26C",
+        "UpdateLocalTime": "0x109B6D",
+        "PreMovingCall": "0x1A4BDB"
+      },
+      "entitiesmp": {
+        "ReceiveDamageDamageType": "0x13C880",
+        "ReceiveDamageInfo": "0x152DA0",
+        "ApplyReceiveDamage": "0x150770",
+        "WorkReduce_HP_AP": "0x147140"
+      }
+    }
+  },
+  "contentTypes": [
+    {
+      "index": 0,
+      "name": "Air",
+      "flags": 5,
+      "density": 0,
+      "fluidFriction": 0,
+      "controlMultiplier": 1,
+      "speedMultiplier": 1,
+      "swimDamageType": 0,
+      "swimDamageAmount": 0,
+      "swimDamageDelay": 0,
+      "swimDamageFrequency": 100,
+      "drowningDamageAmount": 10,
+      "drowningDamageDelay": 1,
+      "killImmersion": 0,
+      "killDamageType": 0,
+      "flagNames": ["CTF_BREATHABLE_LUNGS", "CTF_FLYABLE"],
+      "writtenAt": {
+        "name": "0x1D9FC6",
+        "density": "0x1D9FCF",
+        "fluidFriction": "0x1D9FD5",
+        "controlMultiplier": "0x1D9FDB",
+        "speedMultiplier": "0x1D9FE1",
+        "drowningDamageAmount": "0x1D9FE7",
+        "drowningDamageDelay": "0x1D9FF1",
+        "flags": "0x1D9FF7"
+      },
+      "defaulted": ["swimDamageType", "swimDamageAmount", "swimDamageDelay", "swimDamageFrequency", "killImmersion", "killDamageType"]
+    },
+    {
+      "index": 1,
+      "name": "Water",
+      "flags": 26,
+      "density": 1000,
+      "fluidFriction": 0,
+      "controlMultiplier": 2,
+      "speedMultiplier": 0.75,
+      "swimDamageType": 0,
+      "swimDamageAmount": 0,
+      "swimDamageDelay": 0,
+      "swimDamageFrequency": 100,
+      "drowningDamageAmount": 10,
+      "drowningDamageDelay": 1,
+      "killImmersion": 0,
+      "killDamageType": 0,
+      "flagNames": ["CTF_BREATHABLE_GILLS", "CTF_SWIMABLE", "CTF_FADESPINNING"],
+      "writtenAt": {
+        "name": "0x1DA009",
+        "density": "0x1DA012",
+        "fluidFriction": "0x1DA01C",
+        "controlMultiplier": "0x1DA022",
+        "speedMultiplier": "0x1DA028",
+        "drowningDamageAmount": "0x1DA032",
+        "drowningDamageDelay": "0x1DA03C",
+        "flags": "0x1DA042"
+      },
+      "defaulted": ["swimDamageType", "swimDamageAmount", "swimDamageDelay", "swimDamageFrequency", "killImmersion", "killDamageType"]
+    },
+    {
+      "index": 6,
+      "name": "Lava (-1HP/0.25SEC)",
+      "flags": 24,
+      "density": 1000,
+      "fluidFriction": 0,
+      "controlMultiplier": 2,
+      "speedMultiplier": 0.75,
+      "swimDamageType": 111,
+      "swimDamageAmount": 5,
+      "swimDamageDelay": 0,
+      "swimDamageFrequency": 0.25,
+      "drowningDamageAmount": 0,
+      "drowningDamageDelay": 1,
+      "killImmersion": 0,
+      "killDamageType": 0,
+      "flagNames": ["CTF_SWIMABLE", "CTF_FADESPINNING"],
+      "writtenAt": {
+        "name": "0x1DA23A",
+        "density": "0x1DA243",
+        "fluidFriction": "0x1DA250",
+        "controlMultiplier": "0x1DA259",
+        "speedMultiplier": "0x1DA262",
+        "drowningDamageAmount": "0x1DA26F",
+        "drowningDamageDelay": "0x1DA278",
+        "swimDamageType": "0x1DA281",
+        "swimDamageAmount": "0x1DA28E",
+        "swimDamageFrequency": "0x1DA29B",
+        "flags": "0x1DA2A8"
+      },
+      "defaulted": ["swimDamageDelay", "killImmersion", "killDamageType"]
+    }
+  ],
+  "fixedForces": [
+    {
+      "kind": "fixed",
+      "forceIndex": 0,
+      "name": "Normal D",
+      "dir": [0, -1, 0],
+      "acceleration": 30,
+      "velocity": 70
+    },
+    {
+      "kind": "fixed",
+      "forceIndex": 1,
+      "name": "Normal U",
+      "dir": [0, 1, 0],
+      "acceleration": 30,
+      "velocity": 70
+    },
+    {
+      "kind": "fixed",
+      "forceIndex": 2,
+      "name": "Normal N",
+      "dir": [0, 0, -1],
+      "acceleration": 30,
+      "velocity": 70
+    },
+    {
+      "kind": "fixed",
+      "forceIndex": 3,
+      "name": "Normal S",
+      "dir": [0, 0, 1],
+      "acceleration": 30,
+      "velocity": 70
+    },
+    {
+      "kind": "fixed",
+      "forceIndex": 4,
+      "name": "Normal E",
+      "dir": [-1, 0, 0],
+      "acceleration": 30,
+      "velocity": 70
+    },
+    {
+      "kind": "fixed",
+      "forceIndex": 5,
+      "name": "Normal W",
+      "dir": [1, 0, 0],
+      "acceleration": 30,
+      "velocity": 70
+    },
+    {
+      "kind": "fixed",
+      "forceIndex": 6,
+      "name": "ZeroG",
+      "dir": [1, 0, 0],
+      "acceleration": 0,
+      "velocity": 0
+    },
+    {
+      "kind": "fixed",
+      "forceIndex": 7,
+      "name": "Unused",
+      "dir": [1, 0, 0],
+      "acceleration": 0,
+      "velocity": 0
+    },
+    {
+      "kind": "fixed",
+      "forceIndex": 8,
+      "name": "Unused",
+      "dir": [1, 0, 0],
+      "acceleration": 0,
+      "velocity": 0
+    },
+    {
+      "kind": "fixed",
+      "forceIndex": 9,
+      "name": "Unused",
+      "dir": [1, 0, 0],
+      "acceleration": 0,
+      "velocity": 0
+    }
+  ],
+  "collisionHeights": {
+    "fidelity": "reconstructed",
+    "note": "Values are source data: the Y range of the COLISION \"Stand\" box of each player body SMC (all standard body variants agree). That CMovableEntity::TestFields' ci_fMinHeight/ci_fMaxHeight (en_pciCollisionInfo +8/+0xC, engine 0x1A1F52) equal this range follows SE1 CCollisionInfo::FromModel with model stretch 1; that mapping is reconstructed.",
+    "classes": {
+      "archer": {
+        "smcClass": "BattleBow",
+        "standard": {
+          "minHeight": 0,
+          "maxHeight": 2,
+          "smc": "work/extracted/modelssv/modelssv/players/battlebow/standard/01_body/body_00/battlebow.smc",
+          "bodyVariantsChecked": 14
+        },
+        "chaos": {
+          "minHeight": 0,
+          "maxHeight": 2.2,
+          "smc": "work/extracted/modelssv/modelssv/players/battlebow/chaos/battlebow.smc"
+        }
+      },
+      "blacksmith": {
+        "smcClass": "Blacksmith",
+        "standard": {
+          "minHeight": 0,
+          "maxHeight": 2.3,
+          "smc": "work/extracted/modelssv/modelssv/players/blacksmith/standard/01_body/body_00/blacksmith.smc",
+          "bodyVariantsChecked": 14
+        },
+        "chaos": {
+          "minHeight": 0,
+          "maxHeight": 2.45,
+          "smc": "work/extracted/modelssv/modelssv/players/blacksmith/chaos/blacksmith.smc"
+        }
+      },
+      "mage": {
+        "smcClass": "Mage",
+        "standard": {
+          "minHeight": 0,
+          "maxHeight": 1.8,
+          "smc": "work/extracted/modelssv/modelssv/players/mage/standard/01_body/body_00/mage.smc",
+          "bodyVariantsChecked": 14
+        },
+        "chaos": {
+          "minHeight": 0,
+          "maxHeight": 2.1,
+          "smc": "work/extracted/modelssv/modelssv/players/mage/chaos/mage.smc"
+        }
+      },
+      "ninja": {
+        "smcClass": "Ninja",
+        "standard": {
+          "minHeight": 0,
+          "maxHeight": 1.8,
+          "smc": "work/extracted/modelssv/modelssv/players/ninja/standard/01_body/body_00/ninja.smc",
+          "bodyVariantsChecked": 14
+        },
+        "chaos": {
+          "minHeight": 0,
+          "maxHeight": 1.95,
+          "smc": "work/extracted/modelssv/modelssv/players/ninja/chaos/ninja.smc"
+        }
+      },
+      "swordman": {
+        "smcClass": "Swordman",
+        "standard": {
+          "minHeight": 0,
+          "maxHeight": 1.9,
+          "smc": "work/extracted/modelssv/modelssv/players/swordman/standard/01_body/body_00/swordman.smc",
+          "bodyVariantsChecked": 14
+        },
+        "chaos": {
+          "minHeight": 0,
+          "maxHeight": 2.25,
+          "smc": "work/extracted/modelssv/modelssv/players/swordman/chaos/swordman.smc"
+        }
+      }
+    }
+  },
+  "scan": {
+    "worldsScanned": 29,
+    "sectorsScanned": 2505,
+    "nonZeroSectors": 31,
+    "ignoredNonZeroSectors": 0,
+    "worldsEmitted": 8,
+    "contentSectors": 18,
+    "forceSectors": 48,
+    "bspNodes": 1864
+  },
+  "worlds": {
+    "gravity": {
+      "key": "gravity",
+      "mapId": 210,
+      "stageIds": [],
+      "levelScripts": ["battle_210_gravity.txt"],
+      "sourcePath": "work/extracted/levelssv/levelssv/gravity/gravity.wld",
+      "sourceSha256": "b4d8b91b3df2b99818099bd021fd98615b339bef90dc0f72c035ceb078429501",
+      "sourceBytes": 430821,
+      "forceModel": "averaged",
+      "zoningBrushes": [
+        {
+          "brush": 3,
+          "entityId": 204,
+          "name": "World Base",
+          "firstMipSectors": 1
+        },
+        {
+          "brush": 4,
+          "entityId": 101,
+          "name": "zone",
+          "firstMipSectors": 11
+        }
+      ],
+      "contentSectors": [],
+      "forceSectors": [
+        {
+          "brush": 3,
+          "sector": 0,
+          "name": "",
+          "brushEntityId": 204,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-147, 5, 42, -112, 22.5, 77],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[-0.37638065,-0.18074438,0.90866333,86.001434,2,1],[2],[-0.90866333,-0.18074438,0.37638065,123.26122,4,3],[2],[-0.90866333,-0.18074438,-0.37638065,78.471924,6,5],[2],[-0.37638065,-0.18074438,-0.90866333,-22.129505,8,7],[2],[0.37638065,-0.18074438,-0.90866333,-119.61209,10,9],[2],[0.90866333,-0.18074438,-0.37638065,-156.87189,12,11],[2],[0.90866333,-0.18074438,0.37638065,-112.08259,14,13],[2],[0.37638065,-0.18074438,0.90866333,-11.481156,16,15],[2],[-0.3256344,-0.5252893,0.786151,70.09094,18,17],[2],[-0.786151,-0.5252893,0.3256344,102.32711,20,19],[2],[-0.786151,-0.5252893,-0.3256344,63.576614,22,21],[2],[-0.3256344,-0.5252893,-0.786151,-23.461025,24,23],[2],[0.3256344,-0.5252893,-0.786151,-107.80033,26,25],[2],[0.786151,-0.5252893,-0.3256344,-140.0365,28,27],[2],[0.786151,-0.5252893,0.3256344,-101.286,30,29],[2],[0.3256344,-0.5252893,0.786151,-14.248361,32,31],[2],[-0.2242631,-0.81029093,0.5414191,40.478493,34,33],[2],[-0.5414191,-0.81029093,0.2242631,62.679413,36,35],[2],[-0.5414191,-0.81029093,-0.2242631,35.992104,38,37],[2],[-0.2242631,-0.81029093,-0.5414191,-23.950377,40,39],[2],[0.2242631,-0.81029093,-0.5414191,-82.03452,42,41],[2],[0.5414191,-0.81029093,-0.2242631,-104.235435,44,43],[2],[0.5414191,-0.81029093,0.2242631,-77.54813,46,45],[2],[0.2242631,-0.81029093,0.5414191,-17.60565,48,47],[2],[-0.08054649,-0.97759855,0.19445646,0.004961858,50,49],[2],[-0.19445644,-0.97759855,0.08054649,7.978657,52,51],[2],[-0.19445641,-0.97759855,-0.08054648,-1.606377,54,53],[2],[-0.080546476,-0.97759855,-0.19445641,-23.135355,56,55],[2],[0.080546476,-0.97759855,-0.19445641,-43.99689,58,57],[2],[0.19445641,-0.97759855,-0.08054648,-51.97059,60,59],[2],[0.19445644,-0.97759855,0.08054649,-42.38556,62,61],[2],[0.08054649,-0.97759855,0.19445646,-20.85658,64,63],[2],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 0,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-23, 0, -25, 23, 24, 25],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,0,2,1],[2],[-1,0,0,-22,20,3],[0,0,-1,12,13,4],[0,0,1,12,6,5],[2],[0,1,0,14,8,7],[2],[0,-1,0,-20,10,9],[2],[-0.8369696,0,-0.5472494,-25.817293,12,11],[2],[1],[0,1,0,14,15,14],[2],[0,-1,0,-20,17,16],[2],[-0.8369696,0,0.5472494,-25.817293,19,18],[2],[1],[-0.8320503,0,-0.5547002,-24.96151,30,21],[0,1,0,14,23,22],[2],[0,-1,0,-20,25,24],[2],[-0.8369696,0,-0.5472494,-25.817293,27,26],[2],[0,0,-1,-25,29,28],[2],[1],[0,0,-1,-24,40,31],[0,1,0,14,33,32],[2],[0,-1,0,-20,35,34],[2],[0.8369696,0,-0.5472494,-25.817293,37,36],[2],[0,0,-1,-25,39,38],[2],[1],[0.8320503,0,-0.5547002,-24.96151,50,41],[0,0,1,12,43,42],[2],[0,1,0,14,45,44],[2],[0,-1,0,-20,47,46],[2],[0.8369696,0,-0.5472494,-25.817293,49,48],[2],[1],[1,0,0,-22,60,51],[0,0,-1,12,53,52],[2],[0,1,0,14,55,54],[2],[0,-1,0,-20,57,56],[2],[0.8369696,0,0.5472494,-25.817293,59,58],[2],[1],[0.8320503,0,0.5547002,-24.96151,70,61],[0,1,0,14,63,62],[2],[0,-1,0,-20,65,64],[2],[0.8369696,0,0.5472494,-25.817293,67,66],[2],[0,0,1,-25,69,68],[2],[1],[0,0,1,-24,80,71],[0,1,0,14,73,72],[2],[0,-1,0,-20,75,74],[2],[-0.8369696,0,0.5472494,-25.817293,77,76],[2],[0,0,1,-25,79,78],[2],[1],[-0.8320503,0,0.5547002,-24.96151,88,81],[0,1,0,14,83,82],[2],[0,-1,0,-20,85,84],[2],[-0.8369696,0,0.5472494,-25.817293,87,86],[2],[1],[0,-1,0,-24,90,89],[2],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 1,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-28, -32, -16, 28, -16, 16],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,16,2,1],[2],[1,0,0,-22,14,3],[0,1,0,-31,5,4],[2],[0,-1,0,19,7,6],[2],[0.31622776,0,-0.9486833,-12.649111,9,8],[2],[1,0,0,-28,11,10],[2],[0.31622776,0,0.9486833,-12.649111,13,12],[2],[1],[0.70710677,0,0.70710677,-19.79899,24,15],[0,1,0,-32,17,16],[2],[0,-1,0,24,19,18],[2],[1,0,0,-16,21,20],[2],[0,0,1,-16,23,22],[2],[1],[0,0,1,-12,34,25],[0,1,0,-32,27,26],[2],[0,-1,0,24,29,28],[2],[-1,0,0,-16,31,30],[2],[0,0,1,-16,33,32],[2],[1],[-0.70710677,0,0.70710677,-19.79899,44,35],[0,1,0,-31,37,36],[2],[0,-1,0,19,39,38],[2],[-0.31622776,0,0.9486833,-12.649111,41,40],[2],[-1,0,0,-28,43,42],[2],[1],[-1,0,0,-22,54,45],[0,1,0,-31,47,46],[2],[0,-1,0,19,49,48],[2],[-1,0,0,-28,51,50],[2],[-0.31622776,0,-0.9486833,-12.649111,53,52],[2],[1],[-0.70710677,0,-0.70710677,-19.79899,64,55],[0,1,0,-32,57,56],[2],[0,-1,0,24,59,58],[2],[-1,0,0,-16,61,60],[2],[0,0,-1,-16,63,62],[2],[1],[0,0,-1,-12,74,65],[0,1,0,-32,67,66],[2],[0,-1,0,24,69,68],[2],[0,0,-1,-16,71,70],[2],[1,0,0,-16,73,72],[2],[1],[0.70710677,0,-0.70710677,-19.79899,76,75],[2],[-1,0,0,16,104,77],[0,0,-1,8,101,78],[1,0,0,-12,84,79],[0,0,1,-4,81,80],[2],[0,1,0,-32,83,82],[2],[1],[-1,0,0,-12,98,85],[0,0,-1,-4,95,86],[1,0,0,16,92,87],[0,0,1,8,89,88],[2],[0,1,0,-32,91,90],[2],[1],[0,1,0,-32,94,93],[2],[1],[0,1,0,-32,97,96],[2],[1],[0,1,0,-32,100,99],[2],[1],[0,1,0,-32,103,102],[2],[1],[0,1,0,-32,106,105],[2],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 2,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-76, 20, -2, -56, 24, 2],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[-1,0,0,56,2,1],[2],[0,1,0,20,4,3],[2],[0,-1,0,-24,6,5],[2],[1,0,0,-76,8,7],[2],[0,0,1,-2,10,9],[2],[0,0,-1,-2,12,11],[2],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 3,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [22, 0, -12, 56, 24, 12],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[1,0,0,22,2,1],[2],[0,1,0,0,4,3],[2],[0,0,-1,-12,6,5],[2],[0,0,1,-12,8,7],[2],[0,-1,0,-24,10,9],[2],[-1,0,0,-56,12,11],[2],[-0.4472136,0,-0.8944272,-30.410524,14,13],[2],[-0.4472136,0,0.8944272,-30.410524,16,15],[2],[0,1,0,17,26,17],[1,0,0,34.25,25,18],[0,0,1,2,24,19],[-1,0,0,-30.25,23,20],[0,0,-1,2,22,21],[2],[1],[1],[1],[1],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 4,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [56, 20, -2, 76, 24, 2],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[1,0,0,56,2,1],[2],[0,1,0,20,4,3],[2],[0,-1,0,-24,6,5],[2],[0,0,1,-2,8,7],[2],[-1,0,0,-76,10,9],[2],[0,0,-1,-2,12,11],[2],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 5,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-2, -16, -2, 2, 0, 2],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,0,2,1],[2],[0,1,0,-16,4,3],[2],[1,0,0,-2,6,5],[2],[0,0,1,-2,8,7],[2],[-1,0,0,-2,10,9],[2],[0,0,-1,-2,12,11],[2],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 6,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [12, -32, 4, 16, 0, 8],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 21,
+            "markerPos": [0, -14, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[0,-1,0,0,2,1],[2],[1,0,0,12,4,3],[2],[0,0,1,4,6,5],[2],[-1,0,0,-16,8,7],[2],[0,0,-1,-8,10,9],[2],[0,1,0,-32,12,11],[2],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 7,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [-16, -32, -8, -12, 0, -4],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 21,
+            "markerPos": [0, -14, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[1,0,0,-16,2,1],[2],[0,0,1,-8,4,3],[2],[-1,0,0,12,6,5],[2],[0,0,-1,4,8,7],[2],[0,1,0,-32,10,9],[2],[0,-1,0,0,12,11],[2],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 8,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [30.25, 0, -2, 34.25, 17, 2],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 21,
+            "markerPos": [0, -14, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[0,-1,0,-17,2,1],[2],[-1,0,0,-34.25,4,3],[2],[0,0,-1,-2,6,5],[2],[1,0,0,30.25,8,7],[2],[0,0,1,-2,10,9],[2],[0,1,0,0,12,11],[2],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 9,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-56, 0, -12, -22, 24, 12],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,0,2,1],[2],[1,0,0,-56,4,3],[2],[0.4472136,0,0.8944272,-30.410524,6,5],[2],[0,0,1,-12,8,7],[2],[0,0,-1,-12,10,9],[2],[0.4472136,0,-0.8944272,-30.410524,12,11],[2],[0,-1,0,-24,14,13],[2],[-1,0,0,22,16,15],[2],[0,1,0,17,26,17],[1,0,0,-30.25,25,18],[0,0,1,2,24,19],[-1,0,0,34.25,23,20],[0,0,-1,2,22,21],[2],[1],[1],[1],[1],[1]]
+        },
+        {
+          "brush": 4,
+          "sector": 10,
+          "name": "",
+          "brushEntityId": 101,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [-34.25, 0, -2, -30.25, 17, 2],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 21,
+            "markerPos": [0, -14, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[0,-1,0,-17,2,1],[2],[-1,0,0,30.25,4,3],[2],[0,0,-1,-2,6,5],[2],[1,0,0,-34.25,8,7],[2],[0,0,1,-2,10,9],[2],[0,1,0,0,12,11],[2],[1]]
+        }
+      ]
+    },
+    "lava": {
+      "key": "lava",
+      "mapId": 207,
+      "stageIds": [],
+      "levelScripts": ["battle_207_lava.txt"],
+      "sourcePath": "work/extracted/levelssv/levelssv/lava/lava.wld",
+      "sourceSha256": "bb42b63c8f372954b1772e75a60edbf70d8b20d82212a61f46b59265d7f1945c",
+      "sourceBytes": 477925,
+      "forceModel": "normal",
+      "zoningBrushes": [
+        {
+          "brush": 0,
+          "entityId": 1,
+          "name": "ZONE",
+          "firstMipSectors": 4
+        }
+      ],
+      "contentSectors": [
+        {
+          "brush": 0,
+          "sector": 0,
+          "name": "qq ",
+          "brushEntityId": 1,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [8, -1, -14, 14, -9.992007e-16, 14],
+          "bspNodes": [[0,-1,0,0,2,1],[2],[0,1,0,-1,4,3],[2],[-1,0,0,-14,6,5],[2],[1,0,0,8,8,7],[2],[0,0,1,8,24,9],[-1,0,0,-12,15,10],[0,0,-1,8,12,11],[2],[0,0,1,-14,14,13],[2],[1],[1,0,0,10,21,16],[0,0,-1,8,18,17],[2],[0,0,1,-14,20,19],[2],[1],[0,0,1,-14,23,22],[2],[1],[0,0,-1,-14,26,25],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 1,
+          "name": "qq ",
+          "brushEntityId": 1,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-14, -1, -14, -8, 0, 14],
+          "bspNodes": [[0,-1,0,0,2,1],[2],[0,1,0,-1,4,3],[2],[-1,0,0,10,16,5],[-1,0,0,8,7,6],[2],[0,0,1,8,13,8],[0,0,-1,8,10,9],[2],[0,0,1,-14,12,11],[2],[1],[0,0,-1,-14,15,14],[2],[1],[1,0,0,-12,28,17],[1,0,0,-14,19,18],[2],[0,0,1,8,25,20],[0,0,-1,8,22,21],[2],[0,0,1,-14,24,23],[2],[1],[0,0,-1,-14,27,26],[2],[1],[0,0,-1,-14,30,29],[2],[0,0,1,-14,32,31],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 2,
+          "name": "qq ",
+          "brushEntityId": 1,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-30, -1, -30, 30, 0, 30],
+          "bspNodes": [[0,-1,0,0,2,1],[2],[0,1,0,-1,4,3],[2],[-1,0,0,18,70,5],[0,0,1,27,65,6],[-1,0,0,16,56,7],[0,0,1,-30,9,8],[2],[1,0,0,-6,13,10],[0,0,-1,27,12,11],[2],[1],[-1,0,0,-6,37,14],[-1,0,0,-30,16,15],[2],[0,0,-1,27,36,17],[1,0,0,16,19,18],[2],[0,0,1,-6,27,20],[1,0,0,27,26,21],[1,0,0,18,23,22],[2],[0,0,-1,18,25,24],[2],[1],[1],[0,0,-1,-6,35,28],[0,0,1,18,32,29],[1,0,0,27,31,30],[2],[1],[1,0,0,18,34,33],[2],[1],[1],[1],[0,0,-1,16,55,38],[-1,0,0,-1,46,39],[0,0,1,-5,41,40],[2],[0,0,-1,-5,45,42],[0,0,1,16,44,43],[2],[1],[1],[1,0,0,-1,54,47],[0,0,1,-5,49,48],[2],[0,0,-1,-5,53,50],[0,0,1,16,52,51],[2],[1],[1],[1],[1],[0,0,-1,-6,58,57],[2],[0,0,1,-6,64,59],[0,0,1,-30,61,60],[2],[0,0,-1,27,63,62],[2],[1],[1],[0,0,-1,-30,67,66],[2],[-1,0,0,-30,69,68],[2],[1],[0,0,1,18,86,71],[-1,0,0,27,81,72],[0,0,-1,-6,74,73],[2],[0,0,1,-6,80,75],[0,0,1,-30,77,76],[2],[0,0,-1,18,79,78],[2],[1],[1],[1,0,0,-30,83,82],[2],[0,0,1,-30,85,84],[2],[1],[0,0,-1,-30,88,87],[2],[1,0,0,-30,90,89],[2],[1]]
+        }
+      ],
+      "forceSectors": []
+    },
+    "lava2": {
+      "key": "lava2",
+      "mapId": 208,
+      "stageIds": [],
+      "levelScripts": ["battle_208_lava2.txt"],
+      "sourcePath": "work/extracted/levelssv/levelssv/lava2/lava2.wld",
+      "sourceSha256": "eaf3707fd440d6a783f88dd3d1cde260d93e0071c8b3e25e378ecca0f16ea142",
+      "sourceBytes": 598211,
+      "forceModel": "normal",
+      "zoningBrushes": [
+        {
+          "brush": 0,
+          "entityId": 28,
+          "name": "World Base!!",
+          "firstMipSectors": 2
+        }
+      ],
+      "contentSectors": [
+        {
+          "brush": 0,
+          "sector": 1,
+          "name": "",
+          "brushEntityId": 28,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-40, -1, -40, 40, 0, 40],
+          "bspNodes": [[0,-1,0,0,2,1],[2],[0,1,0,-1,4,3],[2],[-1,0,0,-40,6,5],[2],[0,0,-1,-40,8,7],[2],[1,0,0,-40,10,9],[2],[0,0,1,-40,12,11],[2],[-0.70710677,0,-0.70710677,-48.08326,14,13],[2],[0.70710677,0,-0.70710677,-50.91169,16,15],[2],[1]]
+        }
+      ],
+      "forceSectors": []
+    },
+    "mammoth": {
+      "key": "mammoth",
+      "mapId": 211,
+      "stageIds": [],
+      "levelScripts": ["battle_211_mammoth.txt"],
+      "sourcePath": "work/extracted/levelssv/levelssv/mammoth/mammoth.wld",
+      "sourceSha256": "be2284e925fff68a5982a0506793f2bafd52b636c5c0e832ef1e4f7ed8341438",
+      "sourceBytes": 450117,
+      "forceModel": "normal",
+      "zoningBrushes": [
+        {
+          "brush": 1,
+          "entityId": 5,
+          "name": "World Base",
+          "firstMipSectors": 2
+        },
+        {
+          "brush": 15,
+          "entityId": 328,
+          "name": "World Base",
+          "firstMipSectors": 1
+        }
+      ],
+      "contentSectors": [
+        {
+          "brush": 1,
+          "sector": 0,
+          "name": "",
+          "brushEntityId": 5,
+          "contentType": 1,
+          "forceType": 0,
+          "bbox": [-19.87758, -8.389127, -18.399464, 16.895163, -2, 12.024922],
+          "bspNodes": [[-0.31327558,0.9425385,-0.11610166,-5.4631724,2,1],[2],[-0.17788497,0.9777566,-0.11112592,-4.906364,22,3],[-0.20581304,0.9785418,-0.009846896,-4.822903,5,4],[2],[-0.166875,0.9841154,0.060576845,-4.6545806,7,6],[2],[0.0095151635,0.6719573,-0.74052876,-9.29754,13,8],[-0.19369297,0.35306755,-0.91532856,-9.05863,10,9],[2],[0.676995,0.47367188,-0.5633052,-16.998207,12,11],[2],[1],[-0.7771736,0.21632023,-0.5909372,-5.5374355,15,14],[2],[-0.92754394,0.010801867,-0.3735579,-2.7100468,19,16],[-0.92827797,0.2987307,-0.22149497,-2.9007113,18,17],[2],[1],[0.676995,0.47367188,-0.5633052,-16.998207,21,20],[2],[1],[-0.24070795,0.9704025,0.019460486,-4.8225594,58,23],[-0.17896125,0.32003143,0.9303509,-17.890896,31,24],[-0.13137233,0.5347444,0.8347393,-16.092262,26,25],[2],[-0.56946546,0.7992238,-0.19222502,-8.271316,28,27],[2],[0,-1,0,2,30,29],[2],[1],[-0.56946546,0.7992238,-0.19222502,-8.271316,33,32],[2],[-0.5282185,0.8262342,-0.19576071,-7.5861936,35,34],[2],[-0.35439545,0.44129023,-0.8244191,-2.6548424,41,36],[-0.5182941,0.0007003897,-0.85520214,-2.4506423,38,37],[2],[-0.17434596,0.98458356,0.014095333,-4.7426558,40,39],[2],[1],[-0.39920494,0.6182624,-0.67704284,-3.1238132,51,42],[-0.54496807,0.42713434,-0.72150266,-4.371321,44,43],[2],[-0.1427631,0.9897559,-0.001364488,-4.4709506,48,45],[-0.17434596,0.98458356,0.014095333,-4.7426558,47,46],[2],[1],[0,-1,0,2,50,49],[2],[1],[-0.1427631,0.9897559,-0.001364488,-4.4709506,55,52],[-0.17434596,0.98458356,0.014095333,-4.7426558,54,53],[2],[1],[0,-1,0,2,57,56],[2],[1],[-0.13416272,0.9763271,0.16966365,-7.4089513,60,59],[2],[-0.17896125,0.32003143,0.9303509,-17.890896,62,61],[2],[0.19139083,0.11792008,0.97440463,-18.399626,64,63],[2],[0.084218964,0.3231067,0.9426077,-17.927158,66,65],[2],[-0.35439545,0.44129023,-0.8244191,-2.6548424,96,67],[-0.5182941,0.0007003897,-0.85520214,-2.4506423,87,68],[0.0095151635,0.6719573,-0.74052876,-9.29754,76,69],[-0.19369297,0.35306755,-0.91532856,-9.05863,71,70],[2],[0.676995,0.47367188,-0.5633052,-16.998207,73,72],[2],[0,-1,0,2,75,74],[2],[1],[-0.7771736,0.21632023,-0.5909372,-5.5374355,78,77],[2],[-0.92754394,0.010801867,-0.3735579,-2.7100468,84,79],[-0.92827797,0.2987307,-0.22149497,-2.9007113,81,80],[2],[0,-1,0,2,83,82],[2],[1],[0,-1,0,2,86,85],[2],[1],[-0.19369297,0.35306755,-0.91532856,-9.05863,89,88],[2],[0.676995,0.47367188,-0.5633052,-16.998207,91,90],[2],[0.79451776,0.35694242,-0.49125725,-17.904932,93,92],[2],[0,-1,0,2,95,94],[2],[1],[-0.54496807,0.42713434,-0.72150266,-4.371321,98,97],[2],[0.8918039,0.4028164,0.20597267,-17.946407,100,99],[2],[0.86504906,0.44183812,0.2376325,-17.699884,108,101],[0.866589,0.44260022,0.23049632,-17.680359,103,102],[2],[0.8223556,0.49189925,0.28594825,-17.83298,105,104],[2],[0,-1,0,2,107,106],[2],[1],[0.8223556,0.49189925,0.28594825,-17.83298,110,109],[2],[0.676995,0.47367188,-0.5633052,-16.998207,112,111],[2],[0.79451776,0.35694242,-0.49125725,-17.904932,114,113],[2],[0,-1,0,2,116,115],[2],[1]]
+        }
+      ],
+      "forceSectors": []
+    },
+    "stagec": {
+      "key": "stagec",
+      "mapId": null,
+      "stageIds": [5, 12, 14, 16, 29],
+      "levelScripts": ["stage_005.txt", "stage_012.txt", "stage_014.txt", "stage_016.txt", "stage_029.txt"],
+      "sourcePath": "work/extracted/levelssv/levelssv/stagec/stagec.wld",
+      "sourceSha256": "567c6201fa191e75e604448fa43a5e2d4b6410cbfd6b0b8a383c8e1b67cd7e41",
+      "sourceBytes": 692596,
+      "forceModel": "normal",
+      "zoningBrushes": [
+        {
+          "brush": 0,
+          "entityId": 1,
+          "name": "World Base",
+          "firstMipSectors": 0
+        },
+        {
+          "brush": 1,
+          "entityId": 1171,
+          "name": "g_a",
+          "firstMipSectors": 4
+        },
+        {
+          "brush": 6,
+          "entityId": 26,
+          "name": "sky",
+          "firstMipSectors": 1
+        }
+      ],
+      "contentSectors": [
+        {
+          "brush": 1,
+          "sector": 0,
+          "name": "rava",
+          "brushEntityId": 1171,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-128.00002, 0, -128.00002, 128.00002, 12, 128.00002],
+          "bspNodes": [[0,1,0,0,2,1],[2],[0,-1,0,-12,4,3],[2],[0,0,1,-128,6,5],[2],[-1,0,0,-128,8,7],[2],[0,0,-1,-128,10,9],[2],[1,0,0,-128,12,11],[2],[1]]
+        }
+      ],
+      "forceSectors": []
+    },
+    "stagef": {
+      "key": "stagef",
+      "mapId": null,
+      "stageIds": [21, 24, 25, 35, 40],
+      "levelScripts": ["stage_021.txt", "stage_024.txt", "stage_025.txt", "stage_035.txt", "stage_040.txt"],
+      "sourcePath": "work/extracted/levelssv/levelssv/stagef/stagef.wld",
+      "sourceSha256": "683bfd1af7a0c0d670d69b020b6172ac1d1c062fa771bb4e631a8178d6c2f206",
+      "sourceBytes": 2384519,
+      "forceModel": "averaged",
+      "zoningBrushes": [
+        {
+          "brush": 0,
+          "entityId": 9,
+          "name": "Zone",
+          "firstMipSectors": 21
+        },
+        {
+          "brush": 54,
+          "entityId": 981,
+          "name": "back",
+          "firstMipSectors": 1
+        }
+      ],
+      "contentSectors": [
+        {
+          "brush": 0,
+          "sector": 0,
+          "name": "room2",
+          "brushEntityId": 9,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-20.5, 27.5, -21, 20.5, 28, 21],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[1.2527475e-15,-1,0,-28,2,1],[2],[-1.7588598e-17,1,0,27.5,4,3],[2],[-0.92401683,0,0.3823518,-18.942345,6,5],[2],[-0.9284767,0,-0.37139067,-19.033772,8,7],[2],[-0.3823518,0,-0.92401683,-19.404354,10,9],[2],[0.40905592,8.943129e-14,-0.9125093,-19.162695,12,11],[2],[0.92401683,1.8304257e-13,-0.3823518,-18.942345,14,13],[2],[0.9349975,6.895554e-14,0.35465422,-19.16745,16,15],[2],[0.39760745,1.5212458e-15,0.91755563,-19.268667,18,17],[2],[-0.40905592,0,0.9125093,-19.162695,20,19],[2],[0.69977987,-3.5574388e-07,0.71435857,-19.951025,26,21],[-0.93632907,3.6591576e-14,-0.35112372,19.13623,25,22],[-0.39691114,-5.6404466e-15,-0.91785705,19.262594,24,23],[2],[1],[1],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 6,
+          "name": "room3",
+          "brushEntityId": 9,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-18.500002, 55, 1.3488298e-06, 26, 56, 24],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,-56,2,1],[2],[0,1,0,55,4,3],[2],[0.70710677,0,0.70710677,-1.9539925e-14,6,5],[2],[0,0,1,-6.8833828e-15,8,7],[2],[-0.9260924,0,-0.3772969,-24.078402,10,9],[2],[0.3363364,0,-0.9417419,-5.8186197,22,11],[-0.37139067,0,-0.9284767,-15.227017,17,12],[-0.8944272,0,-0.4472136,-6.26099,14,13],[2],[0.3772969,0,-0.9260924,-24.112701,16,15],[2],[1],[0.3772969,0,-0.9260924,-24.112701,19,18],[2],[0.38301504,0,0.9237421,6.8942704,21,20],[2],[1],[0.38301504,0,0.9237421,6.8942704,24,23],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 8,
+          "name": "room3",
+          "brushEntityId": 9,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-26, 55, -24, 18.500002, 56, -1.5940716e-06],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,-56,2,1],[2],[0,1,0,55,4,3],[2],[-0.70710677,0,-0.70710677,-9.769963e-15,6,5],[2],[0,0,-1,1.110223e-15,8,7],[2],[0.9260924,0,0.3772969,-24.078402,10,9],[2],[-0.3363364,0,0.9417419,-5.8186197,22,11],[0.37139067,0,0.9284767,-15.227017,17,12],[0.8944272,0,0.4472136,-6.26099,14,13],[2],[-0.3772969,0,0.9260924,-24.112701,16,15],[2],[1],[-0.3772969,0,0.9260924,-24.112701,19,18],[2],[-0.38301504,0,-0.9237421,6.8942704,21,20],[2],[1],[-0.38301504,0,-0.9237421,6.8942704,24,23],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 9,
+          "name": "room5",
+          "brushEntityId": 9,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-6.4943533, 111.5, -6.494354, 6.4943533, 112, 6.4943533],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,-112,2,1],[2],[-0.92387956,0,0.38268346,-6,4,3],[2],[-0.92387956,0,-0.38268346,-6,6,5],[2],[-0.38268346,0,-0.92387956,-6,8,7],[2],[0.38268343,0,-0.92387956,-6,10,9],[2],[0.92387956,0,-0.38268346,-6,12,11],[2],[0.92387956,0,0.38268346,-6,14,13],[2],[0.38268346,0,0.92387956,-6,16,15],[2],[-0.38268343,0,0.92387956,-6,18,17],[2],[0,1,0,111.5,20,19],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 10,
+          "name": "room6",
+          "brushEntityId": 9,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-26, 139.5, -26, 26, 140, 26],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,-140,2,1],[2],[0.9267393,0,-0.37570512,-24.09522,4,3],[2],[-0.9103665,0,0.41380295,14.565864,56,5],[0.37570512,0,-0.9267393,-24.09522,7,6],[2],[-0.41380295,0,0.9103665,14.565864,51,8],[-0.9267393,0,-0.37570512,-24.09522,10,9],[2],[0.9284767,0,0.37139067,14.6235075,44,11],[0.38897204,0,0.92124957,14.739993,41,12],[-0.9267393,0,0.37570512,-24.09522,14,13],[2],[0.92426145,0,-0.38176015,14.557117,36,15],[-0.37570512,0,0.9267393,-24.09522,17,16],[2],[0.396436,0,-0.9180623,14.918513,31,18],[0.37570512,0,0.9267393,-24.09522,20,19],[2],[-0.37139067,0,-0.9284767,15.087747,26,21],[-0.9271101,0,-0.37478918,14.833761,23,22],[2],[0,1,0,139.5,25,24],[2],[1],[0.9267393,0,0.37570512,-24.09522,28,27],[2],[0,1,0,139.5,30,29],[2],[1],[0.37570512,0,0.9267393,-24.09522,33,32],[2],[0,1,0,139.5,35,34],[2],[1],[-0.37570512,0,0.9267393,-24.09522,38,37],[2],[0,1,0,139.5,40,39],[2],[1],[0,1,0,139.5,43,42],[2],[1],[-0.37570512,0,-0.9267393,-24.09522,46,45],[2],[-0.9267393,0,0.37570512,-24.09522,48,47],[2],[0,1,0,139.5,50,49],[2],[1],[-0.37570512,0,-0.9267393,-24.09522,53,52],[2],[0,1,0,139.5,55,54],[2],[1],[0.37570512,0,-0.9267393,-24.09522,58,57],[2],[0.9267393,0,0.37570512,-24.09522,60,59],[2],[0,1,0,139.5,62,61],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 12,
+          "name": "room4",
+          "brushEntityId": 9,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-26, 84.5, -26, 26, 85, 26],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0.37570512,0,-0.9267393,-24.09522,2,1],[2],[0.9267393,0,-0.37570512,-24.09522,4,3],[2],[0.9267393,0,0.37570512,-24.09522,6,5],[2],[0.37570512,0,0.9267393,-24.09522,8,7],[2],[-0.37570512,0,0.9267393,-24.09522,10,9],[2],[-0.9267393,0,0.37570512,-24.09522,12,11],[2],[-0.9267393,0,-0.37570512,-24.09522,14,13],[2],[-0.37570512,0,-0.9267393,-24.09522,16,15],[2],[0,-1,0,-85,18,17],[2],[0,1,0,84.5,20,19],[2],[0.38268346,0,0.92387956,4.452748,48,21],[-0.92387956,0,0.38268346,14.0866585,47,22],[-0.38268346,0,-0.92387956,4.547252,32,23],[0.92387956,0,-0.38268346,-5.0866585,25,24],[2],[0.38268346,0,0.92387956,4.3839316,31,26],[-0.92387956,0,0.38268346,-5.019009,30,27],[0.92387956,0,-0.38268346,14.01901,29,28],[2],[1],[1],[1],[-0.92387956,0,0.38268346,-5.019009,38,33],[-0.38268346,0,-0.92387956,4.6160684,37,34],[0.92387956,0,-0.38268346,14.01901,36,35],[2],[1],[1],[0.38268346,0,0.92387956,-11.749965,46,39],[-0.92387956,0,0.38268346,4.5339956,45,40],[-0.38268346,0,-0.92387956,20.749964,44,41],[0.92387956,0,-0.38268346,4.4660044,43,42],[2],[1],[1],[1],[1],[1],[0.38268346,0,0.92387956,20.192354,56,49],[-0.92387956,0,0.38268346,4.505633,55,50],[-0.38268346,0,-0.92387956,-11.192354,54,51],[0.92387956,0,-0.38268346,4.494367,53,52],[2],[1],[1],[1],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 16,
+          "name": "room5",
+          "brushEntityId": 9,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-26, 111.5, -26, 26, 112, 26],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,-112,2,1],[2],[0.9267393,0,-0.37570512,-24.09522,4,3],[2],[-0.9103665,0,0.41380295,14.565864,56,5],[0.37570512,0,-0.9267393,-24.09522,7,6],[2],[-0.41380295,0,0.9103665,14.565864,51,8],[-0.9267393,0,-0.37570512,-24.09522,10,9],[2],[0.9284767,0,0.37139067,14.6235075,44,11],[0.38897204,0,0.92124957,14.739993,41,12],[-0.9267393,0,0.37570512,-24.09522,14,13],[2],[0.92426145,0,-0.38176015,14.557117,36,15],[-0.37570512,0,0.9267393,-24.09522,17,16],[2],[0.396436,0,-0.9180623,14.918513,31,18],[0.37570512,0,0.9267393,-24.09522,20,19],[2],[-0.37139067,0,-0.9284767,15.087747,26,21],[-0.9271101,0,-0.37478918,14.833761,23,22],[2],[0,1,0,111.5,25,24],[2],[1],[0.9267393,0,0.37570512,-24.09522,28,27],[2],[0,1,0,111.5,30,29],[2],[1],[0.37570512,0,0.9267393,-24.09522,33,32],[2],[0,1,0,111.5,35,34],[2],[1],[-0.37570512,0,0.9267393,-24.09522,38,37],[2],[0,1,0,111.5,40,39],[2],[1],[0,1,0,111.5,43,42],[2],[1],[-0.37570512,0,-0.9267393,-24.09522,46,45],[2],[-0.9267393,0,0.37570512,-24.09522,48,47],[2],[0,1,0,111.5,50,49],[2],[1],[-0.37570512,0,-0.9267393,-24.09522,53,52],[2],[0,1,0,111.5,55,54],[2],[1],[0.37570512,0,-0.9267393,-24.09522,58,57],[2],[0.9267393,0,0.37570512,-24.09522,60,59],[2],[0,1,0,111.5,62,61],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 20,
+          "name": "room1",
+          "brushEntityId": 9,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-24, -0.5, -24, 24, 0, 24],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,0,2,1],[2],[0.70710677,0,-0.70710677,-25.626787,4,3],[2],[0.70710677,0,0.70710677,-1.1464466,60,5],[-1,0,0,10,27,6],[0,0,-1,-1,8,7],[2],[0,0,1,-1,24,9],[1,0,0,-1,17,10],[0,0,-1,10,12,11],[2],[0,0,1,-12,14,13],[2],[0,1,0,-0.5,16,15],[2],[1],[0,0,1,-24,19,18],[2],[-1,0,0,-1,21,20],[2],[0,1,0,-0.5,23,22],[2],[1],[0,1,0,-0.5,26,25],[2],[1],[1,0,0,-12,45,28],[0,0,-1,-1,30,29],[2],[1,0,0,-24,32,31],[2],[0,0,1,-1,42,33],[0.81538063,0,0.57892525,-25.368845,35,34],[2],[-0.6755902,0,0.7372773,-1.9362618,37,36],[2],[0.69180334,0,-0.72208595,-0.6315446,39,38],[2],[0,1,0,-0.5,41,40],[2],[1],[0,1,0,-0.5,44,43],[2],[1],[0,0,1,-1,57,46],[0,0,1,-12,52,47],[-0.6755902,0,0.7372773,-1.9362618,49,48],[2],[0,1,0,-0.5,51,50],[2],[1],[0,1,0,-0.5,54,53],[2],[0.35112345,0,-0.9363292,5.8520575,56,55],[2],[1],[0,1,0,-0.5,59,58],[2],[1],[-0.70710677,0,-0.70710677,-1.1035534,112,61],[0,0,-1,-12,79,62],[0,0,-1,-24,64,63],[2],[1,0,0,-1,66,65],[2],[-1,0,0,-1,76,67],[-0.6914546,0,0.7224199,-0.7500586,69,68],[2],[-0.7372773,0,-0.6755902,-25.605206,71,70],[2],[0.6755902,0,-0.7372773,-2.056399,73,72],[2],[0,1,0,-0.5,75,74],[2],[1],[0,1,0,-0.5,78,77],[2],[1],[0,0,1,10,101,80],[-1,0,0,-24,82,81],[2],[0,0,-1,-1,90,83],[1,0,0,-1,85,84],[2],[-1,0,0,-1,87,86],[2],[0,1,0,-0.5,89,88],[2],[1],[0,0,1,-1,98,91],[-1,0,0,-12,93,92],[2],[1,0,0,10,95,94],[2],[0,1,0,-0.5,97,96],[2],[1],[0,1,0,-0.5,100,99],[2],[1],[1,0,0,-1,103,102],[2],[-0.6914546,0,0.7224199,-0.7500586,105,104],[2],[0,1,0,-0.5,107,106],[2],[1,0,0,12,111,108],[-0.24253562,0,0.9701425,7.2760687,110,109],[2],[1],[1],[-1,0,0,10,138,113],[0,0,-1,-1,119,114],[1,0,0,-1,116,115],[2],[0,1,0,-0.5,118,117],[2],[1],[0,0,1,-1,135,120],[-1,0,0,-1,132,121],[-0.70710677,0,0.70710677,-25.656855,123,122],[2],[1,0,0,10,125,124],[2],[0,1,0,-0.5,127,126],[2],[0.9701425,0,0.24253562,7.2760687,131,128],[0,0,-1,12,130,129],[2],[1],[1],[0,1,0,-0.5,134,133],[2],[1],[0,1,0,-0.5,137,136],[2],[1],[0,1,0,-0.5,140,139],[2],[0,0,1,12,144,141],[-0.9701425,0,-0.24253562,7.2760687,143,142],[2],[1],[1]]
+        }
+      ],
+      "forceSectors": [
+        {
+          "brush": 0,
+          "sector": 1,
+          "name": "room2",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-26, 28, -26, 26, 48, 26],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[-2.2738348e-12,1,-8.337394e-13,28,2,1],[2],[1.4896074e-17,-1,0,-48,4,3],[2],[0.37570512,0,-0.9267393,-24.09522,6,5],[2],[0.9267393,0,-0.37570512,-24.09522,8,7],[2],[0.9267393,0,0.37570512,-24.09522,10,9],[2],[0.37570512,0,0.9267393,-24.09522,12,11],[2],[-0.37570512,0,0.9267393,-24.09522,14,13],[2],[-0.9267393,0,0.37570512,-24.09522,16,15],[2],[-0.9267393,0,-0.37570512,-24.09522,18,17],[2],[-0.37570512,0,-0.9267393,-24.09522,20,19],[2],[0.9238795,1.196739e-08,-0.3826835,-19.42492,28,21],[0.38268343,-6.6287367e-09,0.9238795,2.1225474,27,22],[-0.92387956,-1.5058252e-08,0.38268337,23.42492,26,23],[-0.3826835,-4.4408928e-17,-0.9238795,1.8774532,25,24],[2],[1],[1],[1],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 2,
+          "name": "magic square",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [-11.610274, 85, 1.0740547, -6.3840227, 112, 6.300307],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 15,
+            "markerPos": [0, 11, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[-0.92387956,0,0.38268346,7.7233043,2,1],[2],[-0.38268346,0,-0.92387956,-1.9634519,4,3],[2],[0.92387956,0,-0.38268346,-11.723304,6,5],[2],[0.38268346,0,0.92387956,-2.0365481,8,7],[2],[0,1,0,85,10,9],[2],[0,-1,0,-112,12,11],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 3,
+          "name": "room7",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-28, 168, -16, 12, 187, 23],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[-1.7763568e-14,1,5.1060288e-14,168,2,1],[2],[0.111717224,-0.99304205,-0.037239086,-185.95953,4,3],[2],[0.0792632,-0.9964517,0.02830828,-185.48155,6,5],[2],[0.11461556,-0.9824192,-0.14736289,-186.05382,8,7],[2],[-0.023081448,-0.9925027,0.120023586,-183.40988,10,9],[2],[0.0128668705,-0.99074817,0.13510202,-182.5936,24,11],[-0.06331527,-0.97505546,0.21273938,-180.29408,13,12],[2],[-0.85844505,0.17691967,-0.48142657,20.503092,15,14],[2],[-0.341155,0.2183273,-0.9143011,22.090864,17,16],[2],[0.91954523,0.21583353,0.32840893,14.951329,19,18],[2],[0.37237197,0.23057371,0.89898545,23.97217,21,20],[2],[0.35556832,0.2150326,0.909578,21.382572,23,22],[2],[1],[-0.8771083,0.26475403,0.40073225,40.057125,32,25],[-0.8978031,0.23590913,0.37188226,34.96353,27,26],[2],[-0.39766353,0.21415238,0.8921897,28.279673,29,28],[2],[-0.38828123,0.22272028,0.8942222,29.722069,31,30],[2],[1],[-0.85844505,0.17691967,-0.48142657,20.503092,34,33],[2],[-0.8927443,0.2810245,-0.35218298,39.867867,36,35],[2],[-0.37541747,0.19394149,-0.9063379,18.036741,40,37],[-0.341155,0.2183273,-0.9143011,22.090864,39,38],[2],[1],[0.2929444,0.23712566,-0.9262586,20.220745,44,41],[0.39339355,0.15624571,-0.905996,4.9203978,43,42],[2],[1],[0.9098412,0.1736638,-0.37686858,5.347979,48,45],[0.9229349,0.2313994,-0.30764505,15.812376,47,46],[2],[1],[0.91954523,0.21583353,0.32840893,14.951329,52,49],[0.913132,0.19085927,0.36022586,10.631087,51,50],[2],[1],[0.37237197,0.23057371,0.89898545,23.97217,54,53],[2],[0.35556832,0.2150326,0.909578,21.382572,56,55],[2],[-0.39766353,0.21415238,0.8921897,28.279673,58,57],[2],[-0.38828123,0.22272028,0.8942222,29.722069,60,59],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 4,
+          "name": "room4",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-26, 85, -26, 26, 104, 26],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,-104,2,1],[2],[0.37570512,0,-0.9267393,-24.09522,4,3],[2],[0.9267393,0,-0.37570512,-24.09522,6,5],[2],[0.9267393,0,0.37570512,-24.09522,8,7],[2],[0.37570512,0,0.9267393,-24.09522,10,9],[2],[-0.37570512,0,0.9267393,-24.09522,12,11],[2],[-0.9267393,0,0.37570512,-24.09522,14,13],[2],[-0.9267393,0,-0.37570512,-24.09522,16,15],[2],[-0.37570512,0,-0.9267393,-24.09522,18,17],[2],[0,1,0,85,20,19],[2],[0.92387956,0,-0.38268346,-7.7233043,28,21],[0.38268346,0,0.92387956,1.9634519,27,22],[-0.92387956,0,0.38268346,11.723304,26,23],[-0.38268346,0,-0.92387956,2.0365481,25,24],[2],[1],[1],[1],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 5,
+          "name": "room6",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-26, 140, -26, 26, 160, 26],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,6.0258923e-15,140,2,1],[2],[0,-1,0,-160,4,3],[2],[0.37570512,0,-0.9267393,-24.09522,6,5],[2],[0.9267393,0,-0.37570512,-24.09522,8,7],[2],[0.9267393,0,0.37570512,-24.09522,10,9],[2],[0.37570512,0,0.9267393,-24.09522,12,11],[2],[-0.37570512,0,0.9267393,-24.09522,14,13],[2],[-0.9267393,0,0.37570512,-24.09522,16,15],[2],[-0.9267393,0,-0.37570512,-24.09522,18,17],[2],[-0.37570512,0,-0.9267393,-24.09522,20,19],[2],[0.9238795,0,-0.38268346,-7.7233043,28,21],[0.38268343,3.0503304e-09,0.92387956,1.9634526,27,22],[-0.9238795,1.5058252e-08,0.38268352,11.723307,26,23],[-0.38268343,0,-0.9238795,2.0365481,25,24],[2],[1],[1],[1],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 7,
+          "name": "room3",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-26, 56, -26, 26, 76, 26],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,56,2,1],[2],[0,-1,0,-76,4,3],[2],[0.37570512,0,-0.9267393,-24.09522,6,5],[2],[0.9267393,0,-0.37570512,-24.09522,8,7],[2],[0.9267393,0,0.37570512,-24.09522,10,9],[2],[0.37570512,0,0.9267393,-24.09522,12,11],[2],[-0.37570512,0,0.9267393,-24.09522,14,13],[2],[-0.9267393,0,0.37570512,-24.09522,16,15],[2],[-0.9267393,0,-0.37570512,-24.09522,18,17],[2],[-0.37570512,0,-0.9267393,-24.09522,20,19],[2],[0.92387956,0,-0.38268346,11.4978485,28,21],[0.38268346,0,0.92387956,1.9424714,27,22],[-0.92387956,0,0.38268346,-7.497848,26,23],[-0.38268346,0,-0.92387956,2.0575285,25,24],[2],[1],[1],[1],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 11,
+          "name": "room5",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-26, 112, -26, 26, 132, 26],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,112,2,1],[2],[2.9792147e-16,-1,0,-132,4,3],[2],[0.37570512,0,-0.9267393,-24.09522,6,5],[2],[0.9267393,0,-0.37570512,-24.09522,8,7],[2],[0.9267393,0,0.37570512,-24.09522,10,9],[2],[0.37570512,0,0.9267393,-24.09522,12,11],[2],[-0.37570512,0,0.9267393,-24.09522,14,13],[2],[-0.9267393,0,0.37570512,-24.09522,16,15],[2],[-0.9267393,0,-0.37570512,-24.09522,18,17],[2],[-0.37570512,0,-0.9267393,-24.09522,20,19],[2],[0.9238795,0,-0.38268346,11.497848,28,21],[0.38268343,-3.0503304e-09,0.92387956,1.9424708,27,22],[-0.9238795,-3.064458e-08,0.38268343,-7.4978514,26,23],[-0.38268346,-4.537286e-09,-0.9238795,2.057528,25,24],[2],[1],[1],[1],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 13,
+          "name": "magic square",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [-22.360273, 28, 5.699054, -17.134024, 56, 10.925305],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 15,
+            "markerPos": [0, 11, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[0,-1,0,-56,2,1],[2],[-0.92387956,0,0.38268346,19.424921,4,3],[2],[-0.38268346,0,-0.92387956,-2.1225476,6,5],[2],[0.92387956,0,-0.38268346,-23.424921,8,7],[2],[0.38268346,0,0.92387956,-1.8774524,10,9],[2],[0,1,0,28,12,11],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 14,
+          "name": "magic square",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [17.139727, 0, -11.300943, 22.365978, 28, -6.074691],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 15,
+            "markerPos": [0, 11, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[-0.92387956,0,0.38268346,-23.57394,2,1],[2],[-0.38268346,0,-0.92387956,-1.5325916,4,3],[2],[0.92387956,0,-0.38268346,19.57394,6,5],[2],[0.38268346,0,0.92387956,-2.4674084,8,7],[2],[0,1,0,0,10,9],[2],[0,-1,0,-28,12,11],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 15,
+          "name": "magic square",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [6.139726, 56, -6.300944, 11.365978, 85, -1.074692],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 15,
+            "markerPos": [0, 11, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[-0.92387956,0,0.38268346,-11.4978485,2,1],[2],[-0.38268346,0,-0.92387956,-1.9424714,4,3],[2],[0.92387956,0,-0.38268346,7.497848,6,5],[2],[0.38268346,0,0.92387956,-2.0575285,8,7],[2],[0,1,0,56,10,9],[2],[0,-1,0,-85,12,11],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 17,
+          "name": "magic square",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [6.139726, 112, -6.300944, 11.365978, 140, -1.074692],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 15,
+            "markerPos": [0, 11, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[0,-1,0,-140,2,1],[2],[-0.92387956,0,0.38268346,-11.4978485,4,3],[2],[-0.38268346,0,-0.92387956,-1.9424714,6,5],[2],[0.92387956,0,-0.38268346,7.497848,8,7],[2],[0.38268346,0,0.92387956,-2.0575285,10,9],[2],[0,1,0,112,12,11],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 18,
+          "name": "magic square",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 10,
+          "bbox": [-11.610274, 140, 1.0740547, -6.3840227, 168, 6.300307],
+          "gravity": {
+            "forceIndex": 10,
+            "gravitySlot": 0,
+            "kind": "parallel",
+            "markerId": 15,
+            "markerPos": [0, 11, 0],
+            "markerAngles": [0, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 53.575497,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.16780885,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[-0.92387956,0,0.38268346,7.7233043,2,1],[2],[-0.38268346,0,-0.92387956,-1.9634519,4,3],[2],[0.92387956,0,-0.38268346,-11.723304,6,5],[2],[0.38268346,0,0.92387956,-2.0365481,8,7],[2],[0,1,0,140,10,9],[2],[0,-1,0,-168,12,11],[2],[1]]
+        },
+        {
+          "brush": 0,
+          "sector": 19,
+          "name": "room1",
+          "brushEntityId": 9,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-26, -4.9960036e-16, -26, 26, 20, 26],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,1.4988011e-15,2,1],[2],[0,-1,0,-20,4,3],[2],[0.37570512,0,-0.9267393,-24.09522,6,5],[2],[0.9267393,0,-0.37570512,-24.09522,8,7],[2],[0.9267393,0,0.37570512,-24.09522,10,9],[2],[0.37570512,0,0.9267393,-24.09522,12,11],[2],[-0.37570512,0,0.9267393,-24.09522,14,13],[2],[-0.9267393,0,0.37570512,-24.09522,16,15],[2],[-0.9267393,0,-0.37570512,-24.09522,18,17],[2],[-0.37570512,0,-0.9267393,-24.09522,20,19],[2],[0.92387956,0,-0.38268346,23.57394,28,21],[0.38268346,0,0.92387956,1.5325916,27,22],[-0.92387956,0,0.38268346,-19.57394,26,23],[-0.38268346,0,-0.92387956,2.4674084,25,24],[2],[1],[1],[1],[1]]
+        },
+        {
+          "brush": 54,
+          "sector": 0,
+          "name": "",
+          "brushEntityId": 981,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-81.5, 179, -16.5, -46.5, 196.5, 18.5],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[-0.37638065,-0.18074438,0.90866333,-23.257828,2,1],[2],[-0.90866333,-0.18074438,0.37638065,10.275982,4,3],[2],[-0.90866333,-0.18074438,-0.37638065,9.52322,6,5],[2],[-0.37638065,-0.18074438,-0.90866333,-25.075155,8,7],[2],[0.37638065,-0.18074438,-0.90866333,-73.25188,10,9],[2],[0.90866333,-0.18074438,-0.37638065,-106.78569,12,11],[2],[0.90866333,-0.18074438,0.37638065,-106.03293,14,13],[2],[0.37638065,-0.18074438,0.90866333,-71.434555,16,15],[2],[-0.3256344,-0.5252893,0.786151,-88.62828,18,17],[2],[-0.786151,-0.5252893,0.3256344,-59.615734,20,19],[2],[-0.786151,-0.5252893,-0.3256344,-60.267006,22,21],[2],[-0.3256344,-0.5252893,-0.786151,-90.200584,24,23],[2],[0.3256344,-0.5252893,-0.786151,-131.88179,26,25],[2],[0.786151,-0.5252893,-0.3256344,-160.89433,28,27],[2],[0.786151,-0.5252893,0.3256344,-160.24306,30,29],[2],[0.3256344,-0.5252893,0.786151,-130.30948,32,31],[2],[-0.2242631,-0.81029093,0.5414191,-146.87439,34,33],[2],[-0.5414191,-0.81029093,0.2242631,-126.893555,36,35],[2],[-0.5414191,-0.81029093,-0.2242631,-127.34208,38,37],[2],[-0.2242631,-0.81029093,-0.5414191,-147.95721,40,39],[2],[0.2242631,-0.81029093,-0.5414191,-176.6629,42,41],[2],[0.5414191,-0.81029093,-0.2242631,-196.64372,44,43],[2],[0.5414191,-0.81029093,0.2242631,-196.1952,46,45],[2],[0.2242631,-0.81029093,0.5414191,-175.58006,48,47],[2],[-0.08054649,-0.97759855,0.19445646,-186.74869,50,49],[2],[-0.19445644,-0.97759855,0.08054649,-179.57236,52,51],[2],[-0.19445641,-0.97759855,-0.08054648,-179.73346,54,53],[2],[-0.080546476,-0.97759855,-0.19445641,-187.1376,56,55],[2],[0.080546476,-0.97759855,-0.19445641,-197.44756,58,57],[2],[0.19445641,-0.97759855,-0.08054648,-204.62387,60,59],[2],[0.19445644,-0.97759855,0.08054649,-204.46278,62,61],[2],[0.08054649,-0.97759855,0.19445646,-197.05864,64,63],[2],[1]]
+        }
+      ]
+    },
+    "stageg": {
+      "key": "stageg",
+      "mapId": null,
+      "stageIds": [8, 17, 20, 26, 33, 36, 41],
+      "levelScripts": ["stage_008.txt", "stage_017.txt", "stage_020.txt", "stage_026.txt", "stage_033.txt", "stage_036.txt", "stage_041.txt"],
+      "sourcePath": "work/extracted/levelssv/levelssv/stageg/stageg.wld",
+      "sourceSha256": "dc70acfe650aa5e6ab93af61fe155ac17e88893575f310005042b2f6e88eaf36",
+      "sourceBytes": 1004928,
+      "forceModel": "averaged",
+      "zoningBrushes": [
+        {
+          "brush": 0,
+          "entityId": 1,
+          "name": "World Base",
+          "firstMipSectors": 0
+        },
+        {
+          "brush": 1,
+          "entityId": 6,
+          "name": "A",
+          "firstMipSectors": 24
+        },
+        {
+          "brush": 71,
+          "entityId": 250,
+          "name": "sky",
+          "firstMipSectors": 1
+        }
+      ],
+      "contentSectors": [
+        {
+          "brush": 1,
+          "sector": 19,
+          "name": "startwarproom",
+          "brushEntityId": 6,
+          "contentType": 1,
+          "forceType": 0,
+          "bbox": [64, -76, -83, 68, -71, -78],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,0,1,-83,2,1],[2],[0,1,0,-76,4,3],[2],[0,-1,0,71,6,5],[2],[-1,0,0,-68,8,7],[2],[0,0,-1,78,10,9],[2],[1,0,0,64,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 21,
+          "name": "room5",
+          "brushEntityId": 6,
+          "contentType": 1,
+          "forceType": 0,
+          "bbox": [58.5, -76, -98.5, 73.5, -64, -83.5],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,64,2,1],[2],[0,1,0,-76,4,3],[2],[-1,0,0,-73.5,6,5],[2],[-0.70710677,0,-0.70710677,10.17767,8,7],[2],[0,0,-1,83.5,10,9],[2],[0.70710677,0,-0.70710677,103.51576,12,11],[2],[1,0,0,58.5,14,13],[2],[0.70710677,0,0.70710677,-25.17767,16,15],[2],[0,0,1,-98.5,18,17],[2],[-0.70710677,0,0.70710677,-118.51576,20,19],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 23,
+          "name": "secretwarproom",
+          "brushEntityId": 6,
+          "contentType": 1,
+          "forceType": 0,
+          "bbox": [64, -76, -104, 68, -71, -99],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,0,-1,99,2,1],[2],[0,1,0,-76,4,3],[2],[0,-1,0,71,6,5],[2],[-1,0,0,-68,8,7],[2],[1,0,0,64,10,9],[2],[0,0,1,-104,12,11],[2],[1]]
+        }
+      ],
+      "forceSectors": [
+        {
+          "brush": 1,
+          "sector": 0,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-34, 18, 39, -14, 23, 59],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,18,2,1],[2],[0,-1,0,-23,4,3],[2],[-1,0,0,14,6,5],[2],[0,0,-1,-59,8,7],[2],[1,0,0,-34,10,9],[2],[0,0,1,39,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 1,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-50, -26, -4, -46, -20, 6],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,-26,2,1],[2],[0,-1,0,20,4,3],[2],[-1,0,0,46,6,5],[2],[0,0,-1,-6,8,7],[2],[1,0,0,-50,10,9],[2],[0,0,1,-4,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 2,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-16, 36, 116, 16, 54, 164],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,36,2,1],[2],[0,-1,0,-54,4,3],[2],[-1,0,0,-16,6,5],[2],[0,0,-1,-164,8,7],[2],[1,0,0,-16,10,9],[2],[0,0,1,116,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 3,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 11,
+          "bbox": [-50, -20, 2, -46, 2.1316282e-14, 6],
+          "gravity": {
+            "forceIndex": 11,
+            "gravitySlot": 1,
+            "kind": "parallel",
+            "markerId": 136,
+            "markerPos": [0, 14, 105],
+            "markerAngles": [-15, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 200,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.0039999997,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[0,1,0,-20,2,1],[2],[0,-1,0,3.907985e-14,4,3],[2],[-1,0,0,46,6,5],[2],[0,0,-1,-6,8,7],[2],[1,0,0,-50,10,9],[2],[0,0,1,2,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 4,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-3, 26, 102, 3, 34, 116],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,26,2,1],[2],[0,-1,0,-34,4,3],[2],[-1,0,0,-3,6,5],[2],[0,0,-1,-116,8,7],[2],[1,0,0,-3,10,9],[2],[0,0,1,102,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 5,
+          "name": "room3",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-51, -26, -100, 3, -8, -4],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,0,-1,4,2,1],[2],[0,1,0,-26,4,3],[2],[0,-1,0,8,6,5],[2],[-1,0,0,-3,8,7],[2],[1,0,0,-51,10,9],[2],[0,0,1,-100,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 6,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-2, 2.1316282e-14, 97, 2, 6, 107],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,0,1,97,2,1],[2],[0,1,0,-3.907985e-14,4,3],[2],[0,-1,0,-6,6,5],[2],[-1,0,0,-2,8,7],[2],[0,0,-1,-107,10,9],[2],[1,0,0,-2,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 7,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 11,
+          "bbox": [-2, 6, 103, 2, 26, 107],
+          "gravity": {
+            "forceIndex": 11,
+            "gravitySlot": 1,
+            "kind": "parallel",
+            "markerId": 136,
+            "markerPos": [0, 14, 105],
+            "markerAngles": [-15, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 200,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.0039999997,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[0,1,0,6,2,1],[2],[0,-1,0,-26,4,3],[2],[-1,0,0,-2,6,5],[2],[0,0,-1,-107,8,7],[2],[1,0,0,-2,10,9],[2],[0,0,1,103,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 8,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-3, -44, -93, 8, -26, -89],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,26,2,1],[2],[-1,0,0,-8,4,3],[2],[-0.8479983,-0.52999896,0,11.235977,6,5],[2],[0,0,-1,89,8,7],[2],[0.85328186,0.52145,0,-16.117546,10,9],[2],[0,0,1,-93,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 9,
+          "name": "room2",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-51, 2.1316282e-14, 1, 3, 18, 97],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,-18,2,1],[2],[0,1,0,-3.907985e-14,4,3],[2],[-1,0,0,-3,6,5],[2],[0,0,-1,-97,8,7],[2],[1,0,0,-51,10,9],[2],[0,0,1,1,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 10,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-34, -8, -62, -14, -3, -42],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,-8,2,1],[2],[0,-1,0,3,4,3],[2],[-1,0,0,14,6,5],[2],[0,0,-1,42,8,7],[2],[1,0,0,-34,10,9],[2],[0,0,1,-62,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 11,
+          "name": "room1",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [-16, 20, 116, 16, 36, 164],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,0,1,116,2,1],[2],[0,1,0,20,4,3],[2],[0,-1,0,-36,6,5],[2],[-1,0,0,-16,8,7],[2],[0,0,-1,-164,10,9],[2],[1,0,0,-16,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 12,
+          "name": "room6",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [12, -27, -104, 52, -12, -78],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,-27,2,1],[2],[0,-1,0,12,4,3],[2],[-1,0,0,-52,6,5],[2],[0,0,-1,78,8,7],[2],[1,0,0,12,10,9],[2],[0,0,1,-104,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 13,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [56, -44, -93, 57, -38, -89],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[1,0,0,56,2,1],[2],[0,1,0,-44,4,3],[2],[0,-1,0,38,6,5],[2],[-1,0,0,-57,8,7],[2],[0,0,-1,89,10,9],[2],[0,0,1,-93,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 14,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [57, -44, -94, 69, -38, -88],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[1,0,0,57,2,1],[2],[0,1,0,-44,4,3],[2],[0,-1,0,38,6,5],[2],[-1,0,0,-69,8,7],[2],[0,0,-1,88,10,9],[2],[0,0,1,-94,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 15,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 11,
+          "bbox": [64, -56, -93, 68, -44, -89],
+          "gravity": {
+            "forceIndex": 11,
+            "gravitySlot": 1,
+            "kind": "parallel",
+            "markerId": 136,
+            "markerPos": [0, 14, 105],
+            "markerAngles": [-15, 0, 0],
+            "dir": [0, -1, 0],
+            "acceleration": 0.59999996,
+            "velocity": 70,
+            "fallOff": 200,
+            "hotSpot": 50,
+            "strength": 0.02,
+            "step": 0.0039999997,
+            "sign": 1,
+            "fieldAcceleration": 0,
+            "fieldVelocity": 0
+          },
+          "bspNodes": [[0,-1,0,44,2,1],[2],[0,1,0,-56,4,3],[2],[-1,0,0,-68,6,5],[2],[0,0,-1,89,8,7],[2],[1,0,0,64,10,9],[2],[0,0,1,-93,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 16,
+          "name": "room5",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [58.5, -64, -98.5, 73.5, -56, -83.5],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,-1,0,56,2,1],[2],[0,1,0,-64,4,3],[2],[-1,0,0,-73.5,6,5],[2],[-0.70710677,0,-0.70710677,10.17767,8,7],[2],[0,0,-1,83.5,10,9],[2],[0.70710677,0,-0.70710677,103.51576,12,11],[2],[1,0,0,58.5,14,13],[2],[0.70710677,0,0.70710677,-25.17767,16,15],[2],[0,0,1,-98.5,18,17],[2],[-0.70710677,0,0.70710677,-118.51576,20,19],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 17,
+          "name": "room4",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [8, -44, -106, 56, -28, -76],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[1,0,0,8,2,1],[2],[0,1,0,-44,4,3],[2],[0,-1,0,28,6,5],[2],[-1,0,0,-56,8,7],[2],[0,0,-1,76,10,9],[2],[0,0,1,-106,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 18,
+          "name": "room6",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [12, -28, -104, 52, -27, -78],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,-28,2,1],[2],[0,-1,0,27,4,3],[2],[-1,0,0,-52,6,5],[2],[0,0,-1,78,8,7],[2],[1,0,0,12,10,9],[2],[0,0,1,-104,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 20,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [64, -76, -83.5, 68, -71, -83],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,0,1,-83.5,2,1],[2],[0,1,0,-76,4,3],[2],[0,-1,0,71,6,5],[2],[-1,0,0,-68,8,7],[2],[0,0,-1,83,10,9],[2],[1,0,0,64,12,11],[2],[1]]
+        },
+        {
+          "brush": 1,
+          "sector": 22,
+          "name": "",
+          "brushEntityId": 6,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [64, -76, -99, 68, -71, -98.5],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,0,-1,98.5,2,1],[2],[0,1,0,-76,4,3],[2],[0,-1,0,71,6,5],[2],[-1,0,0,-68,8,7],[2],[1,0,0,64,10,9],[2],[0,0,1,-99,12,11],[2],[1]]
+        },
+        {
+          "brush": 71,
+          "sector": 0,
+          "name": "BACK",
+          "brushEntityId": 250,
+          "contentType": 0,
+          "forceType": 0,
+          "bbox": [128, 32, -64, 192, 64, 0],
+          "gravity": {
+            "kind": "fixed",
+            "forceIndex": 0,
+            "name": "Normal D",
+            "dir": [0, -1, 0],
+            "acceleration": 30,
+            "velocity": 70
+          },
+          "bspNodes": [[0,1,0,32,2,1],[2],[0,-1,0,-64,4,3],[2],[-1,0,0,-192,6,5],[2],[0,0,-1,-9.592327e-14,8,7],[2],[1,0,0,128,10,9],[2],[0,0,1,-64,12,11],[2],[1]]
+        }
+      ]
+    },
+    "underground": {
+      "key": "underground",
+      "mapId": 212,
+      "stageIds": [],
+      "levelScripts": ["battle_212_underground.txt"],
+      "sourcePath": "work/extracted/levelssv/levelssv/underground/underground.wld",
+      "sourceSha256": "a1188298e2bc857dad2a382b319068bc1dbb57eafefee18aaa351a4293d7311b",
+      "sourceBytes": 203776,
+      "forceModel": "normal",
+      "zoningBrushes": [
+        {
+          "brush": 1,
+          "entityId": 2,
+          "name": "World Base",
+          "firstMipSectors": 2
+        }
+      ],
+      "contentSectors": [
+        {
+          "brush": 1,
+          "sector": 0,
+          "name": "",
+          "brushEntityId": 2,
+          "contentType": 6,
+          "forceType": 0,
+          "bbox": [-10.25, -24, -23.25, 10.375, -23.5, 23.25],
+          "bspNodes": [[0,1,0,-24,2,1],[2],[-0.8,0.6,0,-22.4,4,3],[2],[0,0.4472136,-0.8944272,-31.304953,6,5],[2],[0.8944272,0.4472136,0,-19.677399,8,7],[2],[0,0.4472136,0.8944272,-31.304953,10,9],[2],[0,-1,0,23.5,12,11],[2],[1]]
+        }
+      ],
+      "forceSectors": []
+    }
+  }
+}

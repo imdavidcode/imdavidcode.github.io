@@ -1,0 +1,4122 @@
+{
+  "schema": "RAKION_WLD_MODEL_LIGHTING_V1",
+  "generator": "tools/build_world_model_lighting.py",
+  "worldKey": "altar",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/altar/altar.wld",
+    "bytes": 1890429,
+    "sha256": "6991dd76f3f8ea537b74a9efde779b6ca018353d174eee7ec0520e222ca7f404"
+  },
+  "props": {
+    "url": "/assets/models/altar_props.glb",
+    "sha256": "e7b7bf41a3279bccc9fcba21e382701c10a910cd67d15b325717e099e0ce0fa9"
+  },
+  "shader": {
+    "equation": "texture * 2 * clamp(surfaceColor * (min(A, 127/255) + D * clamp(dot(N, toLight), 0, 1)), 0, 1)",
+    "source": "Engine/Graphics/Shader.cpp shaCalculateLight + Shaders/BaseShader.cpp texture modulation 2",
+    "runtime": "src/stageActorLighting.js createStageActorVertexLightingBinding (static sample per prop)"
+  },
+  "counts": {
+    "props": 142,
+    "shadingPolygon": 142,
+    "defaultLight": 0,
+    "clusterShadows": 137,
+    "customFull": 73,
+    "customConstant": 9,
+    "otherClass": 5
+  },
+  "fidelity": {
+    "findModelLights": "source-backed: RenderModels.cpp FindModelLights (layers, sector ambient, directional ambient, dark/subtract lights, colShadow); light animations not applied",
+    "clusterShadows": "source-backed: RenderModels.cpp fShadowFactor=1 for ENF_CLUSTERSHADOWS (serialized en_ulFlags)",
+    "shadingPolygon": "reconstructed: CheckPolygonForShadingInfo over zoning sectors whose bbox touches the model bounding sphere (engine: BSP FindSectorsAroundEntity, not decoded)",
+    "defaultLight": "source-backed: RenderOneSkaModel default C_GRAY/C_dGRAY/(1,-1,1) when no shading polygon",
+    "customShading": "source-backed: build-1026 CModelHolder3::AdjustShadingParameters RVA 0xD04F0 + enum table RVA 0x3895D0; storm shade (blending 9) not applied",
+    "shader": "source-backed equation; presentation through the world ACES/exposure policy is an adaptation"
+  },
+  "models": [
+    {
+      "entityId": 13,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_line/Altar_line.smc",
+      "handleNative": [0.0, 16.25, 0.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 8.75,
+      "findModelLights": {
+        "pixel": [72, 83],
+        "activeLightIds": [36, 12],
+        "ambient": [120, 78, 59],
+        "directional": [55, 88, 77],
+        "lightDirection": [-0.57925636, -0.7145993, -0.39218614],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x18100a00",
+        "ambientRrggbbaa": "0x140f0c00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [20, 15, 12],
+      "directional": [24, 16, 10],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 14,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [0.0, 13.75, -10.875],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 4],
+      "shadingDistance": 2.125,
+      "findModelLights": {
+        "pixel": [60, 26],
+        "activeLightIds": [36, 3],
+        "ambient": [3, 1, 1],
+        "directional": [67, 35, 24],
+        "lightDirection": [-0.027345415, 0.25868168, -0.96557546],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [3, 1, 1],
+      "directional": [67, 35, 24],
+      "toLight": [0.027345415, -0.25868168, 0.96557546]
+    },
+    {
+      "entityId": 15,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [9.375, 13.75, -5.625],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 5],
+      "shadingDistance": 2.0685117,
+      "findModelLights": {
+        "pixel": [58, 26],
+        "activeLightIds": [36, 33, 3],
+        "ambient": [13, 7, 5],
+        "directional": [93, 49, 34],
+        "lightDirection": [0.71125114, 0.54862195, -0.4394721],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [13, 7, 5],
+      "directional": [93, 49, 34],
+      "toLight": [-0.71125114, -0.54862195, 0.4394721]
+    },
+    {
+      "entityId": 16,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [9.5, 13.75, 5.25],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 6],
+      "shadingDistance": 2.1477585,
+      "findModelLights": {
+        "pixel": [58, 26],
+        "activeLightIds": [36, 34, 3],
+        "ambient": [10, 7, 4],
+        "directional": [86, 52, 33],
+        "lightDirection": [0.74102956, 0.49952096, 0.44872484],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 7, 4],
+      "directional": [86, 52, 33],
+      "toLight": [-0.74102956, -0.49952096, -0.44872484]
+    },
+    {
+      "entityId": 17,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [0.0, 13.75, 10.875],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 7],
+      "shadingDistance": 2.125,
+      "findModelLights": {
+        "pixel": [60, 26],
+        "activeLightIds": [36, 35, 3],
+        "ambient": [14, 11, 7],
+        "directional": [92, 73, 42],
+        "lightDirection": [-0.016829753, 0.6440005, 0.76483995],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [14, 11, 7],
+      "directional": [92, 73, 42],
+      "toLight": [0.016829753, -0.6440005, -0.76483995]
+    },
+    {
+      "entityId": 18,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [-9.4375, 13.75, 5.5],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 8],
+      "shadingDistance": 2.0768852,
+      "findModelLights": {
+        "pixel": [59, 26],
+        "activeLightIds": [36, 30, 3],
+        "ambient": [14, 9, 5],
+        "directional": [88, 52, 32],
+        "lightDirection": [-0.7038971, 0.5926795, 0.39148417],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [14, 9, 5],
+      "directional": [88, 52, 32],
+      "toLight": [0.7038971, -0.5926795, -0.39148417]
+    },
+    {
+      "entityId": 19,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [-9.375, 13.75, -5.375],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 9],
+      "shadingDistance": 2.1935117,
+      "findModelLights": {
+        "pixel": [59, 26],
+        "activeLightIds": [36, 31, 3],
+        "ambient": [14, 9, 6],
+        "directional": [87, 54, 35],
+        "lightDirection": [-0.7049916, 0.5982416, -0.38091177],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [14, 9, 6],
+      "directional": [87, 54, 35],
+      "toLight": [0.7049916, -0.5982416, 0.38091177]
+    },
+    {
+      "entityId": 25,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_pillar/Altar_pillar.smc",
+      "handleNative": [3.75, 0.0, -3.5],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 0],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [76, 90],
+        "activeLightIds": [41, 36, 33, 3],
+        "ambient": [26, 19, 11],
+        "directional": [118, 62, 40],
+        "lightDirection": [0.47304985, -0.8579408, -0.20040324],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [26, 19, 11],
+      "directional": [118, 62, 40],
+      "toLight": [-0.47304985, 0.8579408, 0.20040324]
+    },
+    {
+      "entityId": 26,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_pillar/Altar_pillar.smc",
+      "handleNative": [3.625, 0.0, 4.0],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 0],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [136, 91],
+        "activeLightIds": [36, 35, 34, 3],
+        "ambient": [10, 9, 5],
+        "directional": [113, 62, 39],
+        "lightDirection": [0.3812752, -0.8293236, 0.40847477],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 9, 5],
+      "directional": [113, 62, 39],
+      "toLight": [-0.3812752, 0.8293236, -0.40847477]
+    },
+    {
+      "entityId": 27,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_pillar/Altar_pillar.smc",
+      "handleNative": [-3.625, 0.0, 4.0],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 0],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [136, 149],
+        "activeLightIds": [36, 35, 30, 3],
+        "ambient": [19, 14, 8],
+        "directional": [115, 65, 39],
+        "lightDirection": [-0.36119017, -0.87112075, 0.3327016],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [19, 14, 8],
+      "directional": [115, 65, 39],
+      "toLight": [0.36119017, 0.87112075, -0.3327016]
+    },
+    {
+      "entityId": 28,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_pillar/Altar_pillar.smc",
+      "handleNative": [-3.625, 0.0, -3.625],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 0],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [75, 149],
+        "activeLightIds": [41, 36, 31, 3],
+        "ambient": [30, 22, 13],
+        "directional": [116, 64, 41],
+        "lightDirection": [-0.46077296, -0.8711266, -0.16978446],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [30, 22, 13],
+      "directional": [116, 64, 41],
+      "toLight": [0.46077296, 0.8711266, 0.16978446]
+    },
+    {
+      "entityId": 29,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_cap/Altar_cap.smc",
+      "handleNative": [0.0, 0.0, -0.75],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 0],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [98, 120],
+        "activeLightIds": [36, 3],
+        "ambient": [0, 0, 0],
+        "directional": [133, 66, 42],
+        "lightDirection": [-0.08463911, -0.9872225, -0.13501118],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x26170d00",
+        "ambientRrggbbaa": "0x140d0700",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [20, 13, 7],
+      "directional": [38, 23, 13],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 38,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_Pillar/Altar_door_Pillar.smc",
+      "handleNative": [-3.375, 0.0, -12.5],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 0],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [4, 147],
+        "activeLightIds": [41, 3],
+        "ambient": [3, 2, 1],
+        "directional": [79, 59, 35],
+        "lightDirection": [-0.5909319, -0.51266104, -0.6228789],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [3, 2, 1],
+      "directional": [79, 59, 35],
+      "toLight": [0.5909319, 0.51266104, 0.6228789]
+    },
+    {
+      "entityId": 39,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_Pillar/Altar_door_Pillar.smc",
+      "handleNative": [3.375, 0.0, -12.5],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 0],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [4, 93],
+        "activeLightIds": [41, 3],
+        "ambient": [4, 2, 1],
+        "directional": [85, 64, 38],
+        "lightDirection": [0.5303299, -0.54151255, -0.65231466],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x47483100",
+        "ambientRrggbbaa": "0x26251c00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [4, 2, 1],
+      "directional": [85, 64, 38],
+      "toLight": [-0.5303299, 0.54151255, 0.65231466]
+    },
+    {
+      "entityId": 40,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_up/Altar_door_up.smc",
+      "handleNative": [0.0, 5.875, -13.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 2, 2],
+      "shadingDistance": 0.125,
+      "findModelLights": {
+        "pixel": [4, 24],
+        "activeLightIds": [41, 3],
+        "ambient": [3, 2, 1],
+        "directional": [92, 69, 41],
+        "lightDirection": [-0.050509132, 0.50503385, -0.86162037],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xa36c4100",
+        "ambientRrggbbaa": "0x452e1f00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [69, 46, 31],
+      "directional": [163, 108, 65],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 97,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_Pillar/Altar_door_Pillar.smc",
+      "handleNative": [-3.25, 2.0, -31.5],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 4],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [77, 152],
+        "activeLightIds": [754, 152, 60, 134],
+        "ambient": [15, 11, 7],
+        "directional": [122, 80, 47],
+        "lightDirection": [-0.5027008, -0.36972573, 0.7814056],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [15, 11, 7],
+      "directional": [122, 80, 47],
+      "toLight": [0.5027008, 0.36972573, -0.7814056]
+    },
+    {
+      "entityId": 98,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_Pillar/Altar_door_Pillar.smc",
+      "handleNative": [3.375, 2.0, -31.5],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 4],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [50, 152],
+        "activeLightIds": [754, 152, 134, 135],
+        "ambient": [19, 13, 9],
+        "directional": [126, 82, 47],
+        "lightDirection": [0.42576844, -0.42547792, 0.79855484],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [19, 13, 9],
+      "directional": [126, 82, 47],
+      "toLight": [-0.42576844, 0.42547792, -0.79855484]
+    },
+    {
+      "entityId": 99,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_up/Altar_door_up.smc",
+      "handleNative": [0.0, 7.875, -30.75],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 4, 2],
+      "shadingDistance": 0.125,
+      "findModelLights": {
+        "pixel": [8, 24],
+        "activeLightIds": [754, 134, 43],
+        "ambient": [174, 117, 65],
+        "directional": [102, 62, 41],
+        "lightDirection": [-0.030958671, 0.9035172, 0.4274322],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x9c795a00",
+        "ambientRrggbbaa": "0x23151000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [35, 21, 16],
+      "directional": [156, 121, 90],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 154,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-15.25, 10.0, -43.25],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 5],
+      "shadingDistance": 0.75,
+      "findModelLights": {
+        "pixel": [49, 120],
+        "activeLightIds": [161, 137, 60, 134],
+        "ambient": [27, 20, 13],
+        "directional": [150, 140, 71],
+        "lightDirection": [-0.9155868, -0.39294612, -0.08540542],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [27, 20, 13],
+      "directional": [150, 140, 71],
+      "toLight": [0.9155868, 0.39294612, 0.08540542]
+    },
+    {
+      "entityId": 155,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-15.25, 10.0, -38.25],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 5],
+      "shadingDistance": 0.75,
+      "findModelLights": {
+        "pixel": [29, 120],
+        "activeLightIds": [160, 60, 134],
+        "ambient": [6, 5, 4],
+        "directional": [139, 126, 109],
+        "lightDirection": [-0.9555499, -0.29143164, -0.044632073],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [6, 5, 4],
+      "directional": [139, 126, 109],
+      "toLight": [0.9555499, 0.29143164, 0.044632073]
+    },
+    {
+      "entityId": 156,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-15.25, 10.0, -48.25],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 5],
+      "shadingDistance": 0.75,
+      "findModelLights": {
+        "pixel": [69, 120],
+        "activeLightIds": [162, 137, 134],
+        "ambient": [17, 11, 9],
+        "directional": [177, 119, 80],
+        "lightDirection": [-0.8703703, -0.49199817, 0.019831888],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [17, 11, 9],
+      "directional": [177, 119, 80],
+      "toLight": [0.8703703, 0.49199817, -0.019831888]
+    },
+    {
+      "entityId": 163,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [15.25, 10.00901, -47.75],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 3],
+      "shadingDistance": 0.75,
+      "findModelLights": {
+        "pixel": [29, 119],
+        "activeLightIds": [169, 136, 134],
+        "ambient": [23, 17, 8],
+        "directional": [162, 125, 59],
+        "lightDirection": [0.882222, -0.36787516, 0.2938575],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [23, 17, 8],
+      "directional": [162, 125, 59],
+      "toLight": [-0.882222, 0.36787516, -0.2938575]
+    },
+    {
+      "entityId": 164,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [15.25, 10.00901, -37.75],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 3],
+      "shadingDistance": 0.75,
+      "findModelLights": {
+        "pixel": [69, 119],
+        "activeLightIds": [171, 134, 135],
+        "ambient": [10, 8, 4],
+        "directional": [155, 133, 62],
+        "lightDirection": [0.95054036, -0.31056046, 0.0050252397],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 8, 4],
+      "directional": [155, 133, 62],
+      "toLight": [-0.95054036, 0.31056046, -0.0050252397]
+    },
+    {
+      "entityId": 165,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [15.25, 10.00901, -42.75],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 3],
+      "shadingDistance": 0.75,
+      "findModelLights": {
+        "pixel": [49, 119],
+        "activeLightIds": [170, 136, 134, 135],
+        "ambient": [32, 20, 12],
+        "directional": [174, 108, 59],
+        "lightDirection": [0.9277056, -0.37266704, -0.021944564],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [32, 20, 12],
+      "directional": [174, 108, 59],
+      "toLight": [-0.9277056, 0.37266704, 0.021944564]
+    },
+    {
+      "entityId": 178,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_P/Altar2_DR_P.smc",
+      "handleNative": [-3.5, 7.0, -54.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 8],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [50, 132],
+        "activeLightIds": [59, 751, 146, 137, 134],
+        "ambient": [47, 29, 23],
+        "directional": [141, 90, 67],
+        "lightDirection": [-0.08900071, -0.4372039, -0.8949478],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x30271d00",
+        "ambientRrggbbaa": "0x1e130d00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [30, 19, 13],
+      "directional": [48, 39, 29],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 179,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_P/Altar2_DR_P.smc",
+      "handleNative": [3.5, 7.0, -54.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 8],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [78, 132],
+        "activeLightIds": [59, 751, 137, 136, 134],
+        "ambient": [39, 25, 18],
+        "directional": [140, 89, 59],
+        "lightDirection": [0.14753704, -0.45048118, -0.8805109],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x53432f00",
+        "ambientRrggbbaa": "0x17100b00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [23, 16, 11],
+      "directional": [83, 67, 47],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 180,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_UP/Altar2_DR_UP.smc",
+      "handleNative": [0.0, 12.0, -54.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 1],
+      "shadingDistance": 14.0,
+      "findModelLights": {
+        "pixel": [4, 128],
+        "activeLightIds": [137, 136, 134],
+        "ambient": [27, 17, 15],
+        "directional": [80, 52, 37],
+        "lightDirection": [0.07870381, 0.3687199, -0.92620265],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x26251c00",
+        "ambientRrggbbaa": "0x23181000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [35, 24, 16],
+      "directional": [38, 37, 28],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 189,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_P/Altar2_DR_P.smc",
+      "handleNative": [-3.5, 7.0, -61.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 3],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [92, 264],
+        "activeLightIds": [538, 274, 273, 757],
+        "ambient": [46, 30, 22],
+        "directional": [177, 115, 86],
+        "lightDirection": [-0.44617367, -0.41511074, 0.7928506],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x4a332200",
+        "ambientRrggbbaa": "0x28150f00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [40, 21, 15],
+      "directional": [74, 51, 34],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 190,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_P/Altar2_DR_P.smc",
+      "handleNative": [3.5, 7.0, -61.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 3],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [36, 264],
+        "activeLightIds": [538, 274, 273, 757],
+        "ambient": [47, 29, 22],
+        "directional": [180, 115, 86],
+        "lightDirection": [0.46027577, -0.4118979, 0.786439],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x38231400",
+        "ambientRrggbbaa": "0x23150e00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [35, 21, 14],
+      "directional": [56, 35, 20],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 191,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_UP/Altar2_DR_UP.smc",
+      "handleNative": [0.0, 12.0, -61.375],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 8.0,
+      "findModelLights": {
+        "pixel": [158, 34],
+        "activeLightIds": [274, 273, 260, 751, 757],
+        "ambient": [104, 77, 67],
+        "directional": [198, 127, 95],
+        "lightDirection": [-0.19625314, 0.33991015, 0.91975313],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x23261c00",
+        "ambientRrggbbaa": "0x140a0700",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [20, 10, 7],
+      "directional": [35, 38, 28],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 223,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [-6.0, 7.5, -68.03125],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 2.0,
+      "findModelLights": {
+        "pixel": [28, 52],
+        "activeLightIds": [538, 274, 273, 271, 757],
+        "ambient": [60, 41, 30],
+        "directional": [182, 122, 96],
+        "lightDirection": [-0.6665015, -0.7277275, 0.16182841],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x1c161300",
+        "ambientRrggbbaa": "0x14110e00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [20, 17, 14],
+      "directional": [28, 22, 19],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 224,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [-6.0, 7.5, -62.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 3],
+      "shadingDistance": 1.0,
+      "findModelLights": {
+        "pixel": [112, 260],
+        "activeLightIds": [538, 274, 273, 757],
+        "ambient": [27, 17, 13],
+        "directional": [141, 93, 71],
+        "lightDirection": [-0.5526576, -0.34547192, 0.75843173],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x120f0e00",
+        "ambientRrggbbaa": "0x1c181700",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [28, 24, 23],
+      "directional": [18, 15, 14],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 227,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [-6.0, 7.5, -76.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 2.0,
+      "findModelLights": {
+        "pixel": [60, 52],
+        "activeLightIds": [539, 274, 273, 272, 271],
+        "ambient": [135, 103, 76],
+        "directional": [101, 89, 56],
+        "lightDirection": [-0.7202884, -0.6533486, 0.23306687],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x1e1c1300",
+        "ambientRrggbbaa": "0x0d0e0c00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [13, 14, 12],
+      "directional": [30, 28, 19],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 229,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [-6.0, 7.5, -84.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 2.0,
+      "findModelLights": {
+        "pixel": [92, 52],
+        "activeLightIds": [540, 272, 271, 270, 269],
+        "ambient": [91, 105, 101],
+        "directional": [109, 101, 65],
+        "lightDirection": [-0.7000884, -0.67240685, -0.24030256],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x151e1b00",
+        "ambientRrggbbaa": "0x0f111000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [15, 17, 16],
+      "directional": [21, 30, 27],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 231,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [-5.9375, 7.5, -92.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 2.0625,
+      "findModelLights": {
+        "pixel": [124, 52],
+        "activeLightIds": [541, 271, 270, 269],
+        "ambient": [40, 44, 39],
+        "directional": [108, 140, 156],
+        "lightDirection": [-0.5451186, -0.83824074, 0.014076787],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x14181d00",
+        "ambientRrggbbaa": "0x0f101100",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [15, 16, 17],
+      "directional": [20, 24, 29],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 233,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [-6.0, 7.5, -100.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 6],
+      "shadingDistance": 1.0,
+      "findModelLights": {
+        "pixel": [16, 260],
+        "activeLightIds": [756, 541, 270, 269],
+        "ambient": [13, 18, 23],
+        "directional": [69, 94, 111],
+        "lightDirection": [-0.50568604, -0.2853023, -0.81417704],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x15151e00",
+        "ambientRrggbbaa": "0x0d0d0f00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [13, 13, 15],
+      "directional": [21, 21, 30],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 235,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [6.0, 7.5, -100.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 6],
+      "shadingDistance": 1.0,
+      "findModelLights": {
+        "pixel": [112, 260],
+        "activeLightIds": [756, 541, 270, 269],
+        "ambient": [12, 18, 20],
+        "directional": [58, 88, 94],
+        "lightDirection": [0.5750075, -0.27289024, -0.77129585],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x12121600",
+        "ambientRrggbbaa": "0x0d0e0f00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [13, 14, 15],
+      "directional": [18, 18, 22],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 237,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [6.0, 7.5, -92.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 2.0,
+      "findModelLights": {
+        "pixel": [36, 52],
+        "activeLightIds": [541, 272, 270, 269],
+        "ambient": [39, 44, 36],
+        "directional": [89, 129, 125],
+        "lightDirection": [0.6304692, -0.7760977, -0.013451145],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0e111400",
+        "ambientRrggbbaa": "0x0d0e0f00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [13, 14, 15],
+      "directional": [14, 17, 20],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 239,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [6.0, 7.5, -84.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 2.0,
+      "findModelLights": {
+        "pixel": [68, 52],
+        "activeLightIds": [540, 272, 271, 270, 269],
+        "ambient": [76, 96, 79],
+        "directional": [113, 106, 58],
+        "lightDirection": [0.7102118, -0.62176883, -0.33015555],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x141b1600",
+        "ambientRrggbbaa": "0x10130f00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [16, 19, 15],
+      "directional": [20, 27, 22],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 241,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [6.0, 7.5, -76.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 2.0,
+      "findModelLights": {
+        "pixel": [100, 52],
+        "activeLightIds": [539, 274, 273, 272, 271],
+        "ambient": [137, 103, 68],
+        "directional": [103, 91, 52],
+        "lightDirection": [0.75035226, -0.6316931, 0.19476977],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x211b1600",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [33, 27, 22],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 243,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [6.0, 7.5, -68.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 2.0,
+      "findModelLights": {
+        "pixel": [132, 52],
+        "activeLightIds": [538, 274, 273, 272, 757],
+        "ambient": [61, 42, 28],
+        "directional": [185, 120, 90],
+        "lightDirection": [0.68157595, -0.71405965, 0.15991548],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x1a141100",
+        "ambientRrggbbaa": "0x14121000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [20, 18, 16],
+      "directional": [26, 20, 17],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 245,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar/Altar3_Pillar.smc",
+      "handleNative": [6.0, 7.5, -62.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 3],
+      "shadingDistance": 1.0,
+      "findModelLights": {
+        "pixel": [16, 260],
+        "activeLightIds": [538, 274, 273, 757],
+        "ambient": [28, 17, 13],
+        "directional": [146, 92, 69],
+        "lightDirection": [0.5673443, -0.34151864, 0.74932337],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x18141200",
+        "ambientRrggbbaa": "0x100d0c00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [16, 13, 12],
+      "directional": [24, 20, 18],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 247,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [-3.5, 14.5, -68.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 4.5,
+      "findModelLights": {
+        "pixel": [28, 24],
+        "activeLightIds": [287, 274, 273, 271, 261, 183, 757],
+        "ambient": [255, 217, 156],
+        "directional": [75, 52, 40],
+        "lightDirection": [-0.58470565, 0.26491714, 0.7667713],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x66584800",
+        "ambientRrggbbaa": "0x211f1800",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [33, 31, 24],
+      "directional": [102, 88, 72],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 248,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [3.5, 14.5, -68.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 4.5,
+      "findModelLights": {
+        "pixel": [132, 24],
+        "activeLightIds": [287, 274, 273, 272, 262, 260, 187, 757],
+        "ambient": [255, 219, 184],
+        "directional": [105, 78, 68],
+        "lightDirection": [0.6650012, -0.17027995, -0.72717136],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x585a4100",
+        "ambientRrggbbaa": "0x27251b00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [39, 37, 27],
+      "directional": [88, 90, 65],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 249,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [-3.5, 14.5, -61.875],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 3],
+      "shadingDistance": 0.875,
+      "findModelLights": {
+        "pixel": [92, 204],
+        "activeLightIds": [274, 273, 260, 259, 183, 757],
+        "ambient": [208, 155, 121],
+        "directional": [157, 122, 96],
+        "lightDirection": [-0.37129998, -0.44496977, 0.8149468],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x695c5600",
+        "ambientRrggbbaa": "0x2d252000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [45, 37, 32],
+      "directional": [105, 92, 86],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 250,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [3.5, 14.5, -61.875],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 3],
+      "shadingDistance": 0.875,
+      "findModelLights": {
+        "pixel": [36, 204],
+        "activeLightIds": [274, 273, 260, 187, 757],
+        "ambient": [184, 131, 110],
+        "directional": [145, 108, 98],
+        "lightDirection": [0.26827437, -0.36255437, 0.89251506],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x4e523f00",
+        "ambientRrggbbaa": "0x18151200",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [24, 21, 18],
+      "directional": [78, 82, 63],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 251,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [3.5, 14.5, -75.75],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 4.5,
+      "findModelLights": {
+        "pixel": [101, 24],
+        "activeLightIds": [274, 273, 272, 271, 264, 262, 187],
+        "ambient": [255, 212, 151],
+        "directional": [98, 81, 73],
+        "lightDirection": [0.79031837, -0.5649315, 0.23716938],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x69584100",
+        "ambientRrggbbaa": "0x1f1f1800",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [31, 31, 24],
+      "directional": [105, 88, 65],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 252,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [-3.5, 14.5, -75.75],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 4.5,
+      "findModelLights": {
+        "pixel": [59, 24],
+        "activeLightIds": [274, 273, 272, 271, 261],
+        "ambient": [252, 203, 143],
+        "directional": [104, 93, 71],
+        "lightDirection": [-0.51356524, -0.7586925, 0.40079477],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x534a4400",
+        "ambientRrggbbaa": "0x32322300",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [50, 50, 35],
+      "directional": [83, 74, 68],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 253,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [-3.5, 14.5, -84.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 4.5,
+      "findModelLights": {
+        "pixel": [92, 24],
+        "activeLightIds": [288, 272, 271, 270, 269, 265, 263, 261],
+        "ambient": [219, 221, 175],
+        "directional": [100, 91, 68],
+        "lightDirection": [-0.6720609, -0.72317153, -0.15923917],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x5f674300",
+        "ambientRrggbbaa": "0x27312600",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [39, 49, 38],
+      "directional": [95, 103, 67],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 254,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [3.5, 14.5, -84.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 4.5,
+      "findModelLights": {
+        "pixel": [68, 24],
+        "activeLightIds": [288, 272, 271, 270, 269, 266, 264],
+        "ambient": [220, 224, 169],
+        "directional": [91, 79, 70],
+        "lightDirection": [0.85401917, -0.50718147, -0.115837224],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x5c584b00",
+        "ambientRrggbbaa": "0x262d2200",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [38, 45, 34],
+      "directional": [92, 88, 75],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 255,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [3.5, 14.5, -92.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 4.5,
+      "findModelLights": {
+        "pixel": [36, 24],
+        "activeLightIds": [756, 289, 272, 270, 269, 268, 266, 264],
+        "ambient": [157, 209, 191],
+        "directional": [75, 105, 96],
+        "lightDirection": [0.78437287, -0.6070519, 0.1274645],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x35362700",
+        "ambientRrggbbaa": "0x2d2e2300",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [45, 46, 35],
+      "directional": [53, 54, 39],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 256,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [-3.5, 14.5, -92.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 4.5,
+      "findModelLights": {
+        "pixel": [124, 24],
+        "activeLightIds": [756, 289, 271, 270, 269, 265],
+        "ambient": [137, 172, 139],
+        "directional": [90, 111, 121],
+        "lightDirection": [0.20409882, 0.9152531, -0.3473549],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x2b353000",
+        "ambientRrggbbaa": "0x232e2d00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [35, 46, 45],
+      "directional": [43, 53, 48],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 257,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [-3.5, 14.5, -99.9375],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 6],
+      "shadingDistance": 1.0625,
+      "findModelLights": {
+        "pixel": [36, 204],
+        "activeLightIds": [756, 270, 269, 268, 267],
+        "ambient": [112, 158, 180],
+        "directional": [77, 108, 116],
+        "lightDirection": [-0.5629402, -0.5476094, -0.6190495],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x36464e00",
+        "ambientRrggbbaa": "0x29303a00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [41, 48, 58],
+      "directional": [54, 70, 78],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 258,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_P_Light_Ani/Altar3_P_Light_Ani.SMC",
+      "handleNative": [3.5, 14.5, -100.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 6],
+      "shadingDistance": 1.0,
+      "findModelLights": {
+        "pixel": [92, 204],
+        "activeLightIds": [756, 270, 269, 268, 266],
+        "ambient": [93, 132, 147],
+        "directional": [80, 106, 113],
+        "lightDirection": [0.30132952, -0.60997623, -0.7328912],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x31424100",
+        "ambientRrggbbaa": "0x1c262600",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [28, 38, 38],
+      "directional": [49, 66, 65],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 345,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_wall_ob1/Altar3_wall_ob1.smc",
+      "handleNative": [-7.8125, 10.0, -72.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 0.1875,
+      "findModelLights": {
+        "pixel": [44, 42],
+        "activeLightIds": [274, 273, 271],
+        "ambient": [81, 68, 47],
+        "directional": [117, 78, 63],
+        "lightDirection": [-0.95562553, 0.0, -0.2945842],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x30272100",
+        "ambientRrggbbaa": "0x1c181500",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [28, 24, 21],
+      "directional": [48, 39, 33],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 346,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_wall_ob1/Altar3_wall_ob1.smc",
+      "handleNative": [-7.8125, 10.0, -88.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 0.1875,
+      "findModelLights": {
+        "pixel": [108, 42],
+        "activeLightIds": [271, 270, 269],
+        "ambient": [84, 83, 66],
+        "directional": [64, 82, 93],
+        "lightDirection": [-0.954672, 0.0, 0.29765993],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x30272100",
+        "ambientRrggbbaa": "0x151c1800",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [21, 28, 24],
+      "directional": [48, 39, 33],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 348,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_wall_ob1/Altar3_wall_ob1.smc",
+      "handleNative": [7.8125, 10.0, -72.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 0.1875,
+      "findModelLights": {
+        "pixel": [116, 42],
+        "activeLightIds": [274, 273, 272],
+        "ambient": [80, 69, 38],
+        "directional": [124, 78, 61],
+        "lightDirection": [0.9488997, 0.0, -0.3155779],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x30272100",
+        "ambientRrggbbaa": "0x1c181500",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [28, 24, 21],
+      "directional": [48, 39, 33],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 349,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_wall_ob1/Altar3_wall_ob1.smc",
+      "handleNative": [7.8125, 8.75, -87.75],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 0.1875,
+      "findModelLights": {
+        "pixel": [53, 47],
+        "activeLightIds": [272, 270, 269],
+        "ambient": [70, 77, 51],
+        "directional": [59, 77, 66],
+        "lightDirection": [0.92371047, -0.36870652, 0.103992596],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x30272100",
+        "ambientRrggbbaa": "0x151c1800",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [21, 28, 24],
+      "directional": [48, 39, 33],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 351,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_wall_ob1/Altar3_wall_ob1.smc",
+      "handleNative": [-7.8125, 10.0, -80.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 4],
+      "shadingDistance": 0.1875,
+      "findModelLights": {
+        "pixel": [76, 42],
+        "activeLightIds": [273, 272, 271, 269],
+        "ambient": [39, 32, 30],
+        "directional": [154, 140, 93],
+        "lightDirection": [-0.99585944, 0.0, 0.09090649],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x30272100",
+        "ambientRrggbbaa": "0x151c1800",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [21, 28, 24],
+      "directional": [48, 39, 33],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 421,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_DR_P/Altar3_DR_P.smc",
+      "handleNative": [7.75, 7.0, -82.75],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 11],
+      "shadingDistance": 9.0,
+      "findModelLights": {
+        "pixel": [146, 2],
+        "activeLightIds": [540, 272, 271, 270],
+        "ambient": [30, 40, 33],
+        "directional": [117, 114, 62],
+        "lightDirection": [0.7511629, -0.6457141, -0.13714077],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x101f1300",
+        "ambientRrggbbaa": "0x0e0e0c00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [14, 14, 12],
+      "directional": [16, 31, 19],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 422,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_DR_P/Altar3_DR_P.smc",
+      "handleNative": [7.75, 7.0, -77.25],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 11],
+      "shadingDistance": 9.0,
+      "findModelLights": {
+        "pixel": [190, 2],
+        "activeLightIds": [539, 274, 272, 271],
+        "ambient": [64, 46, 31],
+        "directional": [115, 102, 55],
+        "lightDirection": [0.7526603, -0.64342153, 0.13968273],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x1a251200",
+        "ambientRrggbbaa": "0x0a0a0700",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 10, 7],
+      "directional": [26, 37, 18],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 423,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Door/Altar3_Door.smc",
+      "handleNative": [8.0, 7.0, -80.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 9, 1],
+      "shadingDistance": 3.5527137e-14,
+      "findModelLights": {
+        "pixel": [24, 10],
+        "activeLightIds": [450, 274, 272, 271, 270],
+        "ambient": [41, 34, 28],
+        "directional": [131, 122, 65],
+        "lightDirection": [0.6681411, -0.7434217, 0.030193148],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0f140c00",
+        "ambientRrggbbaa": "0x17181200",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [23, 24, 18],
+      "directional": [15, 20, 12],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 489,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [38.0, 8.0, -64.25],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 4],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [48, 120],
+        "activeLightIds": [473, 472, 502],
+        "ambient": [24, 20, 10],
+        "directional": [133, 137, 91],
+        "lightDirection": [0.007861829, -0.6403079, 0.7680781],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [24, 20, 10],
+      "directional": [133, 137, 91],
+      "toLight": [-0.007861829, 0.6403079, -0.7680781]
+    },
+    {
+      "entityId": 490,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [43.0, 8.0, -64.25],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 4],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [28, 120],
+        "activeLightIds": [473, 501],
+        "ambient": [12, 9, 5],
+        "directional": [123, 117, 94],
+        "lightDirection": [-0.049927723, -0.599298, 0.79896754],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [12, 9, 5],
+      "directional": [123, 117, 94],
+      "toLight": [0.049927723, 0.599298, -0.79896754]
+    },
+    {
+      "entityId": 491,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [33.0, 8.0, -64.25],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 4],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [68, 120],
+        "activeLightIds": [472, 503],
+        "ambient": [10, 9, 6],
+        "directional": [112, 102, 73],
+        "lightDirection": [0.28724474, -0.51905835, 0.80502725],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 9, 6],
+      "directional": [112, 102, 73],
+      "toLight": [-0.28724474, 0.51905835, -0.80502725]
+    },
+    {
+      "entityId": 498,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [38.0, 8.0, -95.75],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 6],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [48, 120],
+        "activeLightIds": [505, 474, 471],
+        "ambient": [22, 18, 9],
+        "directional": [131, 133, 90],
+        "lightDirection": [-0.1621575, -0.63166946, -0.75808877],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [22, 18, 9],
+      "directional": [131, 133, 90],
+      "toLight": [0.1621575, 0.63166946, 0.75808877]
+    },
+    {
+      "entityId": 499,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [33.0, 8.0, -95.75],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 6],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [28, 120],
+        "activeLightIds": [506, 471],
+        "ambient": [10, 8, 4],
+        "directional": [120, 94, 63],
+        "lightDirection": [0.17751932, -0.56900656, -0.8029436],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 8, 4],
+      "directional": [120, 94, 63],
+      "toLight": [-0.17751932, 0.56900656, 0.8029436]
+    },
+    {
+      "entityId": 500,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [43.0, 8.0, -95.75],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 6],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [68, 120],
+        "activeLightIds": [504, 474],
+        "ambient": [10, 9, 6],
+        "directional": [107, 114, 102],
+        "lightDirection": [-0.18029761, -0.59458184, -0.7835593],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 9, 6],
+      "directional": [107, 114, 102],
+      "toLight": [0.18029761, 0.59458184, 0.7835593]
+    },
+    {
+      "entityId": 507,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_DR_P/Altar3_DR_P.smc",
+      "handleNative": [26.25, 5.0, -82.875],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 1],
+      "shadingDistance": 5.0,
+      "findModelLights": {
+        "pixel": [105, 190],
+        "activeLightIds": [488, 472, 471, 735],
+        "ambient": [41, 35, 18],
+        "directional": [81, 69, 33],
+        "lightDirection": [-0.9967395, -0.031400193, -0.07432633],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x1a251200",
+        "ambientRrggbbaa": "0x1e1c1100",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [30, 28, 17],
+      "directional": [26, 37, 18],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 508,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Door/Altar3_Door.smc",
+      "handleNative": [26.0, 5.0, -80.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 1],
+      "shadingDistance": 5.0,
+      "findModelLights": {
+        "pixel": [128, 192],
+        "activeLightIds": [488, 472, 471, 735],
+        "ambient": [40, 36, 19],
+        "directional": [94, 89, 48],
+        "lightDirection": [-0.98157996, 0.17757724, 0.07047762],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x322b1000",
+        "ambientRrggbbaa": "0x302c1d00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [48, 44, 29],
+      "directional": [50, 43, 16],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 509,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_DR_P/Altar3_DR_P.smc",
+      "handleNative": [26.25, 5.0, -77.1875],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 1],
+      "shadingDistance": 5.0,
+      "findModelLights": {
+        "pixel": [150, 190],
+        "activeLightIds": [734, 488, 472, 471, 735],
+        "ambient": [41, 40, 23],
+        "directional": [71, 70, 39],
+        "lightDirection": [-0.9944529, -0.07910991, 0.069318496],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x3c361c00",
+        "ambientRrggbbaa": "0x17160d00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [23, 22, 13],
+      "directional": [60, 54, 28],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 513,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [17.25, 10.0, -77.25],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 6, 5],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [60, 224],
+        "activeLightIds": [519, 450, 272],
+        "ambient": [62, 58, 33],
+        "directional": [115, 108, 62],
+        "lightDirection": [0.031971335, -0.25166738, 0.9672856],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [62, 58, 33],
+      "directional": [115, 108, 62],
+      "toLight": [-0.031971335, 0.25166738, -0.9672856]
+    },
+    {
+      "entityId": 516,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [17.0, 10.0, -82.75],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 6, 7],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [62, 224],
+        "activeLightIds": [519, 450, 272],
+        "ambient": [69, 65, 35],
+        "directional": [113, 105, 62],
+        "lightDirection": [0.08477728, -0.25193065, -0.9640248],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [69, 65, 35],
+      "directional": [113, 105, 62],
+      "toLight": [-0.08477728, 0.25193065, 0.9640248]
+    },
+    {
+      "entityId": 520,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-2.75, 5.0, -19.0],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 3, 5],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [38, 120],
+        "activeLightIds": [43, 42],
+        "ambient": [8, 5, 3],
+        "directional": [142, 86, 60],
+        "lightDirection": [-0.84787375, -0.46067134, 0.26247296],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [8, 5, 3],
+      "directional": [142, 86, 60],
+      "toLight": [0.84787375, 0.46067134, -0.26247296]
+    },
+    {
+      "entityId": 523,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-2.75, 5.0, -25.0],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 3, 5],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [86, 120],
+        "activeLightIds": [134, 43, 42],
+        "ambient": [75, 46, 30],
+        "directional": [152, 102, 58],
+        "lightDirection": [-0.83737344, -0.43957922, 0.32492438],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [75, 46, 30],
+      "directional": [152, 102, 58],
+      "toLight": [0.83737344, 0.43957922, -0.32492438]
+    },
+    {
+      "entityId": 526,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [2.75, 5.0, -19.0],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 3, 3],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [86, 120],
+        "activeLightIds": [43, 42],
+        "ambient": [8, 5, 3],
+        "directional": [142, 86, 60],
+        "lightDirection": [0.84787375, -0.46067134, 0.26247296],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [8, 5, 3],
+      "directional": [142, 86, 60],
+      "toLight": [-0.84787375, 0.46067134, -0.26247296]
+    },
+    {
+      "entityId": 528,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [2.75, 5.0, -25.0],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 3, 3],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [38, 120],
+        "activeLightIds": [134, 43, 42],
+        "ambient": [77, 47, 31],
+        "directional": [151, 102, 58],
+        "lightDirection": [0.8326791, -0.44201058, 0.33357483],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [77, 47, 31],
+      "directional": [151, 102, 58],
+      "toLight": [-0.8326791, 0.44201058, -0.33357483]
+    },
+    {
+      "entityId": 567,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_P/Altar2_DR_P.smc",
+      "handleNative": [3.5, 7.0, -100.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 6],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [92, 264],
+        "activeLightIds": [756, 541, 270, 269],
+        "ambient": [21, 31, 35],
+        "directional": [78, 116, 131],
+        "lightDirection": [0.49766183, -0.321868, -0.80544007],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x18242700",
+        "ambientRrggbbaa": "0x0c121400",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [12, 18, 20],
+      "directional": [24, 36, 39],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 568,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_P/Altar2_DR_P.smc",
+      "handleNative": [-3.5, 7.0, -100.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 6],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [36, 264],
+        "activeLightIds": [756, 541, 270, 269],
+        "ambient": [23, 32, 39],
+        "directional": [83, 118, 139],
+        "lightDirection": [-0.42168847, -0.33494213, -0.8426106],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x1b1e2500",
+        "ambientRrggbbaa": "0x121d2100",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [18, 29, 33],
+      "directional": [27, 30, 37],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 569,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_UP/Altar2_DR_UP.smc",
+      "handleNative": [0.0, 12.0, -100.625],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 8.0,
+      "findModelLights": {
+        "pixel": [1, 34],
+        "activeLightIds": [756, 270, 269, 268],
+        "ambient": [67, 90, 104],
+        "directional": [91, 134, 152],
+        "lightDirection": [-0.25547948, 0.16536425, -0.9525675],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0f131200",
+        "ambientRrggbbaa": "0x101c1f00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [16, 28, 31],
+      "directional": [15, 19, 18],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 570,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_UP/Altar2_DR_UP.smc",
+      "handleNative": [0.0, 12.0, -107.375],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 1],
+      "shadingDistance": 14.0,
+      "findModelLights": {
+        "pixel": [189, 128],
+        "activeLightIds": [573, 552, 551, 547],
+        "ambient": [16, 28, 41],
+        "directional": [52, 87, 138],
+        "lightDirection": [-0.0029065562, 0.38998258, 0.9208177],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x161d1c00",
+        "ambientRrggbbaa": "0x0e1a1b00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [14, 26, 27],
+      "directional": [22, 29, 28],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 571,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_P/Altar2_DR_P.smc",
+      "handleNative": [3.5, 7.0, -107.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 7],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [50, 132],
+        "activeLightIds": [752, 573, 551, 550, 547],
+        "ambient": [29, 49, 68],
+        "directional": [76, 127, 193],
+        "lightDirection": [0.13961673, -0.2801174, 0.9497586],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x28424400",
+        "ambientRrggbbaa": "0x0c131400",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [12, 19, 20],
+      "directional": [40, 66, 68],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 572,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_DR_P/Altar2_DR_P.smc",
+      "handleNative": [-3.5, 7.0, -107.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 7],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [78, 132],
+        "activeLightIds": [752, 573, 554, 552, 547],
+        "ambient": [28, 46, 64],
+        "directional": [78, 128, 191],
+        "lightDirection": [-0.14534305, -0.31613028, 0.93751645],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x2d444600",
+        "ambientRrggbbaa": "0x0e141600",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [14, 20, 22],
+      "directional": [45, 68, 70],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 574,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [15.75, 10.0, -124.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 5],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [28, 120],
+        "activeLightIds": [580, 573, 556, 547],
+        "ambient": [15, 14, 18],
+        "directional": [127, 117, 124],
+        "lightDirection": [0.90848297, -0.38565814, 0.16101702],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [15, 14, 18],
+      "directional": [127, 117, 124],
+      "toLight": [-0.90848297, 0.38565814, -0.16101702]
+    },
+    {
+      "entityId": 575,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [15.75, 10.0, -114.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 5],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [68, 120],
+        "activeLightIds": [582, 573, 551, 547],
+        "ambient": [9, 14, 17],
+        "directional": [115, 151, 137],
+        "lightDirection": [0.9456361, -0.32366562, -0.031826235],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [9, 14, 17],
+      "directional": [115, 151, 137],
+      "toLight": [-0.9456361, 0.32366562, 0.031826235]
+    },
+    {
+      "entityId": 576,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [15.75, 10.0, -119.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 5],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [48, 120],
+        "activeLightIds": [581, 573, 556, 551, 547],
+        "ambient": [18, 21, 27],
+        "directional": [120, 123, 132],
+        "lightDirection": [0.9395744, -0.34174344, 0.02028192],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [18, 21, 27],
+      "directional": [120, 123, 132],
+      "toLight": [-0.9395744, 0.34174344, -0.02028192]
+    },
+    {
+      "entityId": 583,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-15.75, 10.0, -118.5],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 8],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [46, 120],
+        "activeLightIds": [590, 573, 553, 552, 547],
+        "ambient": [18, 24, 32],
+        "directional": [139, 155, 159],
+        "lightDirection": [-0.9124642, -0.4084809, 0.023503255],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [18, 24, 32],
+      "directional": [139, 155, 159],
+      "toLight": [0.9124642, 0.4084809, -0.023503255]
+    },
+    {
+      "entityId": 584,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-15.75, 10.0, -113.5],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 8],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [26, 120],
+        "activeLightIds": [589, 573, 552, 547],
+        "ambient": [13, 15, 19],
+        "directional": [113, 122, 137],
+        "lightDirection": [-0.9289936, -0.36935073, -0.023471572],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [13, 15, 19],
+      "directional": [113, 122, 137],
+      "toLight": [0.9289936, 0.36935073, 0.023471572]
+    },
+    {
+      "entityId": 585,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-15.75, 10.0, -123.5],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 8],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [66, 120],
+        "activeLightIds": [591, 573, 553, 547],
+        "ambient": [19, 20, 23],
+        "directional": [114, 120, 131],
+        "lightDirection": [-0.8446944, -0.5324087, -0.055067055],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [19, 20, 23],
+      "directional": [114, 120, 131],
+      "toLight": [0.8446944, 0.5324087, 0.055067055]
+    },
+    {
+      "entityId": 640,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_Pillar/Altar_door_Pillar.smc",
+      "handleNative": [-3.375, 2.0, -130.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 4],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [50, 152],
+        "activeLightIds": [753, 573, 557, 555, 547],
+        "ambient": [17, 28, 36],
+        "directional": [82, 136, 200],
+        "lightDirection": [-0.38053817, -0.3928142, -0.8371904],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x1d1f2500",
+        "ambientRrggbbaa": "0x25436300",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [37, 67, 99],
+      "directional": [29, 31, 37],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 641,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_up/Altar_door_up.smc",
+      "handleNative": [0.0, 7.875, -131.125],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 25, 2],
+      "shadingDistance": 0.125,
+      "findModelLights": {
+        "pixel": [1, 24],
+        "activeLightIds": [753, 643, 547],
+        "ambient": [44, 71, 77],
+        "directional": [70, 114, 166],
+        "lightDirection": [0.0, 0.73443556, -0.6786784],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0a172500",
+        "ambientRrggbbaa": "0x213e5800",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [33, 62, 88],
+      "directional": [10, 23, 37],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 642,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_Pillar/Altar_door_Pillar.smc",
+      "handleNative": [3.375, 2.0, -130.5],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 4],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [77, 152],
+        "activeLightIds": [753, 573, 557, 547],
+        "ambient": [10, 16, 21],
+        "directional": [80, 132, 194],
+        "lightDirection": [0.46973538, -0.41246435, -0.78052664],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0f121500",
+        "ambientRrggbbaa": "0x1c324400",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [28, 50, 68],
+      "directional": [15, 18, 21],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 645,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [2.75, 5.0, -137.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 24, 5],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [86, 120],
+        "activeLightIds": [753, 644, 643, 573, 547],
+        "ambient": [21, 34, 54],
+        "directional": [77, 124, 126],
+        "lightDirection": [0.9628283, -0.20849983, -0.17172508],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [21, 34, 54],
+      "directional": [77, 124, 126],
+      "toLight": [-0.9628283, 0.20849983, 0.17172508]
+    },
+    {
+      "entityId": 646,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-2.75, 5.0, -143.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 24, 3],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [86, 120],
+        "activeLightIds": [644, 643],
+        "ambient": [17, 28, 30],
+        "directional": [55, 90, 137],
+        "lightDirection": [-0.98368007, -0.17885092, -0.019644272],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [17, 28, 30],
+      "directional": [55, 90, 137],
+      "toLight": [0.98368007, 0.17885092, 0.019644272]
+    },
+    {
+      "entityId": 647,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [-2.75, 5.0, -137.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 24, 3],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [38, 120],
+        "activeLightIds": [753, 644, 643, 573, 547],
+        "ambient": [21, 34, 54],
+        "directional": [77, 124, 126],
+        "lightDirection": [-0.9628283, -0.20849983, -0.17172508],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [21, 34, 54],
+      "directional": [77, 124, 126],
+      "toLight": [0.9628283, 0.20849983, 0.17172508]
+    },
+    {
+      "entityId": 650,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar2_light2/Altar2_light2.smc",
+      "handleNative": [2.75, 5.0, -143.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 24, 5],
+      "shadingDistance": 0.25,
+      "findModelLights": {
+        "pixel": [38, 120],
+        "activeLightIds": [644, 643],
+        "ambient": [17, 28, 30],
+        "directional": [55, 90, 137],
+        "lightDirection": [0.98368007, -0.17885092, -0.019644272],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [17, 28, 30],
+      "directional": [55, 90, 137],
+      "toLight": [-0.98368007, 0.17885092, 0.019644272]
+    },
+    {
+      "entityId": 662,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_line/Altar_line.smc",
+      "handleNative": [0.25, 16.5, -162.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 16, 1],
+      "shadingDistance": 8.5,
+      "findModelLights": {
+        "pixel": [72, 81],
+        "activeLightIds": [660, 659],
+        "ambient": [60, 77, 118],
+        "directional": [51, 103, 149],
+        "lightDirection": [0.5329725, -0.7908313, 0.30087548],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x2e496b00",
+        "ambientRrggbbaa": "0x1b314900",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [27, 49, 73],
+      "directional": [46, 73, 107],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 663,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [0.0, 14.0, -151.125],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 8],
+      "shadingDistance": 2.125,
+      "findModelLights": {
+        "pixel": [60, 24],
+        "activeLightIds": [659, 652],
+        "ambient": [1, 2, 2],
+        "directional": [25, 39, 59],
+        "lightDirection": [0.040326484, 0.28474733, 0.957754],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [1, 2, 2],
+      "directional": [25, 39, 59],
+      "toLight": [-0.040326484, -0.28474733, -0.957754]
+    },
+    {
+      "entityId": 664,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [-9.4375, 14.0, -156.5625],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 9],
+      "shadingDistance": 2.1081352,
+      "findModelLights": {
+        "pixel": [60, 24],
+        "activeLightIds": [659, 653, 652],
+        "ambient": [9, 10, 17],
+        "directional": [62, 76, 133],
+        "lightDirection": [-0.57927525, 0.6982331, 0.42060745],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [9, 10, 17],
+      "directional": [62, 76, 133],
+      "toLight": [0.57927525, -0.6982331, -0.42060745]
+    },
+    {
+      "entityId": 665,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [-9.625, 14.0, -167.0625],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 10],
+      "shadingDistance": 2.1332555,
+      "findModelLights": {
+        "pixel": [56, 24],
+        "activeLightIds": [659, 654, 652],
+        "ambient": [8, 12, 17],
+        "directional": [48, 91, 133],
+        "lightDirection": [-0.7027998, 0.6502242, -0.28858438],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [8, 12, 17],
+      "directional": [48, 91, 133],
+      "toLight": [0.7027998, -0.6502242, 0.28858438]
+    },
+    {
+      "entityId": 666,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [0.0, 14.0, -172.875],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 5],
+      "shadingDistance": 2.125,
+      "findModelLights": {
+        "pixel": [60, 24],
+        "activeLightIds": [659, 655, 652],
+        "ambient": [11, 16, 22],
+        "directional": [53, 98, 137],
+        "lightDirection": [0.030151939, 0.71549827, -0.69796354],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [11, 16, 22],
+      "directional": [53, 98, 137],
+      "toLight": [-0.030151939, -0.71549827, 0.69796354]
+    },
+    {
+      "entityId": 667,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [9.375, 14.0, -167.5],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 6],
+      "shadingDistance": 2.1310117,
+      "findModelLights": {
+        "pixel": [59, 24],
+        "activeLightIds": [659, 658, 652],
+        "ambient": [10, 11, 18],
+        "directional": [66, 78, 133],
+        "lightDirection": [0.6349013, 0.7114817, -0.3011547],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 11, 18],
+      "directional": [66, 78, 133],
+      "toLight": [-0.6349013, -0.7114817, 0.3011547]
+    },
+    {
+      "entityId": 668,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_under/Altar_under.smc",
+      "handleNative": [9.5, 14.0, -156.75],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 7],
+      "shadingDistance": 2.1477585,
+      "findModelLights": {
+        "pixel": [58, 24],
+        "activeLightIds": [659, 656, 652],
+        "ambient": [8, 10, 15],
+        "directional": [49, 79, 115],
+        "lightDirection": [0.5933498, 0.7144305, 0.37084365],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [8, 10, 15],
+      "directional": [49, 79, 115],
+      "toLight": [-0.5933498, -0.7144305, -0.37084365]
+    },
+    {
+      "entityId": 669,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_pillar/Altar_pillar.smc",
+      "handleNative": [-3.5, 0.0, -158.25],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 1],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [134, 148],
+        "activeLightIds": [659, 657, 653, 652],
+        "ambient": [23, 42, 63],
+        "directional": [60, 120, 180],
+        "lightDirection": [-0.3319372, -0.9324969, 0.14236306],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [23, 42, 63],
+      "directional": [60, 120, 180],
+      "toLight": [0.3319372, 0.9324969, -0.14236306]
+    },
+    {
+      "entityId": 670,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_pillar/Altar_pillar.smc",
+      "handleNative": [-3.5, 0.0, -166.0],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 1],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [72, 148],
+        "activeLightIds": [659, 655, 654, 652],
+        "ambient": [4, 9, 13],
+        "directional": [45, 112, 161],
+        "lightDirection": [-0.32631, -0.8734182, -0.36147255],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [4, 9, 13],
+      "directional": [45, 112, 161],
+      "toLight": [0.32631, 0.8734182, 0.36147255]
+    },
+    {
+      "entityId": 671,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_pillar/Altar_pillar.smc",
+      "handleNative": [3.75, 0.0, -158.25],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 1],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [134, 90],
+        "activeLightIds": [659, 657, 656, 652],
+        "ambient": [18, 37, 51],
+        "directional": [50, 114, 163],
+        "lightDirection": [0.46141094, -0.8692446, 0.17752141],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [18, 37, 51],
+      "directional": [50, 114, 163],
+      "toLight": [-0.46141094, 0.8692446, -0.17752141]
+    },
+    {
+      "entityId": 672,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_pillar/Altar_pillar.smc",
+      "handleNative": [3.75, 0.0, -165.75],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 1],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [74, 90],
+        "activeLightIds": [659, 658, 652],
+        "ambient": [11, 12, 21],
+        "directional": [51, 105, 158],
+        "lightDirection": [0.36643982, -0.88462496, -0.28837574],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [11, 12, 21],
+      "directional": [51, 105, 158],
+      "toLight": [-0.36643982, 0.88462496, 0.28837574]
+    },
+    {
+      "entityId": 673,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_cap/Altar_cap.smc",
+      "handleNative": [0.0, 0.0, -163.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 1],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [96, 120],
+        "activeLightIds": [659, 652],
+        "ambient": [0, 0, 0],
+        "directional": [48, 119, 172],
+        "lightDirection": [0.088111825, -0.9961106, 0.0],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x2c3a4900",
+        "ambientRrggbbaa": "0x0f122400",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [15, 18, 36],
+      "directional": [44, 58, 73],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 690,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_Pillar/Altar_door_Pillar.smc",
+      "handleNative": [3.375, 0.01, -149.5],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 1],
+      "shadingDistance": 0.01,
+      "findModelLights": {
+        "pixel": [204, 93],
+        "activeLightIds": [657, 652, 644],
+        "ambient": [6, 11, 17],
+        "directional": [30, 66, 93],
+        "lightDirection": [0.57858783, -0.60140127, 0.5509561],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [6, 11, 17],
+      "directional": [30, 66, 93],
+      "toLight": [-0.57858783, 0.60140127, -0.5509561]
+    },
+    {
+      "entityId": 691,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_up/Altar_door_up.smc",
+      "handleNative": [-0.125, 5.875, -148.75],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 23, 2],
+      "shadingDistance": 0.125,
+      "findModelLights": {
+        "pixel": [8, 25],
+        "activeLightIds": [657, 652, 644],
+        "ambient": [46, 83, 130],
+        "directional": [28, 63, 87],
+        "lightDirection": [0.08941548, 0.9050594, 0.4157792],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0a0b1200",
+        "ambientRrggbbaa": "0x1c365700",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [28, 54, 87],
+      "directional": [10, 11, 18],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 692,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_door_Pillar/Altar_door_Pillar.smc",
+      "handleNative": [-3.375, 0.01, -149.5],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 22, 1],
+      "shadingDistance": 0.01,
+      "findModelLights": {
+        "pixel": [204, 147],
+        "activeLightIds": [657, 652, 644],
+        "ambient": [6, 11, 18],
+        "directional": [33, 75, 106],
+        "lightDirection": [-0.4753574, -0.629596, 0.61452764],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [6, 11, 18],
+      "directional": [33, 75, 106],
+      "toLight": [0.4753574, 0.629596, -0.61452764]
+    },
+    {
+      "entityId": 696,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [7.625, -2.0, -100.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 9],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [312, 3],
+        "activeLightIds": [270],
+        "ambient": [0, 0, 0],
+        "directional": [1, 2, 2],
+        "lightDirection": [0.18238817, -0.8337745, -0.52110904],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [1, 2, 2],
+      "toLight": [-0.18238817, 0.8337745, 0.52110904]
+    },
+    {
+      "entityId": 697,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [7.625, -2.0, -92.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 9],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [248, 3],
+        "activeLightIds": [270],
+        "ambient": [0, 0, 0],
+        "directional": [13, 20, 19],
+        "lightDirection": [0.21352006, -0.97609174, 0.040670488],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x12131800",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [18, 19, 24],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 698,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [7.625, -2.0, -84.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 9],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [184, 3],
+        "activeLightIds": [272],
+        "ambient": [0, 0, 0],
+        "directional": [20, 18, 9],
+        "lightDirection": [0.20551723, -0.93950737, -0.27402297],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0f111100",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [15, 17, 17],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 699,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [7.625, -2.0, -76.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 9],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [120, 3],
+        "activeLightIds": [272],
+        "ambient": [0, 0, 0],
+        "directional": [16, 15, 7],
+        "lightDirection": [0.20065628, -0.91728586, 0.3439822],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0e0d0c00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [14, 13, 12],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 700,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [7.625, -2.0, -68.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 9],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [56, 3],
+        "activeLightIds": [274],
+        "ambient": [0, 0, 0],
+        "directional": [26, 16, 13],
+        "lightDirection": [0.21352006, -0.97609174, 0.040670488],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0e0c0c00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [14, 12, 12],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 701,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [7.625, -2.0, -62.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 9],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [8, 3],
+        "activeLightIds": [274],
+        "ambient": [0, 0, 0],
+        "directional": [5, 3, 3],
+        "lightDirection": [0.18888283, -0.8634644, 0.46770987],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x110f0f00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [17, 15, 15],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 702,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [-7.625, -2.0, -62.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 7],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [8, 35],
+        "activeLightIds": [273],
+        "ambient": [0, 0, 0],
+        "directional": [9, 6, 5],
+        "lightDirection": [-0.18888283, -0.8634644, 0.46770987],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x231a0700",
+        "ambientRrggbbaa": "0x0f0d0b00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [15, 13, 11],
+      "directional": [35, 26, 7],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 704,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [-7.625, -2.0, -68.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 7],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [56, 35],
+        "activeLightIds": [273],
+        "ambient": [0, 0, 0],
+        "directional": [28, 19, 15],
+        "lightDirection": [-0.21352006, -0.97609174, 0.040670488],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x160f0a00",
+        "ambientRrggbbaa": "0x0a090700",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 9, 7],
+      "directional": [22, 15, 10],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 705,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [-7.625, -2.0, -76.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 7],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [120, 35],
+        "activeLightIds": [273, 271],
+        "ambient": [1, 1, 1],
+        "directional": [18, 16, 11],
+        "lightDirection": [-0.2074945, -0.94854623, 0.23917787],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x21221c00",
+        "ambientRrggbbaa": "0x0c0b0a00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [12, 11, 10],
+      "directional": [33, 34, 28],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 706,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [-7.625, -2.0, -84.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 7],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [184, 35],
+        "activeLightIds": [271],
+        "ambient": [0, 0, 0],
+        "directional": [20, 18, 12],
+        "lightDirection": [-0.20551723, -0.93950737, -0.27402297],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0e0f0d00",
+        "ambientRrggbbaa": "0x0a0b0900",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [10, 11, 9],
+      "directional": [14, 15, 13],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 707,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [-7.625, -2.0, -92.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 7],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [248, 35],
+        "activeLightIds": [269],
+        "ambient": [0, 0, 0],
+        "directional": [18, 23, 27],
+        "lightDirection": [-0.21352006, -0.97609174, 0.040670488],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x13141500",
+        "ambientRrggbbaa": "0x05070600",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [5, 7, 6],
+      "directional": [19, 20, 21],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 708,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar3_Pillar1/Altar3_Pillar1.smc",
+      "handleNative": [-7.625, -2.0, -100.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 7],
+      "shadingDistance": 22.5,
+      "findModelLights": {
+        "pixel": [312, 35],
+        "activeLightIds": [269],
+        "ambient": [0, 0, 0],
+        "directional": [2, 2, 3],
+        "lightDirection": [-0.18238817, -0.8337745, -0.52110904],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x10111200",
+        "ambientRrggbbaa": "0x0c0e0c00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [12, 14, 12],
+      "directional": [16, 17, 18],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 760,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_P/Altar_P.smc",
+      "handleNative": [0.0, 6.125, -69.75],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 8.0,
+      "findModelLights": {
+        "pixel": [125, 57],
+        "activeLightIds": [539, 538, 274, 273, 272, 271, 757],
+        "ambient": [212, 151, 107],
+        "directional": [153, 100, 77],
+        "lightDirection": [0.024651641, -0.95510584, -0.2952374],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x23201d00",
+        "ambientRrggbbaa": "0x16141200",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [22, 20, 18],
+      "directional": [35, 32, 29],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 763,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_P/Altar_P.smc",
+      "handleNative": [0.0, 6.25, -92.25],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 8.0,
+      "findModelLights": {
+        "pixel": [35, 57],
+        "activeLightIds": [756, 540, 541, 272, 271, 270, 269],
+        "ambient": [115, 150, 150],
+        "directional": [78, 107, 118],
+        "lightDirection": [0.21800064, -0.9607723, 0.17144188],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x22232600",
+        "ambientRrggbbaa": "0x15181c00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [21, 24, 28],
+      "directional": [34, 35, 38],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 767,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box.smc",
+      "handleNative": [14.0, -2.0, -129.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 2],
+      "shadingDistance": 42.0,
+      "findModelLights": {
+        "pixel": [176, 16],
+        "activeLightIds": [],
+        "ambient": [0, 0, 0],
+        "directional": [0, 0, 0],
+        "lightDirection": [0.0, 0.0, 0.0],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 2,
+        "name": "constant",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [0, 0, 0],
+      "toLight": [0.0, 0.0, 0.0]
+    },
+    {
+      "entityId": 768,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box.smc",
+      "handleNative": [-14.0, -2.0, -129.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 2],
+      "shadingDistance": 42.0,
+      "findModelLights": {
+        "pixel": [176, 240],
+        "activeLightIds": [],
+        "ambient": [0, 0, 0],
+        "directional": [0, 0, 0],
+        "lightDirection": [0.0, 0.0, 0.0],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 2,
+        "name": "constant",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [0, 0, 0],
+      "toLight": [0.0, 0.0, 0.0]
+    },
+    {
+      "entityId": 769,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box.smc",
+      "handleNative": [-14.0, -2.0, -33.0],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 2],
+      "shadingDistance": 42.0,
+      "findModelLights": {
+        "pixel": [16, 240],
+        "activeLightIds": [],
+        "ambient": [0, 0, 0],
+        "directional": [0, 0, 0],
+        "lightDirection": [0.0, 0.0, 0.0],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 2,
+        "name": "constant",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [0, 0, 0],
+      "toLight": [0.0, 0.0, 0.0]
+    },
+    {
+      "entityId": 771,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box1.smc",
+      "handleNative": [14.0, -2.0, -53.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 2],
+      "shadingDistance": 42.0,
+      "findModelLights": {
+        "pixel": [176, 16],
+        "activeLightIds": [],
+        "ambient": [0, 0, 0],
+        "directional": [0, 0, 0],
+        "lightDirection": [0.0, 0.0, 0.0],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x0c0a0700",
+        "ambientRrggbbaa": "0x0d090600",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [13, 9, 6],
+      "directional": [12, 10, 7],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 773,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box1.smc",
+      "handleNative": [-14.0, -2.0, -53.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 2],
+      "shadingDistance": 42.0,
+      "findModelLights": {
+        "pixel": [176, 240],
+        "activeLightIds": [],
+        "ambient": [0, 0, 0],
+        "directional": [0, 0, 0],
+        "lightDirection": [0.0, 0.0, 0.0],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x14120e00",
+        "ambientRrggbbaa": "0x0f090600",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [15, 9, 6],
+      "directional": [20, 18, 14],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 775,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box1.smc",
+      "handleNative": [-14.0, -1.99, -109.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 1],
+      "shadingDistance": 0.00999999,
+      "findModelLights": {
+        "pixel": [176, 240],
+        "activeLightIds": [554, 547],
+        "ambient": [0, 0, 0],
+        "directional": [5, 10, 11],
+        "lightDirection": [-0.7183478, -0.47268325, 0.510438],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 2,
+        "name": "constant",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [5, 10, 11],
+      "directional": [0, 0, 0],
+      "toLight": [0.7183478, 0.47268325, -0.510438]
+    },
+    {
+      "entityId": 777,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box1.smc",
+      "handleNative": [14.0, -1.99, -109.0],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 27, 1],
+      "shadingDistance": 0.00999999,
+      "findModelLights": {
+        "pixel": [176, 16],
+        "activeLightIds": [550, 547],
+        "ambient": [0, 0, 0],
+        "directional": [5, 11, 10],
+        "lightDirection": [0.77071464, -0.48802125, 0.40967575],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x090d0d00",
+        "ambientRrggbbaa": "0x070c0c00",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [7, 12, 12],
+      "directional": [9, 13, 13],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 783,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box.smc",
+      "handleNative": [14.0, -2.0, -33.0],
+      "entityFlags": "0x0c010100",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 12, 2],
+      "shadingDistance": 42.0,
+      "findModelLights": {
+        "pixel": [16, 16],
+        "activeLightIds": [],
+        "ambient": [0, 0, 0],
+        "directional": [0, 0, 0],
+        "lightDirection": [0.0, 0.0, 0.0],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 2,
+        "name": "constant",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [0, 0, 0],
+      "toLight": [0.0, 0.0, 0.0]
+    },
+    {
+      "entityId": 784,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box.smc",
+      "handleNative": [28.0, 0.0, -66.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 1],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [240, 176],
+        "activeLightIds": [734, 472],
+        "ambient": [1, 1, 0],
+        "directional": [22, 23, 13],
+        "lightDirection": [-0.4536125, -0.550372, 0.70094675],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 2,
+        "name": "constant",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [23, 24, 13],
+      "directional": [0, 0, 0],
+      "toLight": [0.4536125, 0.550372, -0.70094675]
+    },
+    {
+      "entityId": 785,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box.smc",
+      "handleNative": [28.0, 0.0, -94.015625],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 1],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [15, 176],
+        "activeLightIds": [471, 736],
+        "ambient": [1, 1, 0],
+        "directional": [33, 31, 17],
+        "lightDirection": [-0.3841357, -0.48922494, -0.7830062],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 2,
+        "name": "constant",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [34, 32, 17],
+      "directional": [0, 0, 0],
+      "toLight": [0.3841357, 0.48922494, 0.7830062]
+    },
+    {
+      "entityId": 789,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box1.smc",
+      "handleNative": [48.0, 0.01, -66.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 1],
+      "shadingDistance": 0.01,
+      "findModelLights": {
+        "pixel": [240, 16],
+        "activeLightIds": [473],
+        "ambient": [0, 0, 0],
+        "directional": [8, 5, 2],
+        "lightDirection": [0.3470788, -0.78005964, 0.5206182],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 2,
+        "name": "constant",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [8, 5, 2],
+      "directional": [0, 0, 0],
+      "toLight": [-0.3470788, 0.78005964, -0.5206182]
+    },
+    {
+      "entityId": 791,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Altar/Altar_Box/Altar_Box1.smc",
+      "handleNative": [48.0, 0.0, -94.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 13, 1],
+      "shadingDistance": 0.0,
+      "findModelLights": {
+        "pixel": [16, 16],
+        "activeLightIds": [474],
+        "ambient": [0, 0, 0],
+        "directional": [14, 11, 6],
+        "lightDirection": [0.33104235, -0.7448453, -0.5793241],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 2,
+        "name": "constant",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [14, 11, 6],
+      "directional": [0, 0, 0],
+      "toLight": [-0.33104235, 0.7448453, 0.5793241]
+    },
+    {
+      "entityId": 824,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/CP_item/Cp_item.SMC",
+      "handleNative": [0.0, 9.625, -69.75],
+      "entityFlags": "0x00800028",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 8.0,
+      "findModelLights": {
+        "pixel": [125, 43],
+        "activeLightIds": [539, 538, 274, 273, 272, 271, 757],
+        "ambient": [252, 179, 129],
+        "directional": [111, 71, 53],
+        "lightDirection": [0.058277678, 0.040530246, -0.99747735],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [252, 179, 129],
+      "directional": [111, 71, 53],
+      "toLight": [-0.058277678, -0.040530246, 0.99747735]
+    },
+    {
+      "entityId": 825,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/CP_item/Cp_item.SMC",
+      "handleNative": [0.0, 9.625, -92.25],
+      "entityFlags": "0x00800028",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 28, 12],
+      "shadingDistance": 8.0,
+      "findModelLights": {
+        "pixel": [35, 43],
+        "activeLightIds": [756, 541, 271],
+        "ambient": [25, 26, 22],
+        "directional": [23, 35, 44],
+        "lightDirection": [0.2807389, 0.480776, 0.8306865],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [25, 26, 22],
+      "directional": [23, 35, 44],
+      "toLight": [-0.2807389, -0.480776, -0.8306865]
+    },
+    {
+      "entityId": 826,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/HP_item/Hp_item.SMC",
+      "handleNative": [47.5, 0.01, -80.0],
+      "entityFlags": "0x00800028",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 13, 1],
+      "shadingDistance": 0.01,
+      "findModelLights": {
+        "pixel": [128, 20],
+        "activeLightIds": [488, 474],
+        "ambient": [4, 3, 1],
+        "directional": [77, 68, 19],
+        "lightDirection": [0.69335616, -0.7091103, 0.12813957],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [4, 3, 1],
+      "directional": [77, 68, 19],
+      "toLight": [-0.69335616, 0.7091103, -0.12813957]
+    },
+    {
+      "entityId": 827,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/CP_item/Cp_item.SMC",
+      "handleNative": [0.0, 0.01, -162.0],
+      "entityFlags": "0x00800008",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 22, 1],
+      "shadingDistance": 0.01,
+      "findModelLights": {
+        "pixel": [104, 120],
+        "activeLightIds": [659, 657, 652],
+        "ambient": [4, 9, 12],
+        "directional": [49, 121, 175],
+        "lightDirection": [0.08979331, -0.99264497, 0.08119778],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [4, 9, 12],
+      "directional": [49, 121, 175],
+      "toLight": [-0.08979331, 0.99264497, -0.08119778]
+    },
+    {
+      "entityId": 828,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/CP_item/Cp_item.SMC",
+      "handleNative": [0.0, 0.125, 0.0],
+      "entityFlags": "0x00800008",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 1, 0],
+      "shadingDistance": 0.125,
+      "findModelLights": {
+        "pixel": [104, 120],
+        "activeLightIds": [36, 3],
+        "ambient": [0, 0, 0],
+        "directional": [136, 67, 43],
+        "lightDirection": [-0.08760782, -0.996155, 0.0],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [0, 0, 0],
+      "directional": [136, 67, 43],
+      "toLight": [0.08760782, 0.996155, 0.0]
+    }
+  ]
+}

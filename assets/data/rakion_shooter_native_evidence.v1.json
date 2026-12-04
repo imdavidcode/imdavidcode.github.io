@@ -1,0 +1,1750 @@
+{
+  "schema": "rakion.shooter-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_shooter_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "entitiesmp.dll code section decoded in memory with tools/static_pe_unpack.py (--filter call-jump --filter-marker 0x4A); .rdata read in clear; engine.dll float read from the file; no code executed",
+  "dll": {
+    "path": "app/Bin/entitiesmp.dll",
+    "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "bytes": 1684480
+  },
+  "codeSection": {
+    "rva": "0x1000",
+    "bytes": 2826240,
+    "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+  },
+  "rdataSection": {
+    "rva": "0x2B3000",
+    "bytes": 831488,
+    "sha256": "8d3bd8ca9e04751b30187caf4d3391b2084941d754c7816635e8762659d5eeda",
+    "storedInClear": true
+  },
+  "summary": {
+    "total": 31,
+    "proven": 31,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "crossbow-column-map",
+      "claim": "CNpcCrossBow1 and CNpcCrossBow2 SetDefaultProperties copy Creatures.dat +0x38/+0x3c/+0x48/+0x4c into CNpcBase +0x56c/+0x574/+0x570/+0x578, +0x34 (outer range) into +0x580, +0x44 into +0x584, +0x40 (cooldown) into +0x588, +0x50 into +0x58c and finally store 0.5f in the inner range +0x57c",
+      "rva": "0xF81CD",
+      "bytes": "8b4c0734898e80050000",
+      "bytesRva": "0x0F81CD",
+      "immediate": "0.5f",
+      "constant": "+0x580<-col 0x34; +0x584<-col 0x44; +0x588<-col 0x40; +0x58c<-col 0x50; +0x57c=0.5f",
+      "status": "proven",
+      "note": "the catalog calls the columns raw0x44 and raw0x50; both CrossBow1 (Crossbow, creature 2) and CrossBow2 (BlackCrossbow, creature 18) run the same stores",
+      "checks": [
+        {
+          "rva": "0x0F813A",
+          "bytes": "8b4407388bce89866c050000",
+          "asm": "mov eax, dword ptr [edi + eax + 0x38]; mov ecx, esi; mov dword ptr [esi + 0x56c], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8158",
+          "bytes": "8b4c073c898e74050000",
+          "asm": "mov ecx, dword ptr [edi + eax + 0x3c]; mov dword ptr [esi + 0x574], ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8176",
+          "bytes": "8b5407488bce899670050000",
+          "asm": "mov edx, dword ptr [edi + eax + 0x48]; mov ecx, esi; mov dword ptr [esi + 0x570], edx",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8194",
+          "bytes": "8b44074c8bce898678050000",
+          "asm": "mov eax, dword ptr [edi + eax + 0x4c]; mov ecx, esi; mov dword ptr [esi + 0x578], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x0F81CD",
+          "bytes": "8b4c0734898e80050000",
+          "asm": "mov ecx, dword ptr [edi + eax + 0x34]; mov dword ptr [esi + 0x580], ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x0F81EB",
+          "bytes": "8b5407448bce899684050000",
+          "asm": "mov edx, dword ptr [edi + eax + 0x44]; mov ecx, esi; mov dword ptr [esi + 0x584], edx",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8209",
+          "bytes": "8b4407508bce89868c050000",
+          "asm": "mov eax, dword ptr [edi + eax + 0x50]; mov ecx, esi; mov dword ptr [esi + 0x58c], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8227",
+          "bytes": "8b4c0740898e88050000",
+          "asm": "mov ecx, dword ptr [edi + eax + 0x40]; mov dword ptr [esi + 0x588], ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8250",
+          "bytes": "c7867c0500000000003f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f000000",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8531",
+          "bytes": "8b4c0734898e80050000",
+          "asm": "mov ecx, dword ptr [edi + eax + 0x34]; mov dword ptr [esi + 0x580], ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x0F854F",
+          "bytes": "8b5407448bce899684050000",
+          "asm": "mov edx, dword ptr [edi + eax + 0x44]; mov ecx, esi; mov dword ptr [esi + 0x584], edx",
+          "ok": true
+        },
+        {
+          "rva": "0x0F856D",
+          "bytes": "8b4407508bce89868c050000",
+          "asm": "mov eax, dword ptr [edi + eax + 0x50]; mov ecx, esi; mov dword ptr [esi + 0x58c], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x0F858B",
+          "bytes": "8b4c0740898e88050000",
+          "asm": "mov ecx, dword ptr [edi + eax + 0x40]; mov dword ptr [esi + 0x588], ecx",
+          "ok": true
+        },
+        {
+          "rva": "0x0F85B4",
+          "bytes": "c7867c0500000000003f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f000000",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "crossbow-kick-gate",
+      "claim": "CNpcCrossBowBase FireOrHit state 0x48e0014: when CollisionDist(target) <= outer range (+0x580) and the target is inside a 20 degree cone, StopMoving, schedule the next attack at now + FRnd() + cooldown(+0x588) + TickQuantum and jump to the close-range (kick) branch 0x48e0015; otherwise fall through to 0x48e001c",
+      "rva": "0xFB484",
+      "bytes": "508bcee88c98feffd89e80050000dfe0f6c4410f8a98000000578bbe68030000680000a041ff15a0362b35",
+      "bytesRva": "0x0FB47C",
+      "immediate": "20.0f",
+      "constant": "outer range (+0x580), cone cos(20 deg), cooldown +0x588, FRnd + TickQuantum",
+      "status": "proven",
+      "note": "the kick procedure (state 0x48e0015 -> 0x48e0011) plays Attack_02 with FireKick.wav",
+      "checks": [
+        {
+          "rva": "0x0FB47C",
+          "bytes": "508bcee88c98feffd89e80050000dfe0f6c4410f8a98000000578bbe68030000680000a041ff15a0362b35",
+          "asm": "push eax; mov ecx, esi; call 0x350e4d10; fcomp dword ptr [esi + 0x580]; fnstsw ax; test ah, 0x41; jp 0x350fb52d; push edi; mov edi, dword ptr [esi + 0x368]; push 0x41a00000; call dword ptr [0x352b36a0]",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB4CE",
+          "bytes": "ff15d4322b35d88688050000a1e8322b358bced800d8442404d99ebc050000",
+          "asm": "call dword ptr [0x352b32d4]; fadd dword ptr [esi + 0x588]; mov eax, dword ptr [0x352b32e8]; mov ecx, esi; fadd dword ptr [eax]; fadd dword ptr [esp + 4]; fstp dword ptr [esi + 0x5bc]",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB4FF",
+          "bytes": "6815008e046814008e04",
+          "asm": "push 0x48e0015; push 0x48e0014",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB53A",
+          "bytes": "681c008e046814008e04",
+          "asm": "push 0x48e001c; push 0x48e0014",
+          "ok": true
+        },
+        {
+          "rva": "0x0FAD4D",
+          "bytes": "6811008e046815008e04",
+          "asm": "push 0x48e0011; push 0x48e0015",
+          "ok": true
+        },
+        {
+          "rva": "0x0FAC2D",
+          "bytes": "680b008e046812008e04",
+          "asm": "push 0x48e000b; push 0x48e0012",
+          "ok": true
+        },
+        {
+          "rva": "0x0FA8B2",
+          "bytes": "c786c007000001000000",
+          "asm": "mov dword ptr [esi + 0x7c0], 1",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d24f4",
+          "type": "cstr",
+          "expected": "Attack_02",
+          "found": "Attack_02",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "crossbow-shot-gate",
+      "claim": "CNpcCrossBowBase state 0x48e001c: when CollisionDist(target) <= far range (+0x584, Creatures.dat +0x44) and the target is inside a 20 degree cone, schedule now + FRnd() + far cooldown(+0x58c) + TickQuantum and jump to the shot branch 0x48e0017 (Attack_01); otherwise 0x48e001a",
+      "rva": "0xFB5A7",
+      "bytes": "50e86997feffd89e84050000dfe0f6c4410f8a98000000578bbe68030000680000a041",
+      "bytesRva": "0x0FB5A1",
+      "immediate": "20.0f",
+      "constant": "far range (+0x584), cone cos(20 deg), far cooldown +0x58c, FRnd + TickQuantum",
+      "status": "proven",
+      "note": "the shot procedure (state 0x48e0017 -> 0x48e000e) plays Attack_01 and ShootCrossbow.wav",
+      "checks": [
+        {
+          "rva": "0x0FB5A1",
+          "bytes": "50e86997feffd89e84050000dfe0f6c4410f8a98000000578bbe68030000680000a041",
+          "asm": "push eax; call 0x350e4d10; fcomp dword ptr [esi + 0x584]; fnstsw ax; test ah, 0x41; jp 0x350fb650; push edi; mov edi, dword ptr [esi + 0x368]; push 0x41a00000",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB5F1",
+          "bytes": "ff15d4322b35d8868c050000a1e8322b358bced800d8442404d99ebc050000",
+          "asm": "call dword ptr [0x352b32d4]; fadd dword ptr [esi + 0x58c]; mov eax, dword ptr [0x352b32e8]; mov ecx, esi; fadd dword ptr [eax]; fadd dword ptr [esp + 4]; fstp dword ptr [esi + 0x5bc]",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB622",
+          "bytes": "6817008e04681c008e04",
+          "asm": "push 0x48e0017; push 0x48e001c",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB65D",
+          "bytes": "681a008e04681c008e04",
+          "asm": "push 0x48e001a; push 0x48e001c",
+          "ok": true
+        },
+        {
+          "rva": "0x0FAE6D",
+          "bytes": "680e008e046817008e04",
+          "asm": "push 0x48e000e; push 0x48e0017",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB2D0",
+          "bytes": "6880922b35",
+          "asm": "push 0x352b9280",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352b9280",
+          "type": "cstr",
+          "expected": "Attack_01",
+          "found": "Attack_01",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "crossbow-fire-call",
+      "claim": "CNpcCrossBowBase::Update: when the FIRE_Flag bone switch is on and the fired latch (+0x7cc) is clear it sets the latch, reads the FIRE_Point bone and calls Fire(projectile type 0x51, FIRE_Point position, target, speed 30.0f, skill 0)",
+      "rva": "0xFBC40",
+      "bytes": "68281e2d35ff1530302b358bcee87d6bfeff85c074728b86cc07000085c075688b866803000085c0745e518bcc89642408681c1e2d35c786cc07000001000000ff1530302b358d44240c508bcee81d6cfeff8b8e680300008b11ff923c0100008b8e68030000ff1508332b356a00680000f0418d8628060000508d4c2414516a518bcee857faffff",
+      "bytesRva": "0x0FBBC1",
+      "immediate": "30.0f",
+      "constant": "type 0x51, speed 30.0f, skill row 0, bone FIRE_Point",
+      "status": "proven",
+      "note": "the launch speed is the ELaunchProjectile field +0x10 of CProjectile (claim projectile-propelled)",
+      "checks": [
+        {
+          "rva": "0x0FBBC1",
+          "bytes": "68281e2d35ff1530302b358bcee87d6bfeff85c074728b86cc07000085c075688b866803000085c0745e518bcc89642408681c1e2d35c786cc07000001000000ff1530302b358d44240c508bcee81d6cfeff8b8e680300008b11ff923c0100008b8e68030000ff1508332b356a00680000f0418d8628060000508d4c2414516a518bcee857faffff",
+          "asm": "push 0x352d1e28; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350e2750; test eax, eax; je 0x350fbc49; mov eax, dword ptr [esi + 0x7cc]; test eax, eax; jne 0x350fbc49; mov eax, dword ptr [esi + 0x368]; test eax, eax; je 0x350fbc49; push ecx; mov ecx, esp; mov dword ptr [esp + 8], esp; push 0x352d1e1c; mov dword ptr [esi + 0x7cc], 1; call dword ptr [0x352b3030]; lea eax, [esp + 0xc]; push eax; mov ecx, esi; call 0x350e2830; mov ecx, dword ptr [esi + 0x368]; mov edx, dword ptr [ecx]; call dword ptr [edx + 0x13c]; mov ecx, dword ptr [esi + 0x368]; call dword ptr [0x352b3308]; push 0; push 0x41f00000; lea eax, [esi + 0x628]; push eax; lea ecx, [esp + 0x14]; push ecx; push 0x51; mov ecx, esi; call 0x350fb6a0",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d1e28",
+          "type": "cstr",
+          "expected": "FIRE_Flag",
+          "found": "FIRE_Flag",
+          "ok": true
+        },
+        {
+          "va": "0x352d1e1c",
+          "type": "cstr",
+          "expected": "FIRE_Point",
+          "found": "FIRE_Point",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "crossbow-fire-latch",
+      "claim": "The crossbow fired latch +0x7cc is cleared only when an Attack_01 starts (0xFB2BA) and set on the first FIRE_Flag edge (0xFBBF7 / CrossBow2 0xF9141): one bolt per Attack_01 even though the clip has two FIRE_Flag windows (46..49 and 54..57)",
+      "rva": "0xFBBF7",
+      "bytes": "c786cc07000001000000",
+      "bytesRva": "0x0FBBF7",
+      "immediate": "",
+      "constant": "latch +0x7cc cleared once per attack, set once per FIRE_Flag",
+      "status": "proven",
+      "note": "scans list every `mov dword ptr [esi+0x7cc], 1/0` in the decoded code; inside the crossbow classes (0xF80C0..0xFBCA0) only 0xF9141, 0xFBBF7 (set) and 0xFB2BA (clear) exist",
+      "checks": [
+        {
+          "rva": "0x0FB2B0",
+          "bytes": "c786c007000000000000c786cc07000000000000",
+          "asm": "mov dword ptr [esi + 0x7c0], 0; mov dword ptr [esi + 0x7cc], 0",
+          "ok": true
+        },
+        {
+          "rva": "0x0FBBD7",
+          "bytes": "8b86cc07000085c075688b866803000085c0745e",
+          "asm": "mov eax, dword ptr [esi + 0x7cc]; test eax, eax; jne 0x350fbc49; mov eax, dword ptr [esi + 0x368]; test eax, eax; je 0x350fbc49",
+          "ok": true
+        },
+        {
+          "rva": "0x0FBBF7",
+          "bytes": "c786cc07000001000000",
+          "asm": "mov dword ptr [esi + 0x7cc], 1",
+          "ok": true
+        },
+        {
+          "rva": "0x0F9141",
+          "bytes": "c786cc07000001000000e8d00d0000",
+          "asm": "mov dword ptr [esi + 0x7cc], 1; call 0x350f9f20",
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "c786cc07000001000000",
+          "expectedRvas": ["0x0F9141", "0x0FBBF7", "0x0FF85A", "0x10DD11", "0x111000", "0x111866", "0x113F14", "0x11AAE5", "0x1250A0"],
+          "foundRvas": ["0x0F9141", "0x0FBBF7", "0x0FF85A", "0x10DD11", "0x111000", "0x111866", "0x113F14", "0x11AAE5", "0x1250A0"],
+          "ok": true
+        },
+        {
+          "pattern": "c786cc07000000000000",
+          "expectedRvas": ["0x0FB2BA", "0x0FDD93", "0x100665", "0x107AE5", "0x10C9AB", "0x1132DA", "0x114CC5", "0x119F9A", "0x122865"],
+          "foundRvas": ["0x0FB2BA", "0x0FDD93", "0x100665", "0x107AE5", "0x10C9AB", "0x1132DA", "0x114CC5", "0x119F9A", "0x122865"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "crossbow-fire-projectile",
+      "claim": "CNpcCrossBowBase::Fire (0xFB6A0) copies its type/speed arguments into an ELaunchProjectile (+0x4c type, +0x50 speed, +0x54 = 1.0f), fills the DamageInfo from skill row arg5 with FillDamageInfoParam and creates the projectile entity",
+      "rva": "0xFB803",
+      "bytes": "8b8c246c0100008b842460010000894c24508d8c24d8000000c74424540000803f8944244ce8c35df1ff8b942470010000528d8424dc000000508bcde80cddfeff",
+      "bytesRva": "0x0FB803",
+      "immediate": "1.0f",
+      "constant": "ELaunchProjectile +0x50 = speed argument",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0FB803",
+          "bytes": "8b8c246c0100008b842460010000894c24508d8c24d8000000c74424540000803f8944244ce8c35df1ff8b942470010000528d8424dc000000508bcde80cddfeff",
+          "asm": "mov ecx, dword ptr [esp + 0x16c]; mov eax, dword ptr [esp + 0x160]; mov dword ptr [esp + 0x50], ecx; lea ecx, [esp + 0xd8]; mov dword ptr [esp + 0x54], 0x3f800000; mov dword ptr [esp + 0x4c], eax; call 0x350115f0; mov edx, dword ptr [esp + 0x170]; push edx; lea eax, [esp + 0xdc]; push eax; mov ecx, ebp; call 0x350e9550",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB865",
+          "bytes": "68028e04008d4c2430518bcdff1530332b35",
+          "asm": "push 0x48e02; lea ecx, [esp + 0x30]; push ecx; mov ecx, ebp; call dword ptr [0x352b3330]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "crossbow-kick-blade",
+      "claim": "The Crossbow HIT_Flag handler (0xFB8F0) casts a ray from the Blade_Start to the Blade_End bone, damages a valid enemy not hit in the last 0.2 s with FillDamageInfoParam(skill row +0x7c0)",
+      "rva": "0xFBAEB",
+      "bytes": "8b8ec0070000518d942418010000528bce",
+      "bytesRva": "0x0FBAEB",
+      "immediate": "0.2f",
+      "constant": "ray Blade_Start->Blade_End radius 0.6f (cr_fTestR 0x3F19999A), hit models 2; 0.2 s per-target guard; skill row +0x7c0",
+      "status": "proven",
+      "note": "the web resolves the kick with an impact-range test at the first HIT_Flag frame (adaptation)",
+      "checks": [
+        {
+          "rva": "0x0FB91D",
+          "bytes": "68a40a2d35",
+          "asm": "push 0x352d0aa4",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB942",
+          "bytes": "68980a2d35",
+          "asm": "push 0x352d0a98",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB980",
+          "bytes": "c78424d800000002000000c78424ec0000009a99193f",
+          "asm": "mov dword ptr [esp + 0xd8], 2; mov dword ptr [esp + 0xec], 0x3f19999a",
+          "ok": true
+        },
+        {
+          "rva": "0x0FB9D8",
+          "bytes": "8b0d80302b358b11d9420cd8a7f8000000d81d284c2b35",
+          "asm": "mov ecx, dword ptr [0x352b3080]; mov edx, dword ptr [ecx]; fld dword ptr [edx + 0xc]; fsub dword ptr [edi + 0xf8]; fcomp dword ptr [0x352b4c28]",
+          "ok": true
+        },
+        {
+          "rva": "0x0FBAEB",
+          "bytes": "8b8ec0070000518d942418010000528bce",
+          "asm": "mov ecx, dword ptr [esi + 0x7c0]; push ecx; lea edx, [esp + 0x118]; push edx; mov ecx, esi",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d0aa4",
+          "type": "cstr",
+          "expected": "Blade_Start",
+          "found": "Blade_Start",
+          "ok": true
+        },
+        {
+          "va": "0x352d0a98",
+          "type": "cstr",
+          "expected": "Blade_End",
+          "found": "Blade_End",
+          "ok": true
+        },
+        {
+          "va": "0x352b4c28",
+          "type": "f32",
+          "expectedBits": "0x3E4CCCCD",
+          "foundBits": "0x3E4CCCCD",
+          "found": 0.20000000298023224,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "blackcrossbow-hold",
+      "claim": "CNpcCrossBow2 AttackEnemy loop (state 0x4770001): while the attack timer (+0x5bc) is not ready, a target inside the far range (+0x584) and a 20 degree cone makes the loop return WITHOUT the movement update, so the BlackCrossbow stands and aims; otherwise it chases",
+      "rva": "0xF89B4",
+      "bytes": "8b866803000057508bcee81cc3feffd89e84050000dfe0f6c44174248bbe68030000680000a041ff15a0362b35",
+      "bytesRva": "0x0F89A5",
+      "immediate": "20.0f",
+      "constant": "hold while CalcDist <= +0x584 and cone cos(20 deg)",
+      "status": "proven",
+      "note": "CalcDist is the 3D centre distance (0xE4CD0), not CollisionDist",
+      "checks": [
+        {
+          "rva": "0x0F893E",
+          "bytes": "a180302b358b08d9410cd89ebc050000dfe0f6c44175508d4c2404",
+          "asm": "mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; fld dword ptr [ecx + 0xc]; fcomp dword ptr [esi + 0x5bc]; fnstsw ax; test ah, 0x41; jne 0x350f89a5; lea ecx, [esp + 4]",
+          "ok": true
+        },
+        {
+          "rva": "0x0F89A5",
+          "bytes": "8b866803000057508bcee81cc3feffd89e84050000dfe0f6c44174248bbe68030000680000a041ff15a0362b35",
+          "asm": "mov eax, dword ptr [esi + 0x368]; push edi; push eax; mov ecx, esi; call 0x350e4cd0; fcomp dword ptr [esi + 0x584]; fnstsw ax; test ah, 0x41; je 0x350f89e5; mov edi, dword ptr [esi + 0x368]; push 0x41a00000; call dword ptr [0x352b36a0]",
+          "ok": true
+        },
+        {
+          "rva": "0x0F89D2",
+          "bytes": "d91c24578bcee83322ffff85c00f85f5000000",
+          "asm": "fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10; test eax, eax; jne 0x350f8ada",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8ADA",
+          "bytes": "5fb8010000005e",
+          "asm": "pop edi; mov eax, 1; pop esi",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "blackcrossbow-fire-tail",
+      "claim": "CNpcCrossBow2 fires through an ELongBow arrow entity with the Magebomb tail_blue.tex trail (width 0.5f) and the Crossbow Arrow.SMC model, speed 30.0f, skill row 0; ShootCrossbow.wav plays at the FIRE edge",
+      "rva": "0xF91A3",
+      "bytes": "6a00680000f0418d4c24185157",
+      "bytesRva": "0x0F91A1",
+      "immediate": "0.5f",
+      "constant": "tail_blue.tex width 0.5f, Arrow.SMC, speed 30.0f",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0F8CEE",
+          "bytes": "68d4c42c358d8c24dc000000c78424d80000000000003f",
+          "asm": "push 0x352cc4d4; lea ecx, [esp + 0xdc]; mov dword ptr [esp + 0xd8], 0x3f000000",
+          "ok": true
+        },
+        {
+          "rva": "0x0F8D05",
+          "bytes": "ff1560332b3568e81d2d358d8c24e0000000ff1560332b35",
+          "asm": "call dword ptr [0x352b3360]; push 0x352d1de8; lea ecx, [esp + 0xe0]; call dword ptr [0x352b3360]",
+          "ok": true
+        },
+        {
+          "rva": "0x0F9141",
+          "bytes": "c786cc07000001000000e8d00d0000",
+          "asm": "mov dword ptr [esi + 0x7cc], 1; call 0x350f9f20",
+          "ok": true
+        },
+        {
+          "rva": "0x0F91A1",
+          "bytes": "6a00680000f0418d4c24185157",
+          "asm": "push 0; push 0x41f00000; lea ecx, [esp + 0x18]; push ecx; push edi",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352cc4d4",
+          "type": "cstr",
+          "expected": "ModelsSV\\Effects\\Magebomb\\tail_blue.tex",
+          "found": "ModelsSV\\Effects\\Magebomb\\tail_blue.tex",
+          "ok": true
+        },
+        {
+          "va": "0x352d1de8",
+          "type": "cstr",
+          "expected": "ModelsSV\\NPC\\Crossbow\\Weapon\\Arrow.SMC",
+          "found": "ModelsSV\\NPC\\Crossbow\\Weapon\\Arrow.SMC",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "crossbow-sounds",
+      "claim": "CNpcCrossBowBase plays NpcCrossbow Summon.wav, Die.wav, Run.wav, ShootCrossbow.wav (at the start of Attack_01, 0xFB2FC), FireKick.wav (start of the kick) and BeAttacked00/01.wav chosen by FRnd() against 0.5",
+      "rva": "0xF9DBF",
+      "bytes": "ff15d4322b35dc1d70972b35dfe0f6c441b848242d357405b834242d3550",
+      "bytesRva": "0x0F9DB9",
+      "immediate": "0.5",
+      "constant": "BeAttacked: FRnd > 0.5 ? 00 : 01 (double 0.5)",
+      "status": "proven",
+      "note": "cstr constants are the original .wav paths (SoundsSV.xfs entries exist for all of them)",
+      "checks": [
+        {
+          "rva": "0x0FB2FA",
+          "bytes": "8bcee81fecffff",
+          "asm": "mov ecx, esi; call 0x350f9f20",
+          "ok": true
+        },
+        {
+          "rva": "0x0F9DB9",
+          "bytes": "ff15d4322b35dc1d70972b35dfe0f6c441b848242d357405b834242d3550",
+          "asm": "call dword ptr [0x352b32d4]; fcomp qword ptr [0x352b9770]; fnstsw ax; test ah, 0x41; mov eax, 0x352d2448; je 0x350f9dd6; mov eax, 0x352d2434; push eax",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d23e8",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcCrossbow\\Summon.wav",
+          "found": "SoundsSV\\Npcs\\NpcCrossbow\\Summon.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d2410",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcCrossbow\\Die.wav",
+          "found": "SoundsSV\\Npcs\\NpcCrossbow\\Die.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d2478",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcCrossbow\\Run.wav",
+          "found": "SoundsSV\\Npcs\\NpcCrossbow\\Run.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d249c",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcCrossbow\\ShootCrossbow.wav",
+          "found": "SoundsSV\\Npcs\\NpcCrossbow\\ShootCrossbow.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d2500",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcCrossbow\\FireKick.wav",
+          "found": "SoundsSV\\Npcs\\NpcCrossbow\\FireKick.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d2448",
+          "type": "cstr",
+          "expected": "BeAttacked00.wav",
+          "found": "BeAttacked00.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d2434",
+          "type": "cstr",
+          "expected": "BeAttacked01.wav",
+          "found": "BeAttacked01.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352b9770",
+          "type": "f64",
+          "expectedBits": "0x3FE0000000000000",
+          "foundBits": "0x3FE0000000000000",
+          "found": 0.5,
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "68e8232d35",
+          "expectedRvas": ["0x0F9C80"],
+          "foundRvas": ["0x0F9C80"],
+          "ok": true
+        },
+        {
+          "pattern": "6810242d35",
+          "expectedRvas": ["0x0F9D10"],
+          "foundRvas": ["0x0F9D10"],
+          "ok": true
+        },
+        {
+          "pattern": "6878242d35",
+          "expectedRvas": ["0x0F9ED1"],
+          "foundRvas": ["0x0F9ED1"],
+          "ok": true
+        },
+        {
+          "pattern": "689c242d35",
+          "expectedRvas": ["0x0F9F60"],
+          "foundRvas": ["0x0F9F60"],
+          "ok": true
+        },
+        {
+          "pattern": "6800252d35",
+          "expectedRvas": ["0x0FA905"],
+          "foundRvas": ["0x0FA905"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "longbow-gate",
+      "claim": "CNpcLongBowBase state 0x492000b: when CollisionDist(target) <= far range (+0x584) and the target is inside a 20 degree cone, StopMoving and schedule now + far cooldown (+0x58c) with NO random term; the Longbow has no melee branch",
+      "rva": "0x1105D4",
+      "bytes": "508bcee83c47fdffd89e84050000dfe0f6c4050f8a81000000578bbe68030000680000a041ff15a0362b35d91c24578bcee80ea6fdff85c05f745f8bcee842a5fdffa180302b358b08d9410c8bced8868c050000",
+      "bytesRva": "0x1105CC",
+      "immediate": "20.0f",
+      "constant": "far range (+0x584), cone cos(20 deg), cooldown +0x58c plain",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1105CC",
+          "bytes": "508bcee83c47fdffd89e84050000dfe0f6c4050f8a81000000578bbe68030000680000a041ff15a0362b35d91c24578bcee80ea6fdff85c05f745f8bcee842a5fdffa180302b358b08d9410c8bced8868c050000",
+          "asm": "push eax; mov ecx, esi; call 0x350e4d10; fcomp dword ptr [esi + 0x584]; fnstsw ax; test ah, 5; jp 0x35110666; push edi; mov edi, dword ptr [esi + 0x368]; push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10; test eax, eax; pop edi; je 0x35110666; mov ecx, esi; call 0x350eab50; mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; fld dword ptr [ecx + 0xc]; mov ecx, esi; fadd dword ptr [esi + 0x58c]",
+          "ok": true
+        },
+        {
+          "rva": "0x110828",
+          "bytes": "d89ebc050000dfe0f6c44175508d4c2404ff1594302b35",
+          "asm": "fcomp dword ptr [esi + 0x5bc]; fnstsw ax; test ah, 0x41; jne 0x35110885; lea ecx, [esp + 4]; call dword ptr [0x352b3094]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "longbow-hold",
+      "claim": "CNpcLongBowBase AttackEnemy loop (state 0x4920011): while the timer is not ready, a target within CalcDist <= +0x584 and a 20 degree cone suspends the movement update (the Longbow stands and aims); otherwise it chases",
+      "rva": "0x110894",
+      "bytes": "d89e84050000dfe0f6c44174248bbe68030000680000a041ff15a0362b35d91c24578bcee853a3fdff85c0",
+      "bytesRva": "0x110894",
+      "immediate": "20.0f",
+      "constant": "hold while CalcDist <= +0x584 and cone cos(20 deg)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x110894",
+          "bytes": "d89e84050000dfe0f6c44174248bbe68030000680000a041ff15a0362b35d91c24578bcee853a3fdff85c0",
+          "asm": "fcomp dword ptr [esi + 0x584]; fnstsw ax; test ah, 0x41; je 0x351108c5; mov edi, dword ptr [esi + 0x368]; push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10; test eax, eax",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "longbow-fire",
+      "claim": "CNpcLongBowBase::Update: on the first FIRE_Flag edge (latch +0x7cc) it removes the ARROW child model, plays ShootLongbow.wav (0x10F3F0), re-tests range/cone and calls the arrow launcher with the R_Weapon position, speed 30.0f and skill row (+0x3980 - 1)",
+      "rva": "0x111089",
+      "bytes": "68281e2d35ff1530302b358bcee88617fdff85c00f842e0100008b86cc07000085c00f85200100008b866803000085c08dbe680300000f840c010000518bcc896424106880602d35c786cc07000001000000ff1530302b358bcec7442458ffffffffff1534302b3550e80ac40c0083c4088bcee8c0e3ffff8b07508bcee8d63cfdffd89e84050000dfe0f6c4057a668b1f680000a041ff15a0362b35d91c24538bcee8b19bfdff85c0744a518bcc896424106888602d35ff1530302b358d442414508bcee8af17fdff8b8e803900004951680000f0418d54241852578bcee865faffff",
+      "bytesRva": "0x110FB8",
+      "immediate": "30.0f",
+      "constant": "speed 30.0f, skill row +0x3980-1, bone R_Weapon",
+      "status": "proven",
+      "note": "out of range or cone the arrow is launched along the creature heading instead (0x110DC0)",
+      "checks": [
+        {
+          "rva": "0x110FB8",
+          "bytes": "68281e2d35ff1530302b358bcee88617fdff85c00f842e0100008b86cc07000085c00f85200100008b866803000085c08dbe680300000f840c010000518bcc896424106880602d35c786cc07000001000000ff1530302b358bcec7442458ffffffffff1534302b3550e80ac40c0083c4088bcee8c0e3ffff8b07508bcee8d63cfdffd89e84050000dfe0f6c4057a668b1f680000a041ff15a0362b35d91c24538bcee8b19bfdff85c0744a518bcc896424106888602d35ff1530302b358d442414508bcee8af17fdff8b8e803900004951680000f0418d54241852578bcee865faffff",
+          "asm": "push 0x352d1e28; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350e2750; test eax, eax; je 0x35111100; mov eax, dword ptr [esi + 0x7cc]; test eax, eax; jne 0x35111100; mov eax, dword ptr [esi + 0x368]; test eax, eax; lea edi, [esi + 0x368]; je 0x35111100; push ecx; mov ecx, esp; mov dword ptr [esp + 0x10], esp; push 0x352d6080; mov dword ptr [esi + 0x7cc], 1; call dword ptr [0x352b3030]; mov ecx, esi; mov dword ptr [esp + 0x58], 0xffffffff; call dword ptr [0x352b3034]; push eax; call 0x351dd430; add esp, 8; mov ecx, esi; call 0x3510f3f0; mov eax, dword ptr [edi]; push eax; mov ecx, esi; call 0x350e4d10; fcomp dword ptr [esi + 0x584]; fnstsw ax; test ah, 5; jp 0x351110ad; mov ebx, dword ptr [edi]; push 0x41a00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push ebx; mov ecx, esi; call 0x350eac10; test eax, eax; je 0x351110ad; push ecx; mov ecx, esp; mov dword ptr [esp + 0x10], esp; push 0x352d6088; call dword ptr [0x352b3030]; lea eax, [esp + 0x14]; push eax; mov ecx, esi; call 0x350e2830; mov ecx, dword ptr [esi + 0x3980]; dec ecx; push ecx; push 0x41f00000; lea edx, [esp + 0x18]; push edx; push edi; mov ecx, esi; call 0x35110b00",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d6080",
+          "type": "cstr",
+          "expected": "ARROW",
+          "found": "ARROW",
+          "ok": true
+        },
+        {
+          "va": "0x352d6088",
+          "type": "cstr",
+          "expected": "R_Weapon",
+          "found": "R_Weapon",
+          "ok": true
+        },
+        {
+          "va": "0x352d1e28",
+          "type": "cstr",
+          "expected": "FIRE_Flag",
+          "found": "FIRE_Flag",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "longbow-arrow-entity",
+      "claim": "The Longbow arrow is a CLongBow entity (class 0x470) created with the PR_Arrow.SMC model and a Magebomb tail_red.tex trail of width 0.75f; it flies with SetDesiredTranslation(0, 0, -speed) and ends after SetTimerAfter(30.0f)",
+      "rva": "0xB6F88",
+      "bytes": "680000f0418bce89966c030000",
+      "bytesRva": "0x0B6F88",
+      "immediate": "30.0f",
+      "constant": "PR_Arrow.SMC, tail_red.tex width 0.75f, lifetime 30.0f",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x0B6D6D",
+          "bytes": "68b0be2c358d8e7c030000",
+          "asm": "push 0x352cbeb0; lea ecx, [esi + 0x37c]",
+          "ok": true
+        },
+        {
+          "rva": "0x0B6F88",
+          "bytes": "680000f0418bce89966c030000",
+          "asm": "push 0x41f00000; mov ecx, esi; mov dword ptr [esi + 0x36c], edx",
+          "ok": true
+        },
+        {
+          "rva": "0x110BCE",
+          "bytes": "68fcc42c358d8c24dc000000c78424d80000000000403f",
+          "asm": "push 0x352cc4fc; lea ecx, [esp + 0xdc]; mov dword ptr [esp + 0xd8], 0x3f400000",
+          "ok": true
+        },
+        {
+          "rva": "0x110BDA",
+          "bytes": "c78424d80000000000403fff1560332b35",
+          "asm": "mov dword ptr [esp + 0xd8], 0x3f400000; call dword ptr [0x352b3360]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352cbeb0",
+          "type": "cstr",
+          "expected": "ModelsSV\\NPC\\Longbow\\Weapon\\PR_Arrow.SMC",
+          "found": "ModelsSV\\NPC\\Longbow\\Weapon\\PR_Arrow.SMC",
+          "ok": true
+        },
+        {
+          "va": "0x352cc4fc",
+          "type": "cstr",
+          "expected": "ModelsSV\\Effects\\Magebomb\\tail_red.tex",
+          "found": "ModelsSV\\Effects\\Magebomb\\tail_red.tex",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "longbow-attack-variant",
+      "claim": "The Longbow attack procedure (0x4920008) plays Attack_02 (skill row 1, +0x3980 = 2) when the target is an NpcBase whose +0x3870 flag equals 1, otherwise Attack_01 (skill row 0); Creatures.dat unk_0x94 -> CNpcBase+0x3870 is 1 only for IceWind, Dragon and SkyBlazer",
+      "rva": "0x1103E8",
+      "bytes": "8b8668030000682cbb2b3550ff157c362b3583c40885c08b866803000074558b88703800003bcd744b83f9010f85840000008d962806000052898ec0070000508bcec786803900000200000089aecc070000e8cacafcff518bcc89642410",
+      "bytesRva": "0x1103BF",
+      "immediate": "",
+      "constant": "target +0x3870 == 1 -> Attack_02",
+      "status": "proven",
+      "note": "Attack_01 and Attack_02 share the FIRE_Flag window and identical damage rows for the Longbow",
+      "checks": [
+        {
+          "rva": "0x1103BF",
+          "bytes": "8b8668030000682cbb2b3550ff157c362b3583c40885c08b866803000074558b88703800003bcd744b83f9010f85840000008d962806000052898ec0070000508bcec786803900000200000089aecc070000e8cacafcff518bcc89642410",
+          "asm": "mov eax, dword ptr [esi + 0x368]; push 0x352bbb2c; push eax; call dword ptr [0x352b367c]; add esp, 8; test eax, eax; mov eax, dword ptr [esi + 0x368]; je 0x35110433; mov ecx, dword ptr [eax + 0x3870]; cmp ecx, ebp; je 0x35110433; cmp ecx, 1; jne 0x35110475; lea edx, [esi + 0x628]; push edx; mov dword ptr [esi + 0x7c0], ecx; push eax; mov ecx, esi; mov dword ptr [esi + 0x3980], 2; mov dword ptr [esi + 0x7cc], ebp; call 0x350dcee0; push ecx; mov ecx, esp; mov dword ptr [esp + 0x10], esp",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352bbb2c",
+          "type": "cstr",
+          "expected": "NpcBase",
+          "found": "NpcBase",
+          "ok": true
+        },
+        {
+          "va": "0x352d24f4",
+          "type": "cstr",
+          "expected": "Attack_02",
+          "found": "Attack_02",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "longbow-sounds",
+      "claim": "CNpcLongBowBase plays NpcLongbow Summon.wav, Die.wav, Run.wav, LoadLongbow.wav (when the ARROW child is attached at attack start, 0x110506) and ShootLongbow.wav (at the FIRE edge, 0x11102B)",
+      "rva": "0x110506",
+      "bytes": "8bcee855eeffff",
+      "bytesRva": "0x110504",
+      "immediate": "",
+      "constant": "LoadLongbow at attack start, ShootLongbow at FIRE",
+      "status": "proven",
+      "note": "the BeAttacked pair is chosen by FRnd() against the double 0.5 at 0x10F1FF (same pair as the Crossbow)",
+      "checks": [
+        {
+          "rva": "0x110504",
+          "bytes": "8bcee855eeffff",
+          "asm": "mov ecx, esi; call 0x3510f360",
+          "ok": true
+        },
+        {
+          "rva": "0x11102B",
+          "bytes": "e8c0e3ffff",
+          "asm": "call 0x3510f3f0",
+          "ok": true
+        },
+        {
+          "rva": "0x10F1F9",
+          "bytes": "ff15d4322b35dc1d70972b35dfe0f6c441b848242d357405b834242d35",
+          "asm": "call dword ptr [0x352b32d4]; fcomp qword ptr [0x352b9770]; fnstsw ax; test ah, 0x41; mov eax, 0x352d2448; je 0x3510f216; mov eax, 0x352d2434",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d5fa0",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcLongbow\\Summon.wav",
+          "found": "SoundsSV\\Npcs\\NpcLongbow\\Summon.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d5fc4",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcLongbow\\Die.wav",
+          "found": "SoundsSV\\Npcs\\NpcLongbow\\Die.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d6004",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcLongbow\\Run.wav",
+          "found": "SoundsSV\\Npcs\\NpcLongbow\\Run.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d6028",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcLongbow\\LoadLongbow.wav",
+          "found": "SoundsSV\\Npcs\\NpcLongbow\\LoadLongbow.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d6054",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcLongbow\\ShootLongbow.wav",
+          "found": "SoundsSV\\Npcs\\NpcLongbow\\ShootLongbow.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d2448",
+          "type": "cstr",
+          "expected": "BeAttacked00.wav",
+          "found": "BeAttacked00.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d2434",
+          "type": "cstr",
+          "expected": "BeAttacked01.wav",
+          "found": "BeAttacked01.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352b9770",
+          "type": "f64",
+          "expectedBits": "0x3FE0000000000000",
+          "foundBits": "0x3FE0000000000000",
+          "found": 0.5,
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "68a05f2d35",
+          "expectedRvas": ["0x10F0C0"],
+          "foundRvas": ["0x10F0C0"],
+          "ok": true
+        },
+        {
+          "pattern": "68c45f2d35",
+          "expectedRvas": ["0x10F150"],
+          "foundRvas": ["0x10F150"],
+          "ok": true
+        },
+        {
+          "pattern": "6804602d35",
+          "expectedRvas": ["0x10F311"],
+          "foundRvas": ["0x10F311"],
+          "ok": true
+        },
+        {
+          "pattern": "6828602d35",
+          "expectedRvas": ["0x10F3A0"],
+          "foundRvas": ["0x10F3A0"],
+          "ok": true
+        },
+        {
+          "pattern": "6854602d35",
+          "expectedRvas": ["0x10F430"],
+          "foundRvas": ["0x10F430"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "soulcannon-melee-gate",
+      "claim": "CNpcSoulCannonBase FireOrHit state 0x4910009: CollisionDist(target) <= INNER range (+0x57c) inside a 30 degree cone -> StopMoving, next attack = now + cooldown(+0x588) + TickQuantum (no random), melee branch 0x491000a (Attack_02, skill row 1)",
+      "rva": "0x123764",
+      "bytes": "508bcee8ac15fcffd89e7c050000dfe0f6c4410f8a8d000000578bbe68030000680000f041ff15a0362b35d91c24578bcee87e74fcff85c05f746b8bcee8b273fcffa180302b358b08d9410c8b15e8322b35",
+      "bytesRva": "0x12375C",
+      "immediate": "30.0f",
+      "constant": "inner range +0x57c, cone cos(30 deg), cooldown +0x588 + TickQuantum",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x12375C",
+          "bytes": "508bcee8ac15fcffd89e7c050000dfe0f6c4410f8a8d000000578bbe68030000680000f041ff15a0362b35d91c24578bcee87e74fcff85c05f746b8bcee8b273fcffa180302b358b08d9410c8b15e8322b35",
+          "asm": "push eax; mov ecx, esi; call 0x350e4d10; fcomp dword ptr [esi + 0x57c]; fnstsw ax; test ah, 0x41; jp 0x35123802; push edi; mov edi, dword ptr [esi + 0x368]; push 0x41f00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10; test eax, eax; pop edi; je 0x35123802; mov ecx, esi; call 0x350eab50; mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; fld dword ptr [ecx + 0xc]; mov edx, dword ptr [0x352b32e8]",
+          "ok": true
+        },
+        {
+          "rva": "0x122AED",
+          "bytes": "6803009104680a009104",
+          "asm": "push 0x4910003; push 0x491000a",
+          "ok": true
+        },
+        {
+          "rva": "0x12260B",
+          "bytes": "c786c007000001000000",
+          "asm": "mov dword ptr [esi + 0x7c0], 1",
+          "ok": true
+        },
+        {
+          "rva": "0x12265B",
+          "bytes": "68f4242d35",
+          "asm": "push 0x352d24f4",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d24f4",
+          "type": "cstr",
+          "expected": "Attack_02",
+          "found": "Attack_02",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "soulcannon-deadzone-gate",
+      "claim": "CNpcSoulCannonBase state 0x4910013: between the inner and the OUTER range (+0x580) inside a 30 degree cone the cooldown is consumed (now + cooldown + TickQuantum) and the state jumps to the tail 0x4910010: no attack is started",
+      "rva": "0x123887",
+      "bytes": "8bf18b866803000050e88914fcffd89e80050000dfe0f6c4417a71578bbe68030000680000f041ff15a0362b35d91c24578bcee85f73fcff85c05f744fa180302b358b08d9410c",
+      "bytesRva": "0x123879",
+      "immediate": "30.0f",
+      "constant": "outer range +0x580 dead zone",
+      "status": "proven",
+      "note": "the cannon never fires inside the outer range; Fire is branch 0x4910011",
+      "checks": [
+        {
+          "rva": "0x123879",
+          "bytes": "8bf18b866803000050e88914fcffd89e80050000dfe0f6c4417a71578bbe68030000680000f041ff15a0362b35d91c24578bcee85f73fcff85c05f744fa180302b358b08d9410c",
+          "asm": "mov esi, ecx; mov eax, dword ptr [esi + 0x368]; push eax; call 0x350e4d10; fcomp dword ptr [esi + 0x580]; fnstsw ax; test ah, 0x41; jp 0x35123905; push edi; mov edi, dword ptr [esi + 0x368]; push 0x41f00000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10; test eax, eax; pop edi; je 0x35123905; mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; fld dword ptr [ecx + 0xc]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "soulcannon-fire-gate",
+      "claim": "CNpcSoulCannonBase state 0x4910011: CollisionDist(target) <= far range (+0x584) inside a 60 degree cone AND a ballistic solution exists (0x124710) -> StopMoving, next attack = now + far cooldown(+0x58c) + TickQuantum, fire branch 0x491000c (Attack_01); without a solution the timer is only pushed one TickQuantum",
+      "rva": "0x12499A",
+      "bytes": "5750e87603fcffd89e84050000dfe0f6c4410f8a5f0100008bbe680300006800007042ff15a0362b35d91c24578bcee84962fcff85c0",
+      "bytesRva": "0x124993",
+      "immediate": "60.0f",
+      "constant": "far range +0x584, cone cos(60 deg), solver gate",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x124993",
+          "bytes": "5750e87603fcffd89e84050000dfe0f6c4410f8a5f0100008bbe680300006800007042ff15a0362b35d91c24578bcee84962fcff85c0",
+          "asm": "push edi; push eax; call 0x350e4d10; fcomp dword ptr [esi + 0x584]; fnstsw ax; test ah, 0x41; jp 0x35124b0a; mov edi, dword ptr [esi + 0x368]; push 0x42700000; call dword ptr [0x352b36a0]; fstp dword ptr [esp]; push edi; mov ecx, esi; call 0x350eac10; test eax, eax",
+          "ok": true
+        },
+        {
+          "rva": "0x124A1D",
+          "bytes": "e8eefcffff85c075508b1580302b35",
+          "asm": "call 0x35124710; test eax, eax; jne 0x35124a76; mov edx, dword ptr [0x352b3080]",
+          "ok": true
+        },
+        {
+          "rva": "0x124AAC",
+          "bytes": "8b1580302b358b02d9400c8b0de8322b35d9868c050000d8018d4c241cd8c1d99ebc050000",
+          "asm": "mov edx, dword ptr [0x352b3080]; mov eax, dword ptr [edx]; fld dword ptr [eax + 0xc]; mov ecx, dword ptr [0x352b32e8]; fld dword ptr [esi + 0x58c]; fadd dword ptr [ecx]; lea ecx, [esp + 0x1c]; fadd st(1); fstp dword ptr [esi + 0x5bc]",
+          "ok": true
+        },
+        {
+          "rva": "0x124ADC",
+          "bytes": "680c0091046811009104",
+          "asm": "push 0x491000c; push 0x4910011",
+          "ok": true
+        },
+        {
+          "rva": "0x124B17",
+          "bytes": "680f0091046811009104",
+          "asm": "push 0x491000f; push 0x4910011",
+          "ok": true
+        },
+        {
+          "rva": "0x122C0D",
+          "bytes": "6806009104680c009104",
+          "asm": "push 0x4910006; push 0x491000c",
+          "ok": true
+        },
+        {
+          "rva": "0x12285B",
+          "bytes": "c786c007000000000000",
+          "asm": "mov dword ptr [esi + 0x7c0], 0",
+          "ok": true
+        },
+        {
+          "rva": "0x1228B5",
+          "bytes": "6880922b35",
+          "asm": "push 0x352b9280",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352b9280",
+          "type": "cstr",
+          "expected": "Attack_01",
+          "found": "Attack_01",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "soulcannon-ballistics",
+      "claim": "The cannonball launch velocity (0x124710) solves (g/2)^2 T^2 + (g*dy - s^2) T + |d|^2 = 0 with g = 9.8f, s = CNpcSoulCannonBase +0x38e8 = 15.0f, d = target - (own + (0,1,0)), takes the LARGER root T, t = sqrt(T), velocity = normalize(dx/t, 0.8*(dy/t + 4.9 t), dz/t) * s",
+      "rva": "0x123B52",
+      "bytes": "c781e838000000007041",
+      "bytesRva": "0x123B52",
+      "immediate": "15.0f",
+      "constant": "speed 15.0f; g 9.8f; 24.01f = 4.9^2; vertical factor 0.8f; own y + 1.0f; larger root",
+      "status": "proven",
+      "note": "a high lob; no solution beyond ~ s^2/g = 22.96 units",
+      "checks": [
+        {
+          "rva": "0x123B52",
+          "bytes": "c781e838000000007041",
+          "asm": "mov dword ptr [ecx + 0x38e8], 0x41700000",
+          "ok": true
+        },
+        {
+          "rva": "0x124736",
+          "bytes": "d944240cd80574442b358bca",
+          "asm": "fld dword ptr [esp + 0xc]; fadd dword ptr [0x352b4474]; mov ecx, edx",
+          "ok": true
+        },
+        {
+          "rva": "0x1247E3",
+          "bytes": "d986e8380000d9c9d95c2404d944241cd80d089a2d35d9c1d8cadee9d91c24687b14c041ddd8",
+          "asm": "fld dword ptr [esi + 0x38e8]; fxch st(1); fstp dword ptr [esp + 4]; fld dword ptr [esp + 0x1c]; fmul dword ptr [0x352d9a08]; fld st(1); fmul st(2); fsubp st(1); fstp dword ptr [esp]; push 0x41c0147b; fstp st(0)",
+          "ok": true
+        },
+        {
+          "rva": "0x124819",
+          "bytes": "d9442404d85c2440dfe0f6c4058d4424407b048d442404d900d81578442b35",
+          "asm": "fld dword ptr [esp + 4]; fcomp dword ptr [esp + 0x40]; fnstsw ax; test ah, 5; lea eax, [esp + 0x40]; jnp 0x35124830; lea eax, [esp + 4]; fld dword ptr [eax]; fcom dword ptr [0x352b4478]",
+          "ok": true
+        },
+        {
+          "rva": "0x124850",
+          "bytes": "8bd1d90574442b35d8f1d9442408d8c9d95c24408b442440d944240c8902d8c9d9cad80d049a2d35dec2d9c9d80d48e72b35d95c24448b442444894204d84c2410d95c24488b442448894208",
+          "asm": "mov edx, ecx; fld dword ptr [0x352b4474]; fdiv st(1); fld dword ptr [esp + 8]; fmul st(1); fstp dword ptr [esp + 0x40]; mov eax, dword ptr [esp + 0x40]; fld dword ptr [esp + 0xc]; mov dword ptr [edx], eax; fmul st(1); fxch st(2); fmul dword ptr [0x352d9a04]; faddp st(2); fxch st(1); fmul dword ptr [0x352be748]; fstp dword ptr [esp + 0x44]; mov eax, dword ptr [esp + 0x44]; mov dword ptr [edx + 4], eax; fmul dword ptr [esp + 0x10]; fstp dword ptr [esp + 0x48]; mov eax, dword ptr [esp + 0x48]; mov dword ptr [edx + 8], eax",
+          "ok": true
+        },
+        {
+          "rva": "0x12490A",
+          "bytes": "d986e838000089442440d94424408b4204d8c9",
+          "asm": "fld dword ptr [esi + 0x38e8]; mov dword ptr [esp + 0x40], eax; fld dword ptr [esp + 0x40]; mov eax, dword ptr [edx + 4]; fmul st(1)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d9a08",
+          "type": "f32",
+          "expectedBits": "0x411CCCCD",
+          "foundBits": "0x411CCCCD",
+          "found": 9.800000190734863,
+          "ok": true
+        },
+        {
+          "va": "0x352d9a04",
+          "type": "f32",
+          "expectedBits": "0x409CCCCD",
+          "foundBits": "0x409CCCCD",
+          "found": 4.900000095367432,
+          "ok": true
+        },
+        {
+          "va": "0x352be748",
+          "type": "f32",
+          "expectedBits": "0x3F4CCCCD",
+          "foundBits": "0x3F4CCCCD",
+          "found": 0.800000011920929,
+          "ok": true
+        },
+        {
+          "va": "0x352b4474",
+          "type": "f32",
+          "expectedBits": "0x3F800000",
+          "foundBits": "0x3F800000",
+          "found": 1.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "soulcannon-fire-latch",
+      "claim": "CNpcSoulCannonBase::Update: FIRE_Flag with +0x7c0 == 0 and the latch (+0x7cc) clear sets the latch and sends an ESoulShot from the FIRE_Point bone",
+      "rva": "0x1250A0",
+      "bytes": "68281e2d35ff1530302b358bcee8efd6fbff85c00f84140100008b86c007000085c00f85060100008b86cc07000085c00f85f80000008bceff15b4352b3585c00f84e80000008b8e680300008d54242852c786cc07000001000000ff15803a2b35837c2428080f84c20000008d4c2444e86cb6fbff518bcc89642418681c1e2d35",
+      "bytesRva": "0x12504F",
+      "immediate": "",
+      "constant": "ESoulShot from FIRE_Point",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x12504F",
+          "bytes": "68281e2d35ff1530302b358bcee8efd6fbff85c00f84140100008b86c007000085c00f85060100008b86cc07000085c00f85f80000008bceff15b4352b3585c00f84e80000008b8e680300008d54242852c786cc07000001000000ff15803a2b35837c2428080f84c20000008d4c2444e86cb6fbff518bcc89642418681c1e2d35",
+          "asm": "push 0x352d1e28; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350e2750; test eax, eax; je 0x3512517d; mov eax, dword ptr [esi + 0x7c0]; test eax, eax; jne 0x3512517d; mov eax, dword ptr [esi + 0x7cc]; test eax, eax; jne 0x3512517d; mov ecx, esi; call dword ptr [0x352b35b4]; test eax, eax; je 0x3512517d; mov ecx, dword ptr [esi + 0x368]; lea edx, [esp + 0x28]; push edx; mov dword ptr [esi + 0x7cc], 1; call dword ptr [0x352b3a80]; cmp dword ptr [esp + 0x28], 8; je 0x3512517d; lea ecx, [esp + 0x44]; call 0x350e0730; push ecx; mov ecx, esp; mov dword ptr [esp + 0x18], esp; push 0x352d1e1c",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d1e28",
+          "type": "cstr",
+          "expected": "FIRE_Flag",
+          "found": "FIRE_Flag",
+          "ok": true
+        },
+        {
+          "va": "0x352d1e1c",
+          "type": "cstr",
+          "expected": "FIRE_Point",
+          "found": "FIRE_Point",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "soulcannon-explosion-box",
+      "claim": "The cannonball explosion creates an EExplEffect (class 0x49102) at its position + (0, 0.5, 0), finds entities in the box position +/- (5, 2, 5), keeps NpcBase/Player entities that IsEnemy and damages them with FillDamageInfoParam(skill row 0)",
+      "rva": "0x125331",
+      "bytes": "d825b4902c35",
+      "bytesRva": "0x125331",
+      "immediate": "5.0f",
+      "constant": "box half extents (5, 2, 5), centre y + 0.5f, skill row 0",
+      "status": "proven",
+      "note": "distance fall-off and knock-back (KickEntity) are not modelled by the web",
+      "checks": [
+        {
+          "rva": "0x125200",
+          "bytes": "d805d0492b35",
+          "asm": "fadd dword ptr [0x352b49d0]",
+          "ok": true
+        },
+        {
+          "rva": "0x125331",
+          "bytes": "d825b4902c35",
+          "asm": "fsub dword ptr [0x352c90b4]",
+          "ok": true
+        },
+        {
+          "rva": "0x125360",
+          "bytes": "d8253c322d35",
+          "asm": "fsub dword ptr [0x352d323c]",
+          "ok": true
+        },
+        {
+          "rva": "0x12537E",
+          "bytes": "d825b4902c35",
+          "asm": "fsub dword ptr [0x352c90b4]",
+          "ok": true
+        },
+        {
+          "rva": "0x12539B",
+          "bytes": "d825584c2b35",
+          "asm": "fsub dword ptr [0x352b4c58]",
+          "ok": true
+        },
+        {
+          "rva": "0x1253B8",
+          "bytes": "d8252c4c2b35",
+          "asm": "fsub dword ptr [0x352b4c2c]",
+          "ok": true
+        },
+        {
+          "rva": "0x1253D3",
+          "bytes": "d825584c2b35",
+          "asm": "fsub dword ptr [0x352b4c58]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352c90b4",
+          "type": "f32",
+          "expectedBits": "0xC0A00000",
+          "foundBits": "0xC0A00000",
+          "found": -5.0,
+          "ok": true
+        },
+        {
+          "va": "0x352d323c",
+          "type": "f32",
+          "expectedBits": "0xC0000000",
+          "foundBits": "0xC0000000",
+          "found": -2.0,
+          "ok": true
+        },
+        {
+          "va": "0x352b4c58",
+          "type": "f32",
+          "expectedBits": "0x40A00000",
+          "foundBits": "0x40A00000",
+          "found": 5.0,
+          "ok": true
+        },
+        {
+          "va": "0x352b4c2c",
+          "type": "f32",
+          "expectedBits": "0x40000000",
+          "foundBits": "0x40000000",
+          "found": 2.0,
+          "ok": true
+        },
+        {
+          "va": "0x352b49d0",
+          "type": "f32",
+          "expectedBits": "0x3F000000",
+          "foundBits": "0x3F000000",
+          "found": 0.5,
+          "ok": true
+        },
+        {
+          "va": "0x352bbb2c",
+          "type": "cstr",
+          "expected": "NpcBase",
+          "found": "NpcBase",
+          "ok": true
+        },
+        {
+          "va": "0x352ba630",
+          "type": "cstr",
+          "expected": "Player",
+          "found": "Player",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "soulcannon-sounds",
+      "claim": "CNpcSoulCannonBase plays NpcSoulCannon Die.wav, Summon.wav, Walk.wav, Hit.wav (start of the melee Attack_02) and Fire.wav (start of Attack_01); the explosion plays Npcsoulcannon\\explosion.wav",
+      "rva": "0x12261C",
+      "bytes": "68a8992d35",
+      "bytesRva": "0x12261B",
+      "immediate": "",
+      "constant": "Hit.wav / Fire.wav at attack start",
+      "status": "proven",
+      "note": "the Attacked pair is chosen by FRnd() against the double 0.5 at 0x1222EF",
+      "checks": [
+        {
+          "rva": "0x12261B",
+          "bytes": "68a8992d35",
+          "asm": "push 0x352d99a8",
+          "ok": true
+        },
+        {
+          "rva": "0x122875",
+          "bytes": "68cc992d35",
+          "asm": "push 0x352d99cc",
+          "ok": true
+        },
+        {
+          "rva": "0x1222E9",
+          "bytes": "ff15d4322b35dc1d70972b35dfe0f6c441b8fc322d357405b8ec322d35",
+          "asm": "call dword ptr [0x352b32d4]; fcomp qword ptr [0x352b9770]; fnstsw ax; test ah, 0x41; mov eax, 0x352d32fc; je 0x35122306; mov eax, 0x352d32ec",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d9914",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcSoulCannon\\Die.wav",
+          "found": "SoundsSV\\Npcs\\NpcSoulCannon\\Die.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d9938",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcSoulCannon\\Summon.wav",
+          "found": "SoundsSV\\Npcs\\NpcSoulCannon\\Summon.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d9980",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcSoulCannon\\Walk.wav",
+          "found": "SoundsSV\\Npcs\\NpcSoulCannon\\Walk.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d99a8",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcSoulCannon\\Hit.wav",
+          "found": "SoundsSV\\Npcs\\NpcSoulCannon\\Hit.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d99cc",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcSoulCannon\\Fire.wav",
+          "found": "SoundsSV\\Npcs\\NpcSoulCannon\\Fire.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352c5dbc",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\Npcsoulcannon\\explosion.wav",
+          "found": "SoundsSV\\Npcs\\Npcsoulcannon\\explosion.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d32fc",
+          "type": "cstr",
+          "expected": "Attacked00.wav",
+          "found": "Attacked00.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d32ec",
+          "type": "cstr",
+          "expected": "Attacked01.wav",
+          "found": "Attacked01.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352b9770",
+          "type": "f64",
+          "expectedBits": "0x3FE0000000000000",
+          "foundBits": "0x3FE0000000000000",
+          "found": 0.5,
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "6814992d35",
+          "expectedRvas": ["0x1221B0"],
+          "foundRvas": ["0x1221B0"],
+          "ok": true
+        },
+        {
+          "pattern": "6838992d35",
+          "expectedRvas": ["0x122240"],
+          "foundRvas": ["0x122240"],
+          "ok": true
+        },
+        {
+          "pattern": "6880992d35",
+          "expectedRvas": ["0x122401"],
+          "foundRvas": ["0x122401"],
+          "ok": true
+        },
+        {
+          "pattern": "68a8992d35",
+          "expectedRvas": ["0x12261B"],
+          "foundRvas": ["0x12261B"],
+          "ok": true
+        },
+        {
+          "pattern": "68cc992d35",
+          "expectedRvas": ["0x122875"],
+          "foundRvas": ["0x122875"],
+          "ok": true
+        },
+        {
+          "pattern": "68bc5d2c35",
+          "expectedRvas": ["0x096E1E"],
+          "foundRvas": ["0x096E1E"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "nak-gate-3",
+      "claim": "CNpcNakBase FireOrHit state 0x48c000c: CollisionDist(target) <= the Nak class constant +0x3994 = 3.0f (NOT the Creatures.dat outer range) inside a 20 degree cone -> StopMoving, next attack = now + FRnd() + cooldown(+0x588) + TickQuantum, Shoot_Poison",
+      "rva": "0x119CB2",
+      "bytes": "c7869439000000004040889e98390000",
+      "bytesRva": "0x119CB2",
+      "immediate": "3.0f",
+      "constant": "+0x3994 = 3.0f, cone cos(20 deg), FRnd + cooldown + TickQuantum",
+      "status": "proven",
+      "note": "applies to NpcNak1..4 (BloodNak is NpcNak3); the catalog outer range (25) only selects the movement speed band",
+      "checks": [
+        {
+          "rva": "0x119CB2",
+          "bytes": "c7869439000000004040889e98390000",
+          "asm": "mov dword ptr [esi + 0x3994], 0x40400000; mov byte ptr [esi + 0x3998], bl",
+          "ok": true
+        },
+        {
+          "rva": "0x11A09C",
+          "bytes": "508bcee86cacfcffd89e94390000dfe0f6c4050f8a98000000578bbe68030000",
+          "asm": "push eax; mov ecx, esi; call 0x350e4d10; fcomp dword ptr [esi + 0x3994]; fnstsw ax; test ah, 5; jp 0x3511a14d; push edi; mov edi, dword ptr [esi + 0x368]",
+          "ok": true
+        },
+        {
+          "rva": "0x11A0E5",
+          "bytes": "a180302b358b088b510c8bce89542404ff15d4322b35d88688050000a1e8322b358d4c240cd800d8442404d99ebc050000",
+          "asm": "mov eax, dword ptr [0x352b3080]; mov ecx, dword ptr [eax]; mov edx, dword ptr [ecx + 0xc]; mov ecx, esi; mov dword ptr [esp + 4], edx; call dword ptr [0x352b32d4]; fadd dword ptr [esi + 0x588]; mov eax, dword ptr [0x352b32e8]; lea ecx, [esp + 0xc]; fadd dword ptr [eax]; fadd dword ptr [esp + 4]; fstp dword ptr [esi + 0x5bc]",
+          "ok": true
+        },
+        {
+          "rva": "0x11A11F",
+          "bytes": "680d008c04680c008c04",
+          "asm": "push 0x48c000d; push 0x48c000c",
+          "ok": true
+        },
+        {
+          "rva": "0x1198CD",
+          "bytes": "6809008c04680d008c04",
+          "asm": "push 0x48c0009; push 0x48c000d",
+          "ok": true
+        },
+        {
+          "rva": "0x119FB0",
+          "bytes": "688c7d2d35",
+          "asm": "push 0x352d7d8c",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d7d8c",
+          "type": "cstr",
+          "expected": "Shoot_Poison",
+          "found": "Shoot_Poison",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "nak-fire-call",
+      "claim": "CNpcNakBase::Update: first FIRE_Flag edge (+0x7c0 == 0, latch +0x7cc clear) launches projectile type 0x51 from the Head_Bone02 bone at speed 100.0f with skill row 0",
+      "rva": "0x11AB24",
+      "bytes": "68281e2d35ff1530302b358bcee89d7cfcff85c00f84830000008b86c007000085c075798b86cc07000085c0756f8b866803000085c07465518bcc896424086844092d35c786cc07000001000000ff1530302b358d44240c508bcee82f7dfcff8b8e680300008b11ff923c0100008b8e68030000ff1508332b358bcee8bee4ffff6a00680000c8428d8628060000508d4c2414516a518bcee8f2fcffff",
+      "bytesRva": "0x11AAA1",
+      "immediate": "100.0f",
+      "constant": "type 0x51, speed 100.0f, bone Head_Bone02",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x11AAA1",
+          "bytes": "68281e2d35ff1530302b358bcee89d7cfcff85c00f84830000008b86c007000085c075798b86cc07000085c0756f8b866803000085c07465518bcc896424086844092d35c786cc07000001000000ff1530302b358d44240c508bcee82f7dfcff8b8e680300008b11ff923c0100008b8e68030000ff1508332b358bcee8bee4ffff6a00680000c8428d8628060000508d4c2414516a518bcee8f2fcffff",
+          "asm": "push 0x352d1e28; call dword ptr [0x352b3030]; mov ecx, esi; call 0x350e2750; test eax, eax; je 0x3511ab3e; mov eax, dword ptr [esi + 0x7c0]; test eax, eax; jne 0x3511ab3e; mov eax, dword ptr [esi + 0x7cc]; test eax, eax; jne 0x3511ab3e; mov eax, dword ptr [esi + 0x368]; test eax, eax; je 0x3511ab3e; push ecx; mov ecx, esp; mov dword ptr [esp + 8], esp; push 0x352d0944; mov dword ptr [esi + 0x7cc], 1; call dword ptr [0x352b3030]; lea eax, [esp + 0xc]; push eax; mov ecx, esi; call 0x350e2830; mov ecx, dword ptr [esi + 0x368]; mov edx, dword ptr [ecx]; call dword ptr [edx + 0x13c]; mov ecx, dword ptr [esi + 0x368]; call dword ptr [0x352b3308]; mov ecx, esi; call 0x35118fe0; push 0; push 0x42c80000; lea eax, [esi + 0x628]; push eax; lea ecx, [esp + 0x14]; push ecx; push 0x51; mov ecx, esi; call 0x3511a830",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d0944",
+          "type": "cstr",
+          "expected": "Head_Bone02",
+          "found": "Head_Bone02",
+          "ok": true
+        },
+        {
+          "va": "0x352d1e28",
+          "type": "cstr",
+          "expected": "FIRE_Flag",
+          "found": "FIRE_Flag",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "nak-sounds",
+      "claim": "CNpcNakBase plays NpcMage Summon.wav (a file that does not exist in SoundsSV.xfs), NpcNak Die.wav, Attacked.wav and FirePoison.wav",
+      "rva": "0x118E70",
+      "bytes": "ff155c302b3568f47c2d358d4c240c",
+      "bytesRva": "0x118E6A",
+      "immediate": "",
+      "constant": "summon cue = NpcMage\\Summon.wav (absent)",
+      "status": "proven",
+      "note": "the archive has no soundssv/npcs/npcmage directory, so the Nak family has no audible summon cue",
+      "checks": [
+        {
+          "rva": "0x118E6A",
+          "bytes": "ff155c302b3568f47c2d358d4c240c",
+          "asm": "call dword ptr [0x352b305c]; push 0x352d7cf4; lea ecx, [esp + 0xc]",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d7cf4",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcMage\\Summon.wav",
+          "found": "SoundsSV\\Npcs\\NpcMage\\Summon.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d7d18",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcNak\\Die.wav",
+          "found": "SoundsSV\\Npcs\\NpcNak\\Die.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d7d38",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcNak\\Attacked.wav",
+          "found": "SoundsSV\\Npcs\\NpcNak\\Attacked.wav",
+          "ok": true
+        },
+        {
+          "va": "0x352d7d5c",
+          "type": "cstr",
+          "expected": "SoundsSV\\Npcs\\NpcNak\\FirePoison.wav",
+          "found": "SoundsSV\\Npcs\\NpcNak\\FirePoison.wav",
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "68f47c2d35",
+          "expectedRvas": ["0x118E70"],
+          "foundRvas": ["0x118E70"],
+          "ok": true
+        },
+        {
+          "pattern": "68187d2d35",
+          "expectedRvas": ["0x118F00"],
+          "foundRvas": ["0x118F00"],
+          "ok": true
+        },
+        {
+          "pattern": "68387d2d35",
+          "expectedRvas": ["0x118F90"],
+          "foundRvas": ["0x118F90"],
+          "ok": true
+        },
+        {
+          "pattern": "685c7d2d35",
+          "expectedRvas": ["0x119020"],
+          "foundRvas": ["0x119020"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "nak-defaults",
+      "claim": "CNpcNak SetDefaultProperties stores 1.0f in the inner range (+0x57c) and Creatures.dat +0x34 in the outer range (+0x580)",
+      "rva": "0x118565",
+      "bytes": "c7867c0500000000803f",
+      "bytesRva": "0x118565",
+      "immediate": "1.0f",
+      "constant": "+0x57c = 1.0f",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x118565",
+          "bytes": "c7867c0500000000803f",
+          "asm": "mov dword ptr [esi + 0x57c], 0x3f800000",
+          "ok": true
+        },
+        {
+          "rva": "0x118585",
+          "bytes": "898e80050000",
+          "asm": "mov dword ptr [esi + 0x580], ecx",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "model-color-column",
+      "claim": "Every NPC main state copies the Creatures.dat column +0x00 of the creature level into the model instance colour (+0xF0): CrossBow 0xFB0FC, Longbow 0x110223, Nak 0x119D02, SoulCannon 0x1231E3 (13 NPC classes)",
+      "rva": "0x119D02",
+      "bytes": "e82b2ffcff8bce8be8ff1534302b358b0c2f8988f0000000",
+      "bytesRva": "0x119CF0",
+      "immediate": "",
+      "constant": "ModelInstance +0xF0 <- NPCData[level*160 + 0]",
+      "status": "proven",
+      "note": "Creatures.dat column 0x00 of BloodNak is 0x805F76FF (RRGGBBAA), all other cells are 0xFFFFFFFF",
+      "checks": [
+        {
+          "rva": "0x0FB0DD",
+          "bytes": "e82e1bfeff8d3c808bcec1e705e8311bfeff8bce8bd8ff1534302b358b0c1f",
+          "asm": "call 0x350dcc10; lea edi, [eax + eax*4]; mov ecx, esi; shl edi, 5; call 0x350dcc20; mov ecx, esi; mov ebx, eax; call dword ptr [0x352b3034]; mov ecx, dword ptr [edi + ebx]",
+          "ok": true
+        },
+        {
+          "rva": "0x119CF0",
+          "bytes": "e82b2ffcff8bce8be8ff1534302b358b0c2f8988f0000000",
+          "asm": "call 0x350dcc20; mov ecx, esi; mov ebp, eax; call dword ptr [0x352b3034]; mov ecx, dword ptr [edi + ebp]; mov dword ptr [eax + 0xf0], ecx",
+          "ok": true
+        }
+      ],
+      "scans": [
+        {
+          "pattern": "8988f0000000",
+          "expectedRvas": ["0x0F4CB3", "0x0FB0FC", "0x0FE363", "0x105B13", "0x1096E3", "0x10C6F3", "0x110223", "0x11311C", "0x1176A3", "0x119D02", "0x11DF6C", "0x1231E3", "0x127E6C"],
+          "foundRvas": ["0x0F4CB3", "0x0FB0FC", "0x0FE363", "0x105B13", "0x1096E3", "0x10C6F3", "0x110223", "0x11311C", "0x1176A3", "0x119D02", "0x11DF6C", "0x1231E3", "0x127E6C"],
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "speed-reading",
+      "claim": "CNpcBase::SetSpeedsToDesiredPosition: with the target inside the heading frustum and farther than the inner range (+0x57c): speed +0x56c / turn +0x574 up to the outer range (+0x580) and speed +0x570 / turn +0x578 beyond it; zero speed at or inside the inner range",
+      "rva": "0xEA6BB",
+      "bytes": "8b8e7c0500008b8680050000894c2408528bce89442408e8daf9ffffdd0568362c35d9ff33c9d9c1ded9dfe0f6c4417554d9442414d85c2408dfe0f6c4417545ddd8d9442414d85c2404dfe0f6c4057a1a8b866c0500008b96740500008986a00500008996a4050000",
+      "bytesRva": "0x0EA66A",
+      "immediate": "",
+      "constant": "A inside outer, B beyond outer, 0 inside inner",
+      "status": "proven",
+      "note": "Creatures.dat +0x38 -> +0x56c (A), +0x48 -> +0x570 (B)",
+      "checks": [
+        {
+          "rva": "0x0EA66A",
+          "bytes": "8b8e7c0500008b8680050000894c2408528bce89442408e8daf9ffffdd0568362c35d9ff33c9d9c1ded9dfe0f6c4417554d9442414d85c2408dfe0f6c4417545ddd8d9442414d85c2404dfe0f6c4057a1a8b866c0500008b96740500008986a00500008996a4050000",
+          "asm": "mov ecx, dword ptr [esi + 0x57c]; mov eax, dword ptr [esi + 0x580]; mov dword ptr [esp + 8], ecx; push edx; mov ecx, esi; mov dword ptr [esp + 8], eax; call 0x350ea060; fld qword ptr [0x352c3668]; fcos; xor ecx, ecx; fld st(1); fcompp; fnstsw ax; test ah, 0x41; jne 0x350ea6ef; fld dword ptr [esp + 0x14]; fcomp dword ptr [esp + 8]; fnstsw ax; test ah, 0x41; jne 0x350ea6ef; fstp st(0); fld dword ptr [esp + 0x14]; fcomp dword ptr [esp + 4]; fnstsw ax; test ah, 5; jp 0x350ea6d5; mov eax, dword ptr [esi + 0x56c]; mov edx, dword ptr [esi + 0x574]; mov dword ptr [esi + 0x5a0], eax; mov dword ptr [esi + 0x5a4], edx",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "projectile-propelled",
+      "claim": "CProjectile::InitArrowPoisonProjectile (type 0x51): the model is 0x1f52e when the owner is an NpcLongBowBase and 0x1f52d otherwise; LaunchAsPropelledProjectile with the vector (0, 0, -speed) where speed is the launch event field (+0x37c); no gravity flag; +0x384 = 30.0f",
+      "rva": "0x1821B3",
+      "bytes": "d9867c0300008b8664030000d80d70442b35508d4c241051d95c241c8bcec744241400000000c744241800000000ff1500392b3533db680000803f8bcec786840300000000f041c7868c03000000002041",
+      "bytesRva": "0x182185",
+      "immediate": "30.0f",
+      "constant": "velocity (0,0,-speed), straight line, +0x384 = 30.0f",
+      "status": "proven",
+      "note": "physics flags 0xA0000204 contain no translated-by-gravity bit",
+      "checks": [
+        {
+          "rva": "0x182144",
+          "bytes": "68905f2d3550ff157c362b3583c40885c08bce7407682ef50100",
+          "asm": "push 0x352d5f90; push eax; call dword ptr [0x352b367c]; add esp, 8; test eax, eax; mov ecx, esi; je 0x35182160; push 0x1f52e",
+          "ok": true
+        },
+        {
+          "rva": "0x18216B",
+          "bytes": "68040200a08bceff15ac302b356808aca3008bceff15b0302b35",
+          "asm": "push 0xa0000204; mov ecx, esi; call dword ptr [0x352b30ac]; push 0xa3ac08; mov ecx, esi; call dword ptr [0x352b30b0]",
+          "ok": true
+        },
+        {
+          "rva": "0x182185",
+          "bytes": "d9867c0300008b8664030000d80d70442b35508d4c241051d95c241c8bcec744241400000000c744241800000000ff1500392b3533db680000803f8bcec786840300000000f041c7868c03000000002041",
+          "asm": "fld dword ptr [esi + 0x37c]; mov eax, dword ptr [esi + 0x364]; fmul dword ptr [0x352b4470]; push eax; lea ecx, [esp + 0x10]; push ecx; fstp dword ptr [esp + 0x1c]; mov ecx, esi; mov dword ptr [esp + 0x14], 0; mov dword ptr [esp + 0x18], 0; call dword ptr [0x352b3900]; xor ebx, ebx; push 0x3f800000; mov ecx, esi; mov dword ptr [esi + 0x384], 0x41f00000; mov dword ptr [esi + 0x38c], 0x41200000",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352d5f90",
+          "type": "cstr",
+          "expected": "NpcLongBowBase",
+          "found": "NpcLongBowBase",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "tick-quantum",
+      "claim": "CTimer::TickQuantum, the term every shooter adds to its attack timer, is the exported float 0.05f (20 Hz) of engine.dll",
+      "rva": "0x21A26C",
+      "bytes": "3d4ccccd",
+      "bytesRva": "0x21A26C",
+      "immediate": "",
+      "constant": "0.05f",
+      "status": "proven",
+      "note": "read from app/Bin/engine.dll (static file bytes; export ?TickQuantum@CTimer@@2MB), not from entitiesmp.dll",
+      "checks": [
+        {
+          "rva": "0x21A26C",
+          "bytes": "3d4ccccd",
+          "asm": "engine.dll .data float",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "engine.dll+0x21A26C",
+          "type": "f32",
+          "expectedBits": "0x3D4CCCCD",
+          "foundBits": "0x3D4CCCCD",
+          "found": 0.05000000074505806,
+          "ok": true
+        }
+      ],
+      "dll": {
+        "path": "app/Bin/engine.dll",
+        "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+        "fileOffset": "0xC806C"
+      }
+    }
+  ]
+}

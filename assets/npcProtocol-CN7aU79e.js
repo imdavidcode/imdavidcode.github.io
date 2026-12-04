@@ -1,0 +1,1 @@
+import{n as e,t}from"./npcProtocol-D_Uvl-Y8.js";export{t as encodeNpcInit,e as nativeNpcClass};

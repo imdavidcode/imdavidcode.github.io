@@ -1,0 +1,459 @@
+{
+  "schema": "rakion-objective-fear-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_objective_fear_native.py",
+  "sources": {
+    "originalSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    }
+  },
+  "dependencies": {
+    "followthrough": {
+      "sha256": "cedb461db1bb27babe92bf49b6fe9310d4735fee141e9e86cabdf9b4b043546c",
+      "claims": 6
+    },
+    "admission": {
+      "sha256": "9e8ad8e27b328cf557a50618ae005a30e38c26ed19e499cf8a935e73138493dc",
+      "claims": 6
+    }
+  },
+  "claims": [
+    {
+      "id": "objective.native-stat-initialization",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Concrete Gold/Master virtual1e8 selects setup100060/1146d0, reached by live CNpcBase OnInitialize. The setups select NPC indices11/10 and call SetStateData after native level selection. SetStateData reads the selected level row protected HP+28/AP+1c, applies double0.65 and truncation for numeric session modes2/3/4, stores maxHP then calls concrete HP/AP setters. Fresh Creatures.dat reaches exact EOF; both objective AP columns are zero at all99 levels, and level1 raw HP is Gold900/Master550. The supplied level and numeric mode remain explicit host inputs; lobby mode names and live selected level are not inferred."
+    },
+    {
+      "id": "objective.gold-two-team-pools",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Gold defaults zero both HP/AP pairs. Its actual SetHP initializes both HP fields from the supplied maxHP (the setter upper branch compares old buckets); SetAP writes both AP fields. Virtual GetHP/GetAP sum the two respective fields. The renderer separately selects redHP+38ec or blueHP+38e8 and divides by maxHP. Thus a source level1 ordinary-mode initialization has two900 HP/0 AP buckets while a selected team bar is900."
+    },
+    {
+      "id": "objective.gold-local-receiver-arithmetic",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "After inherited typed admission, IsLocalEntity gates Gold direct pool writes. IsHaveMasterPlayer forwards an exact CPlayer inflictor byte264; red slots0..9 address HP38ec/AP38f4, blue10..19 HP38e8/AP38f0. Raw HP/AP u16 words are subtracted; HP stores f32 first, AP stores f32 while retaining its live difference. Finite AP<=0 multiplies that live difference by f32(1.2), adds stored HP and stores HP once, clearing AP. This differs from Master AP reload and from the ordinary NPC protected arithmetic helper."
+    },
+    {
+      "id": "objective.master-local-receiver-arithmetic",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Master uses full u16 lanes only for exact CPlayer with nonzero source GoldenSword handle2b98; otherwise each lane independently stores f32(raw*f32(.01)). It stores HP subtraction, stores AP subtraction, tests live AP strictly<0, reloads stored AP for multiplication by f32(1.2), then adds stored HP before one f32 store. Local setters apply only the inherited maxHP upper clamp and direct AP write. Neither path adds Steam."
+    },
+    {
+      "id": "objective.alive-terminal-intents",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Native SetAlive/SetDead set/clear entity flags bit8 through SetFlags; this is separate from HP. Local Gold checks either team HP<=0, clamps red first when nonpositive else blue, clears alive and queues its constructor-owned ENpcBaseDeath44d000a with actual inflictor class info. Local Master HP<=0 clears alive, queues the same death type and calls its world-net report with both master HP values clamped to0 or truncated. These are receiver transitions/intents, not recovered server victory or full event-state playback."
+    },
+    {
+      "id": "objective.gold-sword-resolved-owner",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Gold terminal code resolves IsHaveMasterPlayer slot through named FieldInfo.GetPlayer. Only a nonnull resolved player triggers EGoldSword44d000b{mode1,slot}. SetGoldSwordModeForPlayer resolves that slot again, advances a protected counter, resets swords for nonnull status3 slots among20 players, then calls actual CPlayer AquireGoldSword before queuing the GoldSword event. Restore/Aquire write0/1 to handle2b98. This is a resolved player slot, not arbitrary browser credit. The normal even counter path is bounded; tamper/exception paths and complete player-table population are not replaced with host defaults."
+    },
+    {
+      "id": "objective.fear-reaction-kick-boundary",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The inherited complete typed bodies and concrete selectors establish type125 Right/Left selection after the earlier NoAnimation-gated damage event and terminal work, followed by final KickEntity. The base frozen38c8 gate does not apply here. Original zero Fear coefficients permit final zero-velocity replacement under the inherited finite movable-physics gate. The earlier radial kick is independent and must survive a rejected/unsupported receiver; subsequent variant0 effects may kick again. Objective current-state event routing, playback duration and host frame cadence remain separate."
+    }
+  ],
+  "nativePins": [
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdd290",
+      "bytes": 37,
+      "sha256": "39e3244a1d4491b0d0d0e4a1799a483deb12abd0ea1fad7d144a537de69feee1",
+      "meaning": "CNpcBase OnInitialize calls concrete virtual1e8"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3380",
+      "bytes": 580,
+      "sha256": "9a925b97cf090eb69145edae3431698b967507e25b63fbab7f6494588bdf20f1",
+      "meaning": "Gold concrete method table including initialization, pools and selector"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6e08",
+      "bytes": 580,
+      "sha256": "d7720f2e2097aeaebaea5fa2376e2f88b5862e2edc4fd35a68fc65252fe16627",
+      "meaning": "Master concrete method table including initialization, pools and selector"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x100060",
+      "bytes": 336,
+      "sha256": "10a1e3dd45c836cea67b46ab0a556739f860298a9b82215e5941d1096abac9c7",
+      "meaning": "Gold setup selects NPC index11 then level and SetStateData"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1146d0",
+      "bytes": 336,
+      "sha256": "1823f11380dd7eca84486133376ace27dec63614a3cb232361617790f35e036b",
+      "meaning": "Master setup selects NPC index10 then level and SetStateData"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe91b0",
+      "bytes": 428,
+      "sha256": "5a4edd2367b6df981ae35002111a35a97da0cb706b2696ad04e4c7e8c0266954",
+      "meaning": "SetStateData complete pool setup, numeric modes2/3/4 and concrete virtual setters"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdcc10",
+      "bytes": 40,
+      "sha256": "37f86bd9fb2c4eac5b006889d55701a78e207ac0ef77459722c38c22a4e17c9c",
+      "meaning": "GetLevel and GetNpcData concrete index/stride"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdcbe0",
+      "bytes": 13,
+      "sha256": "0f2226347ee1defd3ffb8dcb97d2c0a1ca2afa2e244c6e6e693867c77423238b",
+      "meaning": "SetMaxHP stores field7b0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1dd710",
+      "bytes": 6,
+      "sha256": "c46c135dd4c0fda5d66ae530ba044918120cccf3d516947564028825fe268173",
+      "meaning": "GetNpcSetupData singleton identity"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1dd540",
+      "bytes": 11,
+      "sha256": "aeb6bcf4837d741a812f506abaf357c7e94baa6129636cc9c634fb2a918c8db0",
+      "meaning": "NPC source loader receives same singleton"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x228d10",
+      "bytes": 1961,
+      "sha256": "6680627b4ca89597f17c1dd2f756f65d0c9a4e3212fdc380c4a033fa421cd0d5",
+      "meaning": "Complete Creatures.dat column grammar, protected AP1c/HP28 stores and row bounds"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf3010",
+      "bytes": 53,
+      "sha256": "dbb5ebffab447ab352784d0781475bfc17380fe201fb2ca0941a9b22c452e8f0",
+      "meaning": "Protected unsigned16 stat getter"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0b48",
+      "bytes": 8,
+      "sha256": "b396b5829704b6747f7976cbb613b952c9a7c21e2b1a476e2b3cd4cdd4ce720b",
+      "meaning": "Initialization reduction is double0.65"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xffb40",
+      "bytes": 53,
+      "sha256": "41c1fbc026cef9817ef53726d03e4df79179851fce49b547d304691ce823000d",
+      "meaning": "Gold default fields initialize both HP/AP buckets to0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xffd00",
+      "bytes": 29,
+      "sha256": "1ac37a37c59cef24b23c772d6b30a740ccd1de699328bb38cdd99eda0fafcfa4",
+      "meaning": "Gold virtual HP/AP getters sum the two team fields"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xffe20",
+      "bytes": 133,
+      "sha256": "256ddff483476ac25075e3c56c92b4661ed9595204d86572ce933097a09b2cc5",
+      "meaning": "Gold setters duplicate input into two buckets; HP compares old buckets to max"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x100d50",
+      "bytes": 104,
+      "sha256": "f50beef2041acabd16216ef4872e570d313e0ae64063c87fa04d2e3dba1eb921",
+      "meaning": "Gold constructor creates embedded ENpcBaseDeath at3918"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1021d0",
+      "bytes": 2084,
+      "sha256": "bc4c97daf7358381db8432804720c1c9619a2ae4969585014f4a62b0ff2e7f6c",
+      "meaning": "Complete Gold typed receiver, local team pools, terminal/sword order and final kick"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x116390",
+      "bytes": 2632,
+      "sha256": "46749d154c01952ef189f7356fd881ba2fc918cef70154241eb4afc7d3d04df8",
+      "meaning": "Complete Master typed receiver, actual inflictor flag, pool stores and death/report order"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe17c0",
+      "bytes": 239,
+      "sha256": "ceafd809b53ff6fc30542617846492424c58939fedfb02993be480284efd93ce",
+      "meaning": "IsHaveMasterPlayer exact CPlayer byte264 and other NPC branches"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1ddd50",
+      "bytes": 14,
+      "sha256": "7f1c65ceb837a497361db85ef13bac61b8290b91b7f733fdfb622daf50623053",
+      "meaning": "IsRedTeam(u8) accepts0..9"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1ddd80",
+      "bytes": 21,
+      "sha256": "291b80e1f8417731e4145e2346833cd17b265d5a8005598aeac939dada9f0cb8",
+      "meaning": "IsBlueTeam(u8) accepts10..19"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdc650",
+      "bytes": 35,
+      "sha256": "172b3e9d97cf7f93c9db2ffa360385a91c3a6d786c72cadf5069fcf772a7f364",
+      "meaning": "ENpcBaseDeath44d000a constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdc6a0",
+      "bytes": 32,
+      "sha256": "486ecf488b4657cf0eb1e1684e116a3a1527873bbcee951a385fb92591f7449a",
+      "meaning": "EGoldSword44d000b constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdc740",
+      "bytes": 32,
+      "sha256": "6741030c82d4229179ee838c0ef98dadb37926a60b0e0521c9e9f20e56795326",
+      "meaning": "ENpcHP44d000e constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe9a40",
+      "bytes": 151,
+      "sha256": "e8f8bd96a1d5a4ecbe31d78129b555f5a2e23c7c34bda67ad3202ac0d691dcca",
+      "meaning": "SetGoldSwordModeForPlayer resolves slot, resets holders and acquires actual player"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe9930",
+      "bytes": 262,
+      "sha256": "4403c6084d6c44892f99f0e622c40030eea6f4311b40bf0a87c3e3fe46bcc843",
+      "meaning": "ResetGoldSwordForAllPlayers normal counter gate and20 status3 player slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf2f90",
+      "bytes": 70,
+      "sha256": "d51bb7e5cab8b6b7b6eaf4faed145bb555704701a081c065a069b74595c13333",
+      "meaning": "Protected counter increment preceding reset"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x148dd0",
+      "bytes": 38,
+      "sha256": "34722a07e9cc0295cc9704b0ff12ee848a8b59b65cceff50747d6a73ef7f0bd7",
+      "meaning": "Actual CPlayer AquireGoldSword handle2b98=1"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x148e00",
+      "bytes": 38,
+      "sha256": "d2e955adad0db210d0332185c7e83ae4e81ebb2bd0f1a7a670ff246ee1880f7b",
+      "meaning": "Actual CPlayer RestoreGoldSword handle2b98=0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x103635",
+      "bytes": 135,
+      "sha256": "61ee03fa37b423a3972e3caabc4790fc1a1ebed5b0acbf32e15dfba9505ee347",
+      "meaning": "Gold renderer selects team bucket separately from aggregate GetHP"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xd010",
+      "bytes": 29,
+      "sha256": "676fa128f5c1ef40d27eb91255f7b7a23aa846c7a2e2c846f1bdda2a5731b50a",
+      "meaning": "SetAlive and SetDead independently set/clear flags bit8"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x11ff00",
+      "bytes": 10,
+      "sha256": "b994e2bd1bc262c5b463fca225534224134549b75fddcc1f700f38a59510b90e",
+      "meaning": "SetFlags stores entity flags10"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x194970",
+      "bytes": 14,
+      "sha256": "777ea7f3c52187132c9bf8274cc1b1fe5e93e0677ebb632b1762ad88d51a4bc9",
+      "meaning": "FieldInfo GetPlayer delegates through session singleton"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1095b0",
+      "bytes": 64,
+      "sha256": "2e03f5c2144be6147a0f7be24e449ceba3636ef614d1aec917ef98dd7eee6be3",
+      "meaning": "Player slot0..19 to entity ID and successful lookup output"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xc3530",
+      "bytes": 87,
+      "sha256": "46cbea01a2f99706f465308ed820e6e450f69ea319154f15adc3a63272131949",
+      "meaning": "Entity-ID lookup returns resolved pointer or0; collection callbacks outside this closure"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdcc50",
+      "bytes": 12,
+      "sha256": "631c01e8f6c1fff4536a5eec24330f598943b8dcb51f96f2aa029d0566fc195f",
+      "meaning": "CNpcBase GetFieldInfo forwards world-net virtual8; concrete runtime receiver is external"
+    }
+  ],
+  "liveJoins": [
+    {
+      "iatRva": "0x2b3abc",
+      "name": "?GetPlayer@FieldInfo@@QAEPAVCEntity@@E@Z",
+      "engineRva": "0x194970"
+    },
+    {
+      "iatRva": "0x2b3ac8",
+      "name": "?SetDead@CEntity@@QAEXXZ",
+      "engineRva": "0xd020"
+    },
+    {
+      "iatRva": "0x2b3aec",
+      "name": "?SetAlive@CEntity@@QAEXXZ",
+      "engineRva": "0xd010"
+    },
+    {
+      "iatRva": "0x2b3b08",
+      "name": "?GetMasterGolem@CSessionState@@QAEPAVCEntity@@W4ETeamClass@@@Z",
+      "engineRva": "0x1095f0"
+    },
+    {
+      "iatRva": "0x2b3a80",
+      "name": "?GetEntityClassInfo@CEntity@@QAE?AUEntityClassInfo@@XZ",
+      "engineRva": "0x11fb40"
+    },
+    {
+      "iatRva": "0x2b35b4",
+      "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+      "engineRva": "0xcfc0"
+    }
+  ],
+  "concreteBindings": {
+    "gold": {
+      "vtableRva": "0x2d3380",
+      "slots": {
+        "0x154": "0xdd950",
+        "0x158": "0xffd00",
+        "0x15c": "0xffe20",
+        "0x16c": "0xffe90",
+        "0x170": "0xffd10",
+        "0x1e8": "0x100060"
+      }
+    },
+    "master": {
+      "vtableRva": "0x2d6e08",
+      "slots": {
+        "0x154": "0xdd950",
+        "0x158": "0xecd00",
+        "0x15c": "0xecd30",
+        "0x16c": "0xe96b0",
+        "0x170": "0xecd80",
+        "0x1e8": "0x1146d0"
+      }
+    }
+  },
+  "initialization": {
+    "levelOne": {
+      "gold": {
+        "rawMaxHp": 900,
+        "rawMaxAp": 0
+      },
+      "master": {
+        "rawMaxHp": 550,
+        "rawMaxAp": 0
+      }
+    },
+    "modeReduction": {
+      "numericModes": [2, 3, 4],
+      "doubleFactor": 0.65,
+      "integerConversion": "truncate then low16"
+    },
+    "originalData": {
+      "archiveSha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16",
+      "archiveVersion": 258,
+      "payloadSha256": "de97e9aa6fa47792fe9de38770d77b55bb6bc308db9444d8a314d6681d554e3f",
+      "consumedBytes": 387750,
+      "rows": {
+        "master": {
+          "npcIndex": 10,
+          "maxHp": [550, 577, 604, 631, 658, 685, 712, 739, 766, 793, 820, 847, 874, 901, 928, 955, 982, 1009, 1036, 1063, 1090, 1117, 1144, 1171, 1198, 1225, 1252, 1279, 1306, 1333, 1360, 1387, 1414, 1441, 1468, 1495, 1522, 1549, 1576, 1603, 1630, 1657, 1684, 1711, 1738, 1765, 1792, 1819, 1846, 1873, 1900, 1927, 1954, 1981, 2008, 2035, 2062, 2089, 2116, 2143, 2170, 2197, 2224, 2251, 2278, 2305, 2332, 2359, 2386, 2413, 2440, 2467, 2494, 2521, 2548, 2575, 2602, 2629, 2656, 2683, 2710, 2737, 2764, 2791, 2818, 2845, 2872, 2899, 2926, 2953, 2980, 3007, 3034, 3061, 3088, 3115, 3142, 3169, 3196],
+          "maxAp": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        },
+        "gold": {
+          "npcIndex": 11,
+          "maxHp": [900, 945, 990, 1035, 1080, 1125, 1170, 1215, 1260, 1305, 1350, 1395, 1440, 1485, 1530, 1575, 1620, 1665, 1710, 1755, 1800, 1845, 1890, 1935, 1980, 2025, 2070, 2115, 2160, 2205, 2250, 2295, 2340, 2385, 2430, 2475, 2520, 2565, 2610, 2655, 2700, 2745, 2790, 2835, 2880, 2925, 2970, 3015, 3060, 3105, 3150, 3195, 3240, 3285, 3330, 3375, 3420, 3465, 3510, 3555, 3600, 3645, 3690, 3735, 3780, 3825, 3870, 3915, 3960, 4005, 4050, 4095, 4140, 4185, 4230, 4275, 4320, 4365, 4410, 4455, 4500, 4545, 4590, 4635, 4680, 4725, 4770, 4815, 4860, 4905, 4950, 4995, 5040, 5085, 5130, 5175, 5220, 5265, 5310],
+          "maxAp": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+        }
+      }
+    }
+  },
+  "limitations": ["Pure-static originals only; no original execution/emulation or original server behavior is claimed.", "Host must supply selected level, numeric mode, canonical owner slot, ownership bit and admission; no native assignment is inferred from a Web actor label.", "Normal protected storage, finite inputs and normal even GoldSword reset counter only; no universal FPU precision or tamper-state emulation claim.", "Data rows and typed local pool/event intents do not complete native objective event dispatch, animation clocks, sound/hit effects, CP delivery, death animation or network results.", "The Web single selected-team bar and match outcome/respawn policy remain explicit adapters; aggregate GetHP is a different native accessor.", "GetFieldInfo forwards runtime world-net virtual8; concrete runtime instance binding, source table lookup pointer callbacks and every live player-table writer are not replaced; the host must explicitly resolve the actual inflictor/master-player slot."]
+}

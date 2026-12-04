@@ -1,0 +1,808 @@
+{
+  "schema": "RAKION_WLD_WORLD_RENDER_V1",
+  "generator": "tools/build_world_render_passes.py",
+  "worldKey": "stageh",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/stageh/stageh.wld",
+    "bytes": 253486,
+    "sha256": "b6a938639409ea2dd52b1215baac9f11fb95c06dab216d96aa956ea6e7fb9ccb"
+  },
+  "level": {
+    "url": "/assets/models/stageh_current.glb",
+    "bytes": 1660008,
+    "sha256": "c50d0b3bda4ee5a2698ce6bdf533d45bda0e9f91086f7e503ab8ed9959e98859",
+    "triangles": 380,
+    "identityAttribute": "_RAKION_SHAL_ID",
+    "identityComponents": ["brush", "mip", "sector", "polygon"]
+  },
+  "worldState": {
+    "chunk": "WSTA",
+    "version": 9,
+    "byteOffset": 140880,
+    "colBackground": "0xff000000",
+    "nextEntityId": 349,
+    "backgroundViewerId": 17,
+    "colBackgroundRgb": [255, 0, 0],
+    "colBackgroundNote": "Serious COLOR 0xRRGGBBAA. With a background viewer the far sentinel is a dummy polygon (RSRemoveDummyPolygons drops it) so it is not drawn; without one RenderSceneBackground fills the view with it."
+  },
+  "backgroundViewer": {
+    "entityId": 17,
+    "entityClass": "Classes/BackgroundViewer.ecl",
+    "source": "WSTA/BGVW entity id + ENs2 CPlacement3D",
+    "positionNative": [-92.0, -28.0, 100.0],
+    "anglesDegrees": [0.0, 0.0, 0.0]
+  },
+  "background": {
+    "entityFlag": "ENF_BACKGROUND (1<<9)",
+    "brushes": [
+      {
+        "brushIndex": 2,
+        "entityId": 16,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000602",
+        "zoning": true,
+        "renderedPolygons": 6,
+        "renderedTriangles": 12,
+        "textures": {
+          "Frame0001.tex": 1,
+          "Frame0002.tex": 1,
+          "Frame0003.tex": 1,
+          "Frame0004.tex": 1,
+          "Frame0005.tex": 2
+        }
+      }
+    ],
+    "models": [],
+    "lightEntityIds": [18],
+    "triangles": 12,
+    "groups": [
+      {
+        "style": {
+          "texture": "Frame0001.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [2, 1, 0, 2]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "Frame0002.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [2, 1, 0, 5]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "Frame0003.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [2, 1, 0, 4]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "Frame0004.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [2, 1, 0, 3]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "Frame0005.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [65536, 65536],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [2, 1, 0, 0],
+          [2, 1, 0, 1]
+        ],
+        "triangles": 4
+      }
+    ],
+    "layerTextures": [],
+    "overlays": []
+  },
+  "engineHidden": {
+    "rule": "BPOF_INVISIBLE | BPOF_OCCLUDER | (BPOF_PORTAL without BPOF_TRANSLUCENT/BPOF_TRANSPARENT)",
+    "triangles": 0,
+    "groups": []
+  },
+  "fullBright": {
+    "rule": "BPOF_FULLBRIGHT outside background brushes: no shadow map (RenCache.cpp:624), texture x layer colour",
+    "triangles": 72,
+    "groups": [
+      {
+        "style": {
+          "texture": "STH_wall1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x6c6d50ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [1, 1, 0, 5],
+          [3, 1, 0, 5],
+          [4, 1, 0, 5],
+          [5, 1, 0, 5],
+          [6, 1, 0, 5],
+          [7, 1, 0, 5]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "STH_wall1.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x78755aff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [1, 1, 0, 3],
+          [3, 1, 0, 3],
+          [4, 1, 0, 3],
+          [5, 1, 0, 3],
+          [6, 1, 0, 3],
+          [7, 1, 0, 3]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x3f4033ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [3, 1, 0, 1]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x414029ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [1, 1, 0, 0],
+          [3, 1, 0, 0],
+          [4, 1, 0, 0],
+          [5, 1, 0, 0],
+          [6, 1, 0, 0],
+          [7, 1, 0, 0]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x505542ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [1, 1, 0, 1],
+          [4, 1, 0, 1],
+          [5, 1, 0, 1],
+          [6, 1, 0, 1],
+          [7, 1, 0, 1]
+        ],
+        "triangles": 10
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x78674eff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [1, 1, 0, 4],
+          [6, 1, 0, 4]
+        ],
+        "triangles": 4
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x948967ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [3, 1, 0, 2]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xb5baa7ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [4, 1, 0, 4]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xb8bb9fff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [3, 1, 0, 4]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xbdaa77ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [1, 1, 0, 2],
+          [4, 1, 0, 2],
+          [5, 1, 0, 2],
+          [7, 1, 0, 2]
+        ],
+        "triangles": 8
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xcfc7a0ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [5, 1, 0, 4]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xd0cebbff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [7, 1, 0, 4]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xecead2ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [6, 1, 0, 2]
+        ],
+        "triangles": 2
+      }
+    ]
+  },
+  "translucentPortals": {
+    "rule": "BPOF_PORTAL + BPOF_TRANSLUCENT with a Blend/Add base layer: drawn in the translucent pass (RenCache.cpp MakeScreenPolygon BPOF_RENDERTRANSLUCENT) with the layer alpha/add",
+    "triangles": 0,
+    "groups": []
+  },
+  "scrolling": {
+    "rule": "lit polygons whose base layer has bpt_ubScroll != 0 (wo_attTextureTransformations, CWorldBase_OnWorldRender entitiesmp 0x1D8580)",
+    "triangles": 0,
+    "groups": []
+  },
+  "propTranslucentSurfaces": {
+    "rule": "SKA surfaces with Shaders/Translucent.sha: lit, SRC_ALPHA/INV_SRC_ALPHA blend, depth test, no depth write (SE1 Shaders/Translucent.cpp); the props GLB alpha-tests them",
+    "models": []
+  },
+  "animatedTextures": {
+    "rule": "base textures with td_ctFrames > 1 play their first CAnimData animation (frame sequence, seconds per frame) on every polygon that uses them; the level GLB embeds frame 0 only",
+    "textures": []
+  },
+  "detailLayers": {
+    "rule": "texture layers 1/2 of lit main-pass polygons: drawn after layer 0 and before the shadow map (DrawPort_RenderScene.cpp RSRenderGroupInternal GF_TX1/GF_TX2 before GF_SHD), each with its own CMappingDefinition (uv = row . [x,y,z,1] over the exact texture mex), bpt_colColor and blending (Shade = 2*src*dst, Blend = src alpha, Add, Opaque) evaluated on 8-bit values",
+    "textures": [
+      {
+        "url": "/assets/stages/layers/levels_draco_dragon_floor04.png",
+        "source": "TexturesSV/Levels/draco/dragon_floor04.tex",
+        "sourceSha256": "259ec4bc8bb855d449a570923a4ca334c0cbe44729877af7cfa0848dcaba48ec",
+        "pngSha256": "7aad85de878941b321cbe697752a16cba146558d83192ba0eb58d0eac8f2cd30",
+        "width": 256,
+        "height": 256,
+        "mex": [262144, 262144],
+        "hasAlpha": false
+      }
+    ],
+    "triangles": 22,
+    "skippedTriangles": {},
+    "polygons": [
+      {
+        "identity": [0, 1, 5, 34],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00186418, 0.0, -0.00186418, -0.04980479],
+              [0.0018641799, 0.0, -0.0018641809, 0.4980458]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 35],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00186418, 0.0, -0.00186418, -0.04980479],
+              [0.0018641799, 0.0, -0.0018641809, 0.4980458]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 36],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00186418, 0.0, -0.00186418, -0.04980479],
+              [0.0018641799, 0.0, -0.0018641809, 0.4980458]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 37],
+        "triangles": 10,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00186418, 0.0, -0.00186418, -0.04980479],
+              [0.0018641799, 0.0, -0.0018641809, 0.4980458]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 5, 38],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor04.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00186418, 0.0, -0.00186418, -0.04980479],
+              [0.0018641799, 0.0, -0.0018641809, 0.4980458]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "faceForward": {
+    "rule": "MDAT V010 md_Flags (u32 after 'MDATV010', Model.cpp CModelData::Read_t): MF_HALF_FACE_FORWARD (1<<3) keeps the model Y axis and turns it to the viewer; MF_FACE_FORWARD (1<<0) aligns the model with the view axes keeping only its banking (RenderModel.cpp PrepareView)",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Mdl/fire/001.mdl",
+        "sha256": "dabdfa75d46515412cc7100b586421044a92f9eba70c460fbf3cbf5429638c37",
+        "mdFlags": "0x00000019",
+        "mode": "half",
+        "entities": [158, 159, 160, 161, 231, 234, 237, 240, 243, 246, 249, 252, 329]
+      }
+    ]
+  },
+  "litColor": {
+    "rule": "lit main-pass polygons (not full-bright/translucent/scrolling) whose opaque/shade base layer colour is not white: texture x bpt_colColor (RenCache.cpp SetOneTextureParameters spo_acolColors[0], DrawPort_RenderScene.cpp RSSetTextureColors); scrolling and translucent polygons apply the colour of their own style",
+    "triangles": 28,
+    "groups": [
+      {
+        "style": {
+          "texture": "A4_badac2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x99acbbff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [1024, 1024],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 0, 3],
+          [0, 1, 0, 4],
+          [0, 1, 0, 5],
+          [0, 1, 0, 6],
+          [0, 1, 0, 7],
+          [0, 1, 0, 8],
+          [0, 1, 0, 9],
+          [0, 1, 0, 10]
+        ],
+        "triangles": 12
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x868686ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 5, 51]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0x8b8b8bff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 5, 46]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xa2a2a2ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 5, 41]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xa4a4a4ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 5, 56]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "STH_wall2.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xbebebeff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [256, 512],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 0, 11],
+          [0, 1, 0, 13],
+          [0, 1, 0, 15],
+          [0, 1, 0, 17]
+        ],
+        "triangles": 8
+      }
+    ]
+  },
+  "alphaKey": {
+    "rule": "only BPOF_TRANSPARENT polygons alpha-test their texture (RenCache.cpp:676 SPOF_TRANSPARENT -> GF_KEY -> gfxEnableAlphaTest, DrawPort_RenderScene.cpp:465/1597); the level GLB alpha-tests every polygon of an alpha texture (MASK), so the other lit polygons of those materials are drawn without the test",
+    "transparentPolygons": [],
+    "transparentTriangles": 0,
+    "opaqueTriangles": 0,
+    "opaqueTextures": {},
+    "keptBlendBaseLayerTriangles": {
+      "STH_wall1.tex": 32
+    },
+    "keptBlendBaseLayerPolygons": [
+      [0, 1, 5, 13],
+      [0, 1, 5, 19],
+      [0, 1, 5, 25],
+      [0, 1, 5, 31]
+    ],
+    "keptBlendBaseLayerNote": "base layers with Blend/Add blending keep the GLB alpha test: the engine blends them in the opaque span-buffer pass (not reproduced)"
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed: Serious Engine Render.cpp background projection + ENF_BACKGROUND",
+    "backgroundEntitiesAndViewer": "source-backed: decoded WSTA/BGVW, ENT4 en_ulFlags, ENs2 placement",
+    "engineHiddenRule": "source-backed: RenCache.cpp portal/invisible handling (same rule as wld_build_glb --cull-engine-hidden)",
+    "fullBrightRule": "source-backed: RenCache.cpp:624 no shadow map for BPOF_FULLBRIGHT",
+    "layerColorAndBlend": "source-backed for blend 0-3 (Brush.h BPT_BLEND_*); rows >= 4 named from public WorldBase.es only",
+    "textureScroll": "applied: offsets 1-7/37-45 and rotations 17-25/27-35 byte-verified in CWorldBase_OnWorldRender (entitiesmp 0x1D8580; 17/18 are 0.25/0.5 deg/s in build 1026); water 11-15 follow the public WorldBase.es",
+    "extraTextureLayers": "background polygons: source-backed layer UV (CMappingDefinition + mex) and blend 1/3 (Shade = 2*src*dst, Add); other polygons: only the GLB base layer"
+  }
+}

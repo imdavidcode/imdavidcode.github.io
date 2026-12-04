@@ -1,0 +1,861 @@
+{
+  "schema": "rakion-player-damage-lanes-native-evidence",
+  "schemaVersion": 1,
+  "sourceBuild": 1026,
+  "generator": "tools/verify_player_damage_lanes_native.py",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "entitiesmp": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "decodedCodeSha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+    },
+    "engine": {
+      "path": "app/Bin/engine.dll",
+      "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+      "decodedCodeSha256": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    }
+  },
+  "prerequisite": {
+    "generator": "tools/verify_potion_steam_native.py",
+    "sha256": "79605854142660b7fe60d441721b5a60fe27a64dad2cc717e85112a4f0b34bf4",
+    "claims": ["potion.steam-player-inflictor-consumer", "potion.steam-player-lane-preparation", "potion.steam-player-admitted-event-transfer"],
+    "nativePinCount": 7
+  },
+  "summary": {
+    "total": 6,
+    "proven": 6,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "player.damage-ordinary-and-raw-guard-lanes",
+      "claim": "The inherited exact-CPlayer Steam preparation remains unchanged. ReceiveDamage_OnGuard reads unsigned16 DamageInfo words +6/+8, converts each to float32 and, only on its permitted pool path, passes those raw guard lanes to WorkReduce. The ordinary admitted EPlayerDamage path passes its separately prepared +10/+14 lanes. The guard path does not use the prepared Defense/Power User/Steam/form products; ReceiveDamage has already computed those products and may already have sampled Defense before selecting guard.",
+      "status": "proven"
+    },
+    {
+      "id": "player.damage-power-user-account-join",
+      "claim": "The preparation gate reads the global _pRakionWorldNet GetAccountInfo result, whose protected handle +2d84 is written by live AccountInfo_s::SetPowerUser. A nonzero decoded value applies float32 1.0019999742507935 to the already stored float32 Defense factor, with no intervening float32 store before multiplying the raw HP/AP words. This is the current client account flag, not a proved per-target or per-attacker remote-account lookup.",
+      "status": "proven"
+    },
+    {
+      "id": "player.damage-pool-accessor-order",
+      "claim": "The CPlayer constructor vtable resolves WorkReduce calls to the actual HP/AP getters, reducers and setters. WorkReduce first halves both supplied float32 lanes when +2be8 is nonnull, then ReduceAP, then ReduceHP. Each reducer stores its subtraction as float32. SetAP upper-clamps to maxAP but retains negatives; SetHP clamps to zero/maxHP. Strictly negative AP causes a second HP reduction by float32(AP * float32(-1.2)), followed by SetAP(0). AP equality zero skips that overflow branch. Maxima are target fields +b84/+b88. The final Send_HP_AP call is identified but its transport effects are outside this arithmetic claim.",
+      "status": "proven"
+    },
+    {
+      "id": "player.damage-passive-pointer-lifetime",
+      "claim": "CPlayer initializes +2be8 to null. The live EPassiveCreate event191001e dispatches to1645a3: an existing passive gets its timeGetTime timestamp reset; otherwise the player creates component19110 (EFNMClasses/Passive.ecl), stores the entity reference at+2be8 and initializes ESpawnPassive with duration float32(10). The passive spawn records the resolved player and duration; its elapsed unsigned milliseconds * double(.001) strictly greater than duration sends an end event. The end handler clears that player pointer before destruction. The halving consumer tests pointer presence alone; this does not identify every event producer, guarantee scheduler timing or label the opaque EPassiveType values.",
+      "status": "proven"
+    },
+    {
+      "id": "player.damage-defense-effect-collection",
+      "claim": "CPlayerWeapons::Init allocates a13-slot effect pointer array. Its load loop resolves each equipped item to ItemInfo+638 script filename: failed LoadLua yields null; successful loads use the factory which creates Trail for slot0 and Emitter for slot3, null otherwise. Defense iterates the stored count, skips null pointers and sums virtual+1ac with a float32 store after every addition. Both concrete vtables bind that virtual to the +3e8/+3ec min/max range getter. Base defaults zero both values. The original Trail Lua reader writes DefenseMin/DefenseMax; four source helmet scripts explicitly set2/4. This proves a nonzero possible Defense dependency and zero for an all-null array, not that every Web loadout has zero Defense or that the entire Lua interpreter/item activation is reproduced.",
+      "status": "proven"
+    },
+    {
+      "id": "player.damage-defense-random-range",
+      "claim": "The shared native range helper stores float32(max-min). Equality zero returns zero, even for equal nonzero endpoints. Otherwise it calls imported rand, truncates delta * float32(1000), takes the signed remainder, multiplies by double(.001), then adds min. Defense accumulation supplies the subsequent float32 store. The arithmetic is bounded to finite ordered endpoints and a positive in-range divisor; RNG sequence and arbitrary Lua values are not reproduced.",
+      "status": "proven"
+    }
+  ],
+  "nativePins": [
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x14fea0",
+      "bytes": 326,
+      "sha256": "7f9f7a40567457ca7274985ada5c37dff847f6e0a4e5b9d28344f1dcee4b3dd9",
+      "meaning": "Guard frame: raw DamageInfo u16 +6/+8, local/remote gates, WorkReduce handoff"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x150770",
+      "bytes": 1384,
+      "sha256": "9034439ea5fc27e15e526e113033c354621780ea5288b7c8759e70eca6b920d1",
+      "meaning": "ApplyReceiveDamage frame and gated prepared HP/AP handoff to WorkReduce"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x147140",
+      "bytes": 147,
+      "sha256": "b7260285d84c73fc2e2084dd661f5a8127068ad3041861cad8f60dd5276974e9",
+      "meaning": "Complete WorkReduce: passive pointer half, AP then HP, strict negative AP overflow, send"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x130950",
+      "bytes": 33,
+      "sha256": "741b5d8b66e6f20289020fd368a72f1fd9ed8594187e3fa92e4b443ab665cfc4",
+      "meaning": "ReduceHP float32 subtraction and SetHP virtual"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1309b0",
+      "bytes": 33,
+      "sha256": "6a116b32016e5e8d15346f9fe825afe70ea7cbe6f5f82ec7c115598cba3bbbcb",
+      "meaning": "ReduceAP float32 subtraction and SetAP virtual"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x140e70",
+      "bytes": 37,
+      "sha256": "f2f688a70d2bb33ffe7a59181b7c7d4256d23febdd3e2250e1686445b5cb6fd5",
+      "meaning": "GetHP normal protected read"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x140ea0",
+      "bytes": 158,
+      "sha256": "6426cf96f8f5a0832db7c8a0d41e165646459da64eaf588bedcdf006f69c3362",
+      "meaning": "SetHP writes then clamps zero/maxHP then writes"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x140f40",
+      "bytes": 131,
+      "sha256": "0e3b08e56de6715e4622d1a08b8676123e8733dacc0a1fde962ae35eb571f4da",
+      "meaning": "SetAP writes then upper clamps maxAP then writes; negatives retained"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x140fd0",
+      "bytes": 37,
+      "sha256": "d7520d2a8dd124ecd352bc02789f2b4577b722c964c0f1c29f3cc79f20247de7",
+      "meaning": "GetAP normal protected read"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x130ad0",
+      "bytes": 7,
+      "sha256": "c31c0dab7813e7ca29c8520a4bee1fceb986712fbd55f83b371695e14256b73d",
+      "meaning": "GetMaxHP reads target+b84"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x130ae0",
+      "bytes": 7,
+      "sha256": "c11799359d85651b1b7970bab645036552a313e52367238473fa094326663f77",
+      "meaning": "GetMaxAP reads target+b88"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19370",
+      "bytes": 171,
+      "sha256": "211ff935fa3c6c17f926df37729b8a95aa43238d2ce31084a1ba110207e2a332",
+      "meaning": "Protected writer XOR-encodes supplied dwords and updates checksums"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x158db0",
+      "bytes": 3256,
+      "sha256": "d124629ae482d48200515d898e6d18e86ba2748ef186a1f8918f424129acc3cb",
+      "meaning": "CPlayer constructor final vtable identity and zero initialization through passive pointer"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2ddb8c",
+      "bytes": 40,
+      "sha256": "9b1de80c9549ba109b2df8f66dc259e0ac37f0000a1f02ac931338f09140745b",
+      "meaning": "CPlayer concrete HP/AP accessor virtual bindings"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x194dd0",
+      "bytes": 4,
+      "sha256": "bf9a4d01d1b8c2260962ee739fe4b6a547d3450d9b40041673ef71f673ba9bf7",
+      "meaning": "Live GetAccountInfo returns world-net object+0c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x195140",
+      "bytes": 37,
+      "sha256": "aee873047428d2e945ca170b3a437ece5925dcccee71248c787a88050b9cf383",
+      "meaning": "Live SetPowerUser writes AccountInfo protected handle+2d84"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xc560",
+      "bytes": 171,
+      "sha256": "6a5acab6663adc3c4b1f06993dd89ac0abc3aadd6e10411f880538e83e4e7799",
+      "meaning": "Engine protected writer used by SetPowerUser"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x178250",
+      "bytes": 128,
+      "sha256": "f077409e2a048f01732dcca8d4b357476e6999ead7c868cacce18c630e8dff79",
+      "meaning": "Defense sums nonnull effect virtual1ac results with float32 per-add stores"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x17d5d0",
+      "bytes": 3,
+      "sha256": "19d200194d49b34530548575f37a1bb4203ee60f18d42f0084e86b7a8c899faa",
+      "meaning": "Collection count getter"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1cba50",
+      "bytes": 20,
+      "sha256": "ea8a3a060bfc151e835eda8bb516f8effb78ecf7ee38ed8f3fd5eb36e828fea5",
+      "meaning": "Effect Defense getter forwards min/max3e8/3ec"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1cbb50",
+      "bytes": 485,
+      "sha256": "85e3e8d902b2fc140a0547cf803256634fab462d84fcd27d206141afedd42713",
+      "meaning": "Base effect defaults set DefenseMin and DefenseMax to zero"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x17ae20",
+      "bytes": 220,
+      "sha256": "f1a5cf877216f5adf977f0e9f1c1314efac6e9f82e82c3c41dde02c9b57f7975",
+      "meaning": "Weapon Init allocates13 effects, creates kit and invokes effect loading"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x177ff0",
+      "bytes": 197,
+      "sha256": "99e7fd0685cdce0e7ee3a41cfdface2b7ce23269c9508346e4bff1c9c8000427",
+      "meaning": "Selected equipped slot id resolves ItemInfo+638 script filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x178170",
+      "bytes": 84,
+      "sha256": "99fb66f9ad45413b38e762cfb5db1ef42ae7a9060516cbe583f29f688fcafe26",
+      "meaning": "Thirteen slot loads: failed LoadLua writes null, success uses kit factory"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e8a44",
+      "bytes": 4,
+      "sha256": "f19ffb7a0d614f88e40d362556cbd63b77afb813f471e698bc2ee45fe22c956d",
+      "meaning": "Trail concrete Defense virtual"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e835c",
+      "bytes": 4,
+      "sha256": "f19ffb7a0d614f88e40d362556cbd63b77afb813f471e698bc2ee45fe22c956d",
+      "meaning": "Emitter concrete Defense virtual"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e8650",
+      "bytes": 23,
+      "sha256": "b6138147848ba48f0b52329aadad89c785c56d446070e0ae849b165b0658870b",
+      "meaning": "DefenseMax and DefenseMin Lua keys"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2baf80",
+      "bytes": 4,
+      "sha256": "07883481b5c147464597d44401db095d88c2a6b049fbbcd7b278de98a5ceeb71",
+      "meaning": "Random quantization float32 1000"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b9fa8",
+      "bytes": 8,
+      "sha256": "cb529eddce2ef8826d77d57b8acb0f1b648ed6a4b1b5358696939aab6ee2b17c",
+      "meaning": "Random/passive milliseconds double .001"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dd478",
+      "bytes": 4,
+      "sha256": "7d5fc27d6a09575bb4184c2732a6d10814119378df59019d7836f2bdf0457220",
+      "meaning": "Player AP overflow float32 -1.2"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b49d0",
+      "bytes": 4,
+      "sha256": "d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57",
+      "meaning": "Half factor float32 .5"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x134e10",
+      "bytes": 32,
+      "sha256": "83575f8aa4a62c340728de4c8f25b5f75ccbb083fe38efd2671fdec2b0fa04c3",
+      "meaning": "Live EPassiveCreate constructor event191001e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x163420",
+      "bytes": 66,
+      "sha256": "54961de1416cd253506c68f589a24ca30ae6ae91560f99d5599ec36e172f01c7",
+      "meaning": "Main event frame and event-id root dispatch"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1637e9",
+      "bytes": 38,
+      "sha256": "4be1cc25801d89e2b0eefa8e383145f99521e681681a96c8ec6583d612b13175",
+      "meaning": "Main event indexed dispatch from event1910015"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x164d18",
+      "bytes": 4,
+      "sha256": "b91f3b133048b553fc9bc62a45abd72ede347040355db600eec3ba17031ea85c",
+      "meaning": "EPassiveCreate dispatch table entry targets1645a3"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1645a3",
+      "bytes": 258,
+      "sha256": "4fcb72405dd481da424af376ab1cdde738f8a8a31373fbddffdfd7f0f90056a5",
+      "meaning": "Refresh existing passive or create/init owned passive with10-second spawn event"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12dd60",
+      "bytes": 41,
+      "sha256": "f543510867b8bec60d7be3de9e0a348fac80b3665b3c703d69bd99383dbcdbe8",
+      "meaning": "ESpawnPassive constructor and event4210000"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12da90",
+      "bytes": 37,
+      "sha256": "3d6a3ea68d6e877d5332e4ad86b98bac47f35b9502a26715e42e13e3624aae11",
+      "meaning": "Passive refresh timestamp and animation values"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12ddf0",
+      "bytes": 138,
+      "sha256": "612d118e496ffad0819e6548b342e713afb9145e2ccf9bf338d1f634e07bcc32",
+      "meaning": "Passive elapsed milliseconds strictly greater than duration sends end event"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12de80",
+      "bytes": 147,
+      "sha256": "47a3988bc940bb82eee06d165da43ce50611c7380732a84fbc2f4d02ffa9d221",
+      "meaning": "Passive end clears player+2be8 then Destroy/Return"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12dfe0",
+      "bytes": 377,
+      "sha256": "cbe4cb055a43f1187426e9b07b64a9856b4ab99bd27a0a1f6fcd5fc8b3521c99",
+      "meaning": "Passive spawn copies owner, duration and type then starts wait state"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12dcc0",
+      "bytes": 125,
+      "sha256": "4da9e5fe85e5f9f904122cb5982a9fb2a3dd8db2372b4378297e1d1670b715e4",
+      "meaning": "Passive wait handler event6 routes to end state4210002"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12df80",
+      "bytes": 89,
+      "sha256": "f8dc28fb79bdb27d0d02eabb2f8edc2a0d4bed5f0ae740f4d2e6771c3e23e921",
+      "meaning": "Passive allocator calls concrete constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12e9d0",
+      "bytes": 94,
+      "sha256": "59f49cb69e45213efd58a34d0b328a0a8b3c754b71909c31ee8df163cd34868d",
+      "meaning": "Passive constructor installs final vtable"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29e3d5",
+      "bytes": 30,
+      "sha256": "05f92913bab1660ab252dd79c4eeceafbbb5e1d82e29755f0d46009d1fdd5cae",
+      "meaning": "Player component19110 binds original Passive class filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2de07c",
+      "bytes": 23,
+      "sha256": "8080c6d6a4d49086a52827f92367828ee6f7dd361e8943a94507fcb8102b79c1",
+      "meaning": "Passive EFNM filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38d2f0",
+      "bytes": 120,
+      "sha256": "70927f15c591d8e17950c31a7f58b513df4d7ab40a0a526f14971c543c4ac8be",
+      "meaning": "Passive event/factory/class descriptor ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1cdea0",
+      "bytes": 35,
+      "sha256": "ab3dbf268a18142b70043071370fe8878d91f8153a5089a63b94759fc9530e62",
+      "meaning": "kit factory selects only index0 Trail and index3 Emitter"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1cda80",
+      "bytes": 1053,
+      "sha256": "750dfe14a079d28459086fa4452e44b6b413ab14009edb36ae2d2e52083a727e",
+      "meaning": "Trail component42b01 creation and Lua configuration"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1cd0c0",
+      "bytes": 2483,
+      "sha256": "f0b7e47e1045c1fa3623db9c653d3876c07cd34c9a17082671a4e94223c43b91",
+      "meaning": "Emitter component42b06 creation and AttackMin/AttackMax stores"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1cb9c0",
+      "bytes": 93,
+      "sha256": "449d9f0c27c59921547f748b67cb97dc87186f421240f16c4d26244371bec36c",
+      "meaning": "weapon effect Attack range arithmetic and imported rand"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x251144",
+      "bytes": 117,
+      "sha256": "5333b186c02836974c6f792303aeb2c00d856316b93ccbbe65f51def6ae661b4",
+      "meaning": "shared x87 integer conversion helper, finite in-range truncation"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x2a9ba5",
+      "bytes": 25,
+      "sha256": "332744feca317a42fdd9f26449f921b65aaef8aa88275a678dc9cab141c6ff44",
+      "meaning": "Trail component construction joins42b01 to class filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x2a9c39",
+      "bytes": 30,
+      "sha256": "02d6f012c200133a54b6c33f7477ef98b33ae72cbb482e075681e6232220dfc2",
+      "meaning": "Emitter component construction joins42b06 to class filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1cfef0",
+      "bytes": 72,
+      "sha256": "68fbf531fd5d6c3de27ecc1767bcd1a653a47dffdf5d3ca09b6854c6912ce9fa",
+      "meaning": "weapon-effect allocator or concrete constructor through successful return"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1cff50",
+      "bytes": 137,
+      "sha256": "3181b8ad02b253fa3e0faaa70f14df4fc6f4795fd7cda0afe4cdf89ce123f98b",
+      "meaning": "weapon-effect allocator or concrete constructor through successful return"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1cc510",
+      "bytes": 72,
+      "sha256": "96c500de47c0f34809fd0c48e073f15a386191ab1ae5b43912ed3ed9db578bf1",
+      "meaning": "weapon-effect allocator or concrete constructor through successful return"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1ccc30",
+      "bytes": 88,
+      "sha256": "85d0e7ded86684edd9fd7113e067c10e7ae9505a096f1057c0cda009ac237e5b",
+      "meaning": "weapon-effect allocator or concrete constructor through successful return"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x391b98",
+      "bytes": 52,
+      "sha256": "c27cfe017c34e3cda297008ba30457843059fed6e01f9f7ebc9a66581b82a677",
+      "meaning": "live weapon-effect class descriptor and component/constructor ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x391a18",
+      "bytes": 52,
+      "sha256": "6185c62af3b9e9a7a844e7e87c91d9f7157ccb0c96b0c605e3e78fc32e8ab9f1",
+      "meaning": "live weapon-effect class descriptor and component/constructor ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x391a98",
+      "bytes": 52,
+      "sha256": "9d94ae643574cda324c43313c5b3cc01dde180f96b64c9184582028ce416f5d5",
+      "meaning": "live weapon-effect class descriptor and component/constructor ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2df47c",
+      "bytes": 36,
+      "sha256": "5ddc85e3c9da1ff9c99a31ebee3d142cd79f99382e39471faa4a9506a37bc0a0",
+      "meaning": "Trail EFNM class filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2df4a0",
+      "bytes": 38,
+      "sha256": "761fe8a787e27c8313f8d7e122fd56a786746f498b8a91b99cd12952d57ccf9c",
+      "meaning": "Emitter EFNM class filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1356d0",
+      "bytes": 7,
+      "sha256": "2a0fa10391d2ab5e04cb59c5090b3d93efbc5521ed51c2d488c54e19e528f8e6",
+      "meaning": "GetPlayerWeapons resolves target-owned field494"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x6ee0",
+      "bytes": 33,
+      "sha256": "4e481ab1c276ab1a613325f287f8308e5551a65722a87dc540b9911f4635dcbf",
+      "meaning": "Entity reference assignment writes the supplied pointer with Add/RemReference"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b9fb0",
+      "bytes": 8,
+      "sha256": "b0146a2c44e947d9076accc6ef3b65420f6d987b11eada5ce88ba6f24f2ad9ca",
+      "meaning": "Double2^32 correction makes elapsed timeGetTime delta unsigned"
+    }
+  ],
+  "liveExports": [
+    {
+      "module": "entitiesmp",
+      "name": "?WorkReduce_HP_AP@CPlayer@@QAEXMM@Z",
+      "rva": "0x147140"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?ReceiveDamage_OnGuard@CPlayer@@QAEXPBUDamageInfo@@PAVCEntity@@@Z",
+      "rva": "0x14fea0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "??0CPlayer@@QAE@XZ",
+      "rva": "0x158db0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "??0EPassiveCreate@@QAE@XZ",
+      "rva": "0x134e10"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "CPassive_DLLClass",
+      "rva": "0x38d330"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?SetDefaultProperties@CWeaponEffectBase@@UAEXXZ",
+      "rva": "0x1cbb50"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?ItemProperty@CPlayerWeapons@@QAE?AVCTString@@H@Z",
+      "rva": "0x177ff0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?Init@CPlayerWeapons@@QAEXXZ",
+      "rva": "0x17ae20"
+    },
+    {
+      "module": "engine",
+      "name": "?SetPowerUser@AccountInfo_s@@QAEXH@Z",
+      "rva": "0x195140"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?GetMaxHP@CPlayer@@UAEMXZ",
+      "rva": "0x130ad0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?GetHP@CPlayer@@UAEMXZ",
+      "rva": "0x140e70"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?SetHP@CPlayer@@UAEXM@Z",
+      "rva": "0x140ea0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?ReduceHP@CPlayer@@UAEXM@Z",
+      "rva": "0x130950"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?GetMaxAP@CPlayer@@UAEMXZ",
+      "rva": "0x130ae0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?SetAP@CPlayer@@UAEXM@Z",
+      "rva": "0x140f40"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?GetAP@CPlayer@@UAEMXZ",
+      "rva": "0x140fd0"
+    },
+    {
+      "module": "entitiesmp",
+      "name": "?ReduceAP@CPlayer@@UAEXM@Z",
+      "rva": "0x1309b0"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b3c20",
+      "module": "Engine.dll",
+      "name": "?GetAccountInfo@IScavengerWorldNet@@QAEPAUAccountInfo_s@@XZ",
+      "liveExportRva": "0x194dd0"
+    },
+    {
+      "iatRva": "0x2b3634",
+      "module": "Engine.dll",
+      "name": "?_pRakionWorldNet@@3PAVIScavengerWorldNet@@A",
+      "liveExportRva": "0x36f260"
+    },
+    {
+      "iatRva": "0x2b4280",
+      "module": "WINMM.dll",
+      "name": "timeGetTime",
+      "liveExportRva": null
+    },
+    {
+      "iatRva": "0x2b422c",
+      "module": "MSVCR71.dll",
+      "name": "rand",
+      "liveExportRva": null
+    },
+    {
+      "iatRva": "0x2b3330",
+      "module": "Engine.dll",
+      "name": "?CreateEntity@CEntity@@QAEPAV1@ABVCPlacement3D@@JKH@Z",
+      "liveExportRva": "0x121310"
+    },
+    {
+      "iatRva": "0x2b3328",
+      "module": "Engine.dll",
+      "name": "?Initialize@CEntity@@QAEXABVCEntityEvent@@H@Z",
+      "liveExportRva": "0x126a10"
+    },
+    {
+      "iatRva": "0x2b30a0",
+      "module": "Engine.dll",
+      "name": "?SendEvent@CEntity@@QAEXABVCEntityEvent@@H@Z",
+      "liveExportRva": "0x128a90"
+    },
+    {
+      "iatRva": "0x2b3088",
+      "module": "Engine.dll",
+      "name": "?Return@CRationalEntity@@QAEXJABVCEntityEvent@@@Z",
+      "liveExportRva": "0x124aa0"
+    },
+    {
+      "iatRva": "0x2b3068",
+      "module": "Engine.dll",
+      "name": "?Jump@CRationalEntity@@QAEXJJHABVCEntityEvent@@@Z",
+      "liveExportRva": "0x124a40"
+    },
+    {
+      "iatRva": "0x2b36f4",
+      "module": "Engine.dll",
+      "name": "?GetPlayer@CSessionState@@QAEPAVCEntity@@E@Z",
+      "liveExportRva": "0x1095b0"
+    }
+  ],
+  "defenseScriptExamples": {
+    "archive": "app/Scripts.xfs",
+    "sha256": "759460f3cb5d69f09ca30eb4e5005ab22ac14c5662d3e3cd5b9e0bcdec85dc72",
+    "selected": [
+      {
+        "path": "scripts\\item\\aquahelmet.lua",
+        "sha256": "57c049c6328e6c8dca26d68707a501a6e6c00e32d313617f1a33ba4c9817d804",
+        "DefenseMin": 2,
+        "DefenseMax": 4
+      },
+      {
+        "path": "scripts\\item\\cursehelmet.lua",
+        "sha256": "a6013f9161f2162d9e8083ea27a4269e6ab4c20be08d1e1267eaa18995e243b6",
+        "DefenseMin": 2,
+        "DefenseMax": 4
+      },
+      {
+        "path": "scripts\\item\\meteohelmet.lua",
+        "sha256": "a26a78e18f0207f7d528aa6c3300d72221f4a8c4491a6c3be47ebf138e0ebfae",
+        "DefenseMin": 2,
+        "DefenseMax": 4
+      },
+      {
+        "path": "scripts\\item\\violentgalehelmet.lua",
+        "sha256": "2f7fc5662bf3f856b8e4377ba39c064728f40e42cdff3686d0baebab37b13770",
+        "DefenseMin": 2,
+        "DefenseMax": 4
+      }
+    ]
+  },
+  "passiveClassSource": {
+    "archive": "app/Classes.xfs",
+    "sha256": "c6d498010bcf1d5dbcf2d22cfb591258dc2883b48331f5f991458c1372a29007",
+    "path": "classes\\passive.ecl",
+    "class": "CPassive",
+    "payloadSha256": "49403a139e072a946f72d670a5ca3bd953116bc0ad5311c83097c2e21b8d56e0"
+  },
+  "weaponClassOwnership": {
+    "archive": "Classes.xfs",
+    "sha256": "c6d498010bcf1d5dbcf2d22cfb591258dc2883b48331f5f991458c1372a29007",
+    "version": 257,
+    "entryCount": 271,
+    "selected": [
+      {
+        "class": "CWeaponEffectTrail",
+        "componentId": "0x42b01",
+        "classFile": "classes\\weaponeffecttrail.ecl",
+        "classFileSha256": "0f70eac95e74bd6d5ab6fea8a06df5c9e30a38eb6517a0915a8f8b9c0044e8a3",
+        "descriptorRva": "0x391b98",
+        "factoryRva": "0x1cfef0",
+        "constructorRva": "0x1cff50",
+        "vtableRva": "0x2e8898",
+        "attackVirtualOffset": "0x1a8",
+        "attackTargetRva": "0x1cba30"
+      },
+      {
+        "class": "CWeaponEffectEmitter",
+        "componentId": "0x42b06",
+        "classFile": "classes\\weaponeffectemitter.ecl",
+        "classFileSha256": "719ef000799503f4beddf10405a52144f523f8a8e23ec4b8db97edfd08dff234",
+        "descriptorRva": "0x391a18",
+        "factoryRva": "0x1cc510",
+        "constructorRva": "0x1ccc30",
+        "vtableRva": "0x2e81b0",
+        "attackVirtualOffset": "0x1a8",
+        "attackTargetRva": "0x1cba30"
+      }
+    ]
+  },
+  "accessors": [
+    {
+      "virtualOffset": "0x154",
+      "name": "GetMaxHP",
+      "rva": "0x130ad0"
+    },
+    {
+      "virtualOffset": "0x158",
+      "name": "GetHP",
+      "rva": "0x140e70"
+    },
+    {
+      "virtualOffset": "0x15c",
+      "name": "SetHP",
+      "rva": "0x140ea0"
+    },
+    {
+      "virtualOffset": "0x164",
+      "name": "ReduceHP",
+      "rva": "0x130950"
+    },
+    {
+      "virtualOffset": "0x168",
+      "name": "GetMaxAP",
+      "rva": "0x130ae0"
+    },
+    {
+      "virtualOffset": "0x16c",
+      "name": "SetAP",
+      "rva": "0x140f40"
+    },
+    {
+      "virtualOffset": "0x170",
+      "name": "GetAP",
+      "rva": "0x140fd0"
+    },
+    {
+      "virtualOffset": "0x178",
+      "name": "ReduceAP",
+      "rva": "0x1309b0"
+    }
+  ],
+  "scope": {
+    "pureTypedArithmeticSupported": true,
+    "allAdmissionRecovered": false,
+    "webLoadoutDefenseEstablished": false,
+    "originalServerRulesRecovered": false,
+    "arbitraryX87BitParityEstablished": false
+  },
+  "limitations": ["Normal protected storage is required: the manager special path fills1 instead of reading the stored dword.", "Host must supply actual guard/admission, exact source identity and delivery-time Steam state; no broad final-damage scalar is justified.", "Defense must be an explicit sampled effect sum; AP capacity and armor stat are not Defense percent.", "Passive event producers, all script/equipment activation and runtime event/scheduler policy remain separate.", "No extrapolation to NPC, objective, environmental, held-victim, already prepared or online packets.", "Binary64 helper arithmetic preserves explicit float32 stores for its finite contract; complete x87 control/rounding equivalence is not claimed."]
+}

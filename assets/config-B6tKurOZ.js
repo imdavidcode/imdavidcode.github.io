@@ -1,0 +1,1 @@
+import{n as e}from"./rakionServerOrigin-kXGvYFHn.js";function t(){return!0}function n(t,n=e()||globalThis.location.origin){let r=new URL(`/openrakion/${t}`,n);return r.protocol=r.protocol===`https:`?`wss:`:`ws:`,r.href}export{t as n,n as t};

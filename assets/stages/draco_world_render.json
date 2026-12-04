@@ -1,0 +1,5551 @@
+{
+  "schema": "RAKION_WLD_WORLD_RENDER_V1",
+  "generator": "tools/build_world_render_passes.py",
+  "worldKey": "draco",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/draco/draco.wld",
+    "bytes": 861655,
+    "sha256": "2a79bee19d997df758fe619434ade24fc010ce2e7d38d2cda4008714a370c8fb"
+  },
+  "level": {
+    "url": "/assets/models/draco_current.glb",
+    "bytes": 1632412,
+    "sha256": "53f612714cf3b63447e25a7805edd32973b90f5d3aaa448844708ea298941e54",
+    "triangles": 522,
+    "identityAttribute": "_RAKION_SHAL_ID",
+    "identityComponents": ["brush", "mip", "sector", "polygon"]
+  },
+  "worldState": {
+    "chunk": "WSTA",
+    "version": 9,
+    "byteOffset": 535558,
+    "colBackground": "0xbfbfbf00",
+    "nextEntityId": 1913,
+    "backgroundViewerId": 87,
+    "colBackgroundRgb": [191, 191, 191],
+    "colBackgroundNote": "Serious COLOR 0xRRGGBBAA. With a background viewer the far sentinel is a dummy polygon (RSRemoveDummyPolygons drops it) so it is not drawn; without one RenderSceneBackground fills the view with it."
+  },
+  "backgroundViewer": {
+    "entityId": 87,
+    "entityClass": "Classes/BackgroundViewer.ecl",
+    "source": "WSTA/BGVW entity id + ENs2 CPlacement3D",
+    "positionNative": [96.0, 131.5, -288.0],
+    "anglesDegrees": [0.0, 0.0, 0.0]
+  },
+  "background": {
+    "entityFlag": "ENF_BACKGROUND (1<<9)",
+    "brushes": [
+      {
+        "brushIndex": 15,
+        "entityId": 1109,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000202",
+        "zoning": true,
+        "renderedPolygons": 24,
+        "renderedTriangles": 40,
+        "textures": {
+          "cloud02.tex": 24
+        }
+      },
+      {
+        "brushIndex": 16,
+        "entityId": 89,
+        "entityClass": "Classes/WorldBase.ecl",
+        "entityFlags": "0x0c000202",
+        "zoning": true,
+        "renderedPolygons": 5,
+        "renderedTriangles": 10,
+        "textures": {
+          "Sky03.tex": 5
+        }
+      }
+    ],
+    "models": [],
+    "lightEntityIds": [88],
+    "triangles": 50,
+    "groups": [
+      {
+        "style": {
+          "texture": "Sky03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": true,
+          "clampV": true,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [32768, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [16, 1, 0, 0],
+          [16, 1, 0, 1],
+          [16, 1, 0, 2],
+          [16, 1, 0, 3],
+          [16, 1, 0, 4]
+        ],
+        "triangles": 10
+      },
+      {
+        "style": {
+          "texture": "cloud02.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 6,
+          "mex": [32768, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [15, 1, 0, 0],
+          [15, 1, 0, 1],
+          [15, 1, 0, 2],
+          [15, 1, 0, 3],
+          [15, 1, 0, 4],
+          [15, 1, 0, 5],
+          [15, 1, 0, 6],
+          [15, 1, 0, 7],
+          [15, 1, 0, 8],
+          [15, 1, 0, 9],
+          [15, 1, 0, 10],
+          [15, 1, 0, 11],
+          [15, 1, 0, 12],
+          [15, 1, 0, 13],
+          [15, 1, 0, 14],
+          [15, 1, 0, 15],
+          [15, 1, 0, 16],
+          [15, 1, 0, 17],
+          [15, 1, 0, 18],
+          [15, 1, 0, 19],
+          [15, 1, 0, 20],
+          [15, 1, 0, 21],
+          [15, 1, 0, 22],
+          [15, 1, 0, 23]
+        ],
+        "triangles": 40
+      }
+    ],
+    "layerTextures": [
+      {
+        "url": "/assets/stages/sky/levels_draco_sky03.png",
+        "source": "TexturesSV/Levels/draco/Sky03.tex",
+        "sourceSha256": "c755232c9ff306c320b9c9c3844a7d1e602771ae6b463791422ed5949c277bf3",
+        "pngSha256": "3d733e3623df0435f0de4088c40980e682174639d913911e148e22ebf6c51e5c",
+        "width": 256,
+        "height": 256,
+        "mex": [32768, 32768],
+        "hasAlpha": false,
+        "container": "TVER-FRMS",
+        "vFlip": false
+      }
+    ],
+    "overlays": [
+      {
+        "style": {
+          "texture": "Sky03.tex",
+          "layer": 1,
+          "blend": "shade",
+          "blendIndex": 1,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 5,
+          "mex": [32768, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true,
+          "textureUrl": "/assets/stages/sky/levels_draco_sky03.png"
+        },
+        "polygons": [
+          {
+            "identity": [15, 1, 0, 0],
+            "vertices": [
+              [118.62742, 128.0, -265.3726, -0.056314383, -0.055536717],
+              [115.59592, 138.0, -268.40408, -0.3691044, -0.16379519],
+              [128.0, 128.0, -288.0, -1.3404828, -0.32735956],
+              [123.712814, 138.0, -288.0, -1.4812268, -0.39920068]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 1],
+            "vertices": [
+              [96.0, 128.0, -256.0, -1.1118392, -0.15893349],
+              [96.0, 138.0, -260.2872, -1.4784712, -0.39717126],
+              [118.62742, 128.0, -265.3726, -1.5137146, -1.1291398],
+              [115.59592, 138.0, -268.40408, -1.8265055, -1.2373946]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 2],
+            "vertices": [
+              [73.37258, 128.0, -265.3726, -1.5562943, -0.84836465],
+              [76.40408, 138.0, -268.40408, -1.8270203, -1.2340107],
+              [96.0, 128.0, -256.0, -0.84045655, -1.9486157],
+              [96.0, 138.0, -260.2872, -1.2070866, -2.186856]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 3],
+            "vertices": [
+              [64.0, 128.0, -288.0, -1.1293136, -1.7199743],
+              [68.287186, 138.0, -288.0, -1.2105701, -2.1840994],
+              [73.37258, 128.0, -265.3726, 0.28490165, -2.3057675],
+              [76.40408, 138.0, -268.40408, 0.014176203, -2.6914115]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 4],
+            "vertices": [
+              [73.37258, 128.0, -310.6274, -0.081020035, -2.2631862],
+              [76.40408, 138.0, -307.59592, 0.00976688, -2.6908953],
+              [64.0, 128.0, -288.0, 1.203147, -1.9913621],
+              [68.287186, 138.0, -288.0, 1.1218882, -2.4554887]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 5],
+            "vertices": [
+              [96.0, 128.0, -320.0, 0.9745072, -2.159785],
+              [96.0, 138.0, -315.7128, 1.1191343, -2.4575145],
+              [73.37258, 128.0, -310.6274, 1.3763796, -1.1895863],
+              [76.40408, 138.0, -307.59592, 1.4671661, -1.6172978]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 6],
+            "vertices": [
+              [118.62742, 128.0, -310.6274, 1.4189554, -1.4703594],
+              [115.59592, 138.0, -307.59592, 1.4676794, -1.6206789],
+              [96.0, 128.0, -320.0, 0.7031244, -0.37010747],
+              [96.0, 138.0, -315.7128, 0.84775156, -0.66783285]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 7],
+            "vertices": [
+              [128.0, 128.0, -288.0, 0.9919769, -0.5987489],
+              [123.712814, 138.0, -288.0, 0.851231, -0.670588],
+              [118.62742, 128.0, -310.6274, -0.42223558, -0.012961647],
+              [115.59592, 138.0, -307.59592, -0.373513, -0.16328134]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 8],
+            "vertices": [
+              [115.59592, 138.0, -268.40408, 0.57491946, -0.8585628],
+              [107.313705, 145.32051, -276.68628, -0.057631895, -0.6183617],
+              [123.712814, 138.0, -288.0, -0.5372074, -1.0939693],
+              [112.0, 145.32051, -288.0, -0.6997186, -0.7542738]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 9],
+            "vertices": [
+              [96.0, 138.0, -260.2872, 0.19984625, -0.5510219],
+              [96.0, 145.32051, -272.0, -0.5798058, -0.6659411],
+              [115.59592, 138.0, -268.40408, -0.14818329, -1.3912431],
+              [107.313705, 145.32051, -276.68628, -0.78074074, -1.1510432]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 10],
+            "vertices": [
+              [76.40408, 138.0, -268.40408, -0.2854366, -0.48615724],
+              [84.686295, 145.32051, -276.68628, -0.80307275, -1.0037929],
+              [96.0, 138.0, -260.2872, 0.3344975, -1.4390049],
+              [96.0, 145.32051, -272.0, -0.44515365, -1.5539198]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 11],
+            "vertices": [
+              [68.287186, 138.0, -288.0, -0.5966412, -0.7019577],
+              [80.0, 145.32051, -288.0, -0.5966427, -1.4340082],
+              [76.40408, 138.0, -268.40408, 0.6281031, -1.2092634],
+              [84.686295, 145.32051, -276.68628, 0.11046368, -1.7269013]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 12],
+            "vertices": [
+              [76.40408, 138.0, -307.59592, -0.55148286, -1.0720221],
+              [84.686295, 145.32051, -299.31372, -0.08144429, -1.7045751],
+              [68.287186, 138.0, -288.0, 0.560637, -0.8366066],
+              [80.0, 145.32051, -288.0, 0.56063837, -1.5686579]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 13],
+            "vertices": [
+              [96.0, 138.0, -315.7128, -0.17640428, -1.3795573],
+              [96.0, 145.32051, -304.0, 0.4407276, -1.6569933],
+              [76.40408, 138.0, -307.59592, 0.1716332, -0.53933537],
+              [84.686295, 145.32051, -299.31372, 0.6416671, -1.1718909]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 14],
+            "vertices": [
+              [115.59592, 138.0, -307.59592, 0.30886894, -1.4444215],
+              [107.313705, 145.32051, -299.31372, 0.6639922, -1.3191407],
+              [96.0, 138.0, -315.7128, -0.3110544, -0.49157637],
+              [96.0, 145.32051, -304.0, 0.30607933, -0.7690153]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 15],
+            "vertices": [
+              [123.712814, 138.0, -288.0, 0.62009066, -1.2286214],
+              [112.0, 145.32051, -288.0, 0.4575675, -0.88892597],
+              [115.59592, 138.0, -307.59592, -0.60465455, -0.72131544],
+              [107.313705, 145.32051, -299.31372, -0.24953942, -0.59603274]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 16],
+            "vertices": [
+              [112.0, 145.32051, -288.0, -0.14992619, -1.544846],
+              [107.313705, 145.32051, -276.68628, 0.49215525, -1.4089329],
+              [96.0, 148.0, -288.0, -0.29067576, -0.8846357]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 17],
+            "vertices": [
+              [107.313705, 145.32051, -276.68628, 0.2919743, -1.5563927],
+              [96.0, 145.32051, -272.0, 0.49291617, -1.0712904],
+              [96.0, 148.0, -288.0, -0.49084914, -1.0320956]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 18],
+            "vertices": [
+              [96.0, 145.32051, -272.0, 0.53018963, -1.317103],
+              [84.686295, 145.32051, -276.68628, 0.17227845, -0.76697844],
+              [96.0, 148.0, -288.0, -0.45357567, -1.2779102]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 19],
+            "vertices": [
+              [84.686295, 145.32051, -276.68628, 0.4251657, -0.9671525],
+              [80.0, 145.32051, -288.0, -0.2819394, -0.6742616],
+              [96.0, 148.0, -288.0, -0.20068699, -1.4780842]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 20],
+            "vertices": [
+              [80.0, 145.32051, -288.0, 0.03841406, -0.7115377],
+              [84.686295, 145.32051, -299.31372, -0.60366654, -0.84744656],
+              [96.0, 148.0, -288.0, 0.11968036, -1.5153592]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 21],
+            "vertices": [
+              [84.686295, 145.32051, -299.31372, -0.40348867, -0.6999896],
+              [96.0, 145.32051, -304.0, -0.6044244, -1.1850917],
+              [96.0, 148.0, -288.0, 0.31985357, -1.3678994]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 22],
+            "vertices": [
+              [96.0, 145.32051, -304.0, -0.6416991, -0.9392816],
+              [107.313705, 145.32051, -299.31372, -0.28378093, -1.4894063],
+              [96.0, 148.0, -288.0, 0.28257856, -1.1220838]
+            ]
+          },
+          {
+            "identity": [15, 1, 0, 23],
+            "vertices": [
+              [107.313705, 145.32051, -299.31372, -0.5366678, -1.2892257],
+              [112.0, 145.32051, -288.0, 0.17044005, -1.5821207],
+              [96.0, 148.0, -288.0, 0.029688163, -0.921911]
+            ]
+          }
+        ],
+        "triangles": 40
+      }
+    ]
+  },
+  "engineHidden": {
+    "rule": "BPOF_INVISIBLE | BPOF_OCCLUDER | (BPOF_PORTAL without BPOF_TRANSLUCENT/BPOF_TRANSPARENT)",
+    "triangles": 0,
+    "groups": []
+  },
+  "fullBright": {
+    "rule": "BPOF_FULLBRIGHT outside background brushes: no shadow map (RenCache.cpp:624), texture x layer colour",
+    "triangles": 2,
+    "groups": [
+      {
+        "style": {
+          "texture": "Sky03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xffffffff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [32768, 32768],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": true
+        },
+        "polygons": [
+          [30, 1, 0, 0]
+        ],
+        "triangles": 2
+      }
+    ]
+  },
+  "translucentPortals": {
+    "rule": "BPOF_PORTAL + BPOF_TRANSLUCENT with a Blend/Add base layer: drawn in the translucent pass (RenCache.cpp MakeScreenPolygon BPOF_RENDERTRANSLUCENT) with the layer alpha/add",
+    "triangles": 0,
+    "groups": []
+  },
+  "scrolling": {
+    "rule": "lit polygons whose base layer has bpt_ubScroll != 0 (wo_attTextureTransformations, CWorldBase_OnWorldRender entitiesmp 0x1D8580)",
+    "triangles": 0,
+    "groups": []
+  },
+  "propTranslucentSurfaces": {
+    "rule": "SKA surfaces with Shaders/Translucent.sha: lit, SRC_ALPHA/INV_SRC_ALPHA blend, depth test, no depth write (SE1 Shaders/Translucent.cpp); the props GLB alpha-tests them",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Objects/ko/deco01/deco01.smc",
+        "surfaces": [
+          {
+            "surface": "1 - Default",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "deco01",
+            "doubleSided": true,
+            "fullBright": false,
+            "colorRrggbbaa": "0xbebebeff"
+          }
+        ]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/ko/dungeon_torch02/dungeon_torch02.smc",
+        "surfaces": [
+          {
+            "surface": "2 - Default",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "dragon_torch02",
+            "doubleSided": false,
+            "fullBright": false,
+            "colorRrggbbaa": "0xa8a8a8ff"
+          }
+        ]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/ko/grass01/grass01.smc",
+        "surfaces": [
+          {
+            "surface": "Material #102",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "grass01",
+            "doubleSided": true,
+            "fullBright": false,
+            "colorRrggbbaa": "0xd5d5d5ff"
+          }
+        ]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/ko/grass02/grass02.smc",
+        "surfaces": [
+          {
+            "surface": "Material #102",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "grass02",
+            "doubleSided": true,
+            "fullBright": false,
+            "colorRrggbbaa": "0xd9d9d9ff"
+          }
+        ]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/ko/pole_deco01/pole_deco01.smc",
+        "surfaces": [
+          {
+            "surface": "2 - Default",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "pole_deco02",
+            "doubleSided": true,
+            "fullBright": false,
+            "colorRrggbbaa": "0xd1d1d1ff"
+          }
+        ]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/ko/pole_deco03/pole_deco03.smc",
+        "surfaces": [
+          {
+            "surface": "1 - Default",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "pole_deco03",
+            "doubleSided": false,
+            "fullBright": false,
+            "colorRrggbbaa": "0xc8c8c8ff"
+          }
+        ]
+      },
+      {
+        "sourceModel": "ModelsSV/Objects/ko/torch01/torch10.smc",
+        "surfaces": [
+          {
+            "surface": "2 - Default",
+            "shader": "Shaders/Translucent.sha",
+            "texture": "dragon_torch02",
+            "doubleSided": false,
+            "fullBright": false,
+            "colorRrggbbaa": "0xafafafff"
+          }
+        ]
+      }
+    ]
+  },
+  "animatedTextures": {
+    "rule": "base textures with td_ctFrames > 1 play their first CAnimData animation (frame sequence, seconds per frame) on every polygon that uses them; the level GLB embeds frame 0 only",
+    "textures": []
+  },
+  "detailLayers": {
+    "rule": "texture layers 1/2 of lit main-pass polygons: drawn after layer 0 and before the shadow map (DrawPort_RenderScene.cpp RSRenderGroupInternal GF_TX1/GF_TX2 before GF_SHD), each with its own CMappingDefinition (uv = row . [x,y,z,1] over the exact texture mex), bpt_colColor and blending (Shade = 2*src*dst, Blend = src alpha, Add, Opaque) evaluated on 8-bit values",
+    "textures": [
+      {
+        "url": "/assets/stages/layers/levels_draco_grass05_2.png",
+        "source": "TexturesSV/Levels/draco/Grass05_2.tex",
+        "sourceSha256": "f93065ce8fafa55cf5f8d7e93c278f5bbc798848377e569c40367dcd1fa408f4",
+        "pngSha256": "f84eedb37f7404a99608215b5d44c1c22627e96e7ac44186e9b2a3cde9565c21",
+        "width": 128,
+        "height": 128,
+        "mex": [4096, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_draco_rock15.png",
+        "source": "TexturesSV/Levels/draco/Rock15.tex",
+        "sourceSha256": "700f3f4e92999a786914763532378e9b7261bbb718e1496c0f1b3c310da1527c",
+        "pngSha256": "224ed8a87b3afefa767a258e8d7de94ea293917653bac3bd0de89b1101de3439",
+        "width": 256,
+        "height": 256,
+        "mex": [16384, 16384],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_draco_stones08.png",
+        "source": "TexturesSV/Levels/draco/Stones08.tex",
+        "sourceSha256": "f30e012c95aa053b54ecc092c55d8a47f64e8e30fc3fedfb1ffb15181ff288bc",
+        "pngSha256": "f0d0983a339abd301b1d78f481091aa7b67365d459dcb0ace858c2c9227c177a",
+        "width": 128,
+        "height": 128,
+        "mex": [4096, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_draco_dragon_floor01.png",
+        "source": "TexturesSV/Levels/draco/dragon_floor01.tex",
+        "sourceSha256": "a2ff50a416e4fcbf2c838d5ff3913aabac7f9bc1556e484f18d0f766bb34bf67",
+        "pngSha256": "0ed3339c79d95241f1c07fce5c24f4140c521ddd657565960d90b3007302d40c",
+        "width": 256,
+        "height": 256,
+        "mex": [4096, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_draco_dragon_floor03.png",
+        "source": "TexturesSV/Levels/draco/dragon_floor03.tex",
+        "sourceSha256": "0794a03b6574a08feae7455fc84bc3d4cbf9dffdeb519e81af19d5d458592aef",
+        "pngSha256": "af74a645d51eb3f38d6be5b6934a75843b116153bdc865a4f38131407e02b255",
+        "width": 256,
+        "height": 256,
+        "mex": [4096, 4096],
+        "hasAlpha": false
+      },
+      {
+        "url": "/assets/stages/layers/levels_draco_plag02.png",
+        "source": "TexturesSV/Levels/draco/plag02.tex",
+        "sourceSha256": "84d2274fd95757d97d7187024271d1b90d04c0a2097cb1d55904009d076b4854",
+        "pngSha256": "36848d423266d0312280f33fecb04fa87b3283ed7d145ea1f3ee56263fae3b60",
+        "width": 128,
+        "height": 128,
+        "mex": [2048, 2048],
+        "hasAlpha": false
+      }
+    ],
+    "triangles": 296,
+    "skippedTriangles": {},
+    "polygons": [
+      {
+        "identity": [0, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.015419895, -0.014724419, 0.036401905, -13.458837],
+              [-0.018857267, -0.05382906, -0.018876918, -8.214208]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 1],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.055982977, -0.008002305, -0.0027637284, 29.218994],
+              [-0.0042854813, -0.058941327, 0.019188121, -7.3171844]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.011497004, 0.006977991, -0.0275499, -2.9804707],
+              [0.009405932, -0.060656324, -0.0066503566, 3.9770424]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.003738324, 0.00725711, -0.03250676, 1.1589727],
+              [0.022249786, -0.05677265, -0.00903883, 9.960676]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.053447578, -0.014146752, 0.002552397, 26.590881],
+              [-0.0039509865, -0.049342215, 0.03217614, -8.956402]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.056377824, 0.0012483468, 0.026520453, 24.332659],
+              [-0.006030669, -0.060270052, 0.015162906, -7.3533783]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [4.8785137e-07, -0.02288271, 0.058160406, -10.037786],
+              [-0.061919123, -0.007911187, -0.003112066, -31.008863]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.049111333, 0.0069872504, 0.03545486, 19.898685],
+              [-0.013341488, -0.054495983, 0.024152642, -11.814563]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-1.7891878e-07, -0.024352515, 0.057560455, -9.988998],
+              [-0.062316764, -0.0044045816, -0.0018636807, -31.297155]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 9],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0012451663, -0.03248644, 0.05249752, -10.212204],
+              [-0.060678314, 0.0063000955, 0.0047994354, -31.003414]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0053769965, -0.012701988, 0.05955967, -7.01649],
+              [-0.049877733, 0.022546696, 0.002761091, -24.42084]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.058612563, -0.0063190158, 0.0027500887, 29.02169],
+              [0.0014797247, -0.05312539, 0.022907062, -4.734217]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.019130165, -0.024284864, -0.019783396, 13.387523],
+              [0.019303396, -0.047768433, 0.028891146, 2.976204]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 13],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05834113, -0.005500348, 0.006089878, 28.296417],
+              [0.0022235804, -0.05536922, 0.013753738, -2.7464778]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.049888093, -0.01227751, -0.017703285, 28.320303],
+              [-0.0012355527, -0.054979354, 0.01654263, -4.9525933]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.056993216, -0.0036310926, 0.011570284, 26.678837],
+              [0.0025305594, -0.054869086, 0.017184967, -3.214215]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0029333774, 0.009819464, -0.032596156, 4.0867467],
+              [0.01604991, -0.059330817, -0.008762443, 7.192548]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.002424343, 0.009698109, -0.032670528, 3.8832881],
+              [0.015405146, -0.059484135, -0.008856611, 6.9348254]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 18],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.008241141, 0.004575349, -0.03982769, 0.47992083],
+              [-0.02010761, -0.051540364, -0.0031196512, -8.249336]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 19],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.018383486, -0.0063514803, -0.028725637, -6.4716125],
+              [0.014764107, -0.056678664, -0.016454311, 8.273852]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 20],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.016564837, -0.0024233588, -0.03369861, -4.5414386],
+              [0.0104826, -0.059717137, -0.012084276, 5.4992886]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 21],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05836671, 0.0, 0.022351205, 25.884403],
+              [-0.0048936703, -0.06098357, 0.012779061, -6.4662037]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 22],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.053496607, -0.019616872, 0.010396873, 25.286697],
+              [0.004532917, -0.023012651, 0.035917606, -5.309252]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 23],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.058589667, 0.0, 0.021760078, 26.09152],
+              [-0.0057690437, -0.060263462, 0.015533323, -7.3256874]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 24],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0560429, 0.0, 0.027666638, 23.86099],
+              [-0.005733908, -0.061142996, 0.011614885, -6.709148]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 25],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.062084302, -0.0019959288, 0.0023074602, 30.960894],
+              [-0.0024065676, -0.059437837, 0.019064875, -6.18477]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 26],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.061917953, 0.0, 0.008509775, 29.891525],
+              [-0.0023543346, -0.06006045, 0.01713037, -5.851144]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 27],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.060208783, -0.0037031441, -0.006103548, 31.532602],
+              [-0.0025312987, -0.06044486, 0.01561347, -5.680685]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 28],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05241004, -0.008191499, -0.016942123, 29.645668],
+              [-0.0014286244, -0.0592634, 0.019606961, -5.8270845]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 29],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.025043428, -0.020928616, -0.01818529, 16.096088],
+              [0.010667558, -0.0526696, 0.026557514, -0.9794077]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 30],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.059132565, 0.002392562, 0.017562278, 27.08382],
+              [-0.0018313944, -0.060510032, 0.015429284, -5.323677]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 31],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.023959786, -0.03387687, -0.009179945, 13.232122],
+              [0.020862479, -0.03520104, 0.03538131, 3.181055]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 32],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0586378, -0.01019389, -0.006066397, 30.484156],
+              [0.001358365, -0.048521016, 0.033629585, -6.5220094]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 33],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05722694, 0.0013285504, -0.24333017, 135.22456],
+              [0.24296272, 0.002186169, 0.057421025, 84.94576]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 34],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0067146635, -0.020654814, 0.029988851, -1.1315597],
+              [-0.021219168, -0.054294184, -0.0102094645, -10.968371]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 35],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xf3f3f3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0036560453, -0.020243015, 0.03287085, -3.2031546],
+              [-0.022245293, -0.053415366, -0.011394326, -11.24733]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 36],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xf3f3f3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010210972, -0.015429266, 0.037377648, -10.940176],
+              [-0.0076128906, -0.05849467, -0.016149828, -3.0833154]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 37],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00038393668, -0.025137415, 0.028747093, -4.5220547],
+              [-0.031239605, -0.036846902, 0.00309545, -17.395472]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 40],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0021446391, 0.008545044, -0.032601774, 1.9281269],
+              [0.014959507, -0.059604283, -0.008767932, 6.72972]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 41],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0010919579, 0.0018946477, -0.04161495, 3.5862265],
+              [0.0054453784, -0.061122786, -0.009507573, 2.8533978]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 42],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00015203496, 0.0017412681, -0.04061896, 3.8039196],
+              [0.00533519, -0.06110471, -0.009624889, 2.8279557]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 43],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0028994132, 0.009810792, -0.032601826, 4.07326],
+              [0.016019184, -0.059338305, -0.008767968, 7.180386]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 44],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0004190586, 0.0033879036, -0.040618926, 3.7726038],
+              [0.0075487513, -0.06102846, -0.009624139, 3.7462769]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 45],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.009220804, 0.0018943234, -0.039188433, 7.4442573],
+              [0.002405261, -0.06112284, -0.010222572, 1.7160643]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 46],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.00472056, -0.0014041273, -0.04082948, 5.6394134],
+              [-0.023540039, -0.04467161, -0.01342449, -7.385311]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 47],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0075259036, 0.019252682, -0.044286944, 2.6910698],
+              [0.038103215, -0.03214333, -0.018167201, 19.86148]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 48],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0055317036, -0.0032238574, -0.039907813, 0.5410173],
+              [0.033445746, -0.027366351, -0.019486167, 18.003092]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 49],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0033461929, 0.0066736788, -0.040079486, 5.7789598],
+              [0.0324266, -0.032308873, -0.00047089922, 14.841135]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 50],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.005456243, 0.0032402219, -0.04062823, 6.2254915],
+              [0.013470998, -0.059473727, -0.008297906, 6.0881143]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 51],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057231396, 0.0, -0.24335784, 135.18694],
+              [0.24296169, 0.0, 0.057281457, 84.89189]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 52],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057238497, 0.0011001825, -0.24335574, 135.22565],
+              [0.24303146, -0.00078139664, 0.057266135, 84.90182]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 53],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057231396, 0.0, -0.24335784, 135.18694],
+              [0.24296169, 0.0, 0.057281457, 84.89189]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 54],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05723874, 0.00093059626, -0.24335776, 135.22005],
+              [0.24303675, -0.0015013312, 0.05722912, 84.88623]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 55],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05679895, 0.018484743, -0.24157098, 135.32748],
+              [0.24231948, 0.018960128, 0.058497652, 85.017525]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 56],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05704781, 0.037046418, -0.23972696, 135.71344],
+              [0.24219508, 0.010631, 0.057668567, 84.829994]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 57],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057298444, 0.013078162, -0.24299398, 135.57988],
+              [0.24332649, -0.0043634023, 0.05721383, 84.93061]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 58],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.056417577, -0.009347949, -0.24164583, 134.20567],
+              [0.24148506, -0.028783262, 0.055627685, 83.57971]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 59],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05738894, 0.033296116, -0.24101509, 135.9566],
+              [0.24256706, -0.005920127, 0.056755655, 84.61426]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 60],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057148546, -0.0148008, -0.24290992, 134.60071],
+              [0.24188751, -0.0010081298, 0.056683827, 84.49528]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 61],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057109196, 0.0012521778, -0.24309736, 135.125],
+              [0.24253021, 0.010587057, 0.057831366, 84.9428]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 62],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.056962837, 0.00496907, -0.24271229, 135.09126],
+              [0.24229059, 0.015926199, 0.058183853, 84.934105]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 63],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05715224, -0.01321094, -0.24299046, 134.67072],
+              [0.24173328, 0.0057598962, 0.057056397, 84.56523]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 64],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.023092497, -0.0005704464, -0.05248304, -3.8938148],
+              [-0.0015488185, -0.06134673, -0.0035199507, -0.9990216]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 65],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02662721, -0.0005700361, -0.050927773, -5.598069],
+              [0.0025643376, -0.061346713, -0.0053300713, 0.9841872]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 66],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.046307325, -0.0022882526, -0.04061893, -15.462455],
+              [0.010762166, -0.06063092, -0.009624604, 5.093303]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 67],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.045140035, -0.0018661545, -0.041973468, -14.743104],
+              [0.00820959, -0.06155423, -0.006662352, 3.5202036]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 68],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.042099934, -0.0008722444, -0.022798143, -16.371378],
+              [0.006014298, -0.061914567, -0.0023231308, 1.9139863]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 69],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.040977165, -0.0077595543, -0.024878556, -15.981421],
+              [0.0124502415, -0.05884865, -0.014249252, 6.6170583]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 70],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02818337, -0.0019977528, -0.050014615, -6.4919987],
+              [0.029629167, -0.040860582, -0.020516742, 16.09446]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 71],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.026645035, 0.0017033814, -0.051436298, -5.3554263],
+              [0.008412259, -0.061514936, -0.0067657693, 3.6230354]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 72],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.032099135, -0.0003451607, -0.050305154, -7.920049],
+              [0.0044923434, -0.061987873, -0.0042880303, 1.5754247]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 73],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02839919, 0.0016385484, -0.050450973, -6.2437215],
+              [0.00086279743, -0.06179363, -0.0025248346, -0.20002455]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 74],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.026383176, 0.0017465242, -0.051568802, -5.2231193],
+              [0.007179231, -0.061720457, -0.0061417357, 2.9999156]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 75],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02969691, 0.0010032292, -0.049624097, -6.9500356],
+              [0.009611628, -0.06123976, -0.0074777673, 4.2496767]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 76],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05712701, -0.019556748, -0.24257867, 134.38945],
+              [0.24097924, 0.0064815693, 0.05673558, 84.2873]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 77],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.056843184, 0.004547455, -0.24248643, 135.01898],
+              [0.24193844, 0.019355075, 0.058344282, 84.880684]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 78],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057126768, 0.0043267785, -0.24305788, 135.22525],
+              [0.24272516, 0.009863721, 0.05786896, 85.003395]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 79],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.056853008, -0.02405786, -0.2416682, 133.95891],
+              [0.24097587, -0.012993614, 0.05567269, 83.8589]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 80],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0572016, -0.0039856145, -0.24330495, 135.03883],
+              [0.24260987, 0.0036069253, 0.057341214, 84.845436]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 81],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057148237, 0.0040780585, -0.24310805, 135.23672],
+              [0.2427799, 0.008804344, 0.057809886, 85.00499]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 82],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057175856, -0.0032495284, -0.24326259, 135.04187],
+              [0.24252847, 0.0062658004, 0.057491843, 84.86237]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 83],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05708657, -0.02349377, -0.24219069, 134.1847],
+              [0.24017948, 0.010082333, 0.05662642, 84.06075]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 84],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05695211, 0.013185408, -0.24229342, 135.27568],
+              [0.24257515, 0.015505742, 0.058288492, 85.04687]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 85],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.033740487, -0.0021098705, -0.044633426, -9.547917],
+              [-0.00048614235, -0.061538927, -0.0027435997, -0.72539526]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 86],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.039628405, 4.668e-05, -0.037842117, -12.905434],
+              [0.004792223, -0.061976805, -0.0029750094, 1.5178533]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 87],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.04469824, -0.001794505, -0.042441804, -14.484156],
+              [0.0057692896, -0.061951686, -0.004074824, 2.089689]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 88],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.043414317, -0.008353768, 0.011746898, -25.106226],
+              [-0.010540209, -0.050566282, -0.031664077, -1.3706787]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 89],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.039506584, -0.003316111, -0.014027888, -16.342438],
+              [0.007987622, -0.06168074, -0.005529549, 3.2600684]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 90],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0625, 0.0, 3.8519894e-09, -31.546877],
+              [-1.1756989e-09, -0.05951763, -0.019076163, 1.1476215]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 91],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.03807502, -0.017672757, 0.024852674, -24.976221],
+              [-0.00924446, -0.052829005, -0.028481878, -1.3392837]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 92],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.060374487, -0.003899479, 0.010635844, -32.27387],
+              [-0.00046685597, -0.05866099, -0.021412723, 1.3073549]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 93],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0613181, -0.0026275322, 0.008097406, -32.287853],
+              [-3.0479545e-05, -0.059448898, -0.019287914, 1.1671048]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 94],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.06213662, -0.0011977743, 0.004548462, -32.085266],
+              [0.0017156145, -0.055505335, 0.0049810233, -1.3192283]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 95],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0617078, -0.0008231357, 0.007927865, -32.355045],
+              [0.0036346496, -0.053964138, 0.009655145, -1.0289342]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 96],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.062172435, -0.0010011673, 0.0040469016, -32.01928],
+              [5.6378816e-05, -0.04636356, -0.01824934, 1.7376369]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 97],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.062140662, -0.0014674368, 0.004491703, -32.092953],
+              [-2.5967098e-05, -0.059410114, -0.019405212, 1.187715]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 98],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.04261723, 0.0018954475, 0.03106779, -26.759384],
+              [0.012696469, -0.057218697, -0.0020868122, 4.6633334]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 99],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05951351, -0.005796861, 0.0116771525, -32.174797],
+              [-0.0011434766, -0.05681763, -0.024851087, 1.5598266]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 100],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.04440424, -0.010570348, 0.028635155, -27.879772],
+              [-0.0013254145, -0.058743294, -0.021173853, 0.8790316]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 101],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05622628, 0.0032689185, -0.022252098, -25.080496],
+              [0.0004895634, -0.060664006, -0.013980794, 0.673044]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 102],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.034668602, -0.0028440182, -0.030931978, -14.22088],
+              [-0.012149423, -0.05827604, -0.0055731707, -6.4158196]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 103],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.061950725, 0.0, -0.008267871, -29.946768],
+              [0.0025317532, -0.059497632, -0.018970294, 2.4092255]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 104],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.061113983, 0.003370403, -0.008564217, -29.486471],
+              [0.0005951277, -0.058069635, -0.022755658, 2.0327485]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 105],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.047092836, -0.009842342, 0.01756885, -26.859056],
+              [-0.002834229, -0.05774403, -0.021451559, 0.24915716]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 106],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0534053, -0.0058797346, 0.011687783, -28.91181],
+              [-0.00043390066, -0.059507526, -0.017845187, 0.8239036]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 107],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057911288, -0.0004861456, -0.0061882515, -28.324116],
+              [0.00050450297, -0.060631305, -0.014120632, 0.7013457]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 108],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057034455, -0.0027941314, 0.0041952133, -29.49503],
+              [0.00055198395, -0.060757577, -0.013552517, 0.6371582]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 109],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.053056084, -0.006045063, 0.012188804, -28.819016],
+              [-0.00048594456, -0.059497457, -0.01786896, 0.80225307]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 110],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05313203, -0.007732096, 0.011309999, -28.844093],
+              [-0.0019334162, -0.056934427, -0.023048237, 0.96675026]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 111],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0470858, -0.0065801237, 0.018796537, -26.760323],
+              [0.00019612208, -0.060457733, -0.014832143, 0.65678716]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 112],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xf3f3f3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.016434511, -0.014280929, 0.036151502, -13.919659],
+              [-0.008591731, -0.05831423, -0.016341945, -3.5519402]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 113],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.041051693, -0.0081917485, 0.027365893, -25.016373],
+              [0.0017255539, -0.060866177, -0.012659958, 1.0988135]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 114],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.023211656, 0.0030429927, -0.027214887, -7.0404916],
+              [0.0144107295, -0.0591741, -0.01072772, 6.9267616]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 115],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.031545512, -0.022397097, 0.028381886, -22.799212],
+              [-0.016727403, -0.04741461, -0.03252635, -3.8341882]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 116],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.03807504, -0.0046150326, -0.0022254505, -20.673302],
+              [-0.00924427, -0.054005414, -0.026042394, -1.726891]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 117],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.051886603, -0.019891625, 0.01806383, -30.546509],
+              [-0.017374704, -0.026821386, -0.03844329, -1.9054034]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 118],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05309291, -0.017404363, 0.016830454, -30.7556],
+              [-0.017157093, -0.02727032, -0.038220655, -1.8676968]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 119],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.057733636, 0.011590423, -0.015155145, -26.391342],
+              [0.009577269, -0.036229245, -0.040268864, 10.256828]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 120],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.050267868, 0.0060087894, 0.006327281, -26.233646],
+              [-0.016833289, -0.018148199, -0.042373028, -0.4613733]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 121],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.055445585, -0.017522234, 0.0025851454, -28.848543],
+              [0.004499095, -0.02952627, -0.038804468, 7.3663907]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 122],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.05359262, -0.007687909, 0.010531446, -28.964819],
+              [-0.0019959086, -0.05646113, -0.023802763, 1.0724772]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 123],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.046662495, -0.0071420567, 0.019599581, -26.695845],
+              [-0.008024451, -0.049547542, -0.030429237, -0.59530956]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 124],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057227474, -0.00058933144, -0.24335624, 135.16588],
+              [0.24292026, 0.00044690067, 0.057289448, 84.887764]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 125],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05723387, 0.00053177297, -0.2433527, 135.20415],
+              [0.24297415, 0.0005158817, 0.057320535, 84.9093]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 126],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057229932, 0.00014307481, -0.2433541, 135.19022],
+              [0.24295305, 0.00060738245, 0.057315014, 84.90353]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 127],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057023533, -0.01550779, -0.24261889, 134.48228],
+              [0.24077012, 0.014649103, 0.057313897, 84.370705]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 128],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.057220962, 0.0009291971, -0.24332267, 135.2078],
+              [0.24291624, 0.0029745307, 0.057450064, 84.94453]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 129],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.012457806, -0.015816199, 0.036837187, -12.0499525],
+              [-0.018010553, -0.054677993, -0.017966287, -7.9803295]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 0, 130],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd9d9d9ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.016847814, -0.016494613, 0.03023667, -13.376358],
+              [-0.011322998, -0.056681205, -0.019189969, -4.441821]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 3],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xc6c6c6ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0625, 0.0, 1.4163666e-09, -10.000001],
+              [0.0, -0.0625, 0.0, -2.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 4],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.25, 0.0, -1.0536712e-08, 8.937501],
+              [1.0536712e-08, 0.0, 0.25, 77.613]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 5],
+        "triangles": 4,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xc6c6c6ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.01320672, 0.0, -0.109438755, -37.163612],
+              [-0.08295111, 0.0, 0.017901327, -10.5438]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xc6c6c6ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [8.139542e-10, 0.109438755, 0.013206718, -3.3167295],
+              [5.1124283e-09, -0.017901316, 0.0829511, -8.712715]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 1, 7],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xc6c6c6ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-8.139545e-10, 0.10943879, -0.013206722, -4.584567],
+              [-5.112428e-09, -0.017901314, -0.08295109, -16.676023]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 2],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_grass05_2.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0, 0.0, 0.25, -40.000004],
+              [-0.25, 0.0, 1.0536712e-08, -126.1875]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 3],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xcdc4abff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.041973077, 0.0, 0.0026105724, -23.0234],
+              [0.004669805, 0.0, 0.06226625, 3.5160937]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 4],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xcdc4abff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0625, 0.0, 1.4163666e-09, -15.773438],
+              [0.0, -0.0625, 0.0, -1.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 5],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xcdc4abff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.05792723, 0.0017283474, -1.312739e-09, 11.966445],
+              [0.002191634, -0.062416565, -4.966651e-11, 0.7458861]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 2, 6],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-3.8519894e-09, 0.0, -0.0625, 9.999999],
+              [0.0, -0.06250001, 0.0, -2.0000002]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 0],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.026797242, 0.029689968, -0.012714749, -2.5854595],
+              [0.014068372, 0.026022987, -0.040936314, 7.2614703]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 1],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.017405882, 0.04456007, -0.013666624, 2.0232587],
+              [0.026091892, 0.028433086, -0.0029976422, -2.2935266]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 2],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.018758485, 0.046728477, -0.0048739463, -1.5127196],
+              [0.02936547, 0.023185594, -0.02427699, 6.2638354]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 3],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.023654126, 0.018729087, -0.024247352, 1.9830103],
+              [0.0113072945, 0.03565266, -0.030804597, 3.2479851]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 4],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.03049857, 0.020845698, -0.00586359, -6.9379363],
+              [0.0064810286, 0.01474743, -0.049410723, 7.0335345]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 5],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.03177617, 0.027605422, -0.0019534156, -8.240109],
+              [0.00396315, 0.012564199, -0.04994101, 6.251476]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 6],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.012914502, 0.050152957, 0.0054661185, -3.079744],
+              [0.024489315, 0.020328619, -0.032903746, 7.571134]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 7],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17663293, 0.00668875, 0.17643839, 30.08294],
+              [-0.17683144, 0.0018549948, 0.17656754, -59.025448]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 8],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17683701, 0.005539297, 0.17634064, 30.151413],
+              [-0.17670177, 0.0075576752, 0.176291, -58.699543]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 9],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.007650591, 0.047508467, -0.0062847114, 8.6279],
+              [-0.029859658, 0.022702603, -0.014175107, -18.726822]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 10],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17688112, 0.0041943626, 0.17640254, 30.102175],
+              [-0.1766255, 0.008398265, 0.1762763, -58.64013]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 11],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0049705054, 0.049003717, 0.0017559874, 4.862551],
+              [-0.024792904, 0.01987591, -0.029375287, -11.608598]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 12],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02290818, 0.042441353, 0.012724257, -9.431271],
+              [-0.018734535, -0.0027812067, -0.029057361, -9.391902]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 13],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02920292, 0.012819381, 0.002918322, -10.414821],
+              [0.001467288, 0.002453867, -0.04930639, 4.4053607]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 14],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.012890865, 0.05015685, 0.0054861354, -3.0787551],
+              [0.005709538, 0.017224938, -0.048798505, 6.7845535]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 15],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0032259023, 0.051000085, 0.0022105426, 1.1745162],
+              [-0.014690073, 0.01575893, -0.040807668, -2.731776]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 16],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17659323, 0.004567372, 0.17666367, 29.92287],
+              [-0.17676513, -0.0030480046, 0.17668825, -59.20256]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 17],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1767917, -0.0036831591, 0.17670132, 29.71226],
+              [-0.1766207, 0.0036795966, 0.17668869, -58.932827]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 18],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0040083113, 0.049070608, 0.0026128402, 4.202032],
+              [-0.006070385, 0.018574806, -0.04605754, 1.2463491]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 19],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0060928185, 0.047911707, 0.005278353, 4.0266814],
+              [0.0023244333, 0.018278498, -0.04835596, 5.216295]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 20],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.01619668, 0.027236631, -0.010375928, 11.574078],
+              [-0.0023662488, 0.025996635, -0.042606227, 2.0771365]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 21],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.028079364, 0.0138329575, -0.00598124, -6.9815464],
+              [0.006148864, 0.012769447, -0.04982783, 6.8839216]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 22],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.030741422, 0.016796833, -0.00041123346, -9.429034],
+              [0.002528348, 0.007141736, -0.050121948, 5.39986]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 23],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.003444233, 0.051001083, 0.003826815, 0.5602357],
+              [-0.008594348, 0.01619897, -0.045672435, 0.9275807]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 24],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.014272619, 0.049838897, 0.00462219, -3.3324504],
+              [0.012793925, 0.018693656, -0.046625372, 8.423498]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 25],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17668396, 0.0013369592, 0.1767572, 29.81808],
+              [-0.17673151, -0.0049234596, 0.17667067, -59.245575]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 26],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17728561, 0.003029987, 0.17606987, 30.301556],
+              [-0.17461883, 0.027481997, 0.1740026, -56.61574]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 27],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17678154, -0.004170927, 0.17670132, 29.6928],
+              [-0.17676297, -0.0031488605, 0.17668869, -59.205215]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 28],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17701134, 0.002777888, 0.17636125, 30.116467],
+              [-0.17618158, 0.014431458, 0.17582826, -58.13335]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 29],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.175839, 0.0086739985, 0.1770082, 29.670942],
+              [-0.1757386, -0.017108768, 0.17635517, -59.181458]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 30],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0050212587, 0.048084065, 0.0046536396, 3.8363626],
+              [0.023424707, 0.014883679, -0.036045346, 8.963028]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 31],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.007251522, 0.0474751, 0.0065872236, 4.011812],
+              [0.029937899, 0.013105019, -0.030397413, 9.475267]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 32],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.009845908, 0.017661173, 0.024027271, -2.8761616],
+              [0.020594018, -0.00042717688, -0.037558246, 6.8601117]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 33],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.016512528, 0.048997696, 0.00067125174, -2.8367043],
+              [0.025430296, 0.023073032, -0.028436288, 6.928306]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 34],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.01562742, 0.0494384, 0.0025228811, -3.1187372],
+              [0.024298625, 0.021897081, -0.034047928, 8.29537]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 35],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.016571553, 0.04896246, 0.0005561021, -2.8209164],
+              [0.025423242, 0.023140049, -0.028241523, 6.8678155]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 36],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17372543, -0.047829553, 0.16739868, 30.236778],
+              [-0.1782376, -0.02421519, 0.17219993, -58.942734]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 37],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.006226123, 0.045985658, 0.009322489, 2.2982635],
+              [0.03278901, 0.0064758016, -0.012680973, 4.466451]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 38],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.007358529, 0.04530862, 0.011905879, 1.85801],
+              [0.018679582, 0.014909186, -0.044856854, 9.948831]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 39],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0063707065, 0.04765048, 0.0065073287, 3.7194953],
+              [0.033749886, 0.011565642, -0.021859057, 8.068428]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 40],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02582258, 0.018837327, -0.013354965, -3.6640985],
+              [0.010300714, 0.022541389, -0.045388054, 7.5251236]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 41],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.031300962, 0.03179004, 0.0052790237, -9.99566],
+              [-0.0047381273, 0.0048121596, -0.04835605, 2.562176]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 42],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.012523155, 0.050279025, 0.0052787038, -2.948391],
+              [0.008182166, 0.017533217, -0.0483561, 7.4110847]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 43],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.014108886, 0.049880117, 0.0047584674, -3.3084962],
+              [0.010965443, 0.018233448, -0.047443703, 8.043201]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 44],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.010629206, 0.043891713, -0.0037812958, 7.813685],
+              [-0.009932425, 0.022530792, -0.04126773, -1.0092175]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 45],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.028560393, 0.034488566, 0.01231027, -11.059016],
+              [-0.013397035, -0.0037138294, -0.038894467, -3.5023277]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 46],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.029291589, 0.013272751, 0.0052788663, -10.918187],
+              [0.00019672648, -8.914218e-05, -0.0483561, 3.6157877]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 47],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.011848248, 0.050454002, 0.0051160264, -2.6805754],
+              [-0.013475786, 0.01191817, -0.043142263, -1.1824999]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 48],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.016856585, 0.04878594, 0.005239493, -4.371321],
+              [-0.0041380525, 0.01328852, -0.048468012, 3.3656478]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 49],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17692886, 0.0044556153, 0.17633553, 30.124517],
+              [-0.17653017, 0.010482147, 0.17611068, -58.523045]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 50],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17704816, 0.020708125, 0.17345904, 31.548756],
+              [-0.17646721, 0.024448708, 0.17309213, -57.14646]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 51],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17450094, 0.024939228, 0.17482503, 30.390772],
+              [-0.17681637, -0.0024668477, 0.17664471, -59.188858]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 52],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.008962639, 0.04626354, 0.003048129, 5.2624416],
+              [-0.0013088915, 0.019306827, -0.047370996, 3.7840831]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 53],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.009616337, 0.04561876, 0.0052202437, 4.8291836],
+              [0.0037592475, 0.018464405, -0.048344374, 5.857315]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 54],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.026070869, 0.018863855, 0.018335747, -13.232727],
+              [-0.0048815836, -0.012759876, -0.035765555, -2.5058799]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 55],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.01671246, 0.048836913, 0.0053560804, -4.3568707],
+              [-0.0053251837, 0.012883738, -0.04810611, 2.8697698]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 56],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.011495217, 0.0505443, 0.004957578, -2.52341],
+              [-0.015706964, 0.011368512, -0.040894385, -2.4652631]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 57],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17670739, -0.0070676073, 0.1766596, 29.58684],
+              [-0.17663178, 0.001975623, 0.17676248, -59.017757]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 58],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17651238, -0.0070420434, 0.17685564, 29.469442],
+              [-0.17405543, 0.025731275, 0.17513636, -56.95847]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 59],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17705864, -0.006585399, 0.17633289, 29.815714],
+              [-0.17187974, -0.045696747, 0.17019635, -57.039207]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 60],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1767761, 0.0002707733, 0.17669997, 29.833618],
+              [-0.1767666, -0.00016249342, 0.17668776, -59.110535]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 61],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17682172, -0.001934948, 0.1766856, 29.783384],
+              [-0.17662703, 0.004415737, 0.17663549, -58.898766]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 62],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17678154, -0.00019721626, 0.17670575, 29.818806],
+              [-0.17676297, -0.00019720086, 0.17669198, -59.111618]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 63],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17677282, 0.00017048066, 0.17670585, 29.827593],
+              [-0.17676821, -0.00053953973, 0.17669141, -59.124203]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 64],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17678627, -0.00027799263, 0.1767027, 29.818708],
+              [-0.17675893, 0.00015246481, 0.17668983, -59.09844]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 65],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.010075792, 0.04541683, 0.0029380457, 5.6371875],
+              [-0.000728454, 0.019450288, -0.047433138, 4.025842]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 66],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.008503426, 0.046393853, -0.0002617108, 6.019567],
+              [-0.0078418, 0.02049378, -0.044134203, 0.57681507]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 67],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.002087018, 0.046354566, -0.012353349, 4.8491817],
+              [-0.027590984, 0.016660945, -0.019027397, -11.778153]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 68],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.00978945, 0.05098449, 0.0031111476, -1.4602282],
+              [-0.029777285, 0.007737521, -0.025663113, -11.23522]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 69],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.019344922, 0.04555853, 0.011503014, -7.1257105],
+              [-0.027910635, 0.0036168823, -0.03071913, -9.6202135]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 70],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.009813142, 0.050978363, 0.0017555862, -1.0986091],
+              [-0.02958009, 0.0077882353, -0.014480461, -14.217766]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 71],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.02958506, 0.027902268, 0.013888835, -12.36313],
+              [-0.010502099, -0.0069712475, -0.03892686, -2.8989143]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 72],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1770027, -0.0018118139, 0.17650373, 29.895613],
+              [-0.17357723, 0.030832198, 0.17384277, -56.283855]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 73],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0064762156, 0.045457616, -0.008520563, 6.5218797],
+              [-0.022857917, 0.013392059, -0.03553133, -6.0644555]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 74],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.006671334, 0.045044683, -0.009039782, 6.6960177],
+              [-0.023041481, 0.01358876, -0.03524309, -6.187513]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 75],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.019254288, 0.045925837, 0.010776727, -6.8784337],
+              [-0.027043933, 0.0046202783, -0.032391686, -8.828536]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 76],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010114018, 0.05091266, 0.0036449465, -1.7103995],
+              [-0.028969087, 0.007831635, -0.028295454, -10.270689]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 77],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.009535035, 0.051027093, 0.0029251631, -1.3268175],
+              [-0.029515643, 0.007967238, -0.026580218, -10.894045]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 78],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17517513, -0.013809345, 0.17753665, 28.623016],
+              [-0.16904815, 0.043140028, 0.17267697, -54.06753]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 79],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.007458538, 0.04705481, 0.0057453164, 4.0299015],
+              [0.0040678442, 0.018197173, -0.048452158, 5.974221]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 80],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0069277207, 0.04599872, 0.010952244, 2.3884172],
+              [0.016810257, 0.01563423, -0.045839693, 9.778423]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 81],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.009141478, 0.046042033, 0.0046390784, 4.8737664],
+              [0.0022341982, 0.018696452, -0.04818053, 5.2635355]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 82],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.009141289, 0.046042323, 0.0046374868, 4.874194],
+              [0.002229888, 0.018697128, -0.048179906, 5.2618384]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 83],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.0073766075, 0.05124455, 0.0016776411, -0.27703312],
+              [-0.027007554, 0.009446804, -0.031894457, -8.628948]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 84],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.0032404405, 0.044446714, -0.012667529, 6.494979],
+              [-0.02666158, 0.015901508, -0.027791342, -9.16971]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 85],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.009685035, 0.05100655, 0.0027919803, -1.3427716],
+              [-0.030174863, 0.0076741497, -0.023589037, -11.900768]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 86],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.019090768, 0.046005182, 0.010843134, -6.837569],
+              [-0.027341599, 0.0044151717, -0.03187869, -9.073669]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 87],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.009685035, 0.05100655, 0.0027919803, -1.3427716],
+              [-0.030174863, 0.0076741497, -0.023589037, -11.900768]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 88],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.03174899, 0.022627275, 0.016888311, -14.243332],
+              [-0.013487244, -0.01424706, -0.034790035, -5.4923573]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 90],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010062155, 0.048742637, 0.011812546, -3.8882966],
+              [-0.031127676, 0.0019571434, -0.0008108662, -18.328806]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 91],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010928772, 0.048505176, 0.013143953, -4.5309143],
+              [-0.034050684, 0.0020757816, 0.00056249823, -19.654974]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 92],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010852551, 0.04842393, 0.013395785, -4.5734725],
+              [-0.03393426, 0.0019332855, 0.0010137942, -19.737904]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 93],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010928641, 0.049878865, 0.0080747465, -3.1673021],
+              [-0.034050673, 0.004160438, -0.0071303016, -17.58567]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 95],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010928908, 0.048829578, 0.012255267, -4.287888],
+              [-0.0340507, 0.0022300922, 0.0005597115, -19.64686]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 96],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.010928541, 0.047884673, 0.014610568, -4.93607],
+              [-0.03405069, 0.0018157251, 0.000554016, -19.665285]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 97],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.011389663, 0.048468307, 0.012948984, -4.6444116],
+              [-0.03449319, 0.0028052826, -0.0024477707, -19.004587]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 99],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.011385753, 0.048605125, 0.012581713, -4.5415893],
+              [-0.034502167, 0.0029026784, -0.0026798365, -18.942757]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 100],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.011245459, 0.04409904, 0.0061334083, 5.122951],
+              [0.0064192074, 0.017991632, -0.048419483, 6.8124185]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 101],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.009909565, 0.047844682, 0.015160469, -4.710619],
+              [-0.03232672, 0.00071905676, 0.0048559457, -20.196344]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 102],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17679967, -0.002357021, 0.17670736, 29.755375],
+              [-0.1767197, 0.0011781865, 0.17670311, -59.055943]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 103],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1768008, -0.0033707824, 0.17669733, 29.726435],
+              [-0.17656371, 0.0051318007, 0.17664729, -58.857155]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 104],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17677851, 0.00026203867, 0.17669778, 29.834784],
+              [-0.17676514, 2.0097305e-05, 0.17668617, -59.10372]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 105],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.017383028, 0.044420905, -0.014132173, 2.192274],
+              [0.026282314, 0.027283259, -0.0068478915, -0.8953594]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 106],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_rock15.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xa3b8aaff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.009213438, 0.046872616, -0.008170181, 9.836028],
+              [-0.021468448, 0.01928888, -0.024298793, -12.2402115]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 107],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17672685, 0.0011674251, 0.17672077, 29.839613],
+              [-0.17677006, -0.0024548525, 0.1766912, -59.186127]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [0, 1, 3, 108],
+        "triangles": 1,
+        "layers": [
+          {
+            "slot": 2,
+            "texture": "/assets/stages/layers/levels_draco_stones08.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xd2d3d3ff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.1767436, 0.0012583815, 0.17670064, 29.85436],
+              [-0.1767765, -0.0012130716, 0.17668843, -59.147614]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [18, 1, 0, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_plag02.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.1767767, 0.0, -0.17677669, -32.405613],
+              [0.0, -0.25, 0.0, -6.0]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [32, 1, 3, 0],
+        "triangles": 8,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor01.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [0.17677672, 0.0, 0.1767767, 30.405596],
+              [-0.17677669, 0.0, 0.1767767, -1.414212]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [32, 1, 5, 0],
+        "triangles": 2,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor03.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.17677723, 0.0, -0.17677721, -29.366726],
+              [0.17677705, 0.0, -0.17677706, -15.682985]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [32, 1, 5, 1],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor03.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.17677723, 0.0, -0.17677721, -29.366726],
+              [0.17677705, 0.0, -0.17677706, -15.682985]
+            ]
+          }
+        ]
+      },
+      {
+        "identity": [32, 1, 5, 2],
+        "triangles": 3,
+        "layers": [
+          {
+            "slot": 1,
+            "texture": "/assets/stages/layers/levels_draco_dragon_floor03.png",
+            "blend": "shade",
+            "colorRrggbbaa": "0xffffffff",
+            "clampU": false,
+            "clampV": false,
+            "uv": [
+              [-0.17677723, 0.0, -0.17677721, -29.366726],
+              [0.17677705, 0.0, -0.17677706, -15.682945]
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "faceForward": {
+    "rule": "MDAT V010 md_Flags (u32 after 'MDATV010', Model.cpp CModelData::Read_t): MF_HALF_FACE_FORWARD (1<<3) keeps the model Y axis and turns it to the viewer; MF_FACE_FORWARD (1<<0) aligns the model with the view axes keeping only its banking (RenderModel.cpp PrepareView)",
+    "models": [
+      {
+        "sourceModel": "ModelsSV/Mdl/fire/fire.mdl",
+        "sha256": "4c1468bf87f79de0577a7f63aab1ad2906127c67194d82188557e17de43c61cd",
+        "mdFlags": "0x00000019",
+        "mode": "half",
+        "entities": [1443, 1444, 1445, 1446]
+      },
+      {
+        "sourceModel": "ModelsSV/Mdl/icefield/gas.mdl",
+        "sha256": "b840dc18034d0bcd030ba6f777a2a523f0bb5b017e2b009bf10d03b8340a6353",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [1513, 1514, 1515, 1604]
+      },
+      {
+        "sourceModel": "ModelsSV/Mdl/tele01/001.mdl",
+        "sha256": "9a82f856a3a50f674af5190da1121dcd92207476eab7602db0ca21b9f6293ada",
+        "mdFlags": "0x00000011",
+        "mode": "full",
+        "entities": [1417, 1421, 1422, 1429, 1430, 1438, 1441]
+      },
+      {
+        "sourceModel": "ModelsSV/mdl/fire2/001.mdl",
+        "sha256": "dabdfa75d46515412cc7100b586421044a92f9eba70c460fbf3cbf5429638c37",
+        "mdFlags": "0x00000019",
+        "mode": "half",
+        "entities": [85, 546, 548, 605, 608, 1161, 1162, 1163, 1164, 1343, 1344, 1345, 1346, 1347, 1348, 1349, 1350, 1351, 1353, 1354, 1357, 1358, 1359, 1360, 1361, 1362, 1363, 1365, 1366, 1522]
+      }
+    ]
+  },
+  "litColor": {
+    "rule": "lit main-pass polygons (not full-bright/translucent/scrolling) whose opaque/shade base layer colour is not white: texture x bpt_colColor (RenCache.cpp SetOneTextureParameters spo_acolColors[0], DrawPort_RenderScene.cpp RSSetTextureColors); scrolling and translucent polygons apply the colour of their own style",
+    "triangles": 273,
+    "groups": [
+      {
+        "style": {
+          "texture": "terrain03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xcedbdbff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [262144, 524288],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 3, 7],
+          [0, 1, 3, 8],
+          [0, 1, 3, 10],
+          [0, 1, 3, 16],
+          [0, 1, 3, 17],
+          [0, 1, 3, 25],
+          [0, 1, 3, 26],
+          [0, 1, 3, 27],
+          [0, 1, 3, 28],
+          [0, 1, 3, 29],
+          [0, 1, 3, 36],
+          [0, 1, 3, 49],
+          [0, 1, 3, 50],
+          [0, 1, 3, 51],
+          [0, 1, 3, 57],
+          [0, 1, 3, 58],
+          [0, 1, 3, 59],
+          [0, 1, 3, 60],
+          [0, 1, 3, 61],
+          [0, 1, 3, 62],
+          [0, 1, 3, 63],
+          [0, 1, 3, 64],
+          [0, 1, 3, 72],
+          [0, 1, 3, 78],
+          [0, 1, 3, 102],
+          [0, 1, 3, 103],
+          [0, 1, 3, 104],
+          [0, 1, 3, 107],
+          [0, 1, 3, 108]
+        ],
+        "triangles": 31
+      },
+      {
+        "style": {
+          "texture": "terrain03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xd9d9d9ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [262144, 524288],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 1, 3],
+          [0, 1, 1, 5],
+          [0, 1, 1, 6],
+          [0, 1, 1, 7]
+        ],
+        "triangles": 10
+      },
+      {
+        "style": {
+          "texture": "terrain03.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xe3e2dbff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [262144, 524288],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 3, 0],
+          [0, 1, 3, 1],
+          [0, 1, 3, 2],
+          [0, 1, 3, 3],
+          [0, 1, 3, 4],
+          [0, 1, 3, 5],
+          [0, 1, 3, 6],
+          [0, 1, 3, 9],
+          [0, 1, 3, 11],
+          [0, 1, 3, 12],
+          [0, 1, 3, 13],
+          [0, 1, 3, 14],
+          [0, 1, 3, 15],
+          [0, 1, 3, 18],
+          [0, 1, 3, 19],
+          [0, 1, 3, 20],
+          [0, 1, 3, 21],
+          [0, 1, 3, 22],
+          [0, 1, 3, 23],
+          [0, 1, 3, 24],
+          [0, 1, 3, 30],
+          [0, 1, 3, 31],
+          [0, 1, 3, 32],
+          [0, 1, 3, 33],
+          [0, 1, 3, 34],
+          [0, 1, 3, 35],
+          [0, 1, 3, 37],
+          [0, 1, 3, 38],
+          [0, 1, 3, 39],
+          [0, 1, 3, 40],
+          [0, 1, 3, 41],
+          [0, 1, 3, 42],
+          [0, 1, 3, 43],
+          [0, 1, 3, 44],
+          [0, 1, 3, 45],
+          [0, 1, 3, 46],
+          [0, 1, 3, 47],
+          [0, 1, 3, 48],
+          [0, 1, 3, 52],
+          [0, 1, 3, 53],
+          [0, 1, 3, 54],
+          [0, 1, 3, 55],
+          [0, 1, 3, 56],
+          [0, 1, 3, 65],
+          [0, 1, 3, 66],
+          [0, 1, 3, 67],
+          [0, 1, 3, 68],
+          [0, 1, 3, 69],
+          [0, 1, 3, 70],
+          [0, 1, 3, 71],
+          [0, 1, 3, 73],
+          [0, 1, 3, 74],
+          [0, 1, 3, 75],
+          [0, 1, 3, 76],
+          [0, 1, 3, 77],
+          [0, 1, 3, 79],
+          [0, 1, 3, 80],
+          [0, 1, 3, 81],
+          [0, 1, 3, 82],
+          [0, 1, 3, 83],
+          [0, 1, 3, 84],
+          [0, 1, 3, 85],
+          [0, 1, 3, 86],
+          [0, 1, 3, 87],
+          [0, 1, 3, 88],
+          [0, 1, 3, 90],
+          [0, 1, 3, 91],
+          [0, 1, 3, 92],
+          [0, 1, 3, 93],
+          [0, 1, 3, 95],
+          [0, 1, 3, 96],
+          [0, 1, 3, 97],
+          [0, 1, 3, 99],
+          [0, 1, 3, 100],
+          [0, 1, 3, 101],
+          [0, 1, 3, 105],
+          [0, 1, 3, 106]
+        ],
+        "triangles": 82
+      },
+      {
+        "style": {
+          "texture": "terrain_01.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xbbbbbbff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [524288, 262144],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 2, 4]
+        ],
+        "triangles": 2
+      },
+      {
+        "style": {
+          "texture": "terrain_01.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xc9c9c9ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [524288, 262144],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 0, 0],
+          [0, 1, 0, 1],
+          [0, 1, 0, 2],
+          [0, 1, 0, 3],
+          [0, 1, 0, 4],
+          [0, 1, 0, 5],
+          [0, 1, 0, 6],
+          [0, 1, 0, 7],
+          [0, 1, 0, 8],
+          [0, 1, 0, 9],
+          [0, 1, 0, 10],
+          [0, 1, 0, 11],
+          [0, 1, 0, 12],
+          [0, 1, 0, 13],
+          [0, 1, 0, 14],
+          [0, 1, 0, 15],
+          [0, 1, 0, 16],
+          [0, 1, 0, 17],
+          [0, 1, 0, 18],
+          [0, 1, 0, 19],
+          [0, 1, 0, 20],
+          [0, 1, 0, 21],
+          [0, 1, 0, 22],
+          [0, 1, 0, 23],
+          [0, 1, 0, 24],
+          [0, 1, 0, 25],
+          [0, 1, 0, 26],
+          [0, 1, 0, 27],
+          [0, 1, 0, 28],
+          [0, 1, 0, 29],
+          [0, 1, 0, 30],
+          [0, 1, 0, 31],
+          [0, 1, 0, 32],
+          [0, 1, 0, 34],
+          [0, 1, 0, 37],
+          [0, 1, 0, 40],
+          [0, 1, 0, 41],
+          [0, 1, 0, 42],
+          [0, 1, 0, 43],
+          [0, 1, 0, 44],
+          [0, 1, 0, 45],
+          [0, 1, 0, 46],
+          [0, 1, 0, 47],
+          [0, 1, 0, 48],
+          [0, 1, 0, 49],
+          [0, 1, 0, 50],
+          [0, 1, 0, 64],
+          [0, 1, 0, 65],
+          [0, 1, 0, 66],
+          [0, 1, 0, 67],
+          [0, 1, 0, 68],
+          [0, 1, 0, 69],
+          [0, 1, 0, 70],
+          [0, 1, 0, 71],
+          [0, 1, 0, 72],
+          [0, 1, 0, 73],
+          [0, 1, 0, 74],
+          [0, 1, 0, 75],
+          [0, 1, 0, 85],
+          [0, 1, 0, 86],
+          [0, 1, 0, 87],
+          [0, 1, 0, 88],
+          [0, 1, 0, 89],
+          [0, 1, 0, 90],
+          [0, 1, 0, 91],
+          [0, 1, 0, 92],
+          [0, 1, 0, 93],
+          [0, 1, 0, 94],
+          [0, 1, 0, 95],
+          [0, 1, 0, 96],
+          [0, 1, 0, 97],
+          [0, 1, 0, 98],
+          [0, 1, 0, 99],
+          [0, 1, 0, 100],
+          [0, 1, 0, 101],
+          [0, 1, 0, 102],
+          [0, 1, 0, 103],
+          [0, 1, 0, 104],
+          [0, 1, 0, 105],
+          [0, 1, 0, 106],
+          [0, 1, 0, 107],
+          [0, 1, 0, 108],
+          [0, 1, 0, 109],
+          [0, 1, 0, 110],
+          [0, 1, 0, 111],
+          [0, 1, 0, 113],
+          [0, 1, 0, 114],
+          [0, 1, 0, 115],
+          [0, 1, 0, 116],
+          [0, 1, 0, 117],
+          [0, 1, 0, 118],
+          [0, 1, 0, 119],
+          [0, 1, 0, 120],
+          [0, 1, 0, 121],
+          [0, 1, 0, 122],
+          [0, 1, 0, 123],
+          [0, 1, 0, 129],
+          [0, 1, 0, 130]
+        ],
+        "triangles": 108
+      },
+      {
+        "style": {
+          "texture": "terrain_01.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xd9d9d9ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [524288, 262144],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 0, 33],
+          [0, 1, 0, 35],
+          [0, 1, 0, 36],
+          [0, 1, 0, 51],
+          [0, 1, 0, 52],
+          [0, 1, 0, 53],
+          [0, 1, 0, 54],
+          [0, 1, 0, 55],
+          [0, 1, 0, 56],
+          [0, 1, 0, 57],
+          [0, 1, 0, 58],
+          [0, 1, 0, 59],
+          [0, 1, 0, 60],
+          [0, 1, 0, 61],
+          [0, 1, 0, 62],
+          [0, 1, 0, 63],
+          [0, 1, 0, 76],
+          [0, 1, 0, 77],
+          [0, 1, 0, 78],
+          [0, 1, 0, 79],
+          [0, 1, 0, 80],
+          [0, 1, 0, 81],
+          [0, 1, 0, 82],
+          [0, 1, 0, 83],
+          [0, 1, 0, 84],
+          [0, 1, 0, 112],
+          [0, 1, 0, 124],
+          [0, 1, 0, 125],
+          [0, 1, 0, 126],
+          [0, 1, 0, 127],
+          [0, 1, 0, 128],
+          [0, 1, 2, 2]
+        ],
+        "triangles": 35
+      },
+      {
+        "style": {
+          "texture": "terrain_01.tex",
+          "layer": 0,
+          "blend": "opaque",
+          "blendIndex": 0,
+          "colorRrggbbaa": "0xe7e7e7ff",
+          "clampU": false,
+          "clampV": false,
+          "reflection": false,
+          "scroll": 0,
+          "mex": [524288, 262144],
+          "transparent": false,
+          "translucent": false,
+          "portal": false,
+          "fullBright": false
+        },
+        "polygons": [
+          [0, 1, 2, 3],
+          [0, 1, 2, 5]
+        ],
+        "triangles": 5
+      }
+    ]
+  },
+  "alphaKey": {
+    "rule": "only BPOF_TRANSPARENT polygons alpha-test their texture (RenCache.cpp:676 SPOF_TRANSPARENT -> GF_KEY -> gfxEnableAlphaTest, DrawPort_RenderScene.cpp:465/1597); the level GLB alpha-tests every polygon of an alpha texture (MASK), so the other lit polygons of those materials are drawn without the test",
+    "transparentPolygons": [
+      [18, 1, 0, 0]
+    ],
+    "transparentTriangles": 2,
+    "opaqueTriangles": 8,
+    "opaqueTextures": {
+      "dragon_floor02.tex": 8
+    },
+    "keptBlendBaseLayerTriangles": {},
+    "keptBlendBaseLayerPolygons": [],
+    "keptBlendBaseLayerNote": "base layers with Blend/Add blending keep the GLB alpha test: the engine blends them in the opaque span-buffer pass (not reproduced)"
+  },
+  "fidelity": {
+    "backgroundPassMethod": "source-backed: Serious Engine Render.cpp background projection + ENF_BACKGROUND",
+    "backgroundEntitiesAndViewer": "source-backed: decoded WSTA/BGVW, ENT4 en_ulFlags, ENs2 placement",
+    "engineHiddenRule": "source-backed: RenCache.cpp portal/invisible handling (same rule as wld_build_glb --cull-engine-hidden)",
+    "fullBrightRule": "source-backed: RenCache.cpp:624 no shadow map for BPOF_FULLBRIGHT",
+    "layerColorAndBlend": "source-backed for blend 0-3 (Brush.h BPT_BLEND_*); rows >= 4 named from public WorldBase.es only",
+    "textureScroll": "applied: offsets 1-7/37-45 and rotations 17-25/27-35 byte-verified in CWorldBase_OnWorldRender (entitiesmp 0x1D8580; 17/18 are 0.25/0.5 deg/s in build 1026); water 11-15 follow the public WorldBase.es",
+    "extraTextureLayers": "background polygons: source-backed layer UV (CMappingDefinition + mex) and blend 1/3 (Shade = 2*src*dst, Add); other polygons: only the GLB base layer"
+  }
+}

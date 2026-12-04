@@ -1,0 +1,310 @@
+{
+  "schema": "rakion.shooter-assets",
+  "schemaVersion": 1,
+  "generator": "tools/build_shooter_assets.py",
+  "build": {
+    "client": 1026
+  },
+  "models": {
+    "crossbow_current.glb": {
+      "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026); no executable was run.",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py (tools/build_shooter_assets.py)",
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\crossbow\\crossbow.smc",
+        "item": "Items.dat 8002 Crossbow"
+      },
+      "sha256": "9cf41758dd4ceb9d3138ab27c53f77d90adc4b1c252369894ef8b695861c728e",
+      "bytes": 2970696,
+      "clips": 39,
+      "meshes": 2,
+      "materials": 4,
+      "bbox": [
+        -0.75,
+        0.0,
+        -0.9,
+        0.75,
+        2.5,
+        0.9
+      ],
+      "components": [
+        {
+          "kind": "root",
+          "name": "Crossbow",
+          "attachBone": null,
+          "verts": 1443,
+          "bones": 62,
+          "smc": "modelssv/npc/crossbow/crossbow.smc"
+        },
+        {
+          "kind": "include",
+          "name": "Bow",
+          "attachBone": "L_Weapon",
+          "verts": 248,
+          "bones": 3,
+          "smc": "modelssv/npc/crossbow/weapon/bow.smc"
+        }
+      ]
+    },
+    "blackcrossbow_current.glb": {
+      "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026); no executable was run.",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py (tools/build_shooter_assets.py)",
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\blackcrossbow\\crossbow.smc",
+        "item": "Items.dat 8018 BlackCrossbow (retextured crossbow.smc: Crossbow_Body/Weapon .tex in NPC/BlackCrossbow)"
+      },
+      "sha256": "cabf24c1b5fa5baa4c3be3eb8a4362efa34968bb5711a1a56299ba71172d6909",
+      "bytes": 3007352,
+      "clips": 39,
+      "meshes": 2,
+      "materials": 4,
+      "bbox": [
+        -0.75,
+        0.0,
+        -0.9,
+        0.75,
+        2.5,
+        0.9
+      ],
+      "components": [
+        {
+          "kind": "root",
+          "name": "Crossbow",
+          "attachBone": null,
+          "verts": 1443,
+          "bones": 62,
+          "smc": "modelssv/npc/blackcrossbow/crossbow.smc"
+        },
+        {
+          "kind": "include",
+          "name": "Bow",
+          "attachBone": "L_Weapon",
+          "verts": 248,
+          "bones": 3,
+          "smc": "modelssv/npc/crossbow/weapon/bow.smc"
+        }
+      ]
+    },
+    "longbow_current.glb": {
+      "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026); no executable was run.",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py (tools/build_shooter_assets.py)",
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\longbow\\longbow.smc",
+        "item": "Items.dat 8006 Longbow"
+      },
+      "sha256": "203a4e5babd73006236c3dcb64d6b48b9c4db3c352da7ea371378aa922d8bf8e",
+      "bytes": 2093404,
+      "clips": 30,
+      "meshes": 2,
+      "materials": 3,
+      "bbox": [
+        -1.0,
+        0.0,
+        -2.0,
+        1.0,
+        3.0,
+        2.0
+      ],
+      "components": [
+        {
+          "kind": "root",
+          "name": "Longbow",
+          "attachBone": null,
+          "verts": 1468,
+          "bones": 61,
+          "smc": "modelssv/npc/longbow/longbow.smc"
+        },
+        {
+          "kind": "include",
+          "name": "Bow",
+          "attachBone": "L_Weapon",
+          "verts": 126,
+          "bones": 8,
+          "smc": "modelssv/npc/longbow/weapon/bow.smc"
+        }
+      ]
+    },
+    "soulcannon_current.glb": {
+      "provenance": "Native reverse-engineered build from app/ModelsSV.xfs (build 1026); no executable was run.",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py (tools/build_shooter_assets.py)",
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\soulcannon\\soulcannon.smc",
+        "item": "Items.dat 8005 SoulCannon"
+      },
+      "sha256": "7cb4f5b549772c5f6e9208716219c4479f43e0a1e49077bf720648d1026bd856",
+      "bytes": 1161496,
+      "clips": 17,
+      "meshes": 1,
+      "materials": 2,
+      "bbox": [
+        -2.0,
+        0.0,
+        -2.5,
+        2.0,
+        3.0,
+        2.5
+      ],
+      "components": [
+        {
+          "kind": "root",
+          "name": "SoulCannon",
+          "attachBone": null,
+          "verts": 961,
+          "bones": 54,
+          "smc": "modelssv/npc/soulcannon/soulcannon.smc"
+        }
+      ]
+    },
+    "longbow_arrow.glb": {
+      "provenance": "Native build-1026 CLongBow arrow model (PR_Arrow.SMC).",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\longbow\\weapon\\pr_arrow.smc"
+      },
+      "sha256": "8ad6497dc1b1f9fd2947af80f92a4b77b7b48467f737abf3c6504807446923bc",
+      "bytes": 140960,
+      "clips": 1,
+      "meshes": 1,
+      "materials": 1,
+      "bbox": [
+        -0.5,
+        0.0,
+        -0.5,
+        0.5,
+        2.0,
+        0.5
+      ],
+      "components": [
+        {
+          "kind": "root",
+          "name": "Arrow",
+          "attachBone": null,
+          "verts": 45,
+          "bones": 2,
+          "smc": "modelssv/npc/longbow/weapon/pr_arrow.smc"
+        }
+      ]
+    },
+    "longbow_arrow_nocked.glb": {
+      "provenance": "Native build-1026 Longbow ARROW child model (Arrow.SMC, attached to R_Weapon while the bow is drawn).",
+      "pipeline": "MESH v16 + SKEL v6 + ANIM v14 + TEX v4 -> tools/rakion_build_glb.py",
+      "source": {
+        "smc": "ModelsSV.xfs::modelssv\\npc\\longbow\\weapon\\arrow.smc"
+      },
+      "sha256": "efff1b29d13382a61acd138e257517fda6e91b25ffc0d57b64aa02daa063e4fa",
+      "bytes": 140956,
+      "clips": 1,
+      "meshes": 1,
+      "materials": 1,
+      "bbox": [
+        -0.5,
+        0.0,
+        -0.5,
+        0.5,
+        2.0,
+        0.5
+      ],
+      "components": [
+        {
+          "kind": "root",
+          "name": "Arrow",
+          "attachBone": null,
+          "verts": 45,
+          "bones": 2,
+          "smc": "modelssv/npc/longbow/weapon/arrow.smc"
+        }
+      ]
+    }
+  },
+  "effects": {
+    "soulcannon_shell.glb": {
+      "source": "modelssv/effects/soulcannon/shell/shell.smc",
+      "sha256": "a4ef906bb5ce3f01f2dc5af000950dd38ae5ae6e84e89bf77d1b3f3723a86013",
+      "bytes": 12176,
+      "clips": 1,
+      "meshes": 1,
+      "materials": 1,
+      "bbox": [
+        -0.25,
+        -0.25,
+        -0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "components": [
+        {
+          "kind": "root",
+          "name": "shell",
+          "attachBone": null,
+          "verts": 38,
+          "bones": 2,
+          "smc": "modelssv/effects/soulcannon/shell/shell.smc"
+        }
+      ]
+    },
+    "soulcannon_explosion.glb": {
+      "source": "modelssv/effects/soulcannon/mainboom.tex",
+      "frames": 33,
+      "sha256": "0bc737c5f0e8e9e0e7181389eb4e3f9dbba7321d3dd8a00d0b4845a135961802",
+      "bytes": 128712
+    },
+    "tail_red.png": {
+      "source": "modelssv/effects/magebomb/tail_red.tex",
+      "sha256": "142e5d5946bb21307e0923f17ed6719fe81b7f006bc96fbea4d0a3a892bd815b"
+    },
+    "tail_blue.png": {
+      "source": "modelssv/effects/magebomb/tail_blue.tex",
+      "sha256": "0d8e0ad24f3b7b177a647aebfb50c3ba268c2d169eb10723c65402498abfe42c"
+    },
+    "soulcharge_npc.png": {
+      "source": "texturessv/effects/soulcharge/npc_soulcharge.tex",
+      "sha256": "56186af10c50436db8bbdd2ca527a41bfde6879a5d494296f0e189ae9349dd17"
+    },
+    "soultrail_npc.png": {
+      "source": "texturessv/effects/soulcharge/npc_soultrail.tex",
+      "sha256": "7e99e887d20e9ecf93bb9895bad60db916796d44f9d05ca510a3b4eba14c34d8"
+    }
+  },
+  "hudIcons": {
+    "charged_2.png": {
+      "source": "texturessv/ui/cells/charged_2.tex",
+      "sha256": "986e696bee03ef12e83757497fda11cd00d8324f0237e0a112d141d19f917c7c"
+    },
+    "uncharged_2.png": {
+      "source": "texturessv/ui/cells/uncharged_2.tex",
+      "sha256": "4d3673b26ca9b9feeb9e95b186a9d68ed69fc7a66f1a8e5ce385c8ef9561e9e8"
+    },
+    "charged_5.png": {
+      "source": "texturessv/ui/cells/charged_5.tex",
+      "sha256": "9dc39e9dee100e13f63e90306ba2d6139ac6fc722ebb9649f354f68ca3350333"
+    },
+    "uncharged_5.png": {
+      "source": "texturessv/ui/cells/uncharged_5.tex",
+      "sha256": "09e26619648982a0de202720acc154c8d8b0d4ae47e361540305fa4b05ac3fff"
+    },
+    "charged_6.png": {
+      "source": "texturessv/ui/cells/charged_6.tex",
+      "sha256": "04b45023b5ddbd8cf7302945e1c837bcfb4c57cfedb4b84833ebed6b4de7f576"
+    },
+    "uncharged_6.png": {
+      "source": "texturessv/ui/cells/uncharged_6.tex",
+      "sha256": "d9d6cd8b9c6581ade2de54fc7cf3a65dd69faba793df5d699a89fe09806f2089"
+    },
+    "charged_13.png": {
+      "source": "texturessv/ui/cells/charged_13.tex",
+      "sha256": "84521b7ddd1ef7faadf28ec57db948d671ec4345aa99ffb2dd0e3818f34f6c20"
+    },
+    "uncharged_13.png": {
+      "source": "texturessv/ui/cells/uncharged_13.tex",
+      "sha256": "b76b2dd3317b9c3106a2ed6975974ad1d462f3994d56aa471899624da6624f74"
+    },
+    "charged_18.png": {
+      "source": "texturessv/ui/cells/charged_18.tex",
+      "sha256": "ae76cd402ac230e6ddce22005d4db1b20552202f50dfea5f745e3399ac775cb1"
+    },
+    "uncharged_18.png": {
+      "source": "texturessv/ui/cells/uncharged_18.tex",
+      "sha256": "0a23ae55c4e4d3007ada5990ec858e71b9387bcfd418d75750e721b43c45e4f4"
+    }
+  }
+}

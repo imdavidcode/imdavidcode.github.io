@@ -1,0 +1,1821 @@
+{
+  "schema": "RAKION_WLD_AUTO_DOORS_V1",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/tomb/tomb.wld",
+    "bytes": 1435892,
+    "sha256": "6a8c12c7c385b0fd9b0dfefa7f707d6798f7be2d5bbf4976017961876cceafff"
+  },
+  "provenance": {
+    "placement": "WSTA/ENs2 CPlacement3D + ENT4 rotation matrix",
+    "controllerPayload": "ENT4/PRPS typed DoorController properties",
+    "movingBrushPayload": "ENT4/PRPS typed MovingBrush/MovingBrushMarker references",
+    "brushGeometry": "BRAR MIP0 bounds joined by RT_BRUSH index",
+    "schemaReference": "Sources/EntitiesMP/DoorController.es",
+    "movingBrushReference": "Sources/EntitiesMP/MovingBrush.es",
+    "triggerModel": {
+      "archive": "ModelsSV.xfs",
+      "path": "Models/Editor/DoorController.mdl",
+      "bytes": 2264,
+      "sha256": "dcc002812a0753c63d0ac3b386555f9cc5949af8950bad962b1b18ac72f001af",
+      "format": "MDAT V010",
+      "collisionLocalMin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "collisionLocalMax": [
+        1.0,
+        1.0010000467300415,
+        1.0
+      ],
+      "collisionBoxName": "PART_NAME"
+    }
+  },
+  "runtimePolicy": {
+    "touchEvent": "EPass",
+    "targetEvent": "EET_TRIGGER",
+    "touchAdapter": "swept-player-entry",
+    "cycleAdapter": "closed-open-wait-closed",
+    "recoverySeconds": 0.1,
+    "controllerVolumeAdapter": "native-editor-model-collision-box",
+    "editorModelHeightPaddingApplied": true,
+    "nonPlayerActorsApplied": false,
+    "movingBrushSoundsApplied": false,
+    "movingBrushBlockActionsApplied": false
+  },
+  "count": 6,
+  "targetCount": 12,
+  "controllers": [
+    {
+      "id": 4752,
+      "name": "DoorController",
+      "entity_class": "Classes/DoorController.ecl",
+      "property_class_id": 221,
+      "property_count": 16,
+      "model": "Models/Editor/DoorController.mdl",
+      "pos": [
+        15.0,
+        6.5,
+        -44.5
+      ],
+      "ang": [
+        180.0,
+        90.0,
+        0.0
+      ],
+      "rotation": [
+        -1.0,
+        -1.634945192563464e-07,
+        1.3365228689673093e-14,
+        -0.0,
+        -8.17472596281732e-08,
+        -1.0,
+        1.634945192563464e-07,
+        -1.0,
+        8.17472596281732e-08
+      ],
+      "model_scale": [
+        2.5,
+        5.0,
+        2.5
+      ],
+      "width": 2.5,
+      "height": 5.0,
+      "players_only": true,
+      "door_type": 0,
+      "door_type_name": "DT_AUTO",
+      "trigger_on_anything": false,
+      "active": true,
+      "locked": false,
+      "locked_message": "",
+      "locked_target_id": 4294967295,
+      "caused_entity_id": 4294967295,
+      "initial_state": "closed",
+      "recovery_seconds": 0.1,
+      "volume": {
+        "kind": "native-editor-model-collision-box",
+        "origin": [
+          15.0,
+          6.5,
+          -44.5
+        ],
+        "rotation": [
+          -1.0,
+          -1.634945192563464e-07,
+          1.3365228689673093e-14,
+          -0.0,
+          -8.17472596281732e-08,
+          -1.0,
+          1.634945192563464e-07,
+          -1.0,
+          8.17472596281732e-08
+        ],
+        "local_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_max": [
+          2.5,
+          5.0050002336502075,
+          2.5
+        ],
+        "world_aabb": {
+          "min": [
+            12.499999181709892,
+            3.9999995908549466,
+            -49.50500023365021
+          ],
+          "max": [
+            15.000000000000034,
+            6.5,
+            -44.49999938689555
+          ]
+        }
+      },
+      "relay_targets": [],
+      "targets": [
+        {
+          "name": "t4_dr_center1",
+          "controller_target_label": "t4_dr_center1",
+          "entity_id": 5170,
+          "brush_index": 68,
+          "closed_marker_id": 5171,
+          "open_marker_id": 5172,
+          "closed": [
+            13.25,
+            4.125,
+            -46.625
+          ],
+          "open": [
+            13.25,
+            4.125,
+            -44.0
+          ],
+          "open_duration": 1.0,
+          "close_duration": 1.2000000476837158,
+          "bounds": {
+            "min": [
+              12.74999996934477,
+              4.0,
+              -47.00000004087363
+            ],
+            "max": [
+              13.75000021458655,
+              8.99999999999999,
+              -43.99999995912638
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 1.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 5171,
+              "pos": [
+                13.25,
+                4.125,
+                -46.625
+              ],
+              "ang": [
+                90.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5172,
+              "duration_override": 0.0,
+              "effective_duration": 1.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 5172,
+              "pos": [
+                13.25,
+                4.125,
+                -44.0
+              ],
+              "ang": [
+                90.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5171,
+              "duration_override": 1.2000000476837158,
+              "effective_duration": 1.2000000476837158,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 1.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.2000000476837158,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-5170-brar-68"
+        },
+        {
+          "name": "t4_dr_center2",
+          "controller_target_label": "t4_dr_center2",
+          "entity_id": 5174,
+          "brush_index": 79,
+          "closed_marker_id": 5176,
+          "open_marker_id": 5175,
+          "closed": [
+            13.25,
+            4.125,
+            -47.375
+          ],
+          "open": [
+            13.25,
+            4.125,
+            -50.0
+          ],
+          "open_duration": 1.0,
+          "close_duration": 1.2000000476837158,
+          "bounds": {
+            "min": [
+              12.749999969344785,
+              4.0,
+              -50.00000004087362
+            ],
+            "max": [
+              13.750000214586564,
+              8.99999999999999,
+              -46.99999995912637
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 1.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 5176,
+              "pos": [
+                13.25,
+                4.125,
+                -47.375
+              ],
+              "ang": [
+                -90.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5175,
+              "duration_override": 0.0,
+              "effective_duration": 1.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 5175,
+              "pos": [
+                13.25,
+                4.125,
+                -50.0
+              ],
+              "ang": [
+                -90.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5176,
+              "duration_override": 1.2000000476837158,
+              "effective_duration": 1.2000000476837158,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 1.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.2000000476837158,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-5174-brar-79"
+        }
+      ]
+    },
+    {
+      "id": 4756,
+      "name": "DoorController",
+      "entity_class": "Classes/DoorController.ecl",
+      "property_class_id": 221,
+      "property_count": 16,
+      "model": "Models/Editor/DoorController.mdl",
+      "pos": [
+        -2.0,
+        6.5,
+        -18.5
+      ],
+      "ang": [
+        90.0,
+        90.0,
+        0.0
+      ],
+      "rotation": [
+        -8.17472596281732e-08,
+        1.0,
+        -8.17472596281732e-08,
+        -0.0,
+        -8.17472596281732e-08,
+        -1.0,
+        -1.0,
+        -8.17472596281732e-08,
+        6.68261476835302e-15
+      ],
+      "model_scale": [
+        2.5,
+        4.0,
+        2.5
+      ],
+      "width": 2.5,
+      "height": 4.0,
+      "players_only": true,
+      "door_type": 0,
+      "door_type_name": "DT_AUTO",
+      "trigger_on_anything": false,
+      "active": true,
+      "locked": false,
+      "locked_message": "",
+      "locked_target_id": 4294967295,
+      "caused_entity_id": 4294967295,
+      "initial_state": "closed",
+      "recovery_seconds": 0.1,
+      "volume": {
+        "kind": "native-editor-model-collision-box",
+        "origin": [
+          -2.0,
+          6.5,
+          -18.5
+        ],
+        "rotation": [
+          -8.17472596281732e-08,
+          1.0,
+          -8.17472596281732e-08,
+          -0.0,
+          -8.17472596281732e-08,
+          -1.0,
+          -1.0,
+          -8.17472596281732e-08,
+          6.68261476835302e-15
+        ],
+        "local_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_max": [
+          2.5,
+          4.004000186920166,
+          2.5
+        ],
+        "world_aabb": {
+          "min": [
+            -2.000000408736298,
+            3.9999996726839573,
+            -21.000000327316044
+          ],
+          "max": [
+            2.004000186920166,
+            6.5,
+            -18.499999999999982
+          ]
+        }
+      },
+      "relay_targets": [],
+      "targets": [
+        {
+          "name": "A1_door_left",
+          "controller_target_label": "A1_door_left",
+          "entity_id": 5100,
+          "brush_index": 69,
+          "closed_marker_id": 5098,
+          "open_marker_id": 5099,
+          "closed": [
+            1.5,
+            4.0,
+            -19.4375
+          ],
+          "open": [
+            3.6875,
+            4.0,
+            -19.4375
+          ],
+          "open_duration": 1.0,
+          "close_duration": 1.2000000476837158,
+          "bounds": {
+            "min": [
+              -1.124024799903367e-07,
+              4.0,
+              -20.12500016349452
+            ],
+            "max": [
+              2.5000000306552193,
+              7.999999999999992,
+              -19.24999975475822
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 1.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 5098,
+              "pos": [
+                1.5,
+                4.0,
+                -19.4375
+              ],
+              "ang": [
+                180.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5099,
+              "duration_override": 0.0,
+              "effective_duration": 1.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 5099,
+              "pos": [
+                3.6875,
+                4.0,
+                -19.4375
+              ],
+              "ang": [
+                -180.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5098,
+              "duration_override": 1.2000000476837158,
+              "effective_duration": 1.2000000476837158,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 1.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.2000000476837158,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-5100-brar-69"
+        },
+        {
+          "name": "A1_door_right",
+          "controller_target_label": "A1_door_right",
+          "entity_id": 5101,
+          "brush_index": 71,
+          "closed_marker_id": 5102,
+          "open_marker_id": 5103,
+          "closed": [
+            -1.5,
+            4.0,
+            -19.4375
+          ],
+          "open": [
+            -3.6875,
+            4.0,
+            -19.4375
+          ],
+          "open_duration": 1.0,
+          "close_duration": 1.2000000476837158,
+          "bounds": {
+            "min": [
+              -2.4999999999999982,
+              4.0,
+              -20.125
+            ],
+            "max": [
+              -3.552713678800501e-15,
+              7.999999999999992,
+              -19.25
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 1.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 5102,
+              "pos": [
+                -1.5,
+                4.0,
+                -19.4375
+              ],
+              "ang": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5103,
+              "duration_override": 0.0,
+              "effective_duration": 1.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 5103,
+              "pos": [
+                -3.6875,
+                4.0,
+                -19.4375
+              ],
+              "ang": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5102,
+              "duration_override": 1.2000000476837158,
+              "effective_duration": 1.2000000476837158,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 1.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.2000000476837158,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-5101-brar-71"
+        }
+      ]
+    },
+    {
+      "id": 4780,
+      "name": "DoorController",
+      "entity_class": "Classes/DoorController.ecl",
+      "property_class_id": 221,
+      "property_count": 16,
+      "model": "Models/Editor/DoorController.mdl",
+      "pos": [
+        -2.5,
+        12.5,
+        -62.1875
+      ],
+      "ang": [
+        90.0,
+        90.0,
+        0.0
+      ],
+      "rotation": [
+        -8.17472596281732e-08,
+        1.0,
+        -8.17472596281732e-08,
+        -0.0,
+        -8.17472596281732e-08,
+        -1.0,
+        -1.0,
+        -8.17472596281732e-08,
+        6.68261476835302e-15
+      ],
+      "model_scale": [
+        2.5,
+        5.0,
+        2.5
+      ],
+      "width": 2.5,
+      "height": 5.0,
+      "players_only": true,
+      "door_type": 0,
+      "door_type_name": "DT_AUTO",
+      "trigger_on_anything": false,
+      "active": true,
+      "locked": false,
+      "locked_message": "",
+      "locked_target_id": 4294967295,
+      "caused_entity_id": 4294967295,
+      "initial_state": "closed",
+      "recovery_seconds": 0.1,
+      "volume": {
+        "kind": "native-editor-model-collision-box",
+        "origin": [
+          -2.5,
+          12.5,
+          -62.1875
+        ],
+        "rotation": [
+          -8.17472596281732e-08,
+          1.0,
+          -8.17472596281732e-08,
+          -0.0,
+          -8.17472596281732e-08,
+          -1.0,
+          -1.0,
+          -8.17472596281732e-08,
+          6.68261476835302e-15
+        ],
+        "local_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_max": [
+          2.5,
+          5.0050002336502075,
+          2.5
+        ],
+        "world_aabb": {
+          "min": [
+            -2.500000408736298,
+            9.999999590854946,
+            -64.68750040914506
+          ],
+          "max": [
+            2.5050002336502075,
+            12.5,
+            -62.187499999999986
+          ]
+        }
+      },
+      "relay_targets": [],
+      "targets": [
+        {
+          "name": "P8_dr_center1",
+          "controller_target_label": "P8_dr_center1",
+          "entity_id": 5179,
+          "brush_index": 66,
+          "closed_marker_id": 5177,
+          "open_marker_id": 5178,
+          "closed": [
+            -0.375,
+            10.125,
+            -63.375
+          ],
+          "open": [
+            -3.125,
+            10.125,
+            -63.375
+          ],
+          "open_duration": 1.0,
+          "close_duration": 1.2000000476837158,
+          "bounds": {
+            "min": [
+              -2.9999999999999902,
+              10.0,
+              -63.87500000000001
+            ],
+            "max": [
+              3.552713678800501e-15,
+              14.99999999999999,
+              -62.87500000000001
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 1.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 5177,
+              "pos": [
+                -0.375,
+                10.125,
+                -63.375
+              ],
+              "ang": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5178,
+              "duration_override": 0.0,
+              "effective_duration": 1.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 5178,
+              "pos": [
+                -3.125,
+                10.125,
+                -63.375
+              ],
+              "ang": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5177,
+              "duration_override": 1.2000000476837158,
+              "effective_duration": 1.2000000476837158,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 1.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.2000000476837158,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-5179-brar-66"
+        },
+        {
+          "name": "P8_dr_center2",
+          "controller_target_label": "P8_dr_center2",
+          "entity_id": 5180,
+          "brush_index": 51,
+          "closed_marker_id": 5181,
+          "open_marker_id": 5182,
+          "closed": [
+            0.375,
+            10.125,
+            -63.375
+          ],
+          "open": [
+            3.125,
+            10.125,
+            -63.375
+          ],
+          "open_duration": 1.0,
+          "close_duration": 1.2000000476837158,
+          "bounds": {
+            "min": [
+              -8.174726318088688e-08,
+              10.0,
+              -63.875000429173106
+            ],
+            "max": [
+              3.00000008174725,
+              14.99999999999999,
+              -62.87499993868955
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 1.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 5181,
+              "pos": [
+                0.375,
+                10.125,
+                -63.375
+              ],
+              "ang": [
+                180.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5182,
+              "duration_override": 0.0,
+              "effective_duration": 1.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 5182,
+              "pos": [
+                3.125,
+                10.125,
+                -63.375
+              ],
+              "ang": [
+                180.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 5181,
+              "duration_override": 1.2000000476837158,
+              "effective_duration": 1.2000000476837158,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 1.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.2000000476837158,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-5180-brar-51"
+        }
+      ]
+    },
+    {
+      "id": 7075,
+      "name": "DoorController",
+      "entity_class": "Classes/DoorController.ecl",
+      "property_class_id": 221,
+      "property_count": 16,
+      "model": "Models/Editor/DoorController.mdl",
+      "pos": [
+        41.0625,
+        10.0,
+        -39.0
+      ],
+      "ang": [
+        90.0,
+        90.0,
+        0.0
+      ],
+      "rotation": [
+        -8.17472596281732e-08,
+        1.0,
+        -8.17472596281732e-08,
+        -0.0,
+        -8.17472596281732e-08,
+        -1.0,
+        -1.0,
+        -8.17472596281732e-08,
+        6.68261476835302e-15
+      ],
+      "model_scale": [
+        6.0,
+        2.5,
+        6.0
+      ],
+      "width": 6.0,
+      "height": 2.5,
+      "players_only": true,
+      "door_type": 0,
+      "door_type_name": "DT_AUTO",
+      "trigger_on_anything": false,
+      "active": true,
+      "locked": false,
+      "locked_message": "",
+      "locked_target_id": 4294967295,
+      "caused_entity_id": 4294967295,
+      "initial_state": "closed",
+      "recovery_seconds": 0.1,
+      "volume": {
+        "kind": "native-editor-model-collision-box",
+        "origin": [
+          41.0625,
+          10.0,
+          -39.0
+        ],
+        "rotation": [
+          -8.17472596281732e-08,
+          1.0,
+          -8.17472596281732e-08,
+          -0.0,
+          -8.17472596281732e-08,
+          -1.0,
+          -1.0,
+          -8.17472596281732e-08,
+          6.68261476835302e-15
+        ],
+        "local_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_max": [
+          6.0,
+          2.5025001168251038,
+          6.0
+        ],
+        "world_aabb": {
+          "min": [
+            41.062499019032884,
+            3.999999795427473,
+            -45.00000020457253
+          ],
+          "max": [
+            43.565000116825104,
+            10.0,
+            -38.99999999999996
+          ]
+        }
+      },
+      "relay_targets": [],
+      "targets": [
+        {
+          "name": "NewDR1",
+          "controller_target_label": "NewDR1",
+          "entity_id": 7061,
+          "brush_index": 7,
+          "closed_marker_id": 7070,
+          "open_marker_id": 7069,
+          "closed": [
+            42.375,
+            4.0,
+            -42.0
+          ],
+          "open": [
+            42.375,
+            4.0,
+            -38.5
+          ],
+          "open_duration": 2.0,
+          "close_duration": 1.5,
+          "bounds": {
+            "min": [
+              42.124999346021916,
+              4.0,
+              -42.000000040873616
+            ],
+            "max": [
+              42.62499999999999,
+              9.999999999999988,
+              -37.99999995912636
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 2.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 7070,
+              "pos": [
+                42.375,
+                4.0,
+                -42.0
+              ],
+              "ang": [
+                -180.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7069,
+              "duration_override": 0.0,
+              "effective_duration": 2.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 7069,
+              "pos": [
+                42.375,
+                4.0,
+                -38.5
+              ],
+              "ang": [
+                -180.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7070,
+              "duration_override": 1.5,
+              "effective_duration": 1.5,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 2.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.5,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-7061-brar-7"
+        },
+        {
+          "name": "NewDR2",
+          "controller_target_label": "NewDR2",
+          "entity_id": 7062,
+          "brush_index": 48,
+          "closed_marker_id": 7067,
+          "open_marker_id": 7068,
+          "closed": [
+            42.375,
+            4.0,
+            -42.0
+          ],
+          "open": [
+            42.375,
+            4.0,
+            -45.5
+          ],
+          "open_duration": 2.0,
+          "close_duration": 1.5,
+          "bounds": {
+            "min": [
+              42.12500000000001,
+              4.0,
+              -46.00000000000001
+            ],
+            "max": [
+              42.62500000000001,
+              9.999999999999988,
+              -42.000000000000014
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 2.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 7067,
+              "pos": [
+                42.375,
+                4.0,
+                -42.0
+              ],
+              "ang": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7068,
+              "duration_override": 0.0,
+              "effective_duration": 2.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 7068,
+              "pos": [
+                42.375,
+                4.0,
+                -45.5
+              ],
+              "ang": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7067,
+              "duration_override": 1.5,
+              "effective_duration": 1.5,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 2.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.5,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-7062-brar-48"
+        }
+      ]
+    },
+    {
+      "id": 7076,
+      "name": "DoorController",
+      "entity_class": "Classes/DoorController.ecl",
+      "property_class_id": 221,
+      "property_count": 16,
+      "model": "Models/Editor/DoorController.mdl",
+      "pos": [
+        66.5,
+        10.0,
+        -39.0
+      ],
+      "ang": [
+        90.0,
+        90.0,
+        0.0
+      ],
+      "rotation": [
+        -8.17472596281732e-08,
+        1.0,
+        -8.17472596281732e-08,
+        -0.0,
+        -8.17472596281732e-08,
+        -1.0,
+        -1.0,
+        -8.17472596281732e-08,
+        6.68261476835302e-15
+      ],
+      "model_scale": [
+        6.0,
+        2.5,
+        6.0
+      ],
+      "width": 6.0,
+      "height": 2.5,
+      "players_only": true,
+      "door_type": 0,
+      "door_type_name": "DT_AUTO",
+      "trigger_on_anything": false,
+      "active": true,
+      "locked": false,
+      "locked_message": "",
+      "locked_target_id": 4294967295,
+      "caused_entity_id": 4294967295,
+      "initial_state": "closed",
+      "recovery_seconds": 0.1,
+      "volume": {
+        "kind": "native-editor-model-collision-box",
+        "origin": [
+          66.5,
+          10.0,
+          -39.0
+        ],
+        "rotation": [
+          -8.17472596281732e-08,
+          1.0,
+          -8.17472596281732e-08,
+          -0.0,
+          -8.17472596281732e-08,
+          -1.0,
+          -1.0,
+          -8.17472596281732e-08,
+          6.68261476835302e-15
+        ],
+        "local_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_max": [
+          6.0,
+          2.5025001168251038,
+          6.0
+        ],
+        "world_aabb": {
+          "min": [
+            66.49999901903288,
+            3.999999795427473,
+            -45.00000020457253
+          ],
+          "max": [
+            69.0025001168251,
+            10.0,
+            -38.99999999999996
+          ]
+        }
+      },
+      "relay_targets": [],
+      "targets": [
+        {
+          "name": "NewDR3",
+          "controller_target_label": "NewDR3",
+          "entity_id": 7060,
+          "brush_index": 34,
+          "closed_marker_id": 7071,
+          "open_marker_id": 7072,
+          "closed": [
+            67.625,
+            4.0,
+            -42.0
+          ],
+          "open": [
+            67.625,
+            4.0,
+            -38.5
+          ],
+          "open_duration": 2.0,
+          "close_duration": 1.5,
+          "bounds": {
+            "min": [
+              67.37499934602192,
+              4.0,
+              -42.000000040873616
+            ],
+            "max": [
+              67.875,
+              9.999999999999988,
+              -37.99999995912636
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 2.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 7071,
+              "pos": [
+                67.625,
+                4.0,
+                -42.0
+              ],
+              "ang": [
+                -180.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7072,
+              "duration_override": 0.0,
+              "effective_duration": 2.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 7072,
+              "pos": [
+                67.625,
+                4.0,
+                -38.5
+              ],
+              "ang": [
+                -180.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7071,
+              "duration_override": 1.5,
+              "effective_duration": 1.5,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 2.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.5,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-7060-brar-34"
+        },
+        {
+          "name": "NewDR4",
+          "controller_target_label": "NewDR4",
+          "entity_id": 7059,
+          "brush_index": 74,
+          "closed_marker_id": 7073,
+          "open_marker_id": 7074,
+          "closed": [
+            67.625,
+            4.0,
+            -42.0
+          ],
+          "open": [
+            67.625,
+            4.0,
+            -45.5
+          ],
+          "open_duration": 2.0,
+          "close_duration": 1.5,
+          "bounds": {
+            "min": [
+              67.375,
+              4.0,
+              -46.00000000000001
+            ],
+            "max": [
+              67.875,
+              9.999999999999988,
+              -42.000000000000014
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 2.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 7073,
+              "pos": [
+                67.625,
+                4.0,
+                -42.0
+              ],
+              "ang": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7074,
+              "duration_override": 0.0,
+              "effective_duration": 2.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 7074,
+              "pos": [
+                67.625,
+                4.0,
+                -45.5
+              ],
+              "ang": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7073,
+              "duration_override": 1.5,
+              "effective_duration": 1.5,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 2.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.5,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-7059-brar-74"
+        }
+      ]
+    },
+    {
+      "id": 7301,
+      "name": "DoorController",
+      "entity_class": "Classes/DoorController.ecl",
+      "property_class_id": 221,
+      "property_count": 16,
+      "model": "Models/Editor/DoorController.mdl",
+      "pos": [
+        15.0,
+        6.5,
+        -34.5
+      ],
+      "ang": [
+        180.0,
+        90.0,
+        0.0
+      ],
+      "rotation": [
+        -1.0,
+        -1.634945192563464e-07,
+        1.3365228689673093e-14,
+        -0.0,
+        -8.17472596281732e-08,
+        -1.0,
+        1.634945192563464e-07,
+        -1.0,
+        8.17472596281732e-08
+      ],
+      "model_scale": [
+        2.5,
+        5.0,
+        2.5
+      ],
+      "width": 2.5,
+      "height": 5.0,
+      "players_only": true,
+      "door_type": 0,
+      "door_type_name": "DT_AUTO",
+      "trigger_on_anything": false,
+      "active": true,
+      "locked": false,
+      "locked_message": "",
+      "locked_target_id": 4294967295,
+      "caused_entity_id": 4294967295,
+      "initial_state": "closed",
+      "recovery_seconds": 0.1,
+      "volume": {
+        "kind": "native-editor-model-collision-box",
+        "origin": [
+          15.0,
+          6.5,
+          -34.5
+        ],
+        "rotation": [
+          -1.0,
+          -1.634945192563464e-07,
+          1.3365228689673093e-14,
+          -0.0,
+          -8.17472596281732e-08,
+          -1.0,
+          1.634945192563464e-07,
+          -1.0,
+          8.17472596281732e-08
+        ],
+        "local_min": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "local_max": [
+          2.5,
+          5.0050002336502075,
+          2.5
+        ],
+        "world_aabb": {
+          "min": [
+            12.499999181709892,
+            3.9999995908549466,
+            -39.50500023365021
+          ],
+          "max": [
+            15.000000000000034,
+            6.5,
+            -34.49999938689555
+          ]
+        }
+      },
+      "relay_targets": [],
+      "targets": [
+        {
+          "name": "t4_dr_center1",
+          "controller_target_label": "t4_dr_center1",
+          "entity_id": 7303,
+          "brush_index": 18,
+          "closed_marker_id": 7306,
+          "open_marker_id": 7308,
+          "closed": [
+            13.25,
+            4.125,
+            -36.625
+          ],
+          "open": [
+            13.25,
+            4.125,
+            -34.0
+          ],
+          "open_duration": 1.0,
+          "close_duration": 1.2000000476837158,
+          "bounds": {
+            "min": [
+              12.74999996934477,
+              4.0,
+              -37.00000004087363
+            ],
+            "max": [
+              13.75000021458655,
+              8.99999999999999,
+              -33.99999995912638
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 1.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 7306,
+              "pos": [
+                13.25,
+                4.125,
+                -36.625
+              ],
+              "ang": [
+                90.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7308,
+              "duration_override": 0.0,
+              "effective_duration": 1.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 7308,
+              "pos": [
+                13.25,
+                4.125,
+                -34.0
+              ],
+              "ang": [
+                90.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7306,
+              "duration_override": 1.2000000476837158,
+              "effective_duration": 1.2000000476837158,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 1.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.2000000476837158,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-7303-brar-18"
+        },
+        {
+          "name": "t4_dr_center2",
+          "controller_target_label": "t4_dr_center2",
+          "entity_id": 7305,
+          "brush_index": 52,
+          "closed_marker_id": 7307,
+          "open_marker_id": 7309,
+          "closed": [
+            13.25,
+            4.125,
+            -37.375
+          ],
+          "open": [
+            13.25,
+            4.125,
+            -40.0
+          ],
+          "open_duration": 1.0,
+          "close_duration": 1.2000000476837158,
+          "bounds": {
+            "min": [
+              12.749999969344785,
+              4.0,
+              -40.00000004087362
+            ],
+            "max": [
+              13.750000214586564,
+              8.99999999999999,
+              -36.99999995912637
+            ]
+          },
+          "initial_state": "closed",
+          "moving_brush": {
+            "auto_start": false,
+            "base_duration": 1.0,
+            "base_wait_time": 0.0,
+            "move_on_touch": false,
+            "block_action": 0,
+            "block_action_name": "BA_NONE",
+            "block_damage": 10.0,
+            "players_only": true,
+            "dynamic_shadows": false,
+            "very_big": false
+          },
+          "marker_route": [
+            {
+              "id": 7307,
+              "pos": [
+                13.25,
+                4.125,
+                -37.375
+              ],
+              "ang": [
+                -90.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7309,
+              "duration_override": 0.0,
+              "effective_duration": 1.0,
+              "wait_time": 0.0,
+              "stop_moving": true,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            },
+            {
+              "id": 7309,
+              "pos": [
+                13.25,
+                4.125,
+                -40.0
+              ],
+              "ang": [
+                -90.0,
+                0.0,
+                0.0
+              ],
+              "target_id": 7307,
+              "duration_override": 1.2000000476837158,
+              "effective_duration": 1.2000000476837158,
+              "wait_time": 0.0,
+              "stop_moving": false,
+              "inverse_rotate": false,
+              "move_on_touch": 2,
+              "block_damage": -1.0,
+              "banking_rotation": -1.0,
+              "banking_clockwise": true,
+              "no_rotation": false
+            }
+          ],
+          "cycle": {
+            "opening_seconds": 1.0,
+            "open_wait_seconds": 0.0,
+            "closing_seconds": 1.2000000476837158,
+            "closed_stop": true
+          },
+          "runtime_key": "moving-brush-7305-brar-52"
+        }
+      ]
+    }
+  ]
+}

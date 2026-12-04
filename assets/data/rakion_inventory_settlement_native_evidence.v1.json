@@ -1,0 +1,778 @@
+{
+  "schema": "rakion-inventory-settlement-native-evidence",
+  "schemaVersion": 1,
+  "sourceBuild": 1026,
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "rakion.bin": {
+      "path": "app/Bin/rakion.bin",
+      "sha256": "3d2e2a837c827865b12c6687d59ba3f31f6875aa2bc5ea9f37a3fc488dfedb2d"
+    },
+    "entitiesmp.dll": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+    },
+    "engine.dll": {
+      "path": "app/Bin/engine.dll",
+      "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "DataSetup.xfs": {
+      "path": "app/DataSetup.xfs",
+      "sha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16"
+    },
+    "msvcr71.dll": {
+      "path": "app/Bin/msvcr71.dll",
+      "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe"
+    },
+    "uitoolkit.dll": {
+      "path": "app/Bin/uitoolkit.dll",
+      "sha256": "63547f8a150c7e1f53c35d17508686e4311e323a7a370fca951b6c3497de16fd"
+    }
+  },
+  "decodedExeSha256": "0d9608264e609316ef3f8638a9fd1723e0ed3cb2a2101eb50b4532d494f5128a",
+  "decodedDllSectionSha256": {
+    "entitiesmp.dll": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine.dll": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "dependentShopEvidence": {
+    "sha256": "302e6b8a57dbe28f346f6a2c76c7045f940e83fda512898a08b350945f11ddf1",
+    "claimIds": [
+      "shop.currency-selection",
+      "shop.power-user-gate",
+      "shop.insufficient-funds",
+      "shop.purchase-request",
+      "shop.purchase-response-header",
+      "shop.purchase-response-balances"
+    ],
+    "nativePins": 48
+  },
+  "protectedEntitiesImportTable": {
+    "sha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148",
+    "bytes": 47459,
+    "imports": 1180,
+    "liveEngineExportMatches": 973
+  },
+  "summary": {
+    "total": 3,
+    "proven": 3,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "inventory.purchase-response-arrays",
+      "claim": "For status0 and count N>0, the native response copies N slot bytes at payload+10, then N little-endian u16 item IDs at+10+N, then N opaque bytes at+10+3*N. These arrays end at+10+4*N; later response fields remain outside this claim.",
+      "status": "proven"
+    },
+    {
+      "id": "inventory.purchase-account-record-writes",
+      "claim": "In the status0 callback and UI states0x19/0x1a/0x1b, each slot S selects AccountInfo+0x78+40*S for the u16 item-ID replacement. Its opaque byte is the low byte of input to the protected dword writer at the object AccountInfo+0x7c+40*S. That byte store does not define the upper three input bytes or the field meaning.",
+      "status": "proven"
+    },
+    {
+      "id": "inventory.potion-pack-initialization",
+      "claim": "For a nonzero category12 item, the callback reads low16 from protected ItemInfo+0x614, zero-extends it and writes the protected object AccountInfo+0x88+40*S. The native loader maps the second serialized u16 stat through the ItemInfo copy/map/getter chain to+0x614; with normal protected-memory reads, this is the pack count matching all84 category12 item names. The special reader state returns1. This proves initialization, not stacking, consumption, capacity, or authoritative server policy.",
+      "status": "proven"
+    }
+  ],
+  "nativePins": [
+    {
+      "module": "engine.dll",
+      "rva": "0x195676",
+      "bytes": "756184c0745d660fb6c00fb7c88bd1c1e9028d730a8d7c2430f3a58bca83e103f3a48d0c000fb7c98bd1c1e9028d680a0fb7f503f38d7c243cf3a58bca83e103f3a48d0c0003e90fb7c88bd10fb7f5c1e90203f38d7c2424f3a58bca83e103f3a403e8",
+      "meaning": "status0/count guard and copies of N slot bytes, 2*N item-ID bytes, N third-field bytes"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x77552",
+      "bytes": "a1d0ee4f008b808001000083f819740e83f81a740983f81b0f859c0200000fb644243c8b7c244433db85c00f8eb40000008b7424408b4c24482bce894c2434eb048b4c24340fb60683c0038d1480668b045f668944d500",
+      "meaning": "UI-state gate0x19/1a/1b and first array selecting stride40 inventory item-ID stores"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x775a9",
+      "bytes": "0fb6068a0c318d14808d44d57c8b40046a018d5424345250884c243cff1594054d008bc8e8cec7f9ff",
+      "meaning": "third-array byte reaches the protected object rooted at account+7c+40*slot"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x775d2",
+      "bytes": "33c0668b045f6685c0744b50e80db7f8ff8a482a83c40480f90c753a33c9668b0c5f51e8f6b6f8ff8bc883c40481c114060000e85609fbff0fb7d08d442430500fb6068d0c808d8ccd8800000089542434e898d0f9ff0fb644243c43463bd80f8c5cffffff",
+      "meaning": "nonzero category12 item reads protected+614 and writes account+88+40*slot, then count loop"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x227aa3",
+      "bytes": "8a8424b60700003c0a753033f68d4c2418518d4c2420e8b238000085c00f847e040000668b54241866899474840d00004683fe087cd7e9fb0100003c0c8d4c241c0f85bb0000008d44241850e87c38000085c00f84480400008d4c2418518d8c24980d0000e8d30600008d542418528d4c2420e85538000085c00f84210400008d442418508d8c24a40d0000e8ac060000",
+      "meaning": "category12 takes two u16 reads, protected destinations+608 and+614 after pending-push adjustment"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x22b370",
+      "bytes": "8b4424046a0250e874ffffffc20400",
+      "meaning": "native two-byte serialized reader removes its destination argument"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2281e0",
+      "bytes": "8b442404568bf133c9668b088b46046a018d54240c5250894c2414ff15d8322b358bc8e86811dfff8bc65ec20400",
+      "meaning": "typed setter zero-extends u16 input before protected generic dword write, ret4"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x222ed6",
+      "bytes": "8d8514060000c644241c0c508d8b14060000e83382f4ff",
+      "meaning": "ItemInfo copy constructor forwards source+614 and destination+614 to protected copy16b120"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x19370",
+      "bytes": "83ec0853568bf18d5e3c578bcb895c240cff15d0302b358b56308b4c24188b44242033ff33d185c076708b4e24558bff8b6e2c8bc2c1e803c1e0028b1c012beb8b5e28896e2c8b1c038b6e20335c95008b2c012beb8b5c2420892c018b2cbb8b4e288b0c0133cd8b6e20894c95008b4e248b1cbb8b2c0103c803eb89298b4e248b04018b5e2c03d88b44242447423bf8895e2c729b8b5c24105d8bcbff15d4302b355f5e5b83c408c20c00",
+      "meaning": "generic protected writer used by ItemInfo u16 setter, count unit is dword"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x27f60",
+      "bytes": "83ec0ca170ee4f008b4904894424086a018d4424045051ff1594054d008bc8e85ce8fdff8b4c2408668b0424e8c680090083c40cc3",
+      "meaning": "typed protected getter reads one dword and returns its low16"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x146c0",
+      "bytes": "8b442404568bf18b088b46046a018d54240c5250894c2414ff1594054d008bc8e8bbf6ffff8bc65ec20400",
+      "meaning": "u32 object setter forwards handle and source value to generic writer, ret4"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x13da0",
+      "bytes": "83ec0853568bf18d5e3c578bcb895c240cff1538054d008b56308b4c24188b44242033ff33d185c076708b4e24558bff8b6e2c8bc2c1e803c1e0028b1c012beb8b5e28896e2c8b1c038b6e20335c95008b2c012beb8b5c2420892c018b2cbb8b4e288b0c0133cd8b6e20894c95008b4e248b1cbb8b2c0103c803eb89298b4e248b04018b5e2c03d88b44242447423bf8895e2c729b8b5c24105d8bcbff153c054d005f5e5b83c408c20c00",
+      "meaning": "generic dword writer applies per-eight-element key and maintains block/global sums"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x67e0",
+      "bytes": "6aff68a8134c0064a100000000506489250000000083ec0853568bf18d5e3c578bcb895c240cff1538054d008a463484c074378b4c242c85c9760b8b7c2428b801000000f3ab8bcbc744241cffffffffff153c054d005f5e5b8b4c240864890d0000000083c414c20c008b46308b54242c558b6c242833c933c585d276258bff8b5e288b6e208bf8c1ef038b3cbb337c85008b5c242c893c8b41403bca72e18b5c24108bcbc7442420ffffffffff153c054d008b4c24185d5f5e5b64890d0000000083c414c20c00",
+      "meaning": "generic protected reader: special flag writes1; normal path XORs stored words with per-block key"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x2cf0",
+      "bytes": "8b44240450ff15ac084d008bc8ff15b0084d00c3",
+      "meaning": "GetItemSetupData result becomes receiver of named GetItemInfo with the pushed item ID"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x227a1c",
+      "bytes": "888c24b5070000528d4c2420e81339000085c00f840f0500008a4424128d4c2412518d4c2420888424ba070000e8f238000085c00f84ee0400008a5424128d442412508d4c2420889424bb070000e8d138000085c00f84cd0400008a4c24128d542412888c24b8070000528d4c2420e8b038000085c00f84ac0400008a442412888424b9070000",
+      "meaning": "third serialized flag reaches ItemInfo+2a; remaining three flag reads lead directly into category branch"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x222d1b",
+      "bytes": "8a4d2a68301f2235884b2a",
+      "meaning": "ItemInfo typed copy preserves category flag+2a"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x16b120",
+      "bytes": "83ec0ca1b827393556578b3dd8322b35894424108bf18b4c24186a018d44240cc7062cc52c358b51045052ffd78bc8e86cd5e9ff6a01ffd78bc8e8b1edeaff8b4c24086a018d54241c5250894604894c2424ffd78bc8e8f5e1eaff8b4c24105f8bc65ee8cb600e0083c40cc20400",
+      "meaning": "protected copy reads source handle, obtains destination handle and writes the same dword, ret4"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x86c0",
+      "bytes": "6aff682822253564a100000000506489250000000083ec0853568bf18d5e3c578bcb895c240cff15d0302b358a463484c074378b4c242c85c9760b8b7c2428b801000000f3ab8bcbc744241cffffffffff15d4302b355f5e5b8b4c240864890d0000000083c414c20c008b46308b54242c558b6c242833c933c585d276258bff8b5e288b6e208bf8c1ef038b3cbb337c85008b5c242c893c8b41403bca72e18b5c24108bcbc7442420ffffffffff15d4302b358b4c24185d5f5e5b64890d0000000083c414c20c00",
+      "meaning": "protected reader used by ItemInfo copy; same normal XOR read and special fill1 branch"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x19f10",
+      "bytes": "6aff68a83b253564a100000000506489250000000083ec08568bf1578d7e3c8bcf897c2408ff15d0302b35c744240c010000008b442420508bcec744241c00000000e859feffff8bcf8bf0c7442418ffffffffff15d4302b358b4c24105f8bc65e64890d0000000083c414c20400",
+      "meaning": "destination handle helper preserves returned handle and removes its single count argument"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x1dd730",
+      "bytes": "b8683c4b35c3",
+      "meaning": "named GetItemSetupData returns constant item data object"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x227770",
+      "bytes": "518b51048b4204538a984d07000084db560fb7742410751839700c73058b4008eb048bd08b008a984d07000084db74e88b41043bd089542410740b3b720c72068d4c2410eb08894424088d4c24088b093bc85e5b74078d411059c2040033c059c20400",
+      "meaning": "named GetItemInfo finds the u16 item ID and returns node+10, or null"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x227804",
+      "bytes": "53558be9",
+      "meaning": "ItemInfo initializer retains its object receiver in EBP"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x227e9c",
+      "bytes": "68fe0100008d8c24cc140000518d94248c0a000052ffd70fb744243883c40c8d8c248c070000518d542444528d4c245489442448e8bb070000508d442448508bcdc68424dc16000002e8260d0000",
+      "meaning": "three pending pushes account for record ID+2c read; local ItemInfo pair reaches insertion on same object"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x228c10",
+      "bytes": "51558b6c241056578bf98b77048b46048a904d07000084d2b101884c240c75238b55003b500c0f92c184c98bf0884c240c74048b00eb038b400880b84d0700000074e084c98bd68954241874338b47043b308d4c2418751f55566a01518bcfe8bcfdffff8b108b4424145f5ec640040189105d59c20800e874f4ffff8b5424188b420c3b450073268b4c240c5556518d542424528bcfe885fdffff8b088b4424145f5e8908c64004015d59c208008b4424145f5ec640040089105d59c20800",
+      "meaning": "map insertion wrapper forwards the pair through successful insertion branch228a30"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x228a30",
+      "bytes": "64a1000000006aff68b2ec2735506489250000000083ec44578bf9817f08714f23007259685c4c2b358d4c2408ff15a8402b358d4c2420c744245000000000ff154c422b358d442404508d4c2430c644245401c7442424b8432b35ff15e8402b35683c582f358d4c242451c644245800c7442428c0432b35e88f8602008b5424648b470453568b7424686a00525056508bcfe859dfffff8b5f088bc88b4704433bf0894c246c895f0875108948048b470489088b5704894a08eb238a44246484c0740d890e8b47043b3075128908eb0e894e088b47043b70087503894808",
+      "meaning": "successful map insertion passes the original pair to node allocation226a20 and links returned node"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x226a20",
+      "bytes": "558bec6aff68b1e8273564a100000000506489250000000083ec0c5356578965f06850070000e8b3a302008bf083c4048975ecc745fc000000008975e885f6c645fc0174358b45088b4d0c8b551089068b4514894e048956088b0883c004894e0c508d4e10e816c2ffff8a551888964c070000c6864d070000008b4df45f8bc65e64890d000000005b8be55dc21400",
+      "meaning": "successful node allocation copies pair key into+0c and ItemInfo into+10 via222ca0"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x222ca0",
+      "bytes": "6aff6819df273564a100000000506489250000000051535556578bd9895c24108b6c2424",
+      "meaning": "ItemInfo copy constructor establishes EBX destination and EBP source used by the pinned field copies"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x227863",
+      "bytes": "8d8c248c070000e8410e00008d4c242c518d4c2420c68424d816000001e8eb3a0000",
+      "meaning": "construct local ItemInfo at+78c and read this record u16 ID into canonical ESP+2c"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "importer": "rakion.bin",
+      "iatRva": "0xd08ac",
+      "module": "entitiesmp.dll",
+      "name": "?GetItemSetupData@@YAAAVCConstItemData@@XZ",
+      "exportRva": "0x1dd730"
+    },
+    {
+      "importer": "rakion.bin",
+      "iatRva": "0xd0538",
+      "module": "engine.dll",
+      "name": "?enterCriticalSection@CriticalSection@@QAEXXZ",
+      "exportRva": "0x19f0"
+    },
+    {
+      "importer": "rakion.bin",
+      "iatRva": "0xd053c",
+      "module": "engine.dll",
+      "name": "?leaveCriticalSection@CriticalSection@@QAEXXZ",
+      "exportRva": "0x1a00"
+    },
+    {
+      "importer": "entitiesmp.dll",
+      "iatRva": "0x2b32d8",
+      "module": "engine.dll",
+      "name": "?theEncryptMemory@Memory@Foundation@Xenesis2@@YAAAVxEncryptMemory@123@XZ",
+      "exportRva": "0x1986e0"
+    },
+    {
+      "importer": "entitiesmp.dll",
+      "iatRva": "0x2b30d0",
+      "module": "engine.dll",
+      "name": "?enterCriticalSection@CriticalSection@@QAEXXZ",
+      "exportRva": "0x19f0"
+    },
+    {
+      "importer": "entitiesmp.dll",
+      "iatRva": "0x2b30d4",
+      "module": "engine.dll",
+      "name": "?leaveCriticalSection@CriticalSection@@QAEXXZ",
+      "exportRva": "0x1a00"
+    }
+  ],
+  "responseArrays": {
+    "condition": "status0 and count N>0",
+    "first": {
+      "element": "u8 slot index",
+      "payloadOffset": "10",
+      "bytes": "N"
+    },
+    "second": {
+      "element": "little-endian u16 item ID",
+      "payloadOffset": "10+N",
+      "bytes": "2*N"
+    },
+    "third": {
+      "element": "u8, exact meaning unresolved",
+      "payloadOffset": "10+3*N",
+      "bytes": "N"
+    },
+    "endOffset": "10+4*N",
+    "nativePacketBoundsProven": false
+  },
+  "accountStores": {
+    "condition": "status0 and UI state 0x19,0x1a or0x1b",
+    "itemId": "AccountInfo+0x78+40*slot, u16 from second array",
+    "thirdArray": "low byte passed to protected dword writer at AccountInfo+0x7c+40*slot; upper input bytes unresolved",
+    "potionField": "nonzero category12: low16 from protected ItemInfo+0x614, zero-extended into protected object AccountInfo+0x88+40*slot"
+  },
+  "potionSourceJoin": {
+    "itemsPath": "datasetup\\items.dat",
+    "itemsSha256": "57cbab82c3eaf2ff7789a674d8e60121f0ccf5923d0da8f37fbedc86a0297372",
+    "itemsBytes": 222825,
+    "itemsConsumed": 222825,
+    "itemsCount": 915,
+    "itemInfoLocalBase": "canonical ESP+0x78c",
+    "categoryByte": "0x7ba minus pendingpush4 minus localbase0x78c = +0x2a",
+    "stats0Object": "0xd98 minus pendingpush4 minus localbase0x78c = +0x608",
+    "stats1Object": "0xda4 minus pendingpush4 minus localbase0x78c = +0x614",
+    "mapInsertion": [
+      "0x227ebb",
+      "0x228690",
+      "0x228c10",
+      "0x228a30",
+      "0x226a20",
+      "0x222ca0"
+    ],
+    "lookup": "GetItemSetupData -> GetItemInfo(itemId) returns map node+0x10",
+    "allNameEaCountsEqualSecondSerializedStat": true,
+    "rows": [
+      {
+        "id": 12000,
+        "name": "HP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12001,
+        "name": "HP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12002,
+        "name": "HP(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12003,
+        "name": "HP+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12004,
+        "name": "HP+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12005,
+        "name": "HP+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12006,
+        "name": "AP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12007,
+        "name": "AP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12008,
+        "name": "AP(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12010,
+        "name": "HP+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12011,
+        "name": "HP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12012,
+        "name": "HP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12013,
+        "name": "HP(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12014,
+        "name": "HP+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12015,
+        "name": "HP+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12016,
+        "name": "AP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12017,
+        "name": "AP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12018,
+        "name": "AP(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12020,
+        "name": "SteamPack(1EA)",
+        "secondSerializedStat": 1
+      },
+      {
+        "id": 12021,
+        "name": "SteamPack(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12022,
+        "name": "SteamPack(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12030,
+        "name": "Fear(5EA)",
+        "secondSerializedStat": 5
+      },
+      {
+        "id": 12031,
+        "name": "Fear(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12032,
+        "name": "Fear(100 EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12041,
+        "name": "Fear(5EA)",
+        "secondSerializedStat": 5
+      },
+      {
+        "id": 12042,
+        "name": "Fear(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12043,
+        "name": "Fear(100 EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12050,
+        "name": "Scouter(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12051,
+        "name": "Scouter(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12052,
+        "name": "Scouter(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12060,
+        "name": "AP+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12061,
+        "name": "AP+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12062,
+        "name": "AP+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12070,
+        "name": "AP+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12071,
+        "name": "AP+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12072,
+        "name": "AP+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12080,
+        "name": "Chaos+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12081,
+        "name": "Chaos+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12082,
+        "name": "Chaos+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12090,
+        "name": "CP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12091,
+        "name": "CP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12092,
+        "name": "CP(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12200,
+        "name": "HP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12201,
+        "name": "HP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12202,
+        "name": "HP(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12203,
+        "name": "HP+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12204,
+        "name": "HP+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12205,
+        "name": "HP+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12206,
+        "name": "AP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12207,
+        "name": "AP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12208,
+        "name": "AP(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12210,
+        "name": "HP+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12211,
+        "name": "HP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12212,
+        "name": "HP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12213,
+        "name": "HP(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12214,
+        "name": "HP+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12215,
+        "name": "HP+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12216,
+        "name": "AP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12217,
+        "name": "AP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12218,
+        "name": "AP(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12220,
+        "name": "SteamPack(1EA)",
+        "secondSerializedStat": 1
+      },
+      {
+        "id": 12221,
+        "name": "SteamPack(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12222,
+        "name": "SteamPack(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12230,
+        "name": "Fear(5EA)",
+        "secondSerializedStat": 5
+      },
+      {
+        "id": 12231,
+        "name": "Fear(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12232,
+        "name": "Fear(100 EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12241,
+        "name": "Fear(5EA)",
+        "secondSerializedStat": 5
+      },
+      {
+        "id": 12242,
+        "name": "Fear(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12243,
+        "name": "Fear(100 EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12250,
+        "name": "Scouter(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12251,
+        "name": "Scouter(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12252,
+        "name": "Scouter(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12260,
+        "name": "AP+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12261,
+        "name": "AP+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12262,
+        "name": "AP+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12270,
+        "name": "AP+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12271,
+        "name": "AP+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12272,
+        "name": "AP+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12280,
+        "name": "Chaos+1(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12281,
+        "name": "Chaos+1(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12282,
+        "name": "Chaos+1(100EA)",
+        "secondSerializedStat": 100
+      },
+      {
+        "id": 12290,
+        "name": "CP(10EA)",
+        "secondSerializedStat": 10
+      },
+      {
+        "id": 12291,
+        "name": "CP(30EA)",
+        "secondSerializedStat": 30
+      },
+      {
+        "id": 12292,
+        "name": "CP(100EA)",
+        "secondSerializedStat": 100
+      }
+    ]
+  },
+  "protectedStorage": {
+    "writerUnits": "u32",
+    "normalRead": "stored[index] XOR blockKey[index>>3], index=handle XOR manager+0x30",
+    "writer": "stores source u32 XOR block key, maintaining block/global sums",
+    "readerSpecialFlag": "manager+0x34 nonzero fills requested outputs with1",
+    "matchingWriterBodiesExceptNamedImportOperands": true,
+    "matchingReaderBodiesExceptSehAndNamedImportOperands": true
+  },
+  "limitations": [
+    "No original server pricing, acceptance, complete transaction success, or gameplay authority is established.",
+    "No native packet length/count/slot bounds or complete inventory protocol is established; trailing response fields remain unresolved.",
+    "The third array byte and protected inventory field names remain unresolved; its upper three input bytes are not defined by the byte store.",
+    "Pack initialization does not prove stacking, duplicate ownership, consumption, capacity, enabled-page policy, equip/use gates, or complete potion effects.",
+    "Normal ItemInfo protected reads are required for the source pack value; the separately pinned exceptional flag path returns1.",
+    "Protected manager construction, handle lifetime, full tree balancing, allocation/exception behavior and other error-side effects remain outside this field mapping.",
+    "No web inventory, catalog values, or runtime behavior is changed by this evidence."
+  ]
+}

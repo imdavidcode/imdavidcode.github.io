@@ -1,0 +1,1828 @@
+{
+  "schema": "rakion-player-session-dispatch-native-evidence",
+  "schemaVersion": 1,
+  "build": 1026,
+  "generator": "tools/verify_player_session_dispatch_native.py",
+  "method": "Fresh static original Engine/Entities sections, protected imports, LIVE exports and bounded normal CFGs; no original execution/emulation.",
+  "originalExecution": false,
+  "originalEmulation": false,
+  "runtimeMounted": false,
+  "nativeSchedulerProven": false,
+  "nativeFPUContextProven": false,
+  "liveStateProven": false,
+  "fullNativeParity": false,
+  "originalHashes": {
+    "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+    "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+  },
+  "decodedHashes": {
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d",
+    "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+  },
+  "summary": {
+    "claims": 5,
+    "functions": 6,
+    "instructions": 150,
+    "instructionBytes": 481,
+    "pins": 8,
+    "operands": 150,
+    "callBoundaries": 24
+  },
+  "pins": [
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x10cd20",
+      "bytes": 233,
+      "meaning": "session-loop",
+      "sha256": "196f97e265d8887b5ee26e90ccddefa77178dfde1b36129940d2ad661a2dfce9"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x10cc20",
+      "bytes": 115,
+      "meaning": "variable-walker",
+      "sha256": "d7d26a8d5f0fb6f761a941df4d650cba4ef62c0a1fb1eeba06714ac78823fa6c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x10cca0",
+      "bytes": 115,
+      "meaning": "tick-walker",
+      "sha256": "1d5fde82cb6782cf78ddb1b17adafa25b0b81d0561f2bd63897eecb51b2962a1"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xc62d0",
+      "bytes": 4,
+      "meaning": "roster-count",
+      "sha256": "916ae10aa3fd76a4d5b25b2fb66e9df0fd04957c7ab10930268d1ed7808be689"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0xc6360",
+      "bytes": 13,
+      "meaning": "roster-item",
+      "sha256": "da1c0b5074b32d4e80b5f5f042a075a73f60de8e9432201ad45100959599be93"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x11fbf0",
+      "bytes": 1,
+      "meaning": "base-tick-noop",
+      "sha256": "ae3f4619b0413d70d3004b9131c3752153074e45725be13b9a148978895e359e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2ddb54",
+      "bytes": 8,
+      "meaning": "player-update-slots",
+      "hex": "7051163542d82435",
+      "sha256": "699a7ba6cd32ce535fcf07f8ebedb9eabe6989c1d9e98eeb34154c32dd989b42"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d842",
+      "bytes": 6,
+      "meaning": "player-tick-thunk",
+      "hex": "ff2520312b35",
+      "sha256": "840a7874ae667a9345dd1dc74b7de357352866b32d4864419148c39433f15433"
+    }
+  ],
+  "cfg": [
+    {
+      "id": "session-loop",
+      "module": "engine",
+      "entries": [
+        "0x10cd20"
+      ],
+      "executableRanges": [
+        [
+          "0x10cd20",
+          "0x10ce09"
+        ]
+      ],
+      "instructionCount": 69,
+      "instructionBytes": 233,
+      "instructionsSha256": "774eabea4bf85d497c342bfce0e186ee8fab59d2c354e8dc628fafee04606c68"
+    },
+    {
+      "id": "variable-walker",
+      "module": "engine",
+      "entries": [
+        "0x10cc20"
+      ],
+      "executableRanges": [
+        [
+          "0x10cc20",
+          "0x10cc93"
+        ]
+      ],
+      "instructionCount": 37,
+      "instructionBytes": 115,
+      "instructionsSha256": "b37c675398554f68330f08cadc720ded007e854d7878361927408f073f662aba"
+    },
+    {
+      "id": "tick-walker",
+      "module": "engine",
+      "entries": [
+        "0x10cca0"
+      ],
+      "executableRanges": [
+        [
+          "0x10cca0",
+          "0x10cd13"
+        ]
+      ],
+      "instructionCount": 37,
+      "instructionBytes": 115,
+      "instructionsSha256": "81872dafb7376403b0b073a14df146f16e078dc42b3b270e11235565d2b0ecc4"
+    },
+    {
+      "id": "roster-count",
+      "module": "engine",
+      "entries": [
+        "0xc62d0"
+      ],
+      "executableRanges": [
+        [
+          "0xc62d0",
+          "0xc62d4"
+        ]
+      ],
+      "instructionCount": 2,
+      "instructionBytes": 4,
+      "instructionsSha256": "720cc2181b8a991e802d0e78639a3aaf02686af8abac4ba978bbc27f6a086278"
+    },
+    {
+      "id": "roster-item",
+      "module": "engine",
+      "entries": [
+        "0xc6360"
+      ],
+      "executableRanges": [
+        [
+          "0xc6360",
+          "0xc636d"
+        ]
+      ],
+      "instructionCount": 4,
+      "instructionBytes": 13,
+      "instructionsSha256": "050e59eef3d832ee64a715b0343dc0cee8ca3621063bf40d0d2ba91ae1e046dc"
+    },
+    {
+      "id": "base-tick-noop",
+      "module": "engine",
+      "entries": [
+        "0x11fbf0"
+      ],
+      "executableRanges": [
+        [
+          "0x11fbf0",
+          "0x11fbf1"
+        ]
+      ],
+      "instructionCount": 1,
+      "instructionBytes": 1,
+      "instructionsSha256": "dbf83a989e344ac5b006caf7717e97d41d27b6b5f992ef208470a6bd697d9cd4"
+    }
+  ],
+  "operands": [
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd20",
+      "hex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd21",
+      "hex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd22",
+      "hex": "8bf1",
+      "mnemonic": "mov",
+      "operands": "esi, ecx"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd24",
+      "hex": "8b0d78a72b36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362ba778]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd2a",
+      "hex": "e85121feff",
+      "mnemonic": "call",
+      "operands": "0xeee80"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd2f",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd31",
+      "hex": "0f85cf000000",
+      "mnemonic": "jne",
+      "operands": "0x10ce06"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd37",
+      "hex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd38",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd3a",
+      "hex": "e801ceffff",
+      "mnemonic": "call",
+      "operands": "0x109b40"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd3f",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd41",
+      "hex": "8bf8",
+      "mnemonic": "mov",
+      "operands": "edi, eax"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd43",
+      "hex": "e8d8ccffff",
+      "mnemonic": "call",
+      "operands": "0x109a20"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd48",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd4a",
+      "hex": "7507",
+      "mnemonic": "jne",
+      "operands": "0x10cd53"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd4c",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd4e",
+      "hex": "e8cdfeffff",
+      "mnemonic": "call",
+      "operands": "0x10cc20"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd53",
+      "hex": "85ff",
+      "mnemonic": "test",
+      "operands": "edi, edi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd55",
+      "hex": "c744240800000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 8], 0"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd5d",
+      "hex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd5e",
+      "hex": "7e56",
+      "mnemonic": "jle",
+      "operands": "0x10cdb6"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd60",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd62",
+      "hex": "e839ffffff",
+      "mnemonic": "call",
+      "operands": "0x10cca0"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd67",
+      "hex": "8b0d78a72b36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362ba778]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd6d",
+      "hex": "e8be30feff",
+      "mnemonic": "call",
+      "operands": "0xefe30"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd72",
+      "hex": "8b0d78a72b36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362ba778]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd78",
+      "hex": "8b916c080000",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx + 0x86c]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd7e",
+      "hex": "85d2",
+      "mnemonic": "test",
+      "operands": "edx, edx"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd80",
+      "hex": "740c",
+      "mnemonic": "je",
+      "operands": "0x10cd8e"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd82",
+      "hex": "8d542404",
+      "mnemonic": "lea",
+      "operands": "edx, [esp + 4]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd86",
+      "hex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd87",
+      "hex": "8bc8",
+      "mnemonic": "mov",
+      "operands": "ecx, eax"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd89",
+      "hex": "e86262ffff",
+      "mnemonic": "call",
+      "operands": "0x102ff0"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd8e",
+      "hex": "8b0d60f23636",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x3636f260]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd94",
+      "hex": "8b01",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd96",
+      "hex": "ff5008",
+      "mnemonic": "call",
+      "operands": "dword ptr [eax + 8]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd99",
+      "hex": "833800",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [eax], 0"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd9c",
+      "hex": "7411",
+      "mnemonic": "je",
+      "operands": "0x10cdaf"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd9e",
+      "hex": "8b0d78cc2a36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362acc78]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cda4",
+      "hex": "8b510c",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx + 0xc]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cda7",
+      "hex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cda8",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdaa",
+      "hex": "e891deffff",
+      "mnemonic": "call",
+      "operands": "0x10ac40"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdaf",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdb1",
+      "hex": "e8badcffff",
+      "mnemonic": "call",
+      "operands": "0x10aa70"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdb6",
+      "hex": "ff1508562136",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x36215608]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdbc",
+      "hex": "8b35e8812e36",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [0x362e81e8]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdc2",
+      "hex": "8bc8",
+      "mnemonic": "mov",
+      "operands": "ecx, eax"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdc4",
+      "hex": "2bce",
+      "mnemonic": "sub",
+      "operands": "ecx, esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdc6",
+      "hex": "83f964",
+      "mnemonic": "cmp",
+      "operands": "ecx, 0x64"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdc9",
+      "hex": "7229",
+      "mnemonic": "jb",
+      "operands": "0x10cdf4"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdcb",
+      "hex": "8b0d78a72b36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362ba778]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdd1",
+      "hex": "a3e8812e36",
+      "mnemonic": "mov",
+      "operands": "dword ptr [0x362e81e8], eax"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdd6",
+      "hex": "e85530feff",
+      "mnemonic": "call",
+      "operands": "0xefe30"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cddb",
+      "hex": "8b0d60f23636",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x3636f260]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cde1",
+      "hex": "8b11",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ecx]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cde3",
+      "hex": "8bf0",
+      "mnemonic": "mov",
+      "operands": "esi, eax"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cde5",
+      "hex": "ff5208",
+      "mnemonic": "call",
+      "operands": "dword ptr [edx + 8]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cde8",
+      "hex": "833800",
+      "mnemonic": "cmp",
+      "operands": "dword ptr [eax], 0"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdeb",
+      "hex": "7407",
+      "mnemonic": "je",
+      "operands": "0x10cdf4"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cded",
+      "hex": "8bce",
+      "mnemonic": "mov",
+      "operands": "ecx, esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdef",
+      "hex": "e84c6bffff",
+      "mnemonic": "call",
+      "operands": "0x103940"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdf4",
+      "hex": "8b0d78a72b36",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x362ba778]"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdfa",
+      "hex": "e83130feff",
+      "mnemonic": "call",
+      "operands": "0xefe30"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdff",
+      "hex": "8bc8",
+      "mnemonic": "mov",
+      "operands": "ecx, eax"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10ce01",
+      "hex": "e83a62ffff",
+      "mnemonic": "call",
+      "operands": "0x103040"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10ce06",
+      "hex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10ce07",
+      "hex": "59",
+      "mnemonic": "pop",
+      "operands": "ecx"
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10ce08",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc20",
+      "hex": "6aff",
+      "mnemonic": "push",
+      "operands": "-1"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc22",
+      "hex": "685db32036",
+      "mnemonic": "push",
+      "operands": "0x3620b35d"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc27",
+      "hex": "64a100000000",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr fs:[0]"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc2d",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc2e",
+      "hex": "64892500000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], esp"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc35",
+      "hex": "83ec08",
+      "mnemonic": "sub",
+      "operands": "esp, 8"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc38",
+      "hex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc39",
+      "hex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc3a",
+      "hex": "8b3d78a72b36",
+      "mnemonic": "mov",
+      "operands": "edi, dword ptr [0x362ba778]"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc40",
+      "hex": "81c730130000",
+      "mnemonic": "add",
+      "operands": "edi, 0x1330"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc46",
+      "hex": "33f6",
+      "mnemonic": "xor",
+      "operands": "esi, esi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc48",
+      "hex": "897c240c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0xc], edi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc4c",
+      "hex": "89742408",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 8], esi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc50",
+      "hex": "8bcf",
+      "mnemonic": "mov",
+      "operands": "ecx, edi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc52",
+      "hex": "89742418",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x18], esi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc56",
+      "hex": "e87596fbff",
+      "mnemonic": "call",
+      "operands": "0xc62d0"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc5b",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc5d",
+      "hex": "7e23",
+      "mnemonic": "jle",
+      "operands": "0x10cc82"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc5f",
+      "hex": "90",
+      "mnemonic": "nop",
+      "operands": ""
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc60",
+      "hex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc61",
+      "hex": "8bcf",
+      "mnemonic": "mov",
+      "operands": "ecx, edi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc63",
+      "hex": "e8f896fbff",
+      "mnemonic": "call",
+      "operands": "0xc6360"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc68",
+      "hex": "8b10",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax]"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc6a",
+      "hex": "8bc8",
+      "mnemonic": "mov",
+      "operands": "ecx, eax"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc6c",
+      "hex": "ff921c010000",
+      "mnemonic": "call",
+      "operands": "dword ptr [edx + 0x11c]"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc72",
+      "hex": "46",
+      "mnemonic": "inc",
+      "operands": "esi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc73",
+      "hex": "8bcf",
+      "mnemonic": "mov",
+      "operands": "ecx, edi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc75",
+      "hex": "89742408",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 8], esi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc79",
+      "hex": "e85296fbff",
+      "mnemonic": "call",
+      "operands": "0xc62d0"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc7e",
+      "hex": "3bf0",
+      "mnemonic": "cmp",
+      "operands": "esi, eax"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc80",
+      "hex": "7cde",
+      "mnemonic": "jl",
+      "operands": "0x10cc60"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc82",
+      "hex": "8b4c2410",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x10]"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc86",
+      "hex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc87",
+      "hex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc88",
+      "hex": "64890d00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], ecx"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc8f",
+      "hex": "83c414",
+      "mnemonic": "add",
+      "operands": "esp, 0x14"
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc92",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cca0",
+      "hex": "6aff",
+      "mnemonic": "push",
+      "operands": "-1"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cca2",
+      "hex": "686fb32036",
+      "mnemonic": "push",
+      "operands": "0x3620b36f"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cca7",
+      "hex": "64a100000000",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr fs:[0]"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccad",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccae",
+      "hex": "64892500000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], esp"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccb5",
+      "hex": "83ec08",
+      "mnemonic": "sub",
+      "operands": "esp, 8"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccb8",
+      "hex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccb9",
+      "hex": "57",
+      "mnemonic": "push",
+      "operands": "edi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccba",
+      "hex": "8b3d78a72b36",
+      "mnemonic": "mov",
+      "operands": "edi, dword ptr [0x362ba778]"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccc0",
+      "hex": "81c730130000",
+      "mnemonic": "add",
+      "operands": "edi, 0x1330"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccc6",
+      "hex": "33f6",
+      "mnemonic": "xor",
+      "operands": "esi, esi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccc8",
+      "hex": "897c240c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0xc], edi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cccc",
+      "hex": "89742408",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 8], esi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccd0",
+      "hex": "8bcf",
+      "mnemonic": "mov",
+      "operands": "ecx, edi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccd2",
+      "hex": "89742418",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 0x18], esi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccd6",
+      "hex": "e8f595fbff",
+      "mnemonic": "call",
+      "operands": "0xc62d0"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccdb",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccdd",
+      "hex": "7e23",
+      "mnemonic": "jle",
+      "operands": "0x10cd02"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccdf",
+      "hex": "90",
+      "mnemonic": "nop",
+      "operands": ""
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cce0",
+      "hex": "56",
+      "mnemonic": "push",
+      "operands": "esi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cce1",
+      "hex": "8bcf",
+      "mnemonic": "mov",
+      "operands": "ecx, edi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cce3",
+      "hex": "e87896fbff",
+      "mnemonic": "call",
+      "operands": "0xc6360"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cce8",
+      "hex": "8b10",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [eax]"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccea",
+      "hex": "8bc8",
+      "mnemonic": "mov",
+      "operands": "ecx, eax"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccec",
+      "hex": "ff9220010000",
+      "mnemonic": "call",
+      "operands": "dword ptr [edx + 0x120]"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccf2",
+      "hex": "46",
+      "mnemonic": "inc",
+      "operands": "esi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccf3",
+      "hex": "8bcf",
+      "mnemonic": "mov",
+      "operands": "ecx, edi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccf5",
+      "hex": "89742408",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esp + 8], esi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccf9",
+      "hex": "e8d295fbff",
+      "mnemonic": "call",
+      "operands": "0xc62d0"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccfe",
+      "hex": "3bf0",
+      "mnemonic": "cmp",
+      "operands": "esi, eax"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cd00",
+      "hex": "7cde",
+      "mnemonic": "jl",
+      "operands": "0x10cce0"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cd02",
+      "hex": "8b4c2410",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x10]"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cd06",
+      "hex": "5f",
+      "mnemonic": "pop",
+      "operands": "edi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cd07",
+      "hex": "5e",
+      "mnemonic": "pop",
+      "operands": "esi"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cd08",
+      "hex": "64890d00000000",
+      "mnemonic": "mov",
+      "operands": "dword ptr fs:[0], ecx"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cd0f",
+      "hex": "83c414",
+      "mnemonic": "add",
+      "operands": "esp, 0x14"
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cd12",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "owner": "roster-count",
+      "module": "engine",
+      "rva": "0xc62d0",
+      "hex": "8b4108",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx + 8]"
+    },
+    {
+      "owner": "roster-count",
+      "module": "engine",
+      "rva": "0xc62d3",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    },
+    {
+      "owner": "roster-item",
+      "module": "engine",
+      "rva": "0xc6360",
+      "hex": "8b4104",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ecx + 4]"
+    },
+    {
+      "owner": "roster-item",
+      "module": "engine",
+      "rva": "0xc6363",
+      "hex": "8b4c2404",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 4]"
+    },
+    {
+      "owner": "roster-item",
+      "module": "engine",
+      "rva": "0xc6367",
+      "hex": "8b0488",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [eax + ecx*4]"
+    },
+    {
+      "owner": "roster-item",
+      "module": "engine",
+      "rva": "0xc636a",
+      "hex": "c20400",
+      "mnemonic": "ret",
+      "operands": "4"
+    },
+    {
+      "owner": "base-tick-noop",
+      "module": "engine",
+      "rva": "0x11fbf0",
+      "hex": "c3",
+      "mnemonic": "ret",
+      "operands": ""
+    }
+  ],
+  "calls": [
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd2a",
+      "hex": "e85121feff",
+      "mnemonic": "call",
+      "operands": "0xeee80",
+      "direct": true,
+      "targetRva": "0xeee80",
+      "liveNames": [
+        "?IsGameFinished@CNetworkLibrary@@QAEHXZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd3a",
+      "hex": "e801ceffff",
+      "mnemonic": "call",
+      "operands": "0x109b40",
+      "direct": true,
+      "targetRva": "0x109b40",
+      "liveNames": [
+        "?UpdateLocalTime@CSessionState@@QAEJXZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd43",
+      "hex": "e8d8ccffff",
+      "mnemonic": "call",
+      "operands": "0x109a20",
+      "direct": true,
+      "targetRva": "0x109a20",
+      "liveNames": [
+        "?IsPaused@CSessionState@@QAEHXZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd4e",
+      "hex": "e8cdfeffff",
+      "mnemonic": "call",
+      "operands": "0x10cc20",
+      "direct": true,
+      "targetRva": "0x10cc20",
+      "liveNames": [
+        "?UpdateAllEntities@CSessionState@@QAEXXZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd62",
+      "hex": "e839ffffff",
+      "mnemonic": "call",
+      "operands": "0x10cca0",
+      "direct": true,
+      "targetRva": "0x10cca0",
+      "liveNames": [
+        "?UpdateAllEntitiesTick@CSessionState@@QAEXXZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd6d",
+      "hex": "e8be30feff",
+      "mnemonic": "call",
+      "operands": "0xefe30",
+      "direct": true,
+      "targetRva": "0xefe30",
+      "liveNames": [
+        "?GetLocalPlayer@CNetworkLibrary@@QAEPAVCPlayerSource@@XZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd89",
+      "hex": "e86262ffff",
+      "mnemonic": "call",
+      "operands": "0x102ff0",
+      "direct": true,
+      "targetRva": "0x102ff0",
+      "liveNames": [
+        "?ApplyAction@CPlayerSource@@QAEXAAH@Z"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cd96",
+      "hex": "ff5008",
+      "mnemonic": "call",
+      "operands": "dword ptr [eax + 8]",
+      "direct": false,
+      "targetRva": null,
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdaa",
+      "hex": "e891deffff",
+      "mnemonic": "call",
+      "operands": "0x10ac40",
+      "direct": true,
+      "targetRva": "0x10ac40",
+      "liveNames": [
+        "?HandleTimers@CSessionState@@QAEXM@Z"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdb1",
+      "hex": "e8badcffff",
+      "mnemonic": "call",
+      "operands": "0x10aa70",
+      "direct": true,
+      "targetRva": "0x10aa70",
+      "liveNames": [
+        "?HandleAllMovableEntities@CSessionState@@QAEXXZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdb6",
+      "hex": "ff1508562136",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x36215608]",
+      "direct": false,
+      "targetRva": null,
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdd6",
+      "hex": "e85530feff",
+      "mnemonic": "call",
+      "operands": "0xefe30",
+      "direct": true,
+      "targetRva": "0xefe30",
+      "liveNames": [
+        "?GetLocalPlayer@CNetworkLibrary@@QAEPAVCPlayerSource@@XZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cde5",
+      "hex": "ff5208",
+      "mnemonic": "call",
+      "operands": "dword ptr [edx + 8]",
+      "direct": false,
+      "targetRva": null,
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdef",
+      "hex": "e84c6bffff",
+      "mnemonic": "call",
+      "operands": "0x103940",
+      "direct": true,
+      "targetRva": "0x103940",
+      "liveNames": [
+        "?SendAction@CPlayerSource@@QAEXXZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10cdfa",
+      "hex": "e83130feff",
+      "mnemonic": "call",
+      "operands": "0xefe30",
+      "direct": true,
+      "targetRva": "0xefe30",
+      "liveNames": [
+        "?GetLocalPlayer@CNetworkLibrary@@QAEPAVCPlayerSource@@XZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "session-loop",
+      "module": "engine",
+      "rva": "0x10ce01",
+      "hex": "e83a62ffff",
+      "mnemonic": "call",
+      "operands": "0x103040",
+      "direct": true,
+      "targetRva": "0x103040",
+      "liveNames": [
+        "?SendSyncData@CPlayerSource@@QAEXXZ"
+      ],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc56",
+      "hex": "e87596fbff",
+      "mnemonic": "call",
+      "operands": "0xc62d0",
+      "direct": true,
+      "targetRva": "0xc62d0",
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc63",
+      "hex": "e8f896fbff",
+      "mnemonic": "call",
+      "operands": "0xc6360",
+      "direct": true,
+      "targetRva": "0xc6360",
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc6c",
+      "hex": "ff921c010000",
+      "mnemonic": "call",
+      "operands": "dword ptr [edx + 0x11c]",
+      "direct": false,
+      "targetRva": null,
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "variable-walker",
+      "module": "engine",
+      "rva": "0x10cc79",
+      "hex": "e85296fbff",
+      "mnemonic": "call",
+      "operands": "0xc62d0",
+      "direct": true,
+      "targetRva": "0xc62d0",
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccd6",
+      "hex": "e8f595fbff",
+      "mnemonic": "call",
+      "operands": "0xc62d0",
+      "direct": true,
+      "targetRva": "0xc62d0",
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10cce3",
+      "hex": "e87896fbff",
+      "mnemonic": "call",
+      "operands": "0xc6360",
+      "direct": true,
+      "targetRva": "0xc6360",
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccec",
+      "hex": "ff9220010000",
+      "mnemonic": "call",
+      "operands": "dword ptr [edx + 0x120]",
+      "direct": false,
+      "targetRva": null,
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    },
+    {
+      "owner": "tick-walker",
+      "module": "engine",
+      "rva": "0x10ccf9",
+      "hex": "e8d295fbff",
+      "mnemonic": "call",
+      "operands": "0xc62d0",
+      "direct": true,
+      "targetRva": "0xc62d0",
+      "liveNames": [],
+      "calleeEffectsClosed": false
+    }
+  ],
+  "exports": [
+    {
+      "module": "engine",
+      "rva": "0x10cd20",
+      "names": [
+        "?SessionStateLoop@CSessionState@@QAEXXZ"
+      ]
+    },
+    {
+      "module": "engine",
+      "rva": "0x10cc20",
+      "names": [
+        "?UpdateAllEntities@CSessionState@@QAEXXZ"
+      ]
+    },
+    {
+      "module": "engine",
+      "rva": "0x10cca0",
+      "names": [
+        "?UpdateAllEntitiesTick@CSessionState@@QAEXXZ"
+      ]
+    },
+    {
+      "module": "engine",
+      "rva": "0x11fbf0",
+      "names": [
+        "?UpdateTick@CEntity@@UAEXXZ"
+      ]
+    },
+    {
+      "module": "engine",
+      "rva": "0x2ba778",
+      "names": [
+        "?_pNetwork@@3PAVCNetworkLibrary@@A"
+      ]
+    },
+    {
+      "module": "entitiesmp",
+      "rva": "0x2dda38",
+      "names": [
+        "??_7CPlayer@@6B@"
+      ]
+    },
+    {
+      "module": "entitiesmp",
+      "rva": "0x165170",
+      "names": [
+        "?Update@CPlayer@@UAEXXZ"
+      ]
+    }
+  ],
+  "tickImport": {
+    "iatRva": 2830624,
+    "module": "Engine.dll",
+    "kind": 6,
+    "name": "?UpdateTick@CEntity@@UAEXXZ",
+    "nativeWrapperRequested": false
+  },
+  "millisecondImport": {
+    "iatRva": 2184712,
+    "module": "WINMM.dll",
+    "kind": 6,
+    "nativeWrapperRequested": false,
+    "nativeResolverThunk": false,
+    "name": "timeGetTime",
+    "resolution": "named"
+  },
+  "contract": {
+    "predecessor": {
+      "path": "public/assets/data/rakion_player_session_clock_native_evidence.v1.json",
+      "sha256": "9466a2e11299cf06fc26d0342bfe01fb29437c882297fce4644bfda622502edd"
+    },
+    "claims": [
+      {
+        "id": "clock-and-pause-admission",
+        "statement": "An inner game-finished gate returns before clock; UpdateLocalTime precedes aggregate pause. Only the variable walker is suppressed by that pause result.",
+        "limit": "Native gate implementations are the unchanged R37 predecessor; live values, effects and FPU context remain explicit."
+      },
+      {
+        "id": "one-positive-count-tick-pass",
+        "statement": "A strictly positive returned signed tick count admits one tick walker, optional local ApplyAction, optional HandleTimers and one HandleAllMovableEntities. Zero and negative counts skip that branch; there is no per-count catch-up loop in this selected body.",
+        "limit": "Each callee remains a separate effect boundary; this does not turn every callback into fixed-step integration."
+      },
+      {
+        "id": "live-roster-traversal",
+        "statement": "Each walker captures network+0x1330, reads signed count from roster+8, reads entity pointer at [roster+4]+4*index and calls virtual+0x11c or+0x120. It increments index and rereads count after every callback.",
+        "limit": "Roster registration, memory validity, callback mutation/lifetime and all entity types are not supplied. A snapshot or skipped dynamic count read is not equivalent."
+      },
+      {
+        "id": "conditional-player-tick-noop",
+        "statement": "The serialized current CPlayer vtable maps variable slot+0x11c to exported CPlayer::Update and tick slot+0x120 to an import thunk for exported Engine CEntity::UpdateTick, whose complete body is RET.",
+        "limit": "This applies when the live entity has that vtable. CPlayer::Update effects and live object identity remain unproved here; other entity tick implementations differ."
+      },
+      {
+        "id": "outbound-and-timer-order",
+        "statement": "Tick branch calls GetLocalPlayer before reading network+0x86c; admitted ApplyAction sees a local zero-initialized output word. The opaque interface+8 predicate gates HandleTimers, which reads current timer tick. After the tick branch, unsigned WinMM elapsed>=100 stamps the separate send timestamp before a fresh player/predicate lookup and optional SendAction. SendSyncData is called independently on every admitted cycle.",
+        "limit": "Interface predicate meaning and action/serialization effects are not inferred. The send clock, providers and callback side effects require explicit ownership; no transport or network authority is implemented."
+      }
+    ],
+    "originalExecution": false,
+    "originalEmulation": false,
+    "runtimeMounted": false,
+    "nativeSchedulerProven": false,
+    "nativeFPUContextProven": false,
+    "liveStateProven": false,
+    "fullNativeParity": false
+  },
+  "limitations": [
+    "Full chosen normal intraprocedural graph only; exception/unwind and external effects not closed.",
+    "Roster providers, live vtables and object lifetimes remain required; the current Player tick slot is conditional and does not describe every entity.",
+    "The selected session caller makes one tick pass when count>0; callee time integration, transport, server authority and all scheduling remain separate.",
+    "R37 predecessor hash checked, not its graph regenerated. No inferred live clock state or FPU context."
+  ]
+}

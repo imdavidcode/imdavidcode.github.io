@@ -1,0 +1,1 @@
+import{n as e}from"./rakionMovementWorld-BFYKr1LH.js";export{e as loadRakionMovementWorld};

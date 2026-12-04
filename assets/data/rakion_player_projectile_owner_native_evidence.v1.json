@@ -1,0 +1,1133 @@
+{
+  "schema": "rakion.player-projectile-owner-native.v1",
+  "generator": "tools/verify_player_projectile_owner_native.py",
+  "build": 1026,
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "originalSha256": {
+      "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+      "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "decodedCodeSha256": {
+      "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+    },
+    "decodedEntitiesDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4"
+  },
+  "prerequisite": {
+    "path": "public/assets/data/rakion_potion_npc_steam_native_evidence.v1.json",
+    "sha256": "1cf31739ac3d41207689afe89fef19f0b87202dea1c7d7e749debbc1e25b2ed3",
+    "freshlyReproduced": true,
+    "inheritedPins": 235
+  },
+  "scope": {
+    "producerOwnerInitializationEstablished": true,
+    "selectedImpactSourceIdentityEstablished": true,
+    "battlebowRangeWeaponCarrierEstablished": true,
+    "completeCollisionEstablished": false,
+    "ownerLifetimeEstablished": false,
+    "allAnimationInputDispatchEstablished": false,
+    "networkAuthorityEstablished": false,
+    "originalServerRulesRecovered": false,
+    "webRuntimeCertified": false
+  },
+  "summary": {
+    "total": 7,
+    "proven": 7,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "player.projectile-concrete-owner-classes",
+      "status": "proven",
+      "evidence": "Original Classes.xfs records and producer-owned class components identify MagicBomb, MagicMissile, RangeWeapon, SpineJut and Spine. Live descriptors, their static factory installations, successful constructors and vtables join Initialize through CMovableEntity::OnInitialize, Rational state1 and the concrete initial handlers. Serialized factory slots are zero; they are not treated as live pointers."
+    },
+    {
+      "id": "player.magic-bomb-owner-carrier",
+      "status": "proven",
+      "evidence": "Live CPlayer::CastBomb writes this to EMagicBomb+8 and initializes component19118. The copied initial event transfers this pointer to MagicBomb+36c with reference assignment. In the selected successful damage-worker handoff, that source supplies GetPlayerWeapons/SetupDamageInfo action18 and the same pointer is the target virtual12c inflictor; HP/AP words are not edited between builder and delivery."
+    },
+    {
+      "id": "player.magic-missile-owner-carrier",
+      "status": "proven",
+      "evidence": "Live CPlayer::CastMissile writes this to EMagicMissile+8 and initializes two component19119 children. The copied event stores source+8 into Missile+368 and target+0c separately into+36c. Its selected successful handoff uses the source for SetupDamageInfo action19 and target virtual12c inflictor."
+    },
+    {
+      "id": "player.range-weapon-owner-carrier",
+      "status": "proven",
+      "evidence": "Live ShootWeapon and ShootShuriken copy GetPlayer into EInitRangeWeapon+8; component19201 resolves CRangeWeapon and its initial handler stores that source at+368. ShootWeapon saves action at+3d4 before Initialize; ShootShuriken writes its selected action immediately after Initialize. Both reviewed impact handoffs read the saved action and same source for the common builder and inflictor. This closes those producer carriers, not every animation/input path that invokes the producers."
+    },
+    {
+      "id": "player.battlebow-range-carrier-classification",
+      "status": "proven",
+      "evidence": "Live GetCharaTypeName maps class1 to Battlebow. ShootWeapon class1 selects179cd3 and reaches the common CRangeWeapon carrier, with default action18 and the alternate event-byte2 branch saving19. Generic CProjectile::ProjectileTouch instead tests its source against five named NPC base classes before its typed damage handoff; the separate ShootArrow name is not evidence of player ownership."
+    },
+    {
+      "id": "player.mage-spine-owner-carrier",
+      "status": "proven",
+      "evidence": "CastSpell Standard and Chaos branches create SpineJut component19117 and assign this at+368. SpineJut Update creates component41f01, copies the same owner into Spine+368, and saves action8 for Jut selector0 or action0 otherwise. Spine initial setup invokes its damage worker, whose selected common-builder/virtual12c handoff uses that same owner. This is Mage Projection, not Archer."
+    },
+    {
+      "id": "player.projectile-impact-current-owner-data",
+      "status": "proven",
+      "evidence": "The inherited complete SetupDamageInfo body calls GetPlayer at each selected damage handoff, reads the current protected form handle+2ad8, obtains current GetCharaData and GetHitPower, then indexes (currentForm*23+savedAction)*80. The carrier saves action/source, not the four damage words used by these handoffs. Source survival, all field writers and behavior after disposal/form replacement are not established by this bounded proof."
+    }
+  ],
+  "classes": [
+    {
+      "class": "CMagicBomb",
+      "liveDescriptorRva": "0x388858",
+      "factoryInstalledByRva": "0x293980",
+      "factoryRva": "0xba1a0",
+      "constructorRva": "0xbd020",
+      "vtableRva": "0x2cc338",
+      "initialHandlerRva": "0xb9f60",
+      "serializedFactorySlotIsZero": true
+    },
+    {
+      "class": "CMagicMissile",
+      "liveDescriptorRva": "0x3888e8",
+      "factoryInstalledByRva": "0x293ed0",
+      "factoryRva": "0xbd7e0",
+      "constructorRva": "0xc0890",
+      "vtableRva": "0x2cc738",
+      "initialHandlerRva": "0xbf310",
+      "serializedFactorySlotIsZero": true
+    },
+    {
+      "class": "CRangeWeapon",
+      "liveDescriptorRva": "0x38ef88",
+      "factoryInstalledByRva": "0x2a2820",
+      "factoryRva": "0x19dca0",
+      "constructorRva": "0x19fad0",
+      "vtableRva": "0x2e1eb8",
+      "initialHandlerRva": "0x19db30",
+      "serializedFactorySlotIsZero": true
+    },
+    {
+      "class": "CSpine",
+      "liveDescriptorRva": "0x38fe08",
+      "factoryInstalledByRva": "0x2a5010",
+      "factoryRva": "0x1b09e0",
+      "constructorRva": "0x1b1620",
+      "vtableRva": "0x2e4328",
+      "initialHandlerRva": "0x1b1400",
+      "serializedFactorySlotIsZero": true
+    },
+    {
+      "class": "CSpineJut",
+      "liveDescriptorRva": "0x38feb0",
+      "factoryInstalledByRva": "0x2a51c0",
+      "factoryRva": "0x1b19d0",
+      "constructorRva": "0x1b19d0",
+      "vtableRva": "0x2e4568",
+      "initialHandlerRva": "0x1b2040",
+      "serializedFactorySlotIsZero": true
+    }
+  ],
+  "components": {
+    "archive": "Classes.xfs",
+    "sha256": "c6d498010bcf1d5dbcf2d22cfb591258dc2883b48331f5f991458c1372a29007",
+    "version": 257,
+    "entryCount": 271,
+    "selected": [
+      {
+        "class": "CMagicBomb",
+        "componentId": "0x19118",
+        "producerDescriptorRva": "0x38da98",
+        "componentRecordRva": "0x3a86f8",
+        "classFile": "classes\\magicbomb.ecl",
+        "classFileSha256": "b9b6fbb7ef8c4888bc9a5b0886fef1ac77e2160b5bf815d1f7612099ded63f76"
+      },
+      {
+        "class": "CMagicMissile",
+        "componentId": "0x19119",
+        "producerDescriptorRva": "0x38da98",
+        "componentRecordRva": "0x3a8710",
+        "classFile": "classes\\magicmissile.ecl",
+        "classFileSha256": "9d5ac2b1b0eb91df8cbe709f3f07d472256d44b038c1513ed4f359fbc950ab6f"
+      },
+      {
+        "class": "CRangeWeapon",
+        "componentId": "0x19201",
+        "producerDescriptorRva": "0x38ddd0",
+        "componentRecordRva": "0x3a9cd0",
+        "classFile": "classes\\rangeweapon.ecl",
+        "classFileSha256": "9c87040a968d065845e3effe76a8bde52ce91ef74cd037f3be74f9504a3b3f42"
+      },
+      {
+        "class": "CSpineJut",
+        "componentId": "0x19117",
+        "producerDescriptorRva": "0x38da98",
+        "componentRecordRva": "0x3a86e0",
+        "classFile": "classes\\spinejut.ecl",
+        "classFileSha256": "2d5d3862602c3f3dd7e978d71e37e957ec37bd478c99bcabc5029e55a12d2326"
+      },
+      {
+        "class": "CSpine",
+        "componentId": "0x41f01",
+        "producerDescriptorRva": "0x38feb0",
+        "componentRecordRva": "0x3adad0",
+        "classFile": "classes\\spine.ecl",
+        "classFileSha256": "a4d40e2544e73db6b16c861a7d29cd31c9f278e91efa388b973fd010d591603f"
+      }
+    ]
+  },
+  "semantics": {
+    "eventSourceOffset": "0x8",
+    "rangeActionOffset": "0x3d4",
+    "spineActionOffset": "0x380",
+    "builderFormOwnerHandleOffset": "0x2ad8",
+    "builderActionIndex": "(currentForm * 23 + savedAction) * 80",
+    "battlebowClassIndex": 1,
+    "battlebowShootWeaponBranchRva": "0x179cd3"
+  },
+  "selectedHandoffs": [
+    {
+      "id": "bomb-code-region",
+      "setupCallRva": "0xbbc8f",
+      "receiveCallRva": "0xbbcc7",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x36c",
+      "fixedAction": 18,
+      "canonicalFramePayloadOffset": "0x139c",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    },
+    {
+      "id": "missile-code-region",
+      "setupCallRva": "0xbfae6",
+      "receiveCallRva": "0xbfb13",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x368",
+      "fixedAction": 19,
+      "canonicalFramePayloadOffset": "0x139c",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    },
+    {
+      "id": "range-code-region-first",
+      "setupCallRva": "0x19eb69",
+      "receiveCallRva": "0x19eb81",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x368",
+      "fixedAction": null,
+      "canonicalFramePayloadOffset": "0x1350",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    },
+    {
+      "id": "range-code-region-second",
+      "setupCallRva": "0x19f58f",
+      "receiveCallRva": "0x19f5a7",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x368",
+      "fixedAction": null,
+      "canonicalFramePayloadOffset": "0x1350",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    },
+    {
+      "id": "spine-code-region",
+      "setupCallRva": "0x1b12d7",
+      "receiveCallRva": "0x1b12f0",
+      "targetVirtualOffset": "0x12c",
+      "storedSourcePointerOffset": "0x368",
+      "fixedAction": null,
+      "canonicalFramePayloadOffset": "0x1334",
+      "hpApWordsChangedAfterBuilder": false,
+      "scope": "Selected successful handoff span only; code-region labels do not prove all projectile initialization, collision, owner lifetime or other damage branches."
+    }
+  ],
+  "liveExports": [
+    {
+      "name": "?CastBomb@CPlayer@@QAEXVEMageBomb@@@Z",
+      "rva": "0x13a370"
+    },
+    {
+      "name": "?CastMissile@CPlayer@@QAEXVEMageMissile@@@Z",
+      "rva": "0x1418a0"
+    },
+    {
+      "name": "?CastSpell@CPlayer@@QAEXVEMageSpell@@@Z",
+      "rva": "0x14cb80"
+    },
+    {
+      "name": "?GetCharaTypeName@CPlayer@@QAE?AVCTString@@XZ",
+      "rva": "0x148c10"
+    },
+    {
+      "name": "?ProjectileTouch@CProjectile@@QAEXVCEntityPointer@@@Z",
+      "rva": "0x186130"
+    },
+    {
+      "name": "?ShootShuriken@CPlayerWeapons@@QAEXVEShootShuriken@@@Z",
+      "rva": "0x178500"
+    },
+    {
+      "name": "?ShootWeapon@CPlayerWeapons@@QAEXVEShootWeapon@@@Z",
+      "rva": "0x179a40"
+    },
+    {
+      "name": "CPlayerWeapons_DLLClass",
+      "rva": "0x38ddd0"
+    },
+    {
+      "name": "CPlayer_DLLClass",
+      "rva": "0x38da98"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b30e4",
+      "name": "?RemReference@CEntity@@QAEXXZ",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x6030"
+    },
+    {
+      "iatRva": "0x2b30e8",
+      "name": "?AddReference@CEntity@@QAEXXZ",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x6020"
+    },
+    {
+      "iatRva": "0x2b31d8",
+      "name": "?HandleEvent@CRationalEntity@@UAEHABVCEntityEvent@@@Z",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x124ae0"
+    },
+    {
+      "iatRva": "0x2b31dc",
+      "name": "?HandlerForStateAndEvent@CEntity@@UAEP81@AEHABVCEntityEvent@@@ZJJ@Z",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x11ffc0"
+    },
+    {
+      "iatRva": "0x2b3328",
+      "name": "?Initialize@CEntity@@QAEXABVCEntityEvent@@H@Z",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x126a10"
+    },
+    {
+      "iatRva": "0x2b3330",
+      "name": "?CreateEntity@CEntity@@QAEPAV1@ABVCPlacement3D@@JKH@Z",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x121310"
+    },
+    {
+      "iatRva": "0x2b335c",
+      "name": "??0CEntityComponent@@QAE@W4EntityComponentType@@KKPAD@Z",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x71c0"
+    },
+    {
+      "iatRva": "0x2b336c",
+      "name": "?OnInitialize@CMovableEntity@@UAEXABVCEntityEvent@@@Z",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x1a1010"
+    },
+    {
+      "iatRva": "0x2b3374",
+      "name": "??0CMovableModelEntity@@QAE@XZ",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x9dde0"
+    },
+    {
+      "iatRva": "0x2b3450",
+      "name": "CMovableModelEntity_DLLClass",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x299810"
+    },
+    {
+      "iatRva": "0x2b367c",
+      "name": "?IsDerivedFromClass@@YAHPAVCEntity@@PBD@Z",
+      "module": "Engine.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x11f8f0"
+    }
+  ],
+  "sourcePins": [
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x388858",
+      "bytes": 52,
+      "sha256": "9a4535b555479d23ac175a5363896a2f32eaf3dd32c61c869e58d7fa07a74e90",
+      "meaning": "CMagicBomb live descriptor and state table ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x388828",
+      "bytes": 48,
+      "sha256": "640876ca00e9aa7a80fd4805146707f13ff5425fac3f3f66c2d5b25757b87433",
+      "meaning": "CMagicBomb three registered state handlers"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x293980",
+      "bytes": 20,
+      "sha256": "ef09b117e0e7b5c77567fb730bc019dab9318aa978817568f613a78fe9a32843",
+      "meaning": "CMagicBomb static parent/factory installation"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xba1a0",
+      "bytes": 89,
+      "sha256": "c11ab5ae325117cd714265910e3cb07c8409710da4459d759d69a5de8044229c",
+      "meaning": "CMagicBomb successful allocation to concrete constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xbd020",
+      "bytes": 142,
+      "sha256": "ee35b8d3038c548ce08fa2474737d703d338612f8e0b268dbfcb236ad8cbdeab",
+      "meaning": "CMagicBomb complete concrete constructor and final vtable"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2cc360",
+      "bytes": 60,
+      "sha256": "80b87bc515fd49ebaa3cd69e7e33812b4499dd610b7f8ee09db7877c10090978",
+      "meaning": "CMagicBomb default/initialization/handler virtual bindings"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x3888e8",
+      "bytes": 52,
+      "sha256": "b95e3fd348fbfdfd0efb16b924bcbf62317afe12509ba2270383fbe40fac2c58",
+      "meaning": "CMagicMissile live descriptor and state table ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x3888b4",
+      "bytes": 48,
+      "sha256": "4013c536e83aa14caa67c50742e9e34872f65d1ec3d82c148e0f8eabc390bb90",
+      "meaning": "CMagicMissile three registered state handlers"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x293ed0",
+      "bytes": 20,
+      "sha256": "6ac180a8cf4c0a9046763f245e14c4ff4db84c3927270cd4ff74e7a3803b5ece",
+      "meaning": "CMagicMissile static parent/factory installation"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xbd7e0",
+      "bytes": 89,
+      "sha256": "112a19030cfbc4b44ab625a582e365afaed35d9be23035fb4f62230350e798b2",
+      "meaning": "CMagicMissile successful allocation to concrete constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xc0890",
+      "bytes": 111,
+      "sha256": "2adba3ce688606c8af020b0ae7780d473a5a4864be4bcf78dbcfcf5d4ab23b78",
+      "meaning": "CMagicMissile complete concrete constructor and final vtable"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2cc760",
+      "bytes": 60,
+      "sha256": "835afabd2c5fe99c8b5e8df8ee80156cb723f823056c654495587a7e5c884156",
+      "meaning": "CMagicMissile default/initialization/handler virtual bindings"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38ef88",
+      "bytes": 52,
+      "sha256": "6fc7de87d7384f18a3b394c4e385a634a7c19d382a3252e33616161925c91b78",
+      "meaning": "CRangeWeapon live descriptor and state table ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38ef58",
+      "bytes": 48,
+      "sha256": "93cb48905d94799947cf6b47434020a6fec9ae926705f8d3e57b1445a28650ac",
+      "meaning": "CRangeWeapon three registered state handlers"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x2a2820",
+      "bytes": 20,
+      "sha256": "2b0532bb8b7e77aabb9e030a0ce670b1360c631c2ee5de5d3e554780f75f26c0",
+      "meaning": "CRangeWeapon static parent/factory installation"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19dca0",
+      "bytes": 89,
+      "sha256": "4805b1a35a1c98ac5b75dd9f792e722ad9916c81171e5e8856e9e6cede17fc4e",
+      "meaning": "CRangeWeapon successful allocation to concrete constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19fad0",
+      "bytes": 159,
+      "sha256": "bd0d5dc87af594066184aeab041dd1c21d46d10435f980b10c37763a82844029",
+      "meaning": "CRangeWeapon complete concrete constructor and final vtable"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e1ee0",
+      "bytes": 60,
+      "sha256": "8c277362734bb4163494b2fc5b825dbb4062c4ba2191f4c0bdcdd7a0a1117745",
+      "meaning": "CRangeWeapon default/initialization/handler virtual bindings"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38fe08",
+      "bytes": 52,
+      "sha256": "f388011a6db26c0faa4dbaf31a5d7368760e530ebac0ad8795d70ed09ffe9587",
+      "meaning": "CSpine live descriptor and state table ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38fdd4",
+      "bytes": 48,
+      "sha256": "e949304a8d6953b2fa27cba039819b39cc8c3fb4f8da10ee0fb9789e96e56a8d",
+      "meaning": "CSpine three registered state handlers"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x2a5010",
+      "bytes": 20,
+      "sha256": "3859a700f6072107d18a7cff9831bc1c8409ef77142f9ecd9c104ceed2fb0f8b",
+      "meaning": "CSpine static parent/factory installation"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1b09e0",
+      "bytes": 89,
+      "sha256": "bab2e27a00c02c5e46fafe24254f6373c3a90098af4c6d6ed953812dd37056e6",
+      "meaning": "CSpine successful allocation to concrete constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1b1620",
+      "bytes": 88,
+      "sha256": "681c48d36c6d71a1accee4ca9207419ef9c9f17176ba0c89b30bccebec3e675b",
+      "meaning": "CSpine complete concrete constructor and final vtable"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e4350",
+      "bytes": 60,
+      "sha256": "a50745ed0190a3d73af3b53bee5bb31e48d302e6d2dc386bd3f38f58d335e521",
+      "meaning": "CSpine default/initialization/handler virtual bindings"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38feb0",
+      "bytes": 52,
+      "sha256": "7fe3be6eedcaccd7ae7380afacc64dba72005d2c7aceae71048878b43b7eeba9",
+      "meaning": "CSpineJut live descriptor and state table ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38fe7c",
+      "bytes": 48,
+      "sha256": "e7e021703ddb21a2440057498203bef36d418a87d224b093ac6504b031bd4291",
+      "meaning": "CSpineJut three registered state handlers"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x2a51c0",
+      "bytes": 20,
+      "sha256": "130e62a59a963b5f53f536b68c8a70b6b44d62af100080bfb5081daef5689965",
+      "meaning": "CSpineJut static parent/factory installation"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1b19d0",
+      "bytes": 114,
+      "sha256": "66160e97280e377d1f90ffd98a6197c9e77a10a9b1a037cb15f045786da56230",
+      "meaning": "CSpineJut complete concrete constructor and final vtable"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e4590",
+      "bytes": 60,
+      "sha256": "2ae10b220ca37a65e1dcd71329e1ed937e8c7d6bfbe95ccbd57ebdf007c92092",
+      "meaning": "CSpineJut default/initialization/handler virtual bindings"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29e489",
+      "bytes": 30,
+      "sha256": "e3a55339057d376eba49143b1c40a6ac9ff6c0817798d3395ba9e8235e604a8c",
+      "meaning": "CMagicBomb class component constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2ddfd4",
+      "bytes": 26,
+      "sha256": "18fbc259ce1cf60ae6624dfb5bf2965cfc5370de33d1010b66adc54118d49bf5",
+      "meaning": "CMagicBomb original EFNM filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29e4a7",
+      "bytes": 30,
+      "sha256": "f7028ef74fcacfccdedbba403b63c08d5a47ceee376b5d7465056bb22651208c",
+      "meaning": "CMagicMissile class component constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2ddfb4",
+      "bytes": 29,
+      "sha256": "a396f7a37b13417c901288c0d2aacdb49e161eb73f7cf75af9b8f0641ee028c3",
+      "meaning": "CMagicMissile original EFNM filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29f925",
+      "bytes": 25,
+      "sha256": "84e1e2e1e4da8a80931fab4a0a1340e5ff312983ff7fde159396577d5729e30f",
+      "meaning": "CRangeWeapon class component constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2df510",
+      "bytes": 28,
+      "sha256": "1b4ed16a7658b44ebd9670ae70081d9fa5ca1506cc248b8c56833c11b6673665",
+      "meaning": "CRangeWeapon original EFNM filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x29e46b",
+      "bytes": 30,
+      "sha256": "b267e56dc41040211f7f5b366b8eeb868ca338a779998cfbad66f9adcea3b1ef",
+      "meaning": "CSpineJut class component constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2ddff0",
+      "bytes": 25,
+      "sha256": "727770d09ff7e1046b3c75df64a9a643a9618ab2dea19e2716757c79034fedac",
+      "meaning": "CSpineJut original EFNM filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x2a5190",
+      "bytes": 25,
+      "sha256": "4994e5660909cd9a60e65211ee0568d742e968da6f55b383d86691c060da6d58",
+      "meaning": "CSpine class component constructor"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e4704",
+      "bytes": 22,
+      "sha256": "ad5d0833647cfe23d071d27939f6c7959350854fdd2b2eedd084c12362fcab51",
+      "meaning": "CSpine original EFNM filename"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38da98",
+      "bytes": 48,
+      "sha256": "fff05e40c41a3568228ff6329e70a211f655e0045d1a722b04e593a02851e41d",
+      "meaning": "player producer component ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "data",
+      "rva": "0x38ddd0",
+      "bytes": 48,
+      "sha256": "d49d9eea2a2ee51751877ba03a5fa848752e9a1d4c27f933cb93759408b3b382",
+      "meaning": "player producer component ownership"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x13a370",
+      "bytes": 523,
+      "sha256": "b843a0325db751e6015ee8193529840cfb3dc53c33af1e054950ecf039e3ac8f",
+      "meaning": "complete live CastBomb event frame and owner to Initialize"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1418a0",
+      "bytes": 1089,
+      "sha256": "189377229b05e1743762fee51c543851239f73fa16ff4c54562d46be93c0b9e2",
+      "meaning": "complete live CastMissile owner and two child Initialize calls"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x14cb80",
+      "bytes": 437,
+      "sha256": "acba6bbf307a50f22d7c4dcf7cd77ec56ff10e4e0ba1117a82b8a2b0bdc62967",
+      "meaning": "CastSpell Standard and Chaos SpineJut owner assignment"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x178500",
+      "bytes": 769,
+      "sha256": "3ef60d04a06660052558b282be0276ebf26edf6e51adca61561cfcaf327f7b04",
+      "meaning": "ShootShuriken frame, owner event and stored action"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x179a40",
+      "bytes": 3220,
+      "sha256": "a864ca9f90871cb2a24a21924eeafe8e74801d9f5407603f0a4d8803df8f8c72",
+      "meaning": "ShootWeapon complete class dispatch through common creation and action store"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x148c10",
+      "bytes": 236,
+      "sha256": "ce208e33e26a58dc0dc0dc9f5209283244acfcc08c4e3c7eebc5badbc87c3e92",
+      "meaning": "GetCharaTypeName live class-name dispatch and jump table"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xbccd0",
+      "bytes": 134,
+      "sha256": "07694eebe7ba8ff6107fdbbd6ce1b5b4cb67af44f11b4d3aec604a3800efe461",
+      "meaning": "complete EMagicBomb copy constructor retains owner+8"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xc0720",
+      "bytes": 129,
+      "sha256": "61f0a23715eb16dae31a1e4b0d7b3a8727c34498ad78cbbd640533af5158af00",
+      "meaning": "complete EMagicMissile copy constructor keeps source+8 distinct from target+0c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19f9a0",
+      "bytes": 204,
+      "sha256": "6ed9bb2a2593f4cbd24d3091b3ce82b543509202e43a63441e51139b135eaaac",
+      "meaning": "complete EInitRangeWeapon copy constructor retains owner+8"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xb9f60",
+      "bytes": 161,
+      "sha256": "4679f9dd8ee67d09374bef9e16747fcc2cbe87a44a6bcbf48f1eaeb55a472f99",
+      "meaning": "Bomb initial state passes copied event to initializer"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xb9ad0",
+      "bytes": 198,
+      "sha256": "40d0a968ef779f7ad144d900793b9f1002e4cb6be5479357fe708c5e9c0b854b",
+      "meaning": "Bomb initializer transfers event+8 to owned source+36c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xbf310",
+      "bytes": 113,
+      "sha256": "0c82582581735e2e796961a2d71db19b0af579a559f2b69d8589ca19d295af9b",
+      "meaning": "Missile initial state passes copied event to initializer"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xbdc90",
+      "bytes": 107,
+      "sha256": "9ee877ad9e90a4470ed6c3087cfd19f80c67f8912ff8f2189028d79404fa122e",
+      "meaning": "Missile initializer transfers event+8 to source+368, target+0c to+36c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19db30",
+      "bytes": 53,
+      "sha256": "48dc986fbb95c64dbea400b7da52791785b9494226873ecf477fdc945a63c3a3",
+      "meaning": "RangeWeapon initial state passes copied event to initializer"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19d460",
+      "bytes": 68,
+      "sha256": "111dcde96b38c5490fb1a94d6282414f5398f4beb0792ddfad9afb9f0874ffb7",
+      "meaning": "RangeWeapon initializer transfers event+8 to source+368"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1b2040",
+      "bytes": 257,
+      "sha256": "410de6f4e845a35085576040d1eab6d3876c48b330301a657350be67a486f0df",
+      "meaning": "complete SpineJut initial state"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1b1a50",
+      "bytes": 298,
+      "sha256": "83dcc91750e429ccb8206148ff96adc760da9b3696d54ed3c69f60edc6fe5a3d",
+      "meaning": "complete SpineJut initializer stores launch action selector"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1b2150",
+      "bytes": 563,
+      "sha256": "ea6470c23ff7c8eec76b0ac3156007c91cd80a16564b252ffbedfcac5cb999c9",
+      "meaning": "SpineJut Update child creation, owner copy and saved action"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1b1400",
+      "bytes": 371,
+      "sha256": "44c2ebc2e31e6ff8b7e81048528024f04daae10e44b03dc261437606e921e58f",
+      "meaning": "complete Spine initial state invokes setup"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1b1330",
+      "bytes": 203,
+      "sha256": "9a1a8ace1ea7af46db28abc2c10c221758c2c507fdae81f70a101d84a1c140f5",
+      "meaning": "complete Spine setup directly invokes damage worker"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x1b0c10",
+      "bytes": 1824,
+      "sha256": "1aa3ddaece6189c3cf23ea36c925c011102b640602654768ffde22107827b0b5",
+      "meaning": "complete Spine damage worker ties this to owner and saved action"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xbb5a0",
+      "bytes": 4234,
+      "sha256": "37f7fea8c22b41f9512b91c363022ffd682f2802cc437ad5a3ac55382cf7c1e7",
+      "meaning": "complete Bomb damage worker frame ties this to source+36c"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xbf460",
+      "bytes": 4001,
+      "sha256": "5381e43bd0d095e6a91d93b33165368aef72f07e3ff844ed4e7b8f8375c0dd8e",
+      "meaning": "complete Missile damage worker frame ties this to source+368"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19e700",
+      "bytes": 3851,
+      "sha256": "3569c2074b0da549f5906b5e4b2a0dca1cc7be93396f9f2f8ec092d7f1013a00",
+      "meaning": "complete RangeWeapon damage worker ties this to saved action and both handoffs"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x6ee0",
+      "bytes": 33,
+      "sha256": "4e481ab1c276ab1a613325f287f8308e5551a65722a87dc540b9911f4635dcbf",
+      "meaning": "source pointer assignment with AddReference/RemReference"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24dba8",
+      "bytes": 6,
+      "sha256": "298c5ad93acfebc115fef5d4e3bf1162316794db23491bd170b6cbb9318b3582",
+      "meaning": "Movable OnInitialize thunk"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x24d956",
+      "bytes": 12,
+      "sha256": "7844d9c23fcb2e138859bb93a2693bac9e7d8187c1bdfd3523649c7e6a023599",
+      "meaning": "HandleEvent and handler lookup thunks"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x186130",
+      "bytes": 474,
+      "sha256": "2440d6e5f6fc671b4ad326f5666faeca3dfc648068e09933bedeecbb31bbe10a",
+      "meaning": "complete generic CProjectile ProjectileTouch source NPC name gates"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dd678",
+      "bytes": 9,
+      "sha256": "592a1e70188adfad077ad15105f173551a50c62cea85a73b0fea2e1e2001f770",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b8da0",
+      "bytes": 10,
+      "sha256": "fefefca5681db39dc0cf347228bcde7e2b8d7744bd563af89f2255caab7daa34",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dd66c",
+      "bytes": 11,
+      "sha256": "e91f59c1ee4ed6721432f1562b6da529877d1d30bf0fcc8c367b5fe1ab538e12",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dd664",
+      "bytes": 5,
+      "sha256": "fe4b989f6ee6dac690906adf77584ea17d0219637382ddd094bae925148e5097",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2dd65c",
+      "bytes": 6,
+      "sha256": "27a4a49375fc4cd79e33c687ebf1fc3b3590f4f0b29a45278232fede95cbc8eb",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d08e4",
+      "bytes": 14,
+      "sha256": "8ef0143e2c8825fcac3af0b0c1c5535e03a6694eee9d5619f4577026b5bbce7f",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0b34",
+      "bytes": 14,
+      "sha256": "ba6ea10a2a5fc9599c8b764ad55ce31224eab4ca1255ef5c5d67816f0a6a881e",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d0b08",
+      "bytes": 11,
+      "sha256": "ad52ddb0b3fd0e1eb3cb780bb66fa53989b8fae1f81491d481c211b936a603a8",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d2338",
+      "bytes": 16,
+      "sha256": "cd1ad88d2b450a168d9730c5ba99fb498ca183b1764d63b456e157e869e0b057",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d5f90",
+      "bytes": 15,
+      "sha256": "2d14b6ae9dbd7ecb1fb1c0139111e700fc2b9fa38465c69dc782f0dda484f348",
+      "meaning": "live class-name literal"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x126a10",
+      "bytes": 184,
+      "sha256": "da25e835a710302db030fc42c2221afd91f1858cb341606348c31e7aea74d098",
+      "meaning": "Initialize original event forwarding after optional network branch"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x11fd60",
+      "bytes": 22,
+      "sha256": "fdc53dcc1bb3a0c033447748ca764a634380f2804e46d274eb5cd3936b3491d9",
+      "meaning": "Initialize_internal invokes virtual3c"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x1a1010",
+      "bytes": 16,
+      "sha256": "6b930e8f73af317c80a997d191b2968370be69b3221f9099a532557f1bc74903",
+      "meaning": "Movable OnInitialize first forwards original event to Rational"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x126920",
+      "bytes": 231,
+      "sha256": "d70c58b4f2e8f194dfaa32639149a710c571fb7a3759edb831f295df894e67f0",
+      "meaning": "Rational OnInitialize installs state1 and invokes virtual60"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x124ae0",
+      "bytes": 86,
+      "sha256": "6b4563e8944390650ac4893b581844565d4221977549c16807c2beca44eb7869",
+      "meaning": "HandleEvent passes current state/event to lookup and invokes selected handler"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x11ffc0",
+      "bytes": 8,
+      "sha256": "da618bea3987921c12832449fa08c88fc5f768e970112d599d6e42f07e3ec337",
+      "meaning": "entity lookup forwards to owned class"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12b390",
+      "bytes": 8,
+      "sha256": "63c1d5af84934cdb802ab3f54de9c22e956fccd40da0ed97212cae109f970483",
+      "meaning": "class lookup forwards to DLL descriptor"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x12af80",
+      "bytes": 73,
+      "sha256": "8c5f6eb65a38ba4d7d0c01df122cfb9e8fa2eaeaadd4847b1fbbce92e83379b3",
+      "meaning": "DLL handler lookup table stride16 and function+8"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2cc454",
+      "bytes": 4,
+      "sha256": "bff799e2579237c16f9903e0583cc7c7b3c34c294966908a8a8ef5801983a852",
+      "meaning": "Bomb virtual Update binding"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2cc854",
+      "bytes": 4,
+      "sha256": "b308402bcd7a305a44501fe9e0700a69d083e69dd9df38122d96d65b673f9ec4",
+      "meaning": "Missile virtual Update binding"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e1fd4",
+      "bytes": 4,
+      "sha256": "4d24bb4fcfd336789bfa54b166a3f46c5cca351a143eacca41b0f2ba464bfef5",
+      "meaning": "RangeWeapon virtual Update binding"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2e4684",
+      "bytes": 4,
+      "sha256": "30783f0a9ec03a91c16e97394667485175ebf0c9c5579149508284418fb068b1",
+      "meaning": "SpineJut virtual Update binding"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xbc630",
+      "bytes": 89,
+      "sha256": "e009f0700a7021bfa70800fff6b5a24a41ba58bd0f507b772a17cc0b5c2d7808",
+      "meaning": "Bomb Update prefix passes same this to damage worker"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xc05e0",
+      "bytes": 203,
+      "sha256": "96cc72fc952b11dbb5640b9505d390370ab41f5689e3a2a1fb8e2a6327d1cc26",
+      "meaning": "Missile Update passes same this to contact worker"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xc0490",
+      "bytes": 321,
+      "sha256": "c58bbfe57f03818cf2e57aad843b2af54c7250a7e8c13054957e1aaf39f7eb27",
+      "meaning": "Missile contact worker passes same this to damage worker"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19f610",
+      "bytes": 138,
+      "sha256": "1efa1d62b1daccf6522c6a134e18b6ac606fa8388883c97b70e18822d7116539",
+      "meaning": "Range Update passes same this to damage worker"
+    }
+  ]
+}

@@ -1,0 +1,700 @@
+{
+  "schema": "RAKION_WLD_MODEL_LIGHTING_V1",
+  "generator": "tools/build_world_model_lighting.py",
+  "worldKey": "lava2",
+  "source": {
+    "archive": "LevelsSV.xfs",
+    "path": "levelssv/lava2/lava2.wld",
+    "bytes": 598211,
+    "sha256": "eaf3707fd440d6a783f88dd3d1cde260d93e0071c8b3e25e378ecca0f16ea142"
+  },
+  "props": {
+    "url": "/assets/models/lava2_props.glb",
+    "sha256": "8129f10e01bb79468085fa4f9fe1046676fac274b309db1035c326d3624decd1"
+  },
+  "shader": {
+    "equation": "texture * 2 * clamp(surfaceColor * (min(A, 127/255) + D * clamp(dot(N, toLight), 0, 1)), 0, 1)",
+    "source": "Engine/Graphics/Shader.cpp shaCalculateLight + Shaders/BaseShader.cpp texture modulation 2",
+    "runtime": "src/stageActorLighting.js createStageActorVertexLightingBinding (static sample per prop)"
+  },
+  "counts": {
+    "props": 24,
+    "shadingPolygon": 24,
+    "defaultLight": 0,
+    "clusterShadows": 19,
+    "customFull": 1,
+    "customConstant": 0,
+    "otherClass": 5
+  },
+  "fidelity": {
+    "findModelLights": "source-backed: RenderModels.cpp FindModelLights (layers, sector ambient, directional ambient, dark/subtract lights, colShadow); light animations not applied",
+    "clusterShadows": "source-backed: RenderModels.cpp fShadowFactor=1 for ENF_CLUSTERSHADOWS (serialized en_ulFlags)",
+    "shadingPolygon": "reconstructed: CheckPolygonForShadingInfo over zoning sectors whose bbox touches the model bounding sphere (engine: BSP FindSectorsAroundEntity, not decoded)",
+    "defaultLight": "source-backed: RenderOneSkaModel default C_GRAY/C_dGRAY/(1,-1,1) when no shading polygon",
+    "customShading": "source-backed: build-1026 CModelHolder3::AdjustShadingParameters RVA 0xD04F0 + enum table RVA 0x3895D0; storm shade (blending 9) not applied",
+    "shader": "source-backed equation; presentation through the world ACES/exposure policy is an adaptation"
+  },
+  "models": [
+    {
+      "entityId": 65,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/HP_item/Hp_item.SMC",
+      "handleNative": [16.3125, 3.515625, 34.84375],
+      "entityFlags": "0x00800028",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 0, 3],
+      "shadingDistance": 5.15625,
+      "findModelLights": {
+        "pixel": [46, 65],
+        "activeLightIds": [241, 150, 136],
+        "ambient": [85, 45, 31],
+        "directional": [153, 110, 51],
+        "lightDirection": [0.14413539, -0.4528702, 0.8798486],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [85, 45, 31],
+      "directional": [153, 110, 51],
+      "toLight": [-0.14413539, 0.4528702, -0.8798486]
+    },
+    {
+      "entityId": 66,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/HP_item/Hp_item.SMC",
+      "handleNative": [-1.9375, 3.515625, -37.90625],
+      "entityFlags": "0x00800028",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 0, 5],
+      "shadingDistance": 2.09375,
+      "findModelLights": {
+        "pixel": [152, 65],
+        "activeLightIds": [164, 154, 202],
+        "ambient": [86, 55, 15],
+        "directional": [85, 50, 20],
+        "lightDirection": [0.25511393, -0.8448392, -0.47028035],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [86, 55, 15],
+      "directional": [85, 50, 20],
+      "toLight": [-0.25511393, 0.8448392, 0.47028035]
+    },
+    {
+      "entityId": 67,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/HP_item/Hp_item.SMC",
+      "handleNative": [-10.0, 2.51, 19.0],
+      "entityFlags": "0x00800028",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 17.49,
+      "findModelLights": {
+        "pixel": [42, 100],
+        "activeLightIds": [141, 140, 135],
+        "ambient": [116, 73, 32],
+        "directional": [125, 76, 36],
+        "lightDirection": [0.28016764, -0.92315304, 0.2632385],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [116, 73, 32],
+      "directional": [125, 76, 36],
+      "toLight": [-0.28016764, 0.92315304, -0.2632385]
+    },
+    {
+      "entityId": 215,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [3.125, 4.75, -12.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.25,
+      "findModelLights": {
+        "pixel": [104, 73],
+        "activeLightIds": [34, 143],
+        "ambient": [50, 35, 42],
+        "directional": [146, 101, 67],
+        "lightDirection": [0.5778196, -0.7899143, 0.20532863],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [50, 35, 42],
+      "directional": [146, 101, 67],
+      "toLight": [-0.5778196, 0.7899143, -0.20532863]
+    },
+    {
+      "entityId": 216,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [-7.125, 5.0, -12.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.0,
+      "findModelLights": {
+        "pixel": [104, 94],
+        "activeLightIds": [34],
+        "ambient": [0, 0, 0],
+        "directional": [154, 106, 71],
+        "lightDirection": [-0.7975084, -0.60299414, 0.019451424],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [154, 106, 71],
+      "toLight": [0.7975084, 0.60299414, -0.019451424]
+    },
+    {
+      "entityId": 308,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [-5.3125, 5.0, -5.5],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.0,
+      "findModelLights": {
+        "pixel": [91, 90],
+        "activeLightIds": [34, 140],
+        "ambient": [6, 3, 1],
+        "directional": [154, 106, 71],
+        "lightDirection": [-0.40459967, -0.47651255, 0.78053504],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [6, 3, 1],
+      "directional": [154, 106, 71],
+      "toLight": [0.40459967, 0.47651255, -0.78053504]
+    },
+    {
+      "entityId": 311,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [-5.25, 5.0, -1.5],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.0,
+      "findModelLights": {
+        "pixel": [83, 90],
+        "activeLightIds": [34, 140],
+        "ambient": [52, 32, 11],
+        "directional": [127, 87, 58],
+        "lightDirection": [-0.3548474, -0.48494005, 0.7993225],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [52, 32, 11],
+      "directional": [127, 87, 58],
+      "toLight": [0.3548474, 0.48494005, -0.7993225]
+    },
+    {
+      "entityId": 314,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [1.25, 4.75, -5.5],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.25,
+      "findModelLights": {
+        "pixel": [91, 77],
+        "activeLightIds": [34, 143],
+        "ambient": [2, 1, 2],
+        "directional": [155, 107, 72],
+        "lightDirection": [0.36600414, -0.48584256, 0.7937241],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [2, 1, 2],
+      "directional": [155, 107, 72],
+      "toLight": [-0.36600414, 0.48584256, -0.7937241]
+    },
+    {
+      "entityId": 317,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [1.25, 4.75, -1.5],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.25,
+      "findModelLights": {
+        "pixel": [83, 77],
+        "activeLightIds": [34, 140],
+        "ambient": [31, 19, 7],
+        "directional": [126, 87, 58],
+        "lightDirection": [0.41001114, -0.40822348, 0.8156252],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [31, 19, 7],
+      "directional": [126, 87, 58],
+      "toLight": [-0.41001114, 0.40822348, -0.8156252]
+    },
+    {
+      "entityId": 322,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [1.3125, 4.875, -18.5],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.125,
+      "findModelLights": {
+        "pixel": [117, 77],
+        "activeLightIds": [34, 207, 143],
+        "ambient": [98, 76, 51],
+        "directional": [146, 101, 67],
+        "lightDirection": [0.2939686, -0.7371507, -0.6084334],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [98, 76, 51],
+      "directional": [146, 101, 67],
+      "toLight": [-0.2939686, 0.7371507, 0.6084334]
+    },
+    {
+      "entityId": 325,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [1.25, 4.875, -22.375],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.125,
+      "findModelLights": {
+        "pixel": [124, 77],
+        "activeLightIds": [34, 207, 154, 143],
+        "ambient": [115, 83, 51],
+        "directional": [151, 110, 62],
+        "lightDirection": [0.42526498, -0.7461285, -0.51229084],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [115, 83, 51],
+      "directional": [151, 110, 62],
+      "toLight": [-0.42526498, 0.7461285, 0.51229084]
+    },
+    {
+      "entityId": 328,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [-5.3125, 5.0, -18.5],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.0,
+      "findModelLights": {
+        "pixel": [117, 90],
+        "activeLightIds": [34, 207],
+        "ambient": [59, 48, 18],
+        "directional": [150, 104, 68],
+        "lightDirection": [-0.5650458, -0.6443331, -0.5153233],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [59, 48, 18],
+      "directional": [150, 104, 68],
+      "toLight": [0.5650458, 0.6443331, 0.5153233]
+    },
+    {
+      "entityId": 331,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [-5.3125, 5.0, -22.25],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.0,
+      "findModelLights": {
+        "pixel": [124, 90],
+        "activeLightIds": [34, 207, 154],
+        "ambient": [89, 63, 29],
+        "directional": [153, 112, 61],
+        "lightDirection": [-0.60702765, -0.6876857, -0.3982534],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [89, 63, 29],
+      "directional": [153, 112, 61],
+      "toLight": [0.60702765, 0.6876857, 0.3982534]
+    },
+    {
+      "entityId": 336,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [2.25, 4.75, -26.4375],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 5],
+      "shadingDistance": 13.5625,
+      "findModelLights": {
+        "pixel": [169, 61],
+        "activeLightIds": [154],
+        "ambient": [0, 0, 0],
+        "directional": [58, 34, 13],
+        "lightDirection": [0.41913867, -0.5177595, 0.7458203],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [58, 34, 13],
+      "toLight": [-0.41913867, 0.5177595, -0.7458203]
+    },
+    {
+      "entityId": 339,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [-6.375, 4.75, -26.375],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 5],
+      "shadingDistance": 13.625,
+      "findModelLights": {
+        "pixel": [134, 61],
+        "activeLightIds": [154],
+        "ambient": [0, 0, 0],
+        "directional": [57, 34, 13],
+        "lightDirection": [-0.42727432, -0.51272917, 0.7446781],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [57, 34, 13],
+      "toLight": [0.42727432, 0.51272917, -0.7446781]
+    },
+    {
+      "entityId": 342,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [-6.5, 5.0625, 2.3125],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 14.9375,
+      "findModelLights": {
+        "pixel": [75, 93],
+        "activeLightIds": [34, 141, 140, 135],
+        "ambient": [160, 104, 57],
+        "directional": [43, 27, 10],
+        "lightDirection": [-0.4119301, -0.8607497, -0.29903772],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [160, 104, 57],
+      "directional": [43, 27, 10],
+      "toLight": [0.4119301, 0.8607497, 0.29903772]
+    },
+    {
+      "entityId": 345,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_lamp/Lava_lamp.smc",
+      "handleNative": [2.4375, 5.0, 2.25],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 15.0,
+      "findModelLights": {
+        "pixel": [75, 75],
+        "activeLightIds": [34, 142, 140],
+        "ambient": [81, 52, 22],
+        "directional": [78, 53, 35],
+        "lightDirection": [0.7151671, -0.42572737, 0.5543394],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [81, 52, 22],
+      "directional": [78, 53, 35],
+      "toLight": [-0.7151671, 0.42572737, -0.5543394]
+    },
+    {
+      "entityId": 382,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/StageE/e_statue01/e_statue01.smc",
+      "handleNative": [-2.0, 3.5, -11.875],
+      "entityFlags": "0x0c010900",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 1],
+      "shadingDistance": 4.5,
+      "findModelLights": {
+        "pixel": [14, 21],
+        "activeLightIds": [34, 204, 145, 143],
+        "ambient": [14, 11, 8],
+        "directional": [161, 112, 74],
+        "lightDirection": [0.015163614, -0.9979014, 0.06295195],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 1,
+        "name": "full-customized",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0x41342500",
+        "ambientRrggbbaa": "0x402e2000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [64, 46, 32],
+      "directional": [65, 52, 37],
+      "toLight": [-0.5, 0.70710677, -0.5]
+    },
+    {
+      "entityId": 385,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/StageE/e_statue01/e_statue01.smc",
+      "handleNative": [-22.5, -0.5, 17.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 1],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [28, 31],
+        "activeLightIds": [141, 135, 39],
+        "ambient": [44, 32, 19],
+        "directional": [138, 101, 56],
+        "lightDirection": [-0.062902205, -0.8980226, -0.43542936],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [44, 32, 19],
+      "directional": [138, 101, 56],
+      "toLight": [0.062902205, 0.8980226, 0.43542936]
+    },
+    {
+      "entityId": 388,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/StageE/e_statue01/e_statue01.smc",
+      "handleNative": [15.0, -0.5, 20.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 1, 1],
+      "shadingDistance": 0.5,
+      "findModelLights": {
+        "pixel": [30, 12],
+        "activeLightIds": [241, 205, 150, 142, 136],
+        "ambient": [55, 31, 18],
+        "directional": [118, 70, 39],
+        "lightDirection": [-0.3775023, -0.911107, -0.16545694],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [55, 31, 18],
+      "directional": [118, 70, 39],
+      "toLight": [0.3775023, 0.911107, 0.16545694]
+    },
+    {
+      "entityId": 392,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_OB_W/Lava_OB_W.smc",
+      "handleNative": [-34.5, -1.0, -10.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 21.0,
+      "findModelLights": {
+        "pixel": [100, 149],
+        "activeLightIds": [38],
+        "ambient": [0, 0, 0],
+        "directional": [69, 51, 36],
+        "lightDirection": [-0.11162911, -0.7814038, -0.61396015],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [0, 0, 0],
+      "directional": [69, 51, 36],
+      "toLight": [0.11162911, 0.7814038, 0.61396015]
+    },
+    {
+      "entityId": 394,
+      "entityClass": "ModelHolder3",
+      "sourceModel": "ModelsSV/Objects/Lava/Lava_OB_W/Lava_OB_W.smc",
+      "handleNative": [34.5, -1.0, -10.0],
+      "entityFlags": "0x0c010120",
+      "clusterShadows": true,
+      "shadingPolygon": [0, 1, 0, 1],
+      "shadingDistance": 21.0,
+      "findModelLights": {
+        "pixel": [100, 11],
+        "activeLightIds": [206, 36],
+        "ambient": [5, 4, 2],
+        "directional": [61, 35, 25],
+        "lightDirection": [0.13953921, -0.6298615, 0.7640703],
+        "fullBrightPolygon": false
+      },
+      "customShading": {
+        "mode": 0,
+        "name": "none",
+        "anglesDegrees": [45.0, 45.0, 45.0],
+        "lightRrggbbaa": "0xffffff00",
+        "ambientRrggbbaa": "0x00000000",
+        "burningRrggbbaa": "0xffffffff"
+      },
+      "ambient": [5, 4, 2],
+      "directional": [61, 35, 25],
+      "toLight": [-0.13953921, 0.6298615, -0.7640703]
+    },
+    {
+      "entityId": 530,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/CP_item/Cp_item.SMC",
+      "handleNative": [-1.8125, 3.51, -32.15625],
+      "entityFlags": "0x00800028",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 0, 5],
+      "shadingDistance": 7.84375,
+      "findModelLights": {
+        "pixel": [152, 65],
+        "activeLightIds": [164, 154, 202],
+        "ambient": [15, 10, 3],
+        "directional": [96, 57, 22],
+        "lightDirection": [0.08004183, -0.9088999, 0.40926063],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [15, 10, 3],
+      "directional": [96, 57, 22],
+      "toLight": [-0.08004183, 0.9088999, -0.40926063]
+    },
+    {
+      "entityId": 531,
+      "entityClass": "MapItem",
+      "sourceModel": "ModelsSV/Effects/CPHP_ITEM/CP_item/Cp_item.SMC",
+      "handleNative": [-26.34375, 3.51, 1.71875],
+      "entityFlags": "0x00800029",
+      "clusterShadows": false,
+      "shadingPolygon": [0, 1, 0, 4],
+      "shadingDistance": 13.65625,
+      "findModelLights": {
+        "pixel": [121, 65],
+        "activeLightIds": [209, 38],
+        "ambient": [27, 20, 11],
+        "directional": [151, 118, 46],
+        "lightDirection": [0.8594125, -0.5073483, -0.06330751],
+        "fullBrightPolygon": false
+      },
+      "customShading": null,
+      "ambient": [27, 20, 11],
+      "directional": [151, 118, 46],
+      "toLight": [-0.8594125, 0.5073483, 0.06330751]
+    }
+  ]
+}

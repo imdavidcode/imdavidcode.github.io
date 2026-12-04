@@ -1,0 +1,530 @@
+{
+  "schema": "rakion-battle-rewards/v1",
+  "generator": "tools/build_battle_rewards_data.py",
+  "sourceBuild": 1026,
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "entitiesmp": {
+      "dll": {
+        "path": "app/Bin/entitiesmp.dll",
+        "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+        "bytes": 1684480
+      },
+      "codeSection": {
+        "rva": "0x1000",
+        "bytes": 2826240,
+        "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+      },
+      "rdataSection": {
+        "rva": "0x2B3000",
+        "bytes": 831488,
+        "sha256": "8d3bd8ca9e04751b30187caf4d3391b2084941d754c7816635e8762659d5eeda",
+        "storedInClear": true
+      }
+    },
+    "players": {
+      "path": "app/DataSetup.xfs",
+      "sha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16",
+      "version": 258,
+      "entry": "DataSetup\\Players.dat",
+      "entrySha256": "d2d13a0130cb8be08c2f39d47c694389d720a02817928e0eca0dbfb4d8055785",
+      "fileOffset": 470,
+      "bytes": 1980
+    },
+    "textures": {
+      "path": "app/TexturesSV.xfs",
+      "sha256": "b7c5902f6381db082c7bc8884aafbcc47d870d5eb85b311ba6f99940879f1d2b",
+      "version": 257
+    }
+  },
+  "levelExp": {
+    "thresholds": [47, 133, 287, 496, 755, 1088, 1566, 2053, 2614, 3254, 4142, 4982, 5913, 7242, 8416, 10136, 11589, 13787, 15560, 17465, 19505, 21684, 24591, 27120, 29803, 32644, 35647, 38816, 42154, 45666, 49356, 53752, 57848, 62136, 66619, 71300, 76185, 81277, 86579, 92097, 97833, 104305, 110521, 116968, 123651, 130574, 137741, 145154, 152820, 160741, 169761, 178247, 187001, 196008, 205358, 214990, 225008, 235516, 246218, 257218, 268520, 279928, 291646, 303678, 316028, 328700, 341698, 355026, 368688, 382688, 397030, 411718, 426756, 442148, 457898, 474010, 490488, 507336, 524558, 542158, 560140, 578508, 597266, 616418, 635968, 655920, 676278, 697046, 718228, 739828, 761850, 784298, 807176, 830488, 854238, 878430, 903068, 928156, 9999999],
+    "index": "thresholds[k] = T[k+1], k = 0..98 (T[1]..T[99])",
+    "semantics": "LevelUp(L) 0x164D70 (called only from the server packet handler rakion.bin 0x78CC0) sets base = T[L] (+0x273C) and next = T[L+1] (+0x2738) for 0 <= L < 100; T[0] is never read from Players.dat (reader 0x22A3E5 starts at index 1), so level 0 begins at 0 EXP and level L >= 1 begins at T[L]. For L >= 100 or < 0 base=0, next=1 (bar full). L = 99 reads T[100], past the 99 stored values. The client never derives the level from EXP: the server sends it.",
+    "bar": "fill = clamp((exp - base) / (next - base), 0, 1); 1 when base == next (0x1ECC4A..0x1ECD20)",
+    "levelUpFlag": "LevelUp sets CPlayer+0xAA0 = 1 (0x164D99); the result tables draw Img_LevelUP for that row; RestartRound 0x165050 -> 0x164EC0 clears it",
+    "provenance": {
+      "thresholds": "Players.dat pass 3 at file offset 470, 5 classes x 99 x i32 (identical)",
+      "reader": "CConstPlayerData::Initialize 0x22A3E0..0x22A413",
+      "consumer": "CPlayer::LevelUp 0x164D70"
+    }
+  },
+  "endRound": {
+    "1": {
+      "name": "golem",
+      "brackets": [6, 10, 14, 18, 21],
+      "outcomes": {
+        "win": {
+          "exp": [3, 6, 10, 11, 12],
+          "gold": [15, 30, 50, 55, 60],
+          "cp": 100
+        },
+        "winMasterDestroyed": {
+          "exp": [5, 8, 12, 13, 14],
+          "gold": [25, 40, 60, 75, 80],
+          "cp": 200
+        },
+        "lose": {
+          "exp": [1, 2, 4, 5, 6],
+          "gold": [5, 10, 22, 25, 27],
+          "cp": 900,
+          "chaosPoint": 1,
+          "chaosPointSource": "IncreaseChaosPoint(1) 0x15AC66 / 0x15AF07"
+        },
+        "draw": {
+          "exp": [2, 3, 5, 6, 7],
+          "gold": [7, 12, 25, 27, 30],
+          "cp": 0
+        }
+      },
+      "provenance": "case 0x15ABBF: win -> IsMasterGolemDead 0x15ABD5 ? row 5/cp[1] : row 0/cp[0]; lose row 10/cp[2] 0x15AC61; draw row 15/cp[3] 0x15AC8F"
+    },
+    "2": {
+      "name": "deathmatch",
+      "brackets": [6, 10, 14, 18, 21],
+      "outcomes": {
+        "first": {
+          "exp": [4, 10, 20, 22, 24],
+          "gold": [25, 50, 100, 130, 160],
+          "cp": 300,
+          "requires": "rank 1 by qsort 0x158CF0 and round kills > 0"
+        },
+        "second": {
+          "exp": [0, 5, 10, 11, 12],
+          "gold": [5, 25, 50, 65, 80],
+          "cp": 100,
+          "requires": "rank 2, round kills > 0 and >= 6 players (0x15ADA1)"
+        },
+        "other": {
+          "exp": [0, 1, 1, 1, 1],
+          "gold": [3, 10, 20, 22, 24],
+          "cp": 100
+        }
+      },
+      "provenance": "case 0x15AC99: first row 0/cp[0] (+0x2934=1), second row 5/cp[1] 0x15AE18 (+0x2934=2), others row 10/cp[2] 0x15AE74"
+    },
+    "3": {
+      "name": "team",
+      "brackets": [6, 10, 14, 18, 21],
+      "outcomes": {
+        "win": {
+          "exp": [0, 1, 3, 4, 9],
+          "gold": [15, 30, 50, 55, 60],
+          "cp": 100
+        },
+        "lose": {
+          "exp": [0, 0, 1, 1, 2],
+          "gold": [5, 10, 22, 25, 27],
+          "cp": 900,
+          "chaosPoint": 1,
+          "chaosPointSource": "IncreaseChaosPoint(1) 0x15AC66 / 0x15AF07"
+        },
+        "draw": {
+          "exp": [0, 1, 2, 3, 3],
+          "gold": [7, 12, 25, 27, 30],
+          "cp": 0
+        }
+      },
+      "provenance": "case 0x15AE94: win row 0/cp[0]; lose row 5/cp[1] 0x15AF02; draw row 10/cp[2] 0x15AF9C"
+    },
+    "4": {
+      "name": "boss",
+      "brackets": [6, 10, 14, 18, 21],
+      "outcomes": {
+        "win": {
+          "exp": [0, 1, 3, 4, 9],
+          "gold": [15, 30, 50, 55, 60],
+          "cp": 100
+        },
+        "lose": {
+          "exp": [0, 0, 1, 1, 2],
+          "gold": [5, 10, 22, 25, 27],
+          "cp": 900,
+          "chaosPoint": 1,
+          "chaosPointSource": "IncreaseChaosPoint(1) 0x15AC66 / 0x15AF07"
+        },
+        "draw": {
+          "exp": [0, 1, 2, 3, 3],
+          "gold": [7, 12, 25, 27, 30],
+          "cp": 0
+        }
+      },
+      "provenance": "case 0x15AF28 (shares mode 3 tables: jump table 0x1615DC entries 3 and 4 = 0x161096)"
+    }
+  },
+  "endRoundRules": {
+    "bracketRule": "first k (0..4) with sessionPlayers < brackets[k]; none (>= 21) gives no exp/gold (0x15AFE0..0x15B018)",
+    "outcomeFromVictory": "EVictory 0 = BLUE won, 1 = RED won, 2 = DRAW (0x15CF89); win = IsRedTeam(self) == EVictory",
+    "cpSource": "AddCP 0x15AFC6",
+    "roomBonusPercent": {
+      "fieldInfo0x1AB==2": 10,
+      "fieldInfo0x1AB==3": 20,
+      "source": "GetPercent(roundExp, 10/20) -> AddExp 0x15B10E / 0x15B14B"
+    },
+    "powerUserExpBonus": {
+      "expDivisor": 2,
+      "source": "AddExp(roundExp >> 1) 0x15B68C..0x15B691 (+50%)"
+    },
+    "creatureCxp": {
+      "powerUser": "roundExp * 1.5 / 3 per occupied creature slot (0x15B4E0)",
+      "normal": "roundExp / 3 per occupied creature slot (0x15B6B6)"
+    },
+    "unrecoveredAccountBonuses": "AccountInfo+0x2C45 cases 1..4 add 20/10/8/10 % exp or gold behind item checks 0x350F3050 (0x15B18E..0x15B335); eligibility not decoded",
+    "callSites": "EndRound 0x15CFE8 (last round, before NominatePlayer/EndGamePoint) and 0x15D05B (other rounds)"
+  },
+  "killExp": {
+    "source": "CPlayer::AddKillCount 0x143470, jump table 0x143820",
+    "types": [
+      {
+        "type": 0,
+        "kills": 1,
+        "exp": 1,
+        "counter": null,
+        "rva": "0x14365B"
+      },
+      {
+        "type": 1,
+        "kills": 1,
+        "exp": 1,
+        "counter": "+0x277C (word)",
+        "rva": "0x1436A5"
+      },
+      {
+        "type": 2,
+        "kills": 0,
+        "exp": 1,
+        "counter": "+0x277E (byte)",
+        "rva": "0x14375D"
+      },
+      {
+        "type": 3,
+        "kills": 0,
+        "exp": 2,
+        "counter": "+0x277F (byte)",
+        "chaosPoint": "IncreaseChaosPoint(0) and another if living enemies > living allies",
+        "rva": "0x143779"
+      },
+      {
+        "type": 4,
+        "kills": 0,
+        "exp": 0,
+        "counter": null,
+        "rva": "0x143810"
+      },
+      {
+        "type": 5,
+        "kills": 2,
+        "exp": 2,
+        "counter": null,
+        "rva": "0x143492"
+      },
+      {
+        "type": 6,
+        "kills": 2,
+        "exp": 2,
+        "counter": "+0x277C (word)",
+        "rva": "0x143573"
+      }
+    ],
+    "note": "kills go to both +0x2BB8 (game total) and +0x2BC4 (round); which game event uses which type is not decoded"
+  },
+  "caps": {
+    "maxLevel": 100,
+    "maxExpPerGrant": 100,
+    "maxGoldPerGrant": 200,
+    "rule": "AddExp 0x142CF0: level == 100 -> ignored (returns 1); grant > 100 -> rejected whole (returns 0). AddGold 0x142D60: grant > 200 -> rejected whole."
+  },
+  "minimumRoundSeconds": {
+    "value": 10,
+    "rule": "FieldInfo::GetElapseTime() <= 10 -> the round's exp and gold are removed again (EndRoundPoint 0x15B34D) and EndGamePoint grants nothing (0x143A4F)"
+  },
+  "resultScreenDelaySeconds": {
+    "value": 5,
+    "rule": "drawn while round state == 2 and now - endRoundTime > 5 (0x14EEE5)"
+  },
+  "awards": {
+    "source": "NominatePlayer 0x153A80 (end of the last round) -> GiveAwardPoint 0x14AD20 (ties share) -> EndGamePoint 0x143840",
+    "titles": [
+      {
+        "id": 0,
+        "key": "excellent_player",
+        "exp": 5,
+        "gold": 50,
+        "condition": ">= 4 session players; highest score0 > 0 (score0 = +0x277C + +0x277E + +0x277F, GetScoreValue 0x14AC90)",
+        "rva": "0x153B08 / 0x143891 / 0x1438A0"
+      },
+      {
+        "id": 1,
+        "key": "good_player",
+        "exp": 3,
+        "gold": 40,
+        "condition": "next tie group of the same score0 list; bonus only if not Excellent (else-if 0x1438DC)",
+        "rva": "0x153C5B / 0x1438E7 / 0x1438F0"
+      },
+      {
+        "id": 2,
+        "key": "killer_player",
+        "exp": 5,
+        "gold": 25,
+        "condition": "highest game kills (+0x2BBC) among players with >= 20",
+        "rva": "0x153B41 / 0x143942"
+      },
+      {
+        "id": 3,
+        "key": "creature_killer",
+        "exp": 5,
+        "gold": 25,
+        "condition": "highest +0x2780 among players with >= 30",
+        "rva": "0x153B52"
+      },
+      {
+        "id": 4,
+        "key": "phoenix_player",
+        "exp": 3,
+        "gold": 25,
+        "awarded": false,
+        "condition": "candidates: >= 4 rounds played (+0x27B4), self participation ratio >= 0.8, <= 4 deaths (+0x2782, AddDeathCount 0x142E90); the list is sorted but GiveAwardPoint is never called for type 4, so the title is never given in build 1026",
+        "rva": "0x153BA1 / 0x153BAA / 0x153BB7 / 0x1439EF"
+      }
+    ],
+    "displayedBonus": "EndGamePoint stores (not sums) the last matched title's exp/gold in +0x2744/+0x2750; the result screen draws them at (542, 570)"
+  },
+  "unknownServerSide": ["authoritative EXP/gold crediting and level computation (server sends the level: rakion.bin 0x78CC0)", "how long the result screen stays and when players return to the room", "battle script prize_gold/prize_exp/prize_item (parsed by CLevelScriptor, no client consumer found)"],
+  "textures": [
+    {
+      "png": "/assets/ui/result/win.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\win.tex",
+      "sourceSha256": "489c15c8ec8823161503d9a04dba424d170f56784bfae871d2387ed4a143154a",
+      "width": 512,
+      "height": 256,
+      "mex": [512, 256],
+      "firstMip": 0,
+      "rgbaSha256": "ceb30badef768d3bc4e31495a75563ee65992f9f91381f22239110a2a3f66ca8",
+      "nativeCrop": {
+        "rect": [0, 0, 512, 214],
+        "source": "0x1ED7EE esi=0x200 eax=0xD6 via helper 0x1EA070"
+      }
+    },
+    {
+      "png": "/assets/ui/result/lose.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\lose.tex",
+      "sourceSha256": "b0780afa36d75f48a82ec576e29e1f173de3f3e69d4725d61be6224de0e60a18",
+      "width": 512,
+      "height": 256,
+      "mex": [512, 256],
+      "firstMip": 0,
+      "rgbaSha256": "0c87db07d825ca0a99d5d1c6e62613479e3c8c628b03ddb1b57dd29962d339f3",
+      "nativeCrop": {
+        "rect": [0, 0, 512, 214],
+        "source": "0x1ED7EE (same helper call as win)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/draw.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\draw.tex",
+      "sourceSha256": "edcb13466413ce2e02e3be02b38391c0e3518684d3b77e5f06bca3463beca72d",
+      "width": 512,
+      "height": 256,
+      "mex": [512, 256],
+      "firstMip": 0,
+      "rgbaSha256": "36b42baa35ca8ebe869830149371a01c7010706278b3c2e0d1961eb44a54b6aa",
+      "nativeCrop": {
+        "rect": [0, 0, 512, 214],
+        "source": "0x1ED7EE (same helper call as win)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/kills.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\kills.tex",
+      "sourceSha256": "2e91d487d157e5427117dea8da048a40d88d4d27fc726ca4ec308c2f077c5e09",
+      "width": 128,
+      "height": 64,
+      "mex": [512, 256],
+      "firstMip": 2,
+      "rgbaSha256": "4bf59fc357341b374044150fb8879bb6777e1f85d1916c40511335d9ee6f48cc",
+      "nativeCrop": {
+        "rect": [0, 0, 93, 34],
+        "source": "0x1ED926/0x1ED932 (0x22, 0x5D)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/gold.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\gold.tex",
+      "sourceSha256": "a06afbe27818ba94ad1d4632d1390e742673bb668eee1db954ea88aecefae193",
+      "width": 128,
+      "height": 64,
+      "mex": [1024, 512],
+      "firstMip": 3,
+      "rgbaSha256": "8df13f3205ece52ff72c265783f3a7a401978e35b93b95787882247a3ef01119",
+      "nativeCrop": {
+        "rect": [0, 0, 95, 40],
+        "source": "0x1ED9DA/0x1ED9E6 (0x28, 0x5F)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/exp.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\exp.tex",
+      "sourceSha256": "639da086b093154beb0029f7cd04ec8021b643432da04bb0d8c087a34a3257b6",
+      "width": 64,
+      "height": 32,
+      "mex": [1024, 512],
+      "firstMip": 4,
+      "rgbaSha256": "900e8bf3563bbcf6899957b3f73e2d92716fa729478886cacfabbeebdb39c3a9",
+      "nativeCrop": {
+        "rect": [0, 0, 61, 32],
+        "source": "0x1EDA5F/0x1EDA6D (0x3D, 0x20)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/number_font.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\number_font.tex",
+      "sourceSha256": "78c2d20d79c0ea1ac1a70d46ee6ab7d96c238d822207c3892d06c7df568cf1ef",
+      "width": 256,
+      "height": 32,
+      "mex": [512, 64],
+      "firstMip": 1,
+      "rgbaSha256": "aa7183ac4ca69a17be2f9e3d7ffdf407d22ef50f2a1d661423fc595b478a7dd7"
+    },
+    {
+      "png": "/assets/ui/result/plus_font.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\plus_font.tex",
+      "sourceSha256": "e96667a807642f00c0163bded93917a634d8855f996c507462d7f8d3d4c54619",
+      "width": 32,
+      "height": 32,
+      "mex": [512, 512],
+      "firstMip": 4,
+      "rgbaSha256": "1c40f6246e94cc6a23fe0f8c1bc52d01e09ac531dbd7f3754287b0a2847cfa0e",
+      "nativeCrop": {
+        "rect": [0, 0, 21, 21],
+        "source": "0x1EA14B..0x1EA15E src 0..21, drawn 21s x 24s"
+      }
+    },
+    {
+      "png": "/assets/ui/result/img_levelup.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\gameinterface\\img_levelup.tex",
+      "sourceSha256": "171cf9ee199943d1e202e6b9ec4799a2c608f3920c4e3a8811cf4b61d03280a5",
+      "width": 64,
+      "height": 16,
+      "mex": [128, 32],
+      "firstMip": 1,
+      "rgbaSha256": "f14110a318e04ec9b4a7a0782adf9b4f8ba791787978c20dd611c390d0ad5228",
+      "nativeCrop": {
+        "rect": [0, 0, 106, 46],
+        "source": "0x1EE12B/0x1EE130 (0x2E, 0x6A); exceeds the 64x16 stored texture"
+      }
+    },
+    {
+      "png": "/assets/ui/result/battleresult.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\battleresult.tex",
+      "sourceSha256": "25ce8099fca5e890acd96d07953941883e91e8524476add537e0c90a4a9e2568",
+      "width": 512,
+      "height": 128,
+      "mex": [512, 128],
+      "firstMip": 0,
+      "rgbaSha256": "3f18fe4ef2e6745b1ab49046233207cc0aa4e11aee770e4dca43623a766fee83",
+      "nativeCrop": {
+        "rect": [0, 0, 512, 104],
+        "source": "0x1EE614/0x1EE616 (0x68, 0x200)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/img_resultsingle_round1st.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\img_resultsingle_round1st.tex",
+      "sourceSha256": "8445e6a9346034ee39260278b7d8435dfdc7963369dd2ec63a355f2b95bcdce6",
+      "width": 64,
+      "height": 16,
+      "mex": [512, 128],
+      "firstMip": 3,
+      "rgbaSha256": "e7b37e3b6afd4856dbc2c5f911ee76e9ee38fe65542a14f48665b556cbe904ba",
+      "nativeCrop": {
+        "rect": [0, 0, 55, 11],
+        "source": "0x1EEB78/0x1EEB7A (0xB, 0x37)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/img_resultsingle_round2nd.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\img_resultsingle_round2nd.tex",
+      "sourceSha256": "371e71dc4457a2d6713db769a7231944aa0cd6073370acf82c827ecb03486fdd",
+      "width": 64,
+      "height": 16,
+      "mex": [512, 128],
+      "firstMip": 3,
+      "rgbaSha256": "5e146ac76190c69b170fb767e9f4cc63762a27f800eb3226cf623e08e41e40a1",
+      "nativeCrop": {
+        "rect": [0, 0, 55, 11],
+        "source": "0x1EEB78/0x1EEB7A (0xB, 0x37)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/excellent_player.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\excellent player.tex",
+      "sourceSha256": "ba00736eea10d2e0c6149ccb456731f42014aa4e58fca48be4e493d84a8ff76c",
+      "width": 512,
+      "height": 64,
+      "mex": [1024, 128],
+      "firstMip": 1,
+      "rgbaSha256": "6e75c18b043c3fc3160be94da801495921546b3c99a56b284b06720f4f348c7e",
+      "nativeCrop": {
+        "rect": [0, 0, 320, 38],
+        "source": "0x1EDAF8 (0x140, 0x26)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/good_player.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\good player.tex",
+      "sourceSha256": "4e4c4e6ab03958959f36fac71e7b6653db780614d1e6201a3d1d3e19d4a06eda",
+      "width": 256,
+      "height": 64,
+      "mex": [1024, 256],
+      "firstMip": 2,
+      "rgbaSha256": "2cc9e60d57b3ff08f89a8012135598162e31aa3adb720436973e6fe04515dbf5",
+      "nativeCrop": {
+        "rect": [0, 0, 234, 38],
+        "source": "0x1EDB44 (0xEA, 0x26)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/killer_player.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\killer player.tex",
+      "sourceSha256": "5febb2ad4b580a34542816fcb9f93176eb974925d8f8e4048a1660b7be70ecc2",
+      "width": 256,
+      "height": 64,
+      "mex": [512, 128],
+      "firstMip": 1,
+      "rgbaSha256": "af41c50bbe05b2a5a4c4cdbdd396baba33993ef5c839a9816fb85c36c954b5a8",
+      "nativeCrop": {
+        "rect": [0, 0, 246, 38],
+        "source": "0x1EDB93 (0xF6, 0x26)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/creature_killer.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\creature killer.tex",
+      "sourceSha256": "f916312fdc6921550d33d9f49c809a856d537a42eea01a15fcec04f267910f7a",
+      "width": 512,
+      "height": 64,
+      "mex": [1024, 128],
+      "firstMip": 1,
+      "rgbaSha256": "be82b91628330256910f46f09ce01071fbda64c84b89a5340e9bd108fccdd45d",
+      "nativeCrop": {
+        "rect": [0, 0, 300, 38],
+        "source": "0x1EDBE2 (0x12C, 0x26)"
+      }
+    },
+    {
+      "png": "/assets/ui/result/img_pcbang.png",
+      "source": "TexturesSV.xfs:texturessv\\ui\\result\\img_pcbang.tex",
+      "sourceSha256": "be2b4d13ec296d2e3fdc0c7ac244a6b52b80268291adf9e7761bfb16f3b76c4a",
+      "width": 128,
+      "height": 128,
+      "mex": [1024, 1024],
+      "firstMip": 3,
+      "rgbaSha256": "91360033240cf4faf7291da26514e43fef7e5d9ed16b0b52d385a2f3792aa81e",
+      "nativeCrop": {
+        "rect": [0, 0, 128, 128],
+        "source": "0x1ED840/0x1ED85B GetPixWidth/GetPixHeight (full texture)"
+      }
+    }
+  ]
+}

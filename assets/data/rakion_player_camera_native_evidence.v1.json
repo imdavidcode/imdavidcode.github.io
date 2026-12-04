@@ -1,0 +1,78 @@
+{
+  "schema": "rakion.player-camera-native-evidence.v1",
+  "sourceBuild": 1026,
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "pixelAspectBits": "0x3f866666",
+  "pixelAspect": 1.0499999523162842,
+  "modules": {
+    "engine": {
+      "path": "app/Bin/engine.dll",
+      "sectionSha256": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d",
+      "fileSha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "entitiesmp": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sectionSha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+      "fileSha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+    }
+  },
+  "pins": [
+    {
+      "module": "entitiesmp",
+      "rva": "0x13bb64",
+      "bytes": "ff158c3b2b358bbc24f0010000c7006666863f",
+      "claim": "SetupView calls AspectRatioL through the recovered IAT, then writes float32 1.05.",
+      "asm": [
+        "call dword ptr [0x352b3b8c]",
+        "mov edi, dword ptr [esp + 0x1f0]",
+        "mov dword ptr [eax], 0x3f866666"
+      ]
+    },
+    {
+      "module": "engine",
+      "rva": "0x34b0",
+      "bytes": "8d4164c3",
+      "claim": "AspectRatioL returns this + 0x64.",
+      "asm": [
+        "lea eax, [ecx + 0x64]",
+        "ret"
+      ]
+    },
+    {
+      "module": "engine",
+      "rva": "0x56d48",
+      "bytes": "d94364d8742410d8c9d84c2414",
+      "claim": "Prepare normal projection: aspect / screenWidth * tan(halfHorizontalFov) * screenHeight.",
+      "asm": [
+        "fld dword ptr [ebx + 0x64]",
+        "fdiv dword ptr [esp + 0x10]",
+        "fmul st(1)",
+        "fmul dword ptr [esp + 0x14]"
+      ]
+    },
+    {
+      "module": "engine",
+      "rva": "0x56962",
+      "bytes": "d94364d8742410d8c9d84c2414",
+      "claim": "Prepare sub-drawport projection uses the same aspect factor.",
+      "asm": [
+        "fld dword ptr [ebx + 0x64]",
+        "fdiv dword ptr [esp + 0x10]",
+        "fmul st(1)",
+        "fmul dword ptr [esp + 0x14]"
+      ]
+    }
+  ],
+  "importJoin": {
+    "iatRva": "0x2b3b8c",
+    "engineExportRva": "0x34b0",
+    "name": "?AspectRatioL@CProjection3D@@QAEAAMXZ",
+    "protectedTableSha256": "75d5e0dd164164715d4e8297f9eee87c429d482f71da7ed6318af83827174148"
+  },
+  "limitations": [
+    "FOV 60 is observed at runtime, not established by these pins.",
+    "Near/far clips and the wide-phone horizontal extension remain Web policies.",
+    "Equivalent projection math is not a proof of bit-exact x87 evaluation."
+  ]
+}

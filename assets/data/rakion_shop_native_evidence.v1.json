@@ -1,0 +1,518 @@
+{
+  "schema": "rakion-shop-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_shop_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Pure-static PE section/import decoding, native byte checks, live export joins and original XFS data extraction.",
+  "summary": {
+    "total": 6,
+    "proven": 6,
+    "notReproduced": 0
+  },
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sources": {
+    "rakion.bin": {
+      "path": "app/Bin/rakion.bin",
+      "sha256": "3d2e2a837c827865b12c6687d59ba3f31f6875aa2bc5ea9f37a3fc488dfedb2d"
+    },
+    "entitiesmp.dll": {
+      "path": "app/Bin/entitiesmp.dll",
+      "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621"
+    },
+    "engine.dll": {
+      "path": "app/Bin/engine.dll",
+      "sha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+    },
+    "DataSetup.xfs": {
+      "path": "app/DataSetup.xfs",
+      "sha256": "90cf429dfa1e4628d640bad22e99f9e3db840f448163b90a801dc8f92e036f16"
+    },
+    "msvcr71.dll": {
+      "path": "app/Bin/msvcr71.dll",
+      "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe"
+    },
+    "uitoolkit.dll": {
+      "path": "app/Bin/uitoolkit.dll",
+      "sha256": "63547f8a150c7e1f53c35d17508686e4311e323a7a370fca951b6c3497de16fd"
+    }
+  },
+  "decodedExeSha256": "0d9608264e609316ef3f8638a9fd1723e0ed3cb2a2101eb50b4532d494f5128a",
+  "decodedDllSectionSha256": {
+    "entitiesmp.dll": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine.dll": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "importTableSha256": "24eedef7f493e10e91280a285c6edc3262e5ddfc6e3e3dc2d60d9e67bcc06cf5",
+  "importExportJoins": [
+    {
+      "iatRva": "0xd08b0",
+      "module": "entitiesmp.dll",
+      "name": "?GetItemInfo@CConstItemData@@QAEPAU_StatusData@@G@Z",
+      "exportRva": "0x227770"
+    },
+    {
+      "iatRva": "0xd08b4",
+      "module": "entitiesmp.dll",
+      "name": "?GetLanguageStr@@YA?AVCTString@@K@Z",
+      "exportRva": "0x1e5980"
+    },
+    {
+      "iatRva": "0xd054c",
+      "module": "engine.dll",
+      "name": "?GetAccountInfo@IScavengerWorldNet@@QAEPAUAccountInfo_s@@XZ",
+      "exportRva": "0x194dd0"
+    },
+    {
+      "iatRva": "0xd0594",
+      "module": "engine.dll",
+      "name": "?theEncryptMemory@Memory@Foundation@Xenesis2@@YAAAVxEncryptMemory@123@XZ",
+      "exportRva": "0x1986e0"
+    },
+    {
+      "iatRva": "0xd0e14",
+      "module": "msvcr71.dll",
+      "name": "sprintf",
+      "exportRva": "0x2a42b"
+    },
+    {
+      "iatRva": "0xd10a8",
+      "module": "uitoolkit.dll",
+      "name": "?Text@csComponent@@QAEXPBDJJKM@Z",
+      "exportRva": "0x1fea0"
+    },
+    {
+      "iatRva": "0xd10ac",
+      "module": "uitoolkit.dll",
+      "name": "?TextR@csComponent@@QAEXPBDJJKM@Z",
+      "exportRva": "0x1ff20"
+    },
+    {
+      "iatRva": "0xd02bc",
+      "module": "engine.dll",
+      "name": "?SendInventoryBuy@IScavengerWorldNet@@UAEXGEEG@Z",
+      "exportRva": "0x191740"
+    },
+    {
+      "iatRva": "0xd06d4",
+      "module": "engine.dll",
+      "name": "?_pRakionWorldNet@@3PAVIScavengerWorldNet@@A",
+      "exportRva": "0x36f260"
+    },
+    {
+      "iatRva": "0xd0290",
+      "module": "engine.dll",
+      "name": "??0IScavengerWorldNet@@QAE@XZ",
+      "exportRva": "0x195df0"
+    },
+    {
+      "iatRva": "0xd06d0",
+      "module": "engine.dll",
+      "name": "?InitWorldNetLib@@YAEPAVIScavengerWorldNet@@@Z",
+      "exportRva": "0x1904b0"
+    }
+  ],
+  "nativePins": [
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x22b340",
+      "bytes": "8b4424046a0150e8a4ffffffc20400",
+      "meaning": "one-byte reader, callee removes its one argument"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x22b380",
+      "bytes": "8b4424046a0450e864ffffffc20400",
+      "meaning": "four-byte reader, callee removes its one argument"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2279a4",
+      "bytes": "e8d739000085c00f84930500008b4c24308d542430898c24ac070000528d4c2420e8b639000085c00f84720500008b4424308d4c2412518d4c2420898424b4070000e85539000085c00f84510500008a5424128d442412508d4c2420889424b8070000e83439000085c00f84300500008a4c24128d542412888c24b5070000528d4c2420e813390000",
+      "meaning": "sequential u32/u32/u8/u8 fields reach ItemInfo +20/+24/+28/+29"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x227ebb",
+      "bytes": "8d8c248c070000518d542444528d4c245489442448e8bb070000",
+      "meaning": "local ItemInfo base esp+78c passed to pair copy constructor"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x228690",
+      "bytes": "8b4424048b542408568bf18b08890e528d4e04e8f8a5ffff8bc65ec20800",
+      "meaning": "pair copy constructor passes the same ItemInfo pointer to 222ca0"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x222d03",
+      "bytes": "8b45208943208b4d24894b248a55288853288a4529884329",
+      "meaning": "ItemInfo copy preserves price fields +20/+24 and flags +28/+29"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x195140",
+      "bytes": "8b4424046a018d542408894424088b81842d00005250e8853500008bc8e8fe73e7ffc20400",
+      "meaning": "live named SetPowerUser writes protected AccountInfo+2d84"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4fcfd",
+      "bytes": "ff15b0084d008bf8e8661e02008bc8ff154c054d008a4f2984c98b1d94054d008944242874578b90842d00006a018d4c241c5152ffd38bc8e8a66afbff8b44241885c075386a00518bc489642430687402000050ff15b4084d0083c4086a148bcdc7842420090000ffffffffe8720002008bc8e86bd4feffe924050000",
+      "meaning": "flags[1] zero bypasses; otherwise require protected Power User state nonzero or show language628 and exit"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4fd7a",
+      "bytes": "8a472833f63c018974241475138b4c24288b51648b772089542414e95a0300003c020f85fc040000807f2a090f853a030000",
+      "meaning": "flags[0]=1 selects price+20/balance+64; flags[0]=2 continues to cash gate; other values exit"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4fda2",
+      "bytes": "807f2a090f853a0300008b84241c09000050e8c736fbff83c40485c00f8430030000",
+      "meaning": "category!=9 reaches cash field load; category9 may bypass it to 500f4 and is excluded from that claim"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x500e6",
+      "bytes": "8b5424288b42688b772489442414",
+      "meaning": "ordinary cash continuation selects price+24/balance+68; category9 may bypass it"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x50154",
+      "bytes": "3974241473386a00518bc48964243068b901000050ff15b4084d0083c4086a018bcdc7842420090000ffffffffe85afc01008bc8e853d0feffe90c010000",
+      "meaning": "unsigned balance<price shows language441, then exits"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3635",
+      "bytes": "e836e506008bc8ff154c054d0068ff0000008bce8be8",
+      "meaning": "renderer puts GetAccountInfo result in ebp"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x36ea",
+      "bytes": "8b1db4084d008bf88d442414687c0200005083c704ffd383c408680000803f68ffe7be8c6a04578bc8",
+      "meaning": "row y4 label language636 Cash, color 8cbee7ff"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x373c",
+      "bytes": "8b4d68518d54241c685c124d0052ff15140e4d0083c40c680000803f68ffe7be8c6a04",
+      "meaning": "same cash row y4/color prints account+68"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3798",
+      "bytes": "8d4c241068ef00000051ffd383c408680000803f68ff00ccff6a15578bc8",
+      "meaning": "row y21 label language239 Gold, color ffcc00ff"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x37df",
+      "bytes": "8b5564528d44241c6860124d0050ff15140e4d0083c40c680000803f68ff00ccff6a15",
+      "meaning": "same gold row y21/color prints account+64"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xd125c",
+      "bytes": "257500",
+      "meaning": "Cash numeric format is %u"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xd1260",
+      "bytes": "257500",
+      "meaning": "Gold numeric format is %u"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3724",
+      "bytes": "ff15a8104d00",
+      "meaning": "Cash label uses named csComponent::Text"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3772",
+      "bytes": "ff15ac104d00",
+      "meaning": "Cash numeric balance uses named csComponent::TextR"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x37c7",
+      "bytes": "ff15a8104d00",
+      "meaning": "Gold label uses named csComponent::Text"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x3815",
+      "bytes": "ff15ac104d00",
+      "meaning": "Gold numeric balance uses named csComponent::TextR"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x5022c",
+      "bytes": "8a47283c01751e8d94249c04000052518bcc8964243068a1a74d00ff1508054d006a23eb203c0275328d84249c04000050518bcc8964243068a2a74d00ff1508054d006a248bcdc684242009000010e860fb01008bc8e859cffeff",
+      "meaning": "shopType1 creates dialog0x23; shopType2 creates dialog0x24"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4c09c",
+      "bytes": "8b0683c0fa83f82c0f8743140000ff248558d94400",
+      "meaning": "dialog type minus6 selects jump table at4d958"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4d9cc",
+      "bytes": "e0c144003fc24400",
+      "meaning": "table entries for0x23/0x24 target4c1e0/4c23f"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4c1e0",
+      "bytes": "8b3dd0ee4f000fb75e108bcfc68424840000000033f6e85518000085c074208bbf7c0100008b87780a0000668bb0740100008a807601000088842484000000e84c5902008b8c24840000008b1056516a01538bc8ff929c000000e9ae120000",
+      "meaning": "Gold dialog reads itemId word+10; vtable+9c args(itemId,1,optionalByte,optionalWord)"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4c23f",
+      "bytes": "8b3dd0ee4f000fb75e108bcfc68424840000000033f6e8f617000085c074208bbf7c0100008b87780a00008a9076010000668bb07401000088942484000000e8ed5802008b8c24840000008b1056516a00538bc8ff929c000000e94f120000",
+      "meaning": "Cash dialog uses the same call with currency byte0"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xbf42",
+      "bytes": "8bc8e867e00600eb0233c08b0dd4064d00c744240cffffffff8901",
+      "meaning": "new world-net constructor79fb0 result stored through original _pRakionWorldNet import"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xbf69",
+      "bytes": "8b15d4064d008b0250ff15d0064d00",
+      "meaning": "exported _pRakionWorldNet object passed as sole argument to named InitWorldNetLib"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x1904b0",
+      "bytes": "81eca4010000a190992936898424a00100008d442410506802020000c6442408e1c64424093ac644240a7ec644240bf5c644240c37c644240d2cc644240e10c644240f4dc64424104ec6442411cec6442412b3c64424130cc644241456c644241526c6442416a4c64424178eff156056213685c07415b0018b8c24a0010000e85830020081c4a4010000c38b8c24a801000056687fc40000890d40d23636",
+      "meaning": "InitWorldNetLib allocates1a4 frame; successful initialization loads incoming object at esp+1a8 and stores response global3636d240"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x79fcf",
+      "bytes": "ff1590024d0033db8d8e302e0000895c2418c70608dc4d00",
+      "meaning": "base IScavengerWorldNet constructor followed by local vtable4ddc08"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x71b70",
+      "bytes": "a1d4064d008b00c3",
+      "meaning": "world-net getter dereferences the same exported global"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xddca4",
+      "bytes": "604e4700",
+      "meaning": "local world-net vtable+9c points to74e60"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x74e60",
+      "bytes": "e8abd5ffff85c07515e882d5ffffc781f82d000016000000ff25bc024d00c21000",
+      "meaning": "wrapper checks pending state then sets action22 and tail-jumps to proven SendInventoryBuy import"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x191740",
+      "bytes": "b804100000e846210200a1909929368a8c240c10000089842400100000668b842408100000884c24048a8c241010000084c9668944240266c704242e00884c2405b8060000007412668b9424141000006689542406b8080000000fb7c06a01508d4c240851e836eeffff8b8c240c100000e8d61d020081c410100000c21000",
+      "meaning": "complete named sender emits opcode2e, itemId u16, currency u8, optional-present u8, conditional optional u16"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x197320",
+      "bytes": "0fb744240483f8740f873a050000ff24856c781936",
+      "meaning": "u16 opcode bounds and direct table19786c"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x197924",
+      "bytes": "4d751936",
+      "meaning": "opcode2e table entry19786c+2e*4"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x19754d",
+      "bytes": "8b44240850e8e9e0ffff83c404c3",
+      "meaning": "opcode2e passes payload to195640"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x195640",
+      "bytes": "83ec44a190992936538b5c244c8a0b84c98b5305894424448b430155894424088a43095657884c24148954242088442418bd0a000000756184c0",
+      "meaning": "payload+0 status, +1 Gold u32, +5 Cash u32, +9 count; final frame offsets14/10/20/18"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x1956f0",
+      "bytes": "8b3540d23636",
+      "meaning": "response receiver ESI is loaded from the global initialized by InitWorldNetLib"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x195766",
+      "bytes": "8b3540d23636",
+      "meaning": "each trailing-array loop iteration restores receiver ESI from that same global"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x195781",
+      "bytes": "8b068d4c2424518d542440528b5424208d4c2438518b4c242c528b542420518b4c242852518bceff90d8010000",
+      "meaning": "vtable+1d8 arguments status, Gold, Cash, count, three arrays"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0xddde0",
+      "bytes": "e0744700",
+      "meaning": "local world-net vtable4ddc08+1d8 maps callback774e0"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x774e0",
+      "bytes": "6aff68c5c84c0064a100000000506489250000000083ec10a170ee4f00535556578944241c8bf1e854c5ffffa1d0ee4f008b807c010000",
+      "meaning": "callback frame: three SEH pushes, 0x10 local bytes, four saved registers; arg1 at esp+30, Gold+34, Cash+38"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x4fca7",
+      "bytes": "5b668bc75f5ec20400668bc75f5ec20400",
+      "meaning": "callback pre-dispatch helper4fbe0 both return paths remove its single pushed status argument"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x77517",
+      "bytes": "8b5c24308b88780a000053e8b986fdff0fb6c383f8040f87d9020000ff24852c7847008bceff154c054d008b4c24348b5424388be8894d64895568",
+      "meaning": "callback dispatches status; status0 replaces account+64/+68 from Gold/Cash response arguments"
+    },
+    {
+      "module": "rakion.bin",
+      "rva": "0x7782c",
+      "bytes": "3a7547006d77470087774700ac774700d2774700",
+      "meaning": "status0 explicitly maps7753a; statuses1..4 have distinct branches"
+    }
+  ],
+  "language": {
+    "path": "datasetup\\language.txt",
+    "xfsVersion": 258,
+    "sha256": "4aba25138fae5f64767bbcb2db45cd447320a683becbfcdfb19dff351f844909",
+    "labels": {
+      "239": "Gold",
+      "441": "You need more money.",
+      "628": "This item is power item. Only power users can buy power item. Do you want to buy power user?",
+      "636": "Cash"
+    }
+  },
+  "items": {
+    "path": "datasetup\\items.dat",
+    "sha256": "57cbab82c3eaf2ff7789a674d8e60121f0ccf5923d0da8f37fbedc86a0297372",
+    "bytes": 222825,
+    "consumed": 222825,
+    "itemCount": 915,
+    "flags0Counts": {
+      "1": 480,
+      "2": 278,
+      "0": 157
+    },
+    "flags1Counts": {
+      "0": 712,
+      "1": 203
+    }
+  },
+  "claims": [
+    {
+      "id": "shop.currency-selection",
+      "claim": "Items.dat flags[0] at ItemInfo+28: 1 chooses Gold price+20/account balance+64; 2 with category!=9 chooses Cash price+24/account balance+68. Category9 has separate gates and may bypass the cash-field load; it is excluded. Other flag values exit this purchase path.",
+      "status": "proven"
+    },
+    {
+      "id": "shop.power-user-gate",
+      "claim": "Items.dat flags[1] at ItemInfo+29 nonzero requires protected AccountInfo+2d84 nonzero, the same field written by named SetPowerUser. Otherwise native UI shows Power User-only item prompt628 and exits before currency/price checks.",
+      "status": "proven"
+    },
+    {
+      "id": "shop.insufficient-funds",
+      "claim": "After optional coupon handling, selected balance is compared unsigned with resulting price; insufficient funds use native language441.",
+      "status": "proven"
+    },
+    {
+      "id": "shop.purchase-request",
+      "claim": "Gold/Cash purchase dialogs call the named SendInventoryBuy path. Its plaintext buffer is exactly 6 bytes (opcode0x2e u16, itemId u16, currency u8 with Gold=1/Cash=0, optionalPresent u8), or 8 bytes when optionalPresent is nonzero and an optional u16 follows. No price field is serialized in that buffer.",
+      "status": "proven"
+    },
+    {
+      "id": "shop.purchase-response-header",
+      "claim": "The local opcode0x2e dispatcher reads payload status u8 at+0, Gold u32 at+1, Cash u32 at+5 and count u8 at+9. Its callback receiver is the derived world-net object registered through named InitWorldNetLib; vtable+1d8 binds the decoded EXE callback and its argument frame.",
+      "status": "proven"
+    },
+    {
+      "id": "shop.purchase-response-balances",
+      "claim": "For response status0, the EXE callback obtains AccountInfo through the proven named GetAccountInfo import and replaces Gold+64 and Cash+68 with the two response argument values. This proves those local stores, not server calculation of the balances or complete inventory/transaction success.",
+      "status": "proven"
+    }
+  ],
+  "limitations": [
+    "Static local client branches, serializers and callback stores do not prove authoritative original server commerce rules or end-to-end transaction success.",
+    "Category9 eligibility and its possible zero-price/balance bypass, coupon formulas, level requirements and optional request-field semantics remain outside these claims.",
+    "Transport encoding/decoding, packet-length validation, count-dependent response arrays, inventory updates, error-status behavior, and other account state updates remain outside these claims.",
+    "All protected game code/imports remain incompletely restored; this proof uses decoded contiguous bodies and individually proven name bindings."
+  ],
+  "coreEvidenceSha256": "b5767fdb18f9ec95f51cf5c32877b7abae9b90ba59b876d2e898709e73666379",
+  "transaction": {
+    "request": {
+      "opcode": "0x2e",
+      "plainPayloadBytes": [
+        6,
+        8
+      ],
+      "fields": [
+        "opcode:u16",
+        "itemId:u16",
+        "currency:u8 (Gold=1, Cash=0)",
+        "optionalPresent:u8",
+        "optionalValue:u16 only when optionalPresent!=0"
+      ],
+      "priceFieldPresent": false
+    },
+    "responseHeader": {
+      "status": "u8 at+0",
+      "goldBalance": "u32 at+1",
+      "cashBalance": "u32 at+5",
+      "count": "u8 at+9"
+    },
+    "callbackFrame": {
+      "argument1Status": "esp+30",
+      "argument2Gold": "esp+34",
+      "argument3Cash": "esp+38",
+      "argument4Count": "esp+3c",
+      "arrayArguments": [
+        "esp+40",
+        "esp+44",
+        "esp+48"
+      ]
+    },
+    "worldNetInitialization": {
+      "exportedPointerRva": "0x36f260",
+      "initExportRva": "0x1904b0",
+      "responsePointerRva": "0x36d240",
+      "condition": "successful InitWorldNetLib initialization"
+    },
+    "pinCounts": {
+      "core": 23,
+      "request": 13,
+      "response": 12
+    }
+  }
+}

@@ -1,0 +1,556 @@
+{
+  "schema": "rakion-collision-spheres-native-evidence",
+  "schemaVersion": 1,
+  "build": 1026,
+  "generator": "tools/verify_collision_spheres_native.py",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sourceSha256": {
+    "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+  },
+  "decodedCodeSha256": {
+    "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "modelsArchiveSha256": "1e7e9b494ece3c7f3daf9ea1d7d7cb80dc3294d50cdef9f2c051813fc0022578",
+  "sourcePins": [
+    {
+      "module": "engine.dll",
+      "rva": "0x125750",
+      "bytes": 1188,
+      "sha256": "24a4cc749b13d8d14a71fb0a5f9d7b58af85a77a22b96f61c8ffd6c377708073",
+      "meaning": "Complete FromModel sphere constructor including all dimension cases"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x121870",
+      "bytes": 399,
+      "sha256": "5ef626813e91a01da851a30d2f5dadd9ad4b6afe5505b9067c2ec06dba3ccbd8",
+      "meaning": "Complete GetCollisionBoxParameters: SKA bounds, absolute stretch and unscaled type"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x157db0",
+      "bytes": 105,
+      "sha256": "4a90a5aa080a314b0a82ae1f9f6a3f3445055ed1dba845de46022e68bb96a281",
+      "meaning": "Complete SKA dimension equality selector"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x157d10",
+      "bytes": 66,
+      "sha256": "5bb15f321ec07ee70858fceba40fd1461ee5f5d89fbd3213a3369da9263785d6",
+      "meaning": "SKA collision minimum and valid-index clamp"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x157d60",
+      "bytes": 66,
+      "sha256": "6dc4dc676788c3263b6697afd15b08963c4a281c80e14663325e629a50b4405f",
+      "meaning": "SKA collision maximum and valid-index clamp"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x58020",
+      "bytes": 152,
+      "sha256": "f91e2b316c07f2aaddd560fcfe98e5b71dc8bf21099b1e7ac38f5f3d5d13b0a6",
+      "meaning": "AABB center helper with separate f32 sum and half stores"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x1272d0",
+      "bytes": 496,
+      "sha256": "9d54b4a81ab0fff60c597ccf381213f6486eae65ef7821419b83027f8762957e",
+      "meaning": "Complete FindCollisionInfo: both model families call FromModel"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x11ffb0",
+      "bytes": 3,
+      "sha256": "1d10894625976bca9d8906f3ecf1e766b94e9219ec3bf1c30e02feea5e18e45a",
+      "meaning": "FromSkaModel is a ret8 stub, not the SKA collision constructor"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x21a8e0",
+      "bytes": 4,
+      "sha256": "d99e58435243d9fef9c88273b8d553b4fba4d0baf8009d29eae74fa99e0d9f57",
+      "meaning": "Radius and center half constant"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x24d87e",
+      "bytes": 6,
+      "sha256": "b894d63b2694a8a4d99bee3d0a27de3fb56fda2b8ec6a60512abdc40ae1ff8d8",
+      "meaning": "GetCollisionBoxParameters import thunk"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2ddb30",
+      "bytes": 4,
+      "sha256": "cc26fe17a0bbf2dd9872ec67c2c83e0eedddfb9a95a41c3ff74a8bdce6c32e94",
+      "meaning": "CPlayer collision parameters vtable slot"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2d0ec8",
+      "bytes": 4,
+      "sha256": "cc26fe17a0bbf2dd9872ec67c2c83e0eedddfb9a95a41c3ff74a8bdce6c32e94",
+      "meaning": "CNpcBase collision parameters vtable slot"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x158db0",
+      "bytes": 58,
+      "sha256": "dd8680ba9439ef8b4d89911dd71fde3a7ca6654998333881ac562cb661cf84d5",
+      "meaning": "Named CPlayer constructor prefix installs its vtable"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0xf0c80",
+      "bytes": 47,
+      "sha256": "67f513a36561793e574af05e93acb39dfd8216b5ab5c05e3cb842f9623052cdc",
+      "meaning": "Named CNpcBase constructor prefix installs its vtable"
+    }
+  ],
+  "liveExports": [
+    {
+      "module": "engine.dll",
+      "rva": "0x125750",
+      "name": "?FromModel@CCollisionInfo@@QAEXPAVCEntity@@J@Z"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x1272d0",
+      "name": "?FindCollisionInfo@CEntity@@QAEXXZ"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x121870",
+      "name": "?GetCollisionBoxParameters@CEntity@@UAEXJAAV?$AABBox@M$02@@AAJ@Z"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x157db0",
+      "name": "?GetCollisionBoxDimensionEquality@CModelInstance@@QAEJJ@Z"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x157d10",
+      "name": "?GetCollisionBoxMin@CModelInstance@@QAE?AV?$Vector@M$02@@J@Z"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x157d60",
+      "name": "?GetCollisionBoxMax@CModelInstance@@QAE?AV?$Vector@M$02@@J@Z"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x158db0",
+      "name": "??0CPlayer@@QAE@XZ"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0xf0c80",
+      "name": "??0CNpcBase@@QAE@XZ"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "sourceModule": "entitiesmp.dll",
+      "iatRva": 2830664,
+      "module": "Engine.dll",
+      "kind": 6,
+      "name": "?GetCollisionBoxParameters@CEntity@@UAEXJAAV?$AABBox@M$02@@AAJ@Z",
+      "nativeWrapperRequested": false,
+      "liveExportRva": "0x121870"
+    },
+    {
+      "sourceModule": "engine.dll",
+      "iatRva": 2184428,
+      "module": "MSVCR71.dll",
+      "kind": 6,
+      "nativeWrapperRequested": false,
+      "nativeResolverThunk": false,
+      "name": "ceil",
+      "resolution": "named"
+    }
+  ],
+  "engineImportProvenance": {
+    "ok": true,
+    "sourceBuild": 1026,
+    "executedOriginalCode": false,
+    "emulatedOriginalCode": false,
+    "sourceSha256": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0",
+    "sourceStubSha256": "34f3a2cfc2e4ec6941727fbd26c547f56751a015bbcab4249000a49873a9fb8f",
+    "selfCipherLayers": [
+      {
+        "firstWordOffset": "0x14e",
+        "lastWordOffset": "0x926",
+        "wordCount": 503,
+        "prefixBytes": 2346,
+        "prefixSha256": "2812f7106c3d9cc933d6c378f4e48780c534892b356085dc7cb6b92abd49d1de"
+      },
+      {
+        "firstWordOffset": "0x1e8",
+        "lastWordOffset": "0x928",
+        "wordCount": 465,
+        "prefixBytes": 2348,
+        "prefixSha256": "68059b82216c4180146d5b9ae4ac6d5f9b21347fca275ea5fa6b0e2effa98e05"
+      },
+      {
+        "firstWordOffset": "0x2a9",
+        "lastWordOffset": "0x929",
+        "wordCount": 417,
+        "prefixBytes": 2349,
+        "prefixSha256": "98ce27b3cefb29c8e557358059f3eedef9bb9bdfc5e5ab0671753da34db3f3c1"
+      },
+      {
+        "firstWordOffset": "0x379",
+        "lastWordOffset": "0x929",
+        "wordCount": 365,
+        "prefixBytes": 2349,
+        "prefixSha256": "ab193f621a1d174c78031f9289aeec7ec400ecc704c2c887277f419058de8a0c"
+      },
+      {
+        "firstWordOffset": "0x41c",
+        "lastWordOffset": "0x928",
+        "wordCount": 324,
+        "prefixBytes": 2349,
+        "prefixSha256": "c912023aa46a2c507bc7c89e09049ff2db1858bfd7db1cff76f1c65fa81c45e8"
+      }
+    ],
+    "packedRva": "0x378c8c",
+    "packedBytes": 53831,
+    "allocationBytes": 122880,
+    "decodedBytes": 56832,
+    "decodedSha256": "e1391f1b234447866f440710d012595fdb97a74b1a9ccaa4c74d001758e093a1",
+    "nativeSectionCopies": [
+      {
+        "rva": 4096,
+        "virtualBytes": 86016,
+        "sourceOffset": 1024,
+        "copiedBytes": 41472
+      },
+      {
+        "rva": 90112,
+        "virtualBytes": 4096,
+        "sourceOffset": 42496,
+        "copiedBytes": 1024
+      },
+      {
+        "rva": 94208,
+        "virtualBytes": 4096,
+        "sourceOffset": 43520,
+        "copiedBytes": 0
+      },
+      {
+        "rva": 98304,
+        "virtualBytes": 4096,
+        "sourceOffset": 43520,
+        "copiedBytes": 1024
+      },
+      {
+        "rva": 102400,
+        "virtualBytes": 4096,
+        "sourceOffset": 44544,
+        "copiedBytes": 512
+      },
+      {
+        "rva": 106496,
+        "virtualBytes": 8192,
+        "sourceOffset": 45056,
+        "copiedBytes": 5120
+      },
+      {
+        "rva": 114688,
+        "virtualBytes": 4096,
+        "sourceOffset": 50176,
+        "copiedBytes": 2560
+      },
+      {
+        "rva": 118784,
+        "virtualBytes": 4096,
+        "sourceOffset": 52736,
+        "copiedBytes": 0
+      }
+    ],
+    "nestedSections": [
+      {
+        "rva": "0x1000",
+        "bytes": 84992,
+        "consumedBytes": 40997,
+        "filtered": true,
+        "sha256": "2f6632d0000d417add5c81d4dd7ce85ee642d127471ecaab85d469b57431510d"
+      },
+      {
+        "rva": "0x16000",
+        "bytes": 2048,
+        "consumedBytes": 814,
+        "filtered": false,
+        "sha256": "156da79a5fa8b3d53e09e845f1c9985df9ead39bb44338afd35f5bbe963a2cd7"
+      },
+      {
+        "rva": "0x18000",
+        "bytes": 2560,
+        "consumedBytes": 1021,
+        "filtered": false,
+        "sha256": "29e7986a52585602393f42e8f277c116f312af3a9ad2d8e1b7c765b8a297e1b3"
+      },
+      {
+        "rva": "0x1a000",
+        "bytes": 5632,
+        "consumedBytes": 4647,
+        "filtered": false,
+        "sha256": "f43c5942e033db40e73c9b2eee30b7b4a287b1f8549ace1f9ae98a292f4f3c5b"
+      }
+    ],
+    "programDataSha256": "e57e7a466fabf702600c267c069cf9be523ef54963c13497411a61a18bad75da",
+    "relocationsApplied": false,
+    "nativeEntryOrInitInvoked": false,
+    "originalMetadataRva": "0x385ed3",
+    "metadataBytes": 16860,
+    "metadataSha256": "6638667bfc54aa80966efa6449854c77616ff74ed0c75debf68c67b5bd16a47f",
+    "metadataBlocks": 15,
+    "protectedTableBytes": 11425,
+    "protectedTableSha256": "9efde36517990bb4b95b3a688734f562172aa31a787178f64bb7e0bbdfb2ab29",
+    "tableExactEof": true,
+    "records": 416,
+    "resolvedRecords": 412,
+    "recordTypes": {
+      "1": 4,
+      "2": 77,
+      "4": 1,
+      "5": 24,
+      "6": 310
+    },
+    "crtSources": [
+      {
+        "module": "MSVCR71.dll",
+        "sha256": "8094af5ee310714caebccaeee7769ffb08048503ba478b879edfef5f1a24fefe",
+        "namedExportMatches": 113
+      },
+      {
+        "module": "MSVCP71.dll",
+        "sha256": "df96156f6a548fd6fe5672918de5ae4509d3c810a57bffd2a91de45a3ed5b23b",
+        "namedExportMatches": 115
+      }
+    ],
+    "selectedIdentities": [
+      {
+        "iatRva": 2184428,
+        "module": "MSVCR71.dll",
+        "kind": 6,
+        "nativeWrapperRequested": false,
+        "nativeResolverThunk": false,
+        "name": "ceil",
+        "resolution": "named",
+        "liveExportRva": "0x5284"
+      },
+      {
+        "iatRva": 2184404,
+        "module": "MSVCR71.dll",
+        "kind": 6,
+        "nativeWrapperRequested": false,
+        "nativeResolverThunk": false,
+        "name": "_control87",
+        "resolution": "named",
+        "liveExportRva": "0x11bd0"
+      },
+      {
+        "iatRva": 2184424,
+        "module": "MSVCR71.dll",
+        "kind": 6,
+        "nativeWrapperRequested": false,
+        "nativeResolverThunk": false,
+        "name": "strtoul",
+        "resolution": "named",
+        "liveExportRva": "0x1543d"
+      }
+    ],
+    "crtPrecisionControl": {
+      "module": "MSVCR71.dll",
+      "function": "_control87",
+      "rva": "0x11bd0",
+      "newValue": "0x10000",
+      "mask": "0x30000",
+      "x87PrecisionMask": "0x0300",
+      "x87PrecisionBits": "0x0200",
+      "significandPrecisionBits": 53,
+      "changesRoundingDirectionWithThisMask": false,
+      "globalRuntimePrecisionProven": false,
+      "sourcePins": [
+        {
+          "rva": "0x11a56",
+          "bytes": 378,
+          "sha256": "b784a8dcedca77f0c924d75a0e0ae126ab6914c09c49a41c7b282d2e5de81e8b",
+          "meaning": "x87 control-word to/from CRT abstract flag conversion, including precision bits"
+        },
+        {
+          "rva": "0x11bd0",
+          "bytes": 72,
+          "sha256": "15c8ec9bc3befaed5a16c192e6999632f2e8cdc8e59c6d43ac1990be4dea52a2",
+          "meaning": "_control87 FNSTCW/masked update/FLDCW; distinct _controlfp wrapper"
+        }
+      ]
+    },
+    "productionGameplayAuthorityGranted": false
+  },
+  "originalExamples": {
+    "dragon": {
+      "archive": "ModelsSV.xfs",
+      "name": "modelssv\\npc\\dragon\\dragon.smc",
+      "bytes": 411,
+      "sha256": "e1fc1cac959ba5c62a663cb721941ff72bfc08e8b5ff7eb3183406b94cf33527",
+      "standBounds": [
+        -1.75,
+        0.0,
+        -2.75,
+        1.75,
+        2.5,
+        2.75
+      ],
+      "construction": {
+        "boxType": 1,
+        "mainAxis": 1,
+        "radiusAxis": 0,
+        "sphereCount": 1,
+        "spheres": [
+          {
+            "centerNative": [
+              0.0,
+              1.75,
+              0.0
+            ],
+            "radiusNative": 1.75
+          }
+        ]
+      }
+    },
+    "golem": {
+      "archive": "ModelsSV.xfs",
+      "name": "modelssv\\npc\\golem\\golem.smc",
+      "bytes": 679,
+      "sha256": "01c5f136c1bbed5bcca296d1422bce051be6a2a644c312e2f1b95b55b1a578c4",
+      "standBounds": [
+        -1.4,
+        0.0,
+        -1.25,
+        1.4,
+        4.2,
+        1.25
+      ],
+      "construction": {
+        "boxType": 1,
+        "mainAxis": 1,
+        "radiusAxis": 0,
+        "sphereCount": 2,
+        "spheres": [
+          {
+            "centerNative": [
+              0.0,
+              1.399999976158142,
+              0.0
+            ],
+            "radiusNative": 1.399999976158142
+          },
+          {
+            "centerNative": [
+              0.0,
+              2.799999713897705,
+              0.0
+            ],
+            "radiusNative": 1.399999976158142
+          }
+        ]
+      }
+    },
+    "soulcannon": {
+      "archive": "ModelsSV.xfs",
+      "name": "modelssv\\npc\\soulcannon\\soulcannon.smc",
+      "bytes": 481,
+      "sha256": "b2da58bd4ba505f93f266eb666ad29057effe77c772b68bb3ed4ec300448c245",
+      "standBounds": [
+        -0.9,
+        0.0,
+        -0.75,
+        0.9,
+        2.7,
+        0.75
+      ],
+      "construction": {
+        "boxType": 1,
+        "mainAxis": 1,
+        "radiusAxis": 0,
+        "sphereCount": 3,
+        "spheres": [
+          {
+            "centerNative": [
+              0.0,
+              0.8999999761581421,
+              0.0
+            ],
+            "radiusNative": 0.8999999761581421
+          },
+          {
+            "centerNative": [
+              0.0,
+              1.350000023841858,
+              0.0
+            ],
+            "radiusNative": 0.8999999761581421
+          },
+          {
+            "centerNative": [
+              0.0,
+              1.8000000715255737,
+              0.0
+            ],
+            "radiusNative": 0.8999999761581421
+          }
+        ]
+      }
+    }
+  },
+  "claims": [
+    {
+      "id": "collision-ska-active-box-dispatch",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "scope": "FindCollisionInfo calls FromModel for model render types3/5 and SKA9/10 when collision info is required. FromModel calls virtual+f8; base Player/NPC slots resolve through the protected import to CEntity GetCollisionBoxParameters. The separately named FromSkaModel is a ret8 stub."
+    },
+    {
+      "id": "collision-ska-box-type-and-stretch",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "scope": "SKA GetCollisionBoxParameters gets min/max, multiplies each component by absolute model stretch with f32 stores, and obtains the type from the original unscaled box. Type2 wins when Z size equals Y size; otherwise type0 when Y equals X; otherwise type1 even when X and Z differ. For types0/1/2 the main axes are Z/Y/X and radius axes Y/X/Y."
+    },
+    {
+      "id": "collision-sphere-construction",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "scope": "Radius is half the selected dimension. Count is ceil((mainSize-2*radius)/radius)+1, with only count0 replaced by1. The radius/span and spacing are stored f32; span remains live across FST for the ceil argument. Centers use stored spacing and f32 output stores, retaining the box offset. The complete body has no small-radius guard. The public finite-box adapter rejects unsupported allocations instead of claiming native invalid-input behavior."
+    },
+    {
+      "id": "collision-original-stand-examples",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "scope": "Fresh ModelsSV extraction supplies Dragon, Golem and SoulCannon Stand boxes. In the stated binary64-intermediate/f32-store transcription, Dragon has one sphere of radius1.75 atY1.75; Golem has two spheres of radiusf32(1.4), not the previous decimal-arithmetic three. All18 current Cell boxes also have a separate client asset integration gate."
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "proven": 4,
+    "notReproduced": 0
+  },
+  "completeNativeCollisionParity": false,
+  "limitations": [
+    "Construction only: dynamic sector membership, classification bounds, portals, native range-query traversal and collision response remain independent gates.",
+    "Only finite positive collision boxes and nonzero stretch are supported by the client adapter. No malformed/zero-radius or unbounded-allocation equivalence is claimed.",
+    "Binary64 arithmetic between explicit binary32 stores is stated. Native x87 control-word context and all extended intermediates are not globally reproduced.",
+    "World projection uses the Web upright actor placement. It is not a proof of arbitrary native Euler rotations, network placement rounding or FPU identity.",
+    "Player targets without an authored collisionBoxNative retain their existing capsule adapter. Active-box changes during reactions and Chaos are not closed by this proof.",
+    "The type-selection proof covers SKA data; old MDL serialized box-type generation is outside this claim."
+  ]
+}

@@ -1,0 +1,532 @@
+{
+  "schema": "rakion-potion-fear-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_potion_fear_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Fresh pure-static sections, protected import descriptors, live exports and manually reviewed bounded control flow.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "sourceSha256": {
+    "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+  },
+  "decodedCodeSha256": {
+    "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "nativePins": [
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0xf36b0",
+      "bytes": 183,
+      "sha256": "1fee3c255801e8d0d7e0d84cc1c94c7746d1a611401178a6d9f2d6142d1035f8",
+      "meaning": "protected float addition and return for HP overflow"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0xf35f0",
+      "bytes": 183,
+      "sha256": "cf9a5e31fcb3de8e6df3101a1fc0612b4cae32d557c3a9e6cd8dead8c55684a8",
+      "meaning": "protected float multiplication and return for AP overflow"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0xf3470",
+      "bytes": 92,
+      "sha256": "ab08761c9bd3f9dd4c903bb47351cff2347e31396bfccf0dcb843dee2cd40bdf",
+      "meaning": "protected float copy constructor used by overflow helpers"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x166140",
+      "bytes": 101,
+      "sha256": "2fe470124878b7948ac93652c6569f815f5b102977faf17226b71503b024f0b7",
+      "meaning": "EPlayerDamage copy including return"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x150770",
+      "bytes": 2624,
+      "sha256": "42883e01c09ef37ca5bf7e1f16090bede17e882016f6e96bdfbaa2d4bcc466c4",
+      "meaning": "ApplyReceiveDamage and reaction call path"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x1a000",
+      "bytes": 63,
+      "sha256": "8f2e0f0bcbb1f2e8b8ccfdee5ac0e193a22332be840a765c19cf2e21e777d71a",
+      "meaning": "constructor installs BasicEffect vtable"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x17db0",
+      "bytes": 35,
+      "sha256": "c07845d477042c1b568809202e3cdbf661df57dc0e0815cb3fdd4ebd69767167",
+      "meaning": "Update entry"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x17f07",
+      "bytes": 1736,
+      "sha256": "f78e07b723bc900e57737b76f0c9452313180395dc2f27bfa19918d1757e1d13",
+      "meaning": "entire type84 Update branch including loop and reset"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x177a0",
+      "bytes": 260,
+      "sha256": "4bc1941412fca19fa753944abe1e005991aa364d65f2214ba34d7a7522e5cf69",
+      "meaning": "initial effect owner, variant and vectors"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x150b0",
+      "bytes": 474,
+      "sha256": "79fcbb72b2190b92f7ded497eb6755c48c6d1e872a693f3b432a37a18fe1b339",
+      "meaning": "default properties including magnitude5"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x164791",
+      "bytes": 1213,
+      "sha256": "404e137ca32051e5f0018c28bb0bed65aba68d4410e21ec4edb9d68795851f78",
+      "meaning": "player effect event owner, variant1/2 and create/initialize"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x6ee0",
+      "bytes": 33,
+      "sha256": "4e481ab1c276ab1a613325f287f8308e5551a65722a87dc540b9911f4635dcbf",
+      "meaning": "entity pointer assignment with references"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x11580",
+      "bytes": 189,
+      "sha256": "20da31ffbc2b8d0faf6af84c6d251e8cbdfb6ca50e2dc39051dd02208c1a0e13",
+      "meaning": "DamageInfo constructors"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x1ddd30",
+      "bytes": 300,
+      "sha256": "1880fb94ce4c8e4ce96b43ab684203ebb8c1277d165dfb79fafcaa6be84f1c04",
+      "meaning": "named red/blue/gray and IsEnemy predicates"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x1e5210",
+      "bytes": 115,
+      "sha256": "5cc28b536783c23742a1d71ff0681367e0bdf742d6315cf60ea95d4a6a5fafd1",
+      "meaning": "complete KickEntity"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x7c510",
+      "bytes": 63,
+      "sha256": "56f0480d34de339f6c86312641d0bba312598bc0a1da48715cc9a07595dd27df",
+      "meaning": "three-word protected vector assignment"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x19370",
+      "bytes": 171,
+      "sha256": "211ff935fa3c6c17f926df37729b8a95aa43238d2ce31084a1ba110207e2a332",
+      "meaning": "protected write implementation"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x86c0",
+      "bytes": 200,
+      "sha256": "d7e5facacb49dffb1113a660c3748704d6bfb86425c1191d7b60d1c7b1833990",
+      "meaning": "protected read including special ones result"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x152da0",
+      "bytes": 2103,
+      "sha256": "7a908a7c45a6e7796a18e9589aea490527e42b4d52d4656d73234b173b071811",
+      "meaning": "complete player DamageInfo receiver"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0xf1180",
+      "bytes": 2479,
+      "sha256": "eeb72f42240c348d303b21c735429d1af6610f45a4503f1b52ed727170f9e60a",
+      "meaning": "complete NPC DamageInfo receiver"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0xe5130",
+      "bytes": 159,
+      "sha256": "abf77f997bc480f50a75df65e6b5d828989669b2e949629f3d324601b588c1af",
+      "meaning": "NPC receive eligibility"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x1471e0",
+      "bytes": 311,
+      "sha256": "7902d06163011910eddf7744c4c4586fdd3091f21023f1eb14ba2da2887b3c6b",
+      "meaning": "SetupDownState branches and full type table"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x147320",
+      "bytes": 1270,
+      "sha256": "f8b490bdaa71dab68c71f99dec4a662ab93c07b35bd1c11f58d3fef1215d3d10",
+      "meaning": "animation selection branches and tables"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x29d33d",
+      "bytes": 326,
+      "sha256": "74461905d893e709b58c37385ae1a0347be4cb449d52f7b1d72c9bdbbe22fbba",
+      "meaning": "motion-string constructors0..14"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2b83e4",
+      "bytes": 4,
+      "sha256": "15e6d79d06ceb6ad28e3ea898395658a650f0d8dfe1dbd5df51ebc5bae9a8de2",
+      "meaning": "BasicEffect Update vtable"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2ddb64",
+      "bytes": 4,
+      "sha256": "abe0191acaead0ac9a8b3576a1fb8f192746a3ea7593461560ab5a590c4b22d1",
+      "meaning": "CPlayer ReceiveDamage vtable"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2d0efc",
+      "bytes": 4,
+      "sha256": "db9806ebe9209e0adfa5e2b7bc4bbe989840a3dfc9bbc65420e8a2afceff2a29",
+      "meaning": "CNpcBase ReceiveDamage vtable"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2b6f04",
+      "bytes": 8,
+      "sha256": "63ae65967bd95ccd2548bc10b1b4f3a15cb4894ffbaa02ddb6d7c0c3fa832fbc",
+      "meaning": "kick magnitudes18/8"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2b82a4",
+      "bytes": 21,
+      "sha256": "037873ea699ff94f83455e021cf7236e5b5f9ecdb4b4c0e290f87d5af7d282e3",
+      "meaning": "half extents4/-4 and Spine_Middle literal"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2b4c30",
+      "bytes": 4,
+      "sha256": "2238f30df488055daf5e8f362cf904e370011a172d20df193c1b7ae8e5db8e01",
+      "meaning": "mass threshold and scale100"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2b49b8",
+      "bytes": 8,
+      "sha256": "7b0355ed5a68124501a73561e1be6ccc44d9d9920beea11896f7f1dd926b2012",
+      "meaning": "normalization epsilon"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2b4474",
+      "bytes": 8,
+      "sha256": "434b26042aff3fb844a4c4c6be0d81a079b0ce84cfb8190679024404e5dc4822",
+      "meaning": "one and zero"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2d2348",
+      "bytes": 160,
+      "sha256": "5fcab4c6f50fba58c4ba6802cc14ada4f1db129e81ad6fe5ba9f269e672b9083",
+      "meaning": "motion animation strings"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2d0a74",
+      "bytes": 35,
+      "sha256": "2641df18515ba40f20a5a46336b5c48754c2155d81703351ea6cfea7eac20df7",
+      "meaning": "NoDamage and cake exception names"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2d102c",
+      "bytes": 19,
+      "sha256": "eea311890a36e37f4973c1a96d94b0f8c303572bd3cc5f51d8a21a6daf1b7372",
+      "meaning": "NoAnimation_Switch name"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x132bc0",
+      "bytes": 6,
+      "sha256": "324e86f728d3001ad6bff6741cc549909f8805bc2501af729b3d557b7c2f8171",
+      "meaning": "player GetEntityInfo"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0xdcbc0",
+      "bytes": 7,
+      "sha256": "85dde77d39a28ad74244126c720af1b2f796ecaff6e9123f14486081e3458cc3",
+      "meaning": "NPC GetEntityInfo"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2ddb74",
+      "bytes": 4,
+      "sha256": "5c10dc49f8e535fc8c0dbe13af2ba3c9788af60f607a6b8ac0d6c1b10b23d012",
+      "meaning": "player GetEntityInfo vtable"
+    },
+    {
+      "module": "entitiesmp.dll",
+      "rva": "0x2d0f0c",
+      "bytes": 4,
+      "sha256": "c5d351d8799519b3b12f0a26493ebbc6c9117f7f4ac50e2a8aa56ae66e772a05",
+      "meaning": "NPC GetEntityInfo vtable"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x1275f0",
+      "bytes": 2405,
+      "sha256": "2a30f7ee8de59817b6a00d8453a2788f33e15457ecdb3312902a2f23c825e5a9",
+      "meaning": "entire FindEntitiesInRange native body"
+    },
+    {
+      "module": "engine.dll",
+      "rva": "0x21643c",
+      "bytes": 4,
+      "sha256": "88b7222207efdb4d40090a21e307ea18c8d83f48a6e920c96af71db299bf41ea",
+      "meaning": "base Update vtable"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b32d8",
+      "name": "?theEncryptMemory@Memory@Foundation@Xenesis2@@YAAAVxEncryptMemory@123@XZ",
+      "module": "engine.dll",
+      "liveExportRva": "0x1986e0"
+    },
+    {
+      "iatRva": "0x2b30d0",
+      "name": "?enterCriticalSection@CriticalSection@@QAEXXZ",
+      "module": "engine.dll",
+      "liveExportRva": "0x19f0"
+    },
+    {
+      "iatRva": "0x2b30d4",
+      "name": "?leaveCriticalSection@CriticalSection@@QAEXXZ",
+      "module": "engine.dll",
+      "liveExportRva": "0x1a00"
+    },
+    {
+      "iatRva": "0x2b3494",
+      "name": "?FindEntitiesInRange@CEntity@@QAEXABV?$AABBox@M$02@@AAV?$CDynamicContainer@VCEntity@@@@H@Z",
+      "module": "engine.dll",
+      "liveExportRva": "0x1275f0"
+    },
+    {
+      "iatRva": "0x2b3518",
+      "name": "?GetBonePositionAbs@CEntity@@QAE?AV?$Vector@M$02@@VCTString@@@Z",
+      "module": "engine.dll",
+      "liveExportRva": "0x123420"
+    },
+    {
+      "iatRva": "0x2b3308",
+      "name": "?GetPlacement@CEntity@@QBEABVCPlacement3D@@XZ",
+      "module": "engine.dll",
+      "liveExportRva": "0x5e10"
+    },
+    {
+      "iatRva": "0x2b360c",
+      "name": "?GetPhysicsFlags@CEntity@@QBEKXZ",
+      "module": "engine.dll",
+      "liveExportRva": "0x5eb0"
+    },
+    {
+      "iatRva": "0x2b3650",
+      "name": "?AddToMovers@CMovableEntity@@QAEXXZ",
+      "module": "engine.dll",
+      "liveExportRva": "0x19e120"
+    },
+    {
+      "iatRva": "0x2b35b4",
+      "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+      "module": "engine.dll",
+      "liveExportRva": "0xcfc0"
+    },
+    {
+      "iatRva": "0x2b3344",
+      "name": "?IsDerivedFromClass@@YAHPAVCEntity@@PAVCDLLEntityClass@@@Z",
+      "module": "engine.dll",
+      "liveExportRva": "0x11f970"
+    }
+  ],
+  "liveExports": [
+    {
+      "name": "?ApplyReceiveDamage@CPlayer@@QAEXVEPlayerDamage@@HPAVCEntity@@@Z",
+      "rva": "0x150770"
+    },
+    {
+      "name": "??0EPlayerDamage@@QAE@ABV0@@Z",
+      "rva": "0x166140"
+    },
+    {
+      "name": "?SetDefaultProperties@CBasicEffect@@UAEXXZ",
+      "rva": "0x150b0"
+    },
+    {
+      "name": "?IsEnemy@@YAHPBVCMovableEntity@@0@Z",
+      "rva": "0x1dddd0"
+    },
+    {
+      "name": "?IsRedTeam@@YAHPBVCMovableEntity@@@Z",
+      "rva": "0x1ddd30"
+    },
+    {
+      "name": "?IsGrayTeam@@YAHPBVCMovableEntity@@@Z",
+      "rva": "0x1ddda0"
+    },
+    {
+      "name": "?KickEntity@@YAXPAVCEntity@@V?$Vector@M$02@@@Z",
+      "rva": "0x1e5210"
+    },
+    {
+      "name": "?GetEntityInfo@CPlayer@@UAEPAXXZ",
+      "rva": "0x132bc0"
+    },
+    {
+      "name": "?GetEntityInfo@CNpcBase@@UAEPAXXZ",
+      "rva": "0xdcbc0"
+    },
+    {
+      "name": "?ReceiveDamage@CPlayer@@UAEXPAVCEntity@@PBUDamageInfo@@@Z",
+      "rva": "0x152da0"
+    },
+    {
+      "name": "?ReceiveDamage@CNpcBase@@UAEXPAVCEntity@@PBUDamageInfo@@@Z",
+      "rva": "0xf1180"
+    },
+    {
+      "name": "?IsValidReceiveDamage@CNpcBase@@QAEHPAVCEntity@@@Z",
+      "rva": "0xe5130"
+    },
+    {
+      "name": "?SetupDownState@CPlayer@@QAEXJ@Z",
+      "rva": "0x1471e0"
+    },
+    {
+      "name": "?GetDamageAnimName@CPlayer@@QAE?AVCTString@@JJH@Z",
+      "rva": "0x147320"
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "proven": 7,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion.fear-owner-variant",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Player effect construction passes this as owner, type84, and variant1 or2. BasicEffect copies event+38 to owner+264 and event+3c to protected variant+29c/+2a0. SetDefaultProperties initializes effect+268 to5. Update dispatches type84 through its real vtable entry."
+    },
+    {
+      "id": "potion.fear-query-and-enemy",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Each type84 Update follows the owner Spine_Middle placement and queries FindEntitiesInRange with an AABB of half-extents4 and flag0. It accepts only CNpcBase/CPlayer derived entities passing named IsEnemy(target,owner). Same byte ID+264 rejects first; mode byte+1a3==2 then accepts distinct IDs. Otherwise red0..9 versus blue10..19 are enemies, gray20..255 versus gray are allies, and gray versus red/blue are enemies."
+    },
+    {
+      "id": "potion.fear-native-range-bounds",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Engine FindEntitiesInRange traverses zoning brush mips/sectors whose bounds overlap the query. Model render types3/5 and9/10 use placement-centered classification boxes, then transformed collision-sphere AABBs when collision info exists; flag0 allows absent collision info. Overlap and container membership gates precede addition. This is neither center-only membership nor a radius8 sphere."
+    },
+    {
+      "id": "potion.fear-initial-kick",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Before checking variant, Update normalizes target placement minus effect placement with epsilon1e-6, scales by18 for GetEntityInfo+4>=100 or8 otherwise, then calls KickEntity. For movable physics flag0x200 and non-null GetEntityInfo, KickEntity multiplies by100/(info+4), assigns three protected velocity words at target+250, sets target+144=1 and adds to movers. It does not add to the old velocity. This proves the initial assignment, not velocity after the damage receiver."
+    },
+    {
+      "id": "potion.fear-ordinary-one-shot-damage",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "For ordinary protected reads, variant2 sets effect+268=0; variants1/2 construct DamageInfo with four u16 words+2/+4/+6/+8 set from that field, type125 at+50 and motion14 at+54. Position is the effect placement; direction is negated normalized effect+158, not the target kick vector. Both impulse coefficient vectors+c..+20 and byte+24 are zero. Target virtual+12c receives owner as inflictor. Variant is reset0 after the complete target loop, even when empty; subsequent Updates still issue initial kicks but not this damage call. Protected-reader special state returns ones and is explicitly outside this ordinary one-shot statement."
+    },
+    {
+      "id": "potion.fear-player-receiver",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The CPlayer receiver consumes words+2/+4 through the ordinary defense, attacker Steam and target Chaos lane factors. Type125 does not take the type11 special branch. Dead/observer/player flags, held-source, damageState3, NoDamage and guard logic still apply; owner remains the inflictor. For an admitted reaction, SetupDownState(type125) selects Standard2 or Chaos1. Motion14 selects context-dependent names: Standard local/reference0 or previousState2 gives Struck_Raise; otherwise the direction boolean chooses Struck_BackDown or Struck_FrontDown. Chaos maps to Struck_Left or Struck_Right before class-specific clip formatting. No unconditional final HP loss or universal animation is claimed."
+    },
+    {
+      "id": "potion.fear-npc-receiver-order",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "CNpcBase validates alive/state/self/enemy and NoDamage eligibility before damage. On its local ordinary HP/AP path (fields+7e8/+7ec not1), it subtracts DamageInfo words+2/+4 directly and applies negative AP overflow times float32(1.2) to HP through copy helper f3470, FMUL helper f35f0 and FADD helper f36b0 (with float32 stores); this path contains no player Steam factor. Later, if protected+38c8 is zero, the receiver calls KickEntity again using coefficients+c/+10/+14. These are all zero in Fear, so for finite vectors/positive mass this can replace the initial kick with zero. Variant2 still enters this receiver/reaction path with zero damage lanes. NPC subclass reactions and alternate/local-network branches are not flattened into a universal knockdown."
+    }
+  ],
+  "completeFearRuntimeParity": false,
+  "rules": {
+    "effectType": 84,
+    "halfExtentsNative": [
+      4,
+      4,
+      4
+    ],
+    "rangeFlag": 0,
+    "damageType": 125,
+    "motion": 14,
+    "damageWordsVariant1": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "damageWordsVariant2": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "ordinaryVariantAfterUpdate": 0,
+    "initialKickBeforeDamageEligibility": true,
+    "kickAddsOldVelocity": false,
+    "playerReactionExamples": [
+      {
+        "baseAnimation": "Struck_Raise",
+        "damageState": 2
+      },
+      {
+        "baseAnimation": "Struck_FrontDown",
+        "damageState": 2
+      },
+      {
+        "baseAnimation": "Struck_BackDown",
+        "damageState": 2
+      },
+      {
+        "baseAnimation": "Struck_Right",
+        "damageState": 1
+      }
+    ]
+  },
+  "limitations": [
+    "Static evidence does not execute the original. Finite arithmetic examples are translations; x87 exceptional values and precision modes are not emulated.",
+    "The IsEnemy mode field is pinned as byte+1a3==2; this proof does not relabel every Web mode from that byte alone.",
+    "The native range traversal is pinned and reviewed. Building exact Web collision-sphere membership requires the original per-entity bounds and sector ownership; a point AABB shortcut is not equivalent.",
+    "GetEntityInfo+4 is the mass/scaling field (matching the available Serious Engine EntityInfo semantic reference); per-class runtime masses and all mutations are not enumerated here.",
+    "Effect lifetime/timer/destruction and Update cadence are separate proofs. One-shot damage here is per ordinary initialized variant, not a promise about frame count or wall-clock timing.",
+    "Generic player/NPC receiver branches remain effective. Final HP/AP, death, network/local ownership, held/cursed/guard states, NPC subclass reaction overrides and final motion are not replaced by universal five damage plus knockdown.",
+    "This proof does not establish original audio, particles, rendered Fear resource timing, or complete gameplay parity. No runtime or original asset is changed."
+  ]
+}

@@ -1,0 +1,630 @@
+{
+  "schema": "rakion-potion-fear-receiver-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_potion_fear_receiver_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "Fresh pure-static original DLL/data decoding, live exports and protected imports; manually reviewed finite receiver control flow.",
+  "executedOriginalCode": false,
+  "emulatedOriginalCode": false,
+  "completeFearRuntimeParity": false,
+  "sourceSha256": {
+    "entitiesmp": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "engine": "96f519876a2de56556c61f1aea6d9430fe4229c8c094bdc494dc90aa020d1ef0"
+  },
+  "decodedCodeSha256": {
+    "entitiesmp": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e",
+    "engine": "9fa526e1f046fa02282f8d5e3e85fc4bd5140c2b0f633e4b3f70eb9f55d0f75d"
+  },
+  "decodedDataSha256": "54a9ec6f691ac3a73aea2567923b7258f1818becaf5a57375474140047a295a4",
+  "nativePins": [
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf1180",
+      "bytes": 2479,
+      "sha256": "eeb72f42240c348d303b21c735429d1af6610f45a4503f1b52ed727170f9e60a",
+      "meaning": "complete base receiver, pool writes, notification and rescue order"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x12a340",
+      "bytes": 2048,
+      "sha256": "c097457fefdd45dbf6bc9295547dc3d95497846e439ae956690139caebcb0e15",
+      "meaning": "complete Taurus receiver, direct reaction, target change and death order"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf3470",
+      "bytes": 92,
+      "sha256": "ab08761c9bd3f9dd4c903bb47351cff2347e31396bfccf0dcb843dee2cd40bdf",
+      "meaning": "protected float copy for arithmetic helper"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf35f0",
+      "bytes": 183,
+      "sha256": "cf9a5e31fcb3de8e6df3101a1fc0612b4cae32d557c3a9e6cd8dead8c55684a8",
+      "meaning": "float multiplication and explicit storage"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xf36b0",
+      "bytes": 183,
+      "sha256": "1fee3c255801e8d0d7e0d84cc1c94c7746d1a611401178a6d9f2d6142d1035f8",
+      "meaning": "float addition and explicit storage"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x86c0",
+      "bytes": 200,
+      "sha256": "d7e5facacb49dffb1113a660c3748704d6bfb86425c1191d7b60d1c7b1833990",
+      "meaning": "protected reader and exceptional state"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0x19370",
+      "bytes": 171,
+      "sha256": "211ff935fa3c6c17f926df37729b8a95aa43238d2ce31084a1ba110207e2a332",
+      "meaning": "protected writer"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xecd00",
+      "bytes": 37,
+      "sha256": "3d57341a549c84c51bf2f06172f8daa5081a0b9b1f5f05dd494c86ba64c376c9",
+      "meaning": "GetHP protected storage"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xecd30",
+      "bytes": 77,
+      "sha256": "d1479417fb303a5415d2b5fb3bd122a2bcb450fa94ca42333320f0fc45221ab0",
+      "meaning": "SetHP upper clamp without lower clamp"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdd950",
+      "bytes": 7,
+      "sha256": "6d167111a7aa1b92f028bc8bee0bec36d29a5097c4f9666213e35dd304b280c2",
+      "meaning": "GetMaxHP reads field7b0"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdc740",
+      "bytes": 32,
+      "sha256": "6741030c82d4229179ee838c0ef98dadb37926a60b0e0521c9e9f20e56795326",
+      "meaning": "ENpcHP constructor event44d000e"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdc650",
+      "bytes": 35,
+      "sha256": "172b3e9d97cf7f93c9db2ffa360385a91c3a6d786c72cadf5069fcf772a7f364",
+      "meaning": "ENpcBaseDeath constructor event44d000a"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdc3e0",
+      "bytes": 24,
+      "sha256": "38c4c9b68c1f234d96853390d9eccf91965894489d394b8db4969058fbcc63e5",
+      "meaning": "EStand constructor event44d0000"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe2610",
+      "bytes": 152,
+      "sha256": "ac3c6f2129c3589c9e1f0d32b49932f27e4112d98f670a32793fc75b5467b7ae",
+      "meaning": "SetTarget target storage and changed boolean"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xdd630",
+      "bytes": 17,
+      "sha256": "cc1f7ec366b0adfc639b920a041ff8cfed8b558471d8178be8284e0be880bbc7",
+      "meaning": "AddToFuss current tick write"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "code",
+      "rva": "0xe5130",
+      "bytes": 159,
+      "sha256": "abf77f997bc480f50a75df65e6b5d828989669b2e949629f3d324601b588c1af",
+      "meaning": "receiver entry admission remains distinct"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d74e4",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcNak1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d816c",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcPanzer1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1a64",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcCrossBow1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d6244",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcBlazer1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3b24",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcGolem1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d90d4",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcSoulCannon1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d5774",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcLongBow1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d9e5c",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcTaurus1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d47fc",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcIceWind1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d290c",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcDragon1 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d7994",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcNak3 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d83ec",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcPanzer2 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d8674",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcPanzer3 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d1cec",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcCrossBow2 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d64c4",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcBlazer2 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d674c",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcBlazer3 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2d3fe4",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcGolem3 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2da0ec",
+      "bytes": 12,
+      "sha256": "880484335354c31e13e65087e00a505cd3de1d9cbd8afc683b4ee8d269b6edce",
+      "meaning": "CNpcTaurus2 GetMaxHP/GetHP/SetHP virtual slots"
+    },
+    {
+      "module": "entitiesmp",
+      "source": "rdata",
+      "rva": "0x2b4478",
+      "bytes": 4,
+      "sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "meaning": "float zero comparison operand"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x19d8a0",
+      "bytes": 197,
+      "meaning": "EDamage construction and code50010",
+      "sha256": "c2ee9932f702f9dacc2f8b3ee9f07e7b6df10067b0ab626828b1821283da3a74"
+    },
+    {
+      "module": "engine",
+      "source": "code",
+      "rva": "0x48a0",
+      "bytes": 18,
+      "sha256": "f866c574cbe96baae1b5c6ed63d79f727b29335a545640a758c22001ed9fd4b9",
+      "meaning": "CEntityEvent constructor stores supplied code at field4"
+    }
+  ],
+  "importExportJoins": [
+    {
+      "iatRva": "0x2b32d8",
+      "name": "?theEncryptMemory@Memory@Foundation@Xenesis2@@YAAAVxEncryptMemory@123@XZ",
+      "liveExportRva": "0x1986e0"
+    },
+    {
+      "iatRva": "0x2b35b4",
+      "name": "?IsLocalEntity@CEntity@@QAEHXZ",
+      "liveExportRva": "0xcfc0"
+    },
+    {
+      "iatRva": "0x2b3ae0",
+      "name": "??0EDamage@@QAE@XZ",
+      "liveExportRva": "0x19d8a0"
+    },
+    {
+      "iatRva": "0x2b3024",
+      "name": "??0CEntityEvent@@QAE@J@Z",
+      "liveExportRva": "0x48a0"
+    }
+  ],
+  "liveExports": [
+    {
+      "name": "??0ENpcBaseDeath@@QAE@XZ",
+      "rva": "0xdc650"
+    },
+    {
+      "name": "??0ENpcHP@@QAE@XZ",
+      "rva": "0xdc740"
+    },
+    {
+      "name": "??0EStand@@QAE@XZ",
+      "rva": "0xdc3e0"
+    },
+    {
+      "name": "?AddToFuss@CNpcBase@@QAEXXZ",
+      "rva": "0xdd630"
+    },
+    {
+      "name": "?GetHP@CNpcBase@@UAEMXZ",
+      "rva": "0xecd00"
+    },
+    {
+      "name": "?GetMaxHP@CNpcBase@@UAEMXZ",
+      "rva": "0xdd950"
+    },
+    {
+      "name": "?SetHP@CNpcBase@@UAEXM@Z",
+      "rva": "0xecd30"
+    },
+    {
+      "name": "?SetTarget@CNpcBase@@QAEHPAVCEntity@@@Z",
+      "rva": "0xe2610"
+    }
+  ],
+  "dependency": {
+    "generator": "tools/verify_potion_fear_reaction_native.py",
+    "claims": [
+      "potion.fear-npc-concrete-dispatch",
+      "potion.fear-npc-selector-context",
+      "potion.fear-npc-default-reactions",
+      "potion.fear-taurus-direct-reaction",
+      "potion.fear-zero-lane-reaction-admission",
+      "potion.fear-npc-authored-reaction-procedure"
+    ],
+    "nativePinCount": 118
+  },
+  "summary": {
+    "total": 4,
+    "proven": 4,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion.fear-concrete-hp-accessors",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "All eighteen original Cell concrete vtables join GetMaxHP(+154), GetHP(+158) and SetHP(+15c) to CNpcBase bodies dd950/ecd00/ecd30. GetMaxHP reads float field7b0. SetHP applies an upper maximum but no lower zero clamp; these actual accessors qualify the receiver rescue and death comparisons."
+    },
+    {
+      "id": "potion.fear-local-hpap-stores",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "For local ordinary protected storage, base receiver subtracts unsigned16 packet words+2/+4 unless either plain field7e8 or7ec equals1. Taurus performs the same subtraction without those two skips. Each subtraction stores binary32. AP<=0, including equality, enters overflow: binary32(AP*binary32(1.2)) is added to HP with a further binary32 store, then AP is assigned0. This overflow block remains reachable when base subtraction is skipped. No lower HP clamp or universal positive-lane requirement is added."
+    },
+    {
+      "id": "potion.fear-base-notification-rescue-order",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "The local base pool block constructs ENpcHP(event44d000e), snapshots resulting HP and sends flag1 before the NoAnimation-gated EDamage(event50010) flag0 enqueue. Afterwards field7ec==1 and GetHP<=0 calls virtual SetHP(2), thus at most original maxHP. Local HP<=0 then enqueues ENpcBaseDeath(event44d000a) flag1. Only later does frozen38c8 gate the virtual selector and receiver kick. An HP notification can therefore carry pre-rescue HP. Queue delivery semantics and current-state routing remain the separate state proof."
+    },
+    {
+      "id": "potion.fear-taurus-operation-order",
+      "status": "proven",
+      "fidelity": "source-backed",
+      "claim": "Taurus local HP notification precedes its frozen/type50/NoAnimation-gated direct reaction. SetTarget(owner) is called afterwards even if direct reaction was suppressed. If SetTarget returns true, it sends EStand(event44d0000) flag1 and calls AddToFuss, which writes current Timer+0c to field5e8. Local death enqueue follows, then a separate frozen gate controls final kick. SetTarget retains its prior-target and valid-enemy helper calls; when it accepts a new target it returns whether current+368 changed. Complete helper admission and Web target equivalence are not asserted."
+    }
+  ],
+  "concreteHpAccessors": [
+    {
+      "class": "CNpcNak1",
+      "vtable": "0x2d7390",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcPanzer1",
+      "vtable": "0x2d8018",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcCrossBow1",
+      "vtable": "0x2d1910",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcBlazer1",
+      "vtable": "0x2d60f0",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcGolem1",
+      "vtable": "0x2d39d0",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcSoulCannon1",
+      "vtable": "0x2d8f80",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcLongBow1",
+      "vtable": "0x2d5620",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcTaurus1",
+      "vtable": "0x2d9d08",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcIceWind1",
+      "vtable": "0x2d46a8",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcDragon1",
+      "vtable": "0x2d27b8",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcNak3",
+      "vtable": "0x2d7840",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcPanzer2",
+      "vtable": "0x2d8298",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcPanzer3",
+      "vtable": "0x2d8520",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcCrossBow2",
+      "vtable": "0x2d1b98",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcBlazer2",
+      "vtable": "0x2d6370",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcBlazer3",
+      "vtable": "0x2d65f8",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcGolem3",
+      "vtable": "0x2d3e90",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    },
+    {
+      "class": "CNpcTaurus2",
+      "vtable": "0x2d9f98",
+      "getMaxHP": "0xdd950",
+      "getHP": "0xecd00",
+      "setHP": "0xecd30"
+    }
+  ],
+  "examples": [
+    {
+      "health": 100,
+      "armour": 0,
+      "lanes": [
+        5,
+        5
+      ],
+      "after": [
+        89.0,
+        0.0
+      ]
+    },
+    {
+      "health": 100,
+      "armour": 3,
+      "lanes": [
+        5,
+        5
+      ],
+      "after": [
+        92.5999984741211,
+        0.0
+      ]
+    },
+    {
+      "health": 100,
+      "armour": 5,
+      "lanes": [
+        5,
+        5
+      ],
+      "after": [
+        95.0,
+        0.0
+      ]
+    },
+    {
+      "health": 100,
+      "armour": 0,
+      "lanes": [
+        0,
+        0
+      ],
+      "after": [
+        100.0,
+        0.0
+      ]
+    },
+    {
+      "health": 0.1,
+      "armour": 0,
+      "lanes": [
+        5,
+        5
+      ],
+      "after": [
+        -10.899999618530273,
+        0.0
+      ]
+    },
+    {
+      "health": 100000000,
+      "armour": 0,
+      "lanes": [
+        5,
+        5
+      ],
+      "after": [
+        99999984.0,
+        0.0
+      ]
+    }
+  ],
+  "limitations": [
+    "Only finite normal protected-memory reads/writes are translated. Special manager states, exceptional x87 inputs/modes and remote pool/network branches are not simulated.",
+    "Receiver entry admission remains effective and must be supplied explicitly by an integration; current Web flags/defaults, NoDamage/NoAnimation sampling and ownership are separate adapters.",
+    "Earlier listener callbacks, hit presentation/sound, source CP notifications and owner/time bookkeeping are not removed from the native path; this bounded transaction does not implement them.",
+    "The source has additional post-kick virtual work. Complete reaction/state/death routing is not certified by operation order alone.",
+    "Gold/Master objective golems and CPlayer receivers are excluded; no base-NPC substitution is authorized.",
+    "SetTarget prior-target restoration, its helper predicates, reference ownership and AddToFuss integration remain explicit host work.",
+    "This artifact certifies no rendered outcome, query cadence, native sector membership, full collision result or complete native/Web runtime equivalence."
+  ]
+}

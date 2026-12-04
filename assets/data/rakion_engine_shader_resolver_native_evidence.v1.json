@@ -1,0 +1,1701 @@
+{
+  "schema": "rakion-engine-shader-resolver-native-v1",
+  "schemaVersion": 1,
+  "sourceBuild": 1026,
+  "method": "Fresh original Engine loader data transforms, protected type4 import, bounded CFG operands, nested loader import table and source shader archive/live exports",
+  "originalExecution": false,
+  "originalEmulation": false,
+  "runtimeMounted": false,
+  "fullNativeParity": false,
+  "predecessor": {
+    "path": "public/assets/data/rakion_player_skinning_native_evidence.v1.json",
+    "sha256": "601e51d5595dce97af01f8bee8ea1050c554460f31278508bda94b60d99305e1",
+    "freshlyReproduced": true
+  },
+  "loaderProvenance": {
+    "packedRva": "0x378c8c",
+    "packedBytes": 53831,
+    "allocationBytes": 122880,
+    "decodedBytes": 56832,
+    "decodedSha256": "e1391f1b234447866f440710d012595fdb97a74b1a9ccaa4c74d001758e093a1",
+    "nativeSectionCopies": [
+      {
+        "rva": 4096,
+        "virtualBytes": 86016,
+        "sourceOffset": 1024,
+        "copiedBytes": 41472
+      },
+      {
+        "rva": 90112,
+        "virtualBytes": 4096,
+        "sourceOffset": 42496,
+        "copiedBytes": 1024
+      },
+      {
+        "rva": 94208,
+        "virtualBytes": 4096,
+        "sourceOffset": 43520,
+        "copiedBytes": 0
+      },
+      {
+        "rva": 98304,
+        "virtualBytes": 4096,
+        "sourceOffset": 43520,
+        "copiedBytes": 1024
+      },
+      {
+        "rva": 102400,
+        "virtualBytes": 4096,
+        "sourceOffset": 44544,
+        "copiedBytes": 512
+      },
+      {
+        "rva": 106496,
+        "virtualBytes": 8192,
+        "sourceOffset": 45056,
+        "copiedBytes": 5120
+      },
+      {
+        "rva": 114688,
+        "virtualBytes": 4096,
+        "sourceOffset": 50176,
+        "copiedBytes": 2560
+      },
+      {
+        "rva": 118784,
+        "virtualBytes": 4096,
+        "sourceOffset": 52736,
+        "copiedBytes": 0
+      }
+    ],
+    "nestedSections": [
+      {
+        "rva": "0x1000",
+        "bytes": 84992,
+        "consumedBytes": 40997,
+        "filtered": true,
+        "sha256": "2f6632d0000d417add5c81d4dd7ce85ee642d127471ecaab85d469b57431510d"
+      },
+      {
+        "rva": "0x16000",
+        "bytes": 2048,
+        "consumedBytes": 814,
+        "filtered": false,
+        "sha256": "156da79a5fa8b3d53e09e845f1c9985df9ead39bb44338afd35f5bbe963a2cd7"
+      },
+      {
+        "rva": "0x18000",
+        "bytes": 2560,
+        "consumedBytes": 1021,
+        "filtered": false,
+        "sha256": "29e7986a52585602393f42e8f277c116f312af3a9ad2d8e1b7c765b8a297e1b3"
+      },
+      {
+        "rva": "0x1a000",
+        "bytes": 5632,
+        "consumedBytes": 4647,
+        "filtered": false,
+        "sha256": "f43c5942e033db40e73c9b2eee30b7b4a287b1f8549ace1f9ae98a292f4f3c5b"
+      }
+    ],
+    "programDataSha256": "e57e7a466fabf702600c267c069cf9be523ef54963c13497411a61a18bad75da",
+    "relocationsApplied": false,
+    "nativeEntryOrInitInvoked": false
+  },
+  "pins": [
+    {
+      "module": "loader",
+      "source": "code",
+      "rva": "0x117a4",
+      "bytes": 41,
+      "sha256": "31693b02842a7e7a3c986f143e3068b88bdd6dd4d0254b4b3d825b979d4c6b4d",
+      "meaning": "resolver"
+    },
+    {
+      "module": "loader",
+      "source": "code",
+      "rva": "0x51c0",
+      "bytes": 6,
+      "sha256": "87066c3f40b713942b4c31b65b032afc4670304802ff9500b0095333ed352d9a",
+      "meaning": "api-tail"
+    },
+    {
+      "module": "loader",
+      "source": "code",
+      "rva": "0x13339",
+      "bytes": 21,
+      "sha256": "00046acdaa55c335c0940c15f09a9421e3ec8c6ddd597172004c6b5eceffc255",
+      "meaning": "type4-store"
+    },
+    {
+      "module": "loader",
+      "source": "code",
+      "rva": "0x1c647",
+      "bytes": 10,
+      "sha256": "5055251de1cf39440f8f971f461b7e2fe2547f7b313988966b8a4fc61dc2513a",
+      "meaning": "inner-pc-delta"
+    },
+    {
+      "module": "loader",
+      "source": "code",
+      "rva": "0x1c30d",
+      "bytes": 826,
+      "sha256": "0f9f63f5334621c5450e4bd6b5d22feeb3ae3c20845eff18bb4f447a0f85c370",
+      "meaning": "inner-import-walk"
+    },
+    {
+      "module": "loader",
+      "source": "code",
+      "rva": "0x1c000",
+      "bytes": 9,
+      "sha256": "34ad4bf277ec1b342682d8c4ed07e1d3518540c42dabff6354282ba76e308593",
+      "meaning": "inner-entry-and-PC-call"
+    },
+    {
+      "module": "loader",
+      "source": "code",
+      "rva": "0x1c101",
+      "bytes": 8,
+      "sha256": "d3e5be2eef26deb0085abf458f2db46e3832055c9b1fd24115ffb7a33b9dfaa1",
+      "meaning": "inner-decoded-entry-push-return"
+    },
+    {
+      "module": "loader",
+      "source": "inline-data",
+      "rva": "0x1c10d",
+      "bytes": 24,
+      "sha256": "d62daa8303d934feb8c06b2afffb16dd02ccdac93974af3c7f4894edf9dbfb2c",
+      "meaning": "inner-load-and-import-directory-values"
+    },
+    {
+      "module": "loader",
+      "source": "inline-data",
+      "rva": "0x18000",
+      "bytes": 200,
+      "sha256": "c7978349e3e6fc95dc399b15808b05bc4d8d0f3009ba4ceae676d7b6c7954d9a",
+      "meaning": "loader-import-descriptor-table"
+    },
+    {
+      "module": "loader",
+      "source": "inline-data",
+      "rva": "0x181d4",
+      "bytes": 120,
+      "sha256": "de905b8bee700e9e119e4dc5fdace4a2e1038424c5f39b67359ff0ea39e8cafb",
+      "meaning": "selected-kernel32-IAT"
+    },
+    {
+      "module": "loader",
+      "source": "inline-data",
+      "rva": "0x186b6",
+      "bytes": 242,
+      "sha256": "2db19e2a5553c14330b4c7ac10df223e1e4f8a81f996aa483a687db86408a41c",
+      "meaning": "selected-kernel32-name-and-GetProcAddress"
+    },
+    {
+      "module": "loader",
+      "source": "inline-data",
+      "rva": "0x16484",
+      "bytes": 4,
+      "sha256": "e541ae21e33752361a6dda889d012195754e59d7f7610851bcef15dc2ceff38f",
+      "meaning": "resolver-special-module-pointer-source"
+    }
+  ],
+  "controlFlow": [
+    {
+      "id": "resolver",
+      "module": "loader",
+      "entries": ["0x117a4"],
+      "executableRanges": [
+        ["0x117a4", "0x117cd"]
+      ],
+      "callsAreBoundaries": true,
+      "unresolvedIndirectJumpsAreBoundaries": true,
+      "instructionCount": 15,
+      "instructionBytes": 41,
+      "instructionsSha256": "388d9810397d04834fc413c3176d182b8d4c1e41d4a8e2112ec51764dfe14225"
+    },
+    {
+      "id": "api-tail",
+      "module": "loader",
+      "entries": ["0x51c0"],
+      "executableRanges": [
+        ["0x51c0", "0x51c6"]
+      ],
+      "callsAreBoundaries": true,
+      "unresolvedIndirectJumpsAreBoundaries": true,
+      "instructionCount": 1,
+      "instructionBytes": 6,
+      "instructionsSha256": "49576c1e0722b479e5604edf438fb87e4ded7d20cebb3f879b99d72c24b7693f"
+    },
+    {
+      "id": "type4-store",
+      "module": "loader",
+      "entries": ["0x13339"],
+      "executableRanges": [
+        ["0x13339", "0x1334e"]
+      ],
+      "callsAreBoundaries": true,
+      "unresolvedIndirectJumpsAreBoundaries": true,
+      "instructionCount": 10,
+      "instructionBytes": 21,
+      "instructionsSha256": "e9593911efceba5be2e2c04544ea16d8a969b5f9612d03dfe79ed576098d9996"
+    },
+    {
+      "id": "inner-pc-delta",
+      "module": "loader",
+      "entries": ["0x1c647"],
+      "executableRanges": [
+        ["0x1c647", "0x1c651"]
+      ],
+      "callsAreBoundaries": true,
+      "unresolvedIndirectJumpsAreBoundaries": true,
+      "instructionCount": 3,
+      "instructionBytes": 10,
+      "instructionsSha256": "9e9cdd519205f63177a41185e3a861c38bd5cbdd06a15e75a12bbad8fe8bf5cf"
+    },
+    {
+      "id": "inner-import-walk",
+      "module": "loader",
+      "entries": ["0x1c30d"],
+      "executableRanges": [
+        ["0x1c30d", "0x1c647"]
+      ],
+      "callsAreBoundaries": true,
+      "unresolvedIndirectJumpsAreBoundaries": true,
+      "instructionCount": 254,
+      "instructionBytes": 826,
+      "instructionsSha256": "0dfea59af4d9bf61e00212a0337a168c55ba4dfad5db2a0c4bafd3ea0a9a9699"
+    }
+  ],
+  "operandChecks": [
+    {
+      "module": "loader",
+      "rva": "0x117a4",
+      "hex": "55",
+      "mnemonic": "push",
+      "operands": "ebp"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117a5",
+      "hex": "8bec",
+      "mnemonic": "mov",
+      "operands": "ebp, esp"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117a7",
+      "hex": "8b550c",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ebp + 0xc]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117aa",
+      "hex": "8b4508",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [ebp + 8]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117ad",
+      "hex": "8b0d84644100",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [0x416484]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117b3",
+      "hex": "8b09",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [ecx]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117b5",
+      "hex": "3bc8",
+      "mnemonic": "cmp",
+      "operands": "ecx, eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117b7",
+      "hex": "7509",
+      "mnemonic": "jne",
+      "operands": "0x117c2"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117b9",
+      "hex": "8b0495d8634100",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [edx*4 + 0x4163d8]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117c0",
+      "hex": "eb07",
+      "mnemonic": "jmp",
+      "operands": "0x117c9"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117c2",
+      "hex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117c3",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117c4",
+      "hex": "e8f739ffff",
+      "mnemonic": "call",
+      "operands": "0x51c0"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117c9",
+      "hex": "5d",
+      "mnemonic": "pop",
+      "operands": "ebp"
+    },
+    {
+      "module": "loader",
+      "rva": "0x117ca",
+      "hex": "c20800",
+      "mnemonic": "ret",
+      "operands": "8"
+    },
+    {
+      "module": "loader",
+      "rva": "0x51c0",
+      "hex": "ff2504824100",
+      "mnemonic": "jmp",
+      "operands": "dword ptr [0x418204]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x13339",
+      "hex": "b8a4174100",
+      "mnemonic": "mov",
+      "operands": "eax, 0x4117a4"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1333e",
+      "hex": "8b17",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [edi]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x13340",
+      "hex": "8902",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edx], eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x13342",
+      "hex": "830704",
+      "mnemonic": "add",
+      "operands": "dword ptr [edi], 4"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c488",
+      "hex": "8bb5612a4400",
+      "mnemonic": "mov",
+      "operands": "esi, dword ptr [ebp + 0x442a61]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c48e",
+      "hex": "8b95d8304400",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ebp + 0x4430d8]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c494",
+      "hex": "03f2",
+      "mnemonic": "add",
+      "operands": "esi, edx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c496",
+      "hex": "8b460c",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi + 0xc]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c499",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c49b",
+      "hex": "0f840a010000",
+      "mnemonic": "je",
+      "operands": "0x1c5ab"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4cd",
+      "hex": "8b06",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4cf",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4d1",
+      "hex": "7503",
+      "mnemonic": "jne",
+      "operands": "0x1c4d6"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4d3",
+      "hex": "8b4610",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi + 0x10]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4d6",
+      "hex": "03c2",
+      "mnemonic": "add",
+      "operands": "eax, edx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4d8",
+      "hex": "038551294400",
+      "mnemonic": "add",
+      "operands": "eax, dword ptr [ebp + 0x442951]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4de",
+      "hex": "8b18",
+      "mnemonic": "mov",
+      "operands": "ebx, dword ptr [eax]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4e0",
+      "hex": "8b7e10",
+      "mnemonic": "mov",
+      "operands": "edi, dword ptr [esi + 0x10]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4e3",
+      "hex": "03fa",
+      "mnemonic": "add",
+      "operands": "edi, edx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4e5",
+      "hex": "03bd51294400",
+      "mnemonic": "add",
+      "operands": "edi, dword ptr [ebp + 0x442951]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4eb",
+      "hex": "85db",
+      "mnemonic": "test",
+      "operands": "ebx, ebx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4ed",
+      "hex": "0f84a2000000",
+      "mnemonic": "je",
+      "operands": "0x1c595"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4f3",
+      "hex": "f7c300000080",
+      "mnemonic": "test",
+      "operands": "ebx, 0x80000000"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4f9",
+      "hex": "7504",
+      "mnemonic": "jne",
+      "operands": "0x1c4ff"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4fb",
+      "hex": "03da",
+      "mnemonic": "add",
+      "operands": "ebx, edx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4fd",
+      "hex": "43",
+      "mnemonic": "inc",
+      "operands": "ebx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4fe",
+      "hex": "43",
+      "mnemonic": "inc",
+      "operands": "ebx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c4ff",
+      "hex": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c500",
+      "hex": "81e3ffffff7f",
+      "mnemonic": "and",
+      "operands": "ebx, 0x7fffffff"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c506",
+      "hex": "53",
+      "mnemonic": "push",
+      "operands": "ebx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c507",
+      "hex": "ffb54d294400",
+      "mnemonic": "push",
+      "operands": "dword ptr [ebp + 0x44294d]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c50d",
+      "hex": "ff95e8314400",
+      "mnemonic": "call",
+      "operands": "dword ptr [ebp + 0x4431e8]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c513",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c515",
+      "hex": "5b",
+      "mnemonic": "pop",
+      "operands": "ebx"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c516",
+      "hex": "756f",
+      "mnemonic": "jne",
+      "operands": "0x1c587"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c587",
+      "hex": "8907",
+      "mnemonic": "mov",
+      "operands": "dword ptr [edi], eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c589",
+      "hex": "83855129440004",
+      "mnemonic": "add",
+      "operands": "dword ptr [ebp + 0x442951], 4"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c590",
+      "hex": "e932ffffff",
+      "mnemonic": "jmp",
+      "operands": "0x1c4c7"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c595",
+      "hex": "8906",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi], eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c597",
+      "hex": "89460c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0xc], eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c59a",
+      "hex": "894610",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x10], eax"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c59d",
+      "hex": "83c614",
+      "mnemonic": "add",
+      "operands": "esi, 0x14"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c5a0",
+      "hex": "8b95d8304400",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [ebp + 0x4430d8]"
+    },
+    {
+      "module": "loader",
+      "rva": "0x1c5a6",
+      "hex": "e9ebfeffff",
+      "mnemonic": "jmp",
+      "operands": "0x1c496"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8ca10",
+      "hex": "ff1534512136",
+      "mnemonic": "call",
+      "operands": "dword ptr [0x36215134]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8ca16",
+      "hex": "894624",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x24], eax"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8ca20",
+      "hex": "8b4624",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esi + 0x24]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8ca23",
+      "hex": "85c0",
+      "mnemonic": "test",
+      "operands": "eax, eax"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8ca25",
+      "hex": "0f8586000000",
+      "mnemonic": "jne",
+      "operands": "0x8cab1"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cab1",
+      "hex": "8b542424",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esp + 0x24]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cab5",
+      "hex": "8b2d38512136",
+      "mnemonic": "mov",
+      "operands": "ebp, dword ptr [0x36215138]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cabb",
+      "hex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cabc",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cabd",
+      "hex": "ffd5",
+      "mnemonic": "call",
+      "operands": "ebp"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cac1",
+      "hex": "894614",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x14], eax"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cad4",
+      "hex": "8b442428",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x28]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cad8",
+      "hex": "8b4e24",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi + 0x24]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cadb",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cadc",
+      "hex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cadd",
+      "hex": "ffd5",
+      "mnemonic": "call",
+      "operands": "ebp"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cae1",
+      "hex": "894618",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x18], eax"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb0a",
+      "hex": "ff5618",
+      "mnemonic": "call",
+      "operands": "dword ptr [esi + 0x18]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb17",
+      "hex": "83f801",
+      "mnemonic": "cmp",
+      "operands": "eax, 1"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb1a",
+      "hex": "7535",
+      "mnemonic": "jne",
+      "operands": "0x8cb51"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb51",
+      "hex": "8b4c2414",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esp + 0x14]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb55",
+      "hex": "8b5624",
+      "mnemonic": "mov",
+      "operands": "edx, dword ptr [esi + 0x24]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb58",
+      "hex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb59",
+      "hex": "52",
+      "mnemonic": "push",
+      "operands": "edx"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb5a",
+      "hex": "ffd5",
+      "mnemonic": "call",
+      "operands": "ebp"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb5e",
+      "hex": "89461c",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x1c], eax"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb71",
+      "hex": "8b442420",
+      "mnemonic": "mov",
+      "operands": "eax, dword ptr [esp + 0x20]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb75",
+      "hex": "8b4e24",
+      "mnemonic": "mov",
+      "operands": "ecx, dword ptr [esi + 0x24]"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb78",
+      "hex": "50",
+      "mnemonic": "push",
+      "operands": "eax"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb79",
+      "hex": "51",
+      "mnemonic": "push",
+      "operands": "ecx"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb7a",
+      "hex": "ffd5",
+      "mnemonic": "call",
+      "operands": "ebp"
+    },
+    {
+      "module": "engine",
+      "rva": "0x8cb7e",
+      "hex": "894620",
+      "mnemonic": "mov",
+      "operands": "dword ptr [esi + 0x20], eax"
+    }
+  ],
+  "resolver": {
+    "protectedSlot": {
+      "iatRva": 2183480,
+      "module": "KERNEL32.dll",
+      "kind": 4,
+      "nativeWrapperRequested": false,
+      "nativeResolverThunk": true,
+      "resolution": "native-thunk117a4",
+      "opaquePayloadHex": ""
+    },
+    "forwardedImport": {
+      "module": "kernel32.dll",
+      "name": "GetProcAddress",
+      "descriptorRva": "0x18078",
+      "iatRva": "0x18204",
+      "nameRva": "0x18798"
+    },
+    "condition": "moduleArg != **(loaderBase+0x16484)",
+    "forwardedArguments": ["unchanged moduleArg", "unchanged nameOrOrdinalArg"],
+    "forwardedReturn": "unchanged return from named GetProcAddress import",
+    "equalBranch": "return *(loaderBase+0x163d8 + uint32(4*nameOrOrdinalArg)); no bounds/name check in this thunk",
+    "calleeCleanupBytes": 8,
+    "unconditionalGetProcAddressAlias": false,
+    "specialModuleRuntimeValueProven": false,
+    "runtimeImportTargetsObserved": false,
+    "loaderImportRecordCount": 96,
+    "preconditions": ["loader relocation/import initialization succeeded", "selected import slot retains its named API binding", "valid caller arguments"],
+    "nativeInitializationExecuted": false
+  },
+  "shaderArchive": {
+    "archiveSha256": "d6e4c6a32ce58ef7a3a572bbb12aaf062eaad8d403bb63a03c09d6f16d7720c4",
+    "archiveVersion": 257,
+    "archiveEntries": 28,
+    "profiles": [
+      {
+        "path": "shaders/add.sha",
+        "bytes": 124,
+        "sha256": "ab57f5dc3755eeaac154405cf4e2c94ca8fea3d7fd3af609515fcda301b027ce",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Add",
+          "Info": "Shader_Desc_Add",
+          "VPCode": "Shader_VPCode_Add",
+          "PPCode": "Shader_PPCode_Add"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Add",
+            "fileProgram": false,
+            "liveExportRva": "0x1050"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Add",
+            "fileProgram": false,
+            "liveExportRva": "0x1200"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Add",
+            "fileProgram": false,
+            "liveExportRva": "0x1000"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Add",
+            "fileProgram": false,
+            "liveExportRva": "0x1010"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/base.sha",
+        "bytes": 128,
+        "sha256": "403fc10ece952ffb98bf56c70bc6719fdcf77b721de7b818e8a1168bbce0e61d",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Base",
+          "Info": "Shader_Desc_Base",
+          "VPCode": "Shader_VPCode_Base",
+          "PPCode": "Shader_PPCode_Base"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Base",
+            "fileProgram": false,
+            "liveExportRva": "0x1420"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Base",
+            "fileProgram": false,
+            "liveExportRva": "0x1610"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Base",
+            "fileProgram": false,
+            "liveExportRva": "0x13c0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Base",
+            "fileProgram": false,
+            "liveExportRva": "0x13d0"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/baseds.sha",
+        "bytes": 76,
+        "sha256": "1c7c5471d582d28ca14d062ee9dcdf9374af80c5164e0c323b90f956dc84f0b7",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_BaseDS",
+          "Info": "Shader_Desc_BaseDS"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_BaseDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_BaseDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/basetransparent.sha",
+        "bytes": 176,
+        "sha256": "21be08bb9e4ea5ea92e34f63b37bf7c757f425d400d35af622d4d8418ad0201e",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Base_Transparent",
+          "Info": "Shader_Desc_Base_Transparent",
+          "VPCode": "Shader_VPCode_Base_Transparent",
+          "PPCode": "Shader_PPCode_Base_Transparent"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Base_Transparent",
+            "fileProgram": false,
+            "liveExportRva": "0x1b10"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Base_Transparent",
+            "fileProgram": false,
+            "liveExportRva": "0x1d30"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Base_Transparent",
+            "fileProgram": false,
+            "liveExportRva": "0x1aa0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Base_Transparent",
+            "fileProgram": false,
+            "liveExportRva": "0x1ab0"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/basetransparentds.sha",
+        "bytes": 100,
+        "sha256": "01985548d78e5ac09058fd5ad94cbaf347fcef4d00959522deddf1666932202e",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Base_TransparentDS",
+          "Info": "Shader_Desc_Base_TransparentDS"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Base_TransparentDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Base_TransparentDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/cgbase_test.sha",
+        "bytes": 132,
+        "sha256": "7b5acde4e4802bcb522936f0c9b783e352eff3a186aa511af5fb2a5149f8b8b4",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_BaseCG",
+          "Info": "Shader_Desc_BaseCG",
+          "VPCode": "BaseCGShaderVP.vsh",
+          "PPCode": "BaseCGShaderPP.psh"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_BaseCG",
+            "fileProgram": false,
+            "liveExportRva": "0x5b00"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_BaseCG",
+            "fileProgram": false,
+            "liveExportRva": "0x5cf0"
+          },
+          "VPCode": {
+            "requestedValue": "BaseCGShaderVP.vsh",
+            "fileProgram": true,
+            "liveExportRva": null
+          },
+          "PPCode": {
+            "requestedValue": "BaseCGShaderPP.psh",
+            "fileProgram": true,
+            "liveExportRva": null
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/cgcartoon_test.sha",
+        "bytes": 144,
+        "sha256": "78d11b1bb040b4d72f6aae4dce84e8dc9460ebf639f292b7e75033fb9b34bd54",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_CGCartoon",
+          "Info": "Shader_Desc_CGCartoon",
+          "VPCode": "CGCartoonShaderVP.vsh",
+          "PPCode": "CGCartoonShaderPP.psh"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_CGCartoon",
+            "fileProgram": false,
+            "liveExportRva": "0x5db0"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_CGCartoon",
+            "fileProgram": false,
+            "liveExportRva": "0x6010"
+          },
+          "VPCode": {
+            "requestedValue": "CGCartoonShaderVP.vsh",
+            "fileProgram": true,
+            "liveExportRva": null
+          },
+          "PPCode": {
+            "requestedValue": "CGCartoonShaderPP.psh",
+            "fileProgram": true,
+            "liveExportRva": null
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/color.sha",
+        "bytes": 132,
+        "sha256": "45a5f2110747bc920fb1f60b3605586c5a9ff2e800063de67bba82921d51d64b",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Color",
+          "Info": "Shader_Desc_Color",
+          "VPCode": "Shader_VPCode_Color",
+          "PPCode": "Shader_PPCode_Color"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Color",
+            "fileProgram": false,
+            "liveExportRva": "0x1e30"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Color",
+            "fileProgram": false,
+            "liveExportRva": "0x1f70"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Color",
+            "fileProgram": false,
+            "liveExportRva": "0x1df0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Color",
+            "fileProgram": false,
+            "liveExportRva": "0x1e00"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/detail.sha",
+        "bytes": 136,
+        "sha256": "451313aa260dd1697c92b77526a1fbde7d643f967803f252d58cc00b3a242547",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Detail",
+          "Info": "Shader_Desc_Detail",
+          "VPCode": "Shader_VPCode_Detail",
+          "PPCode": "Shader_PPCode_Detail"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Detail",
+            "fileProgram": false,
+            "liveExportRva": "0x2e60"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Detail",
+            "fileProgram": false,
+            "liveExportRva": "0x3280"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Detail",
+            "fileProgram": false,
+            "liveExportRva": "0x2df0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Detail",
+            "fileProgram": false,
+            "liveExportRva": "0x2e00"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/detail_specular.sha",
+        "bytes": 172,
+        "sha256": "266964452a6f66f44326df17f9d6877d429be59332d8eebc16477bad98b893f0",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Detail_Specular",
+          "Info": "Shader_Desc_Detail_Specular",
+          "VPCode": "Shader_VPCode_Detail_Specular",
+          "PPCode": "Shader_PPCode_Detail_Specular"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Detail_Specular",
+            "fileProgram": false,
+            "liveExportRva": "0x27b0"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Detail_Specular",
+            "fileProgram": false,
+            "liveExportRva": "0x2670"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Detail_Specular",
+            "fileProgram": false,
+            "liveExportRva": "0x25e0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Detail_Specular",
+            "fileProgram": false,
+            "liveExportRva": "0x2610"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/glass.sha",
+        "bytes": 132,
+        "sha256": "d445ad40bad39593d76639cd9f43519b6be8d6deee973d8d83f9cce9427666b8",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Glass",
+          "Info": "Shader_Desc_Glass",
+          "VPCode": "Shader_VPCode_Glass",
+          "PPCode": "Shader_PPCode_Glass"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Glass",
+            "fileProgram": false,
+            "liveExportRva": "0x38a0"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Glass",
+            "fileProgram": false,
+            "liveExportRva": "0x3790"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Glass",
+            "fileProgram": false,
+            "liveExportRva": "0x36f0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Glass",
+            "fileProgram": false,
+            "liveExportRva": "0x3740"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/invisible.sha",
+        "bytes": 148,
+        "sha256": "1fbc8a18d6f724f6e9b77743c56a1eca6536e4538c0cdcc48f4f0952b64025e5",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Invisible",
+          "Info": "Shader_Desc_Invisible",
+          "VPCode": "Shader_VPCode_Invisible",
+          "PPCode": "Shader_PPCode_Invisible"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Invisible",
+            "fileProgram": false,
+            "liveExportRva": "0x3ea0"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Invisible",
+            "fileProgram": false,
+            "liveExportRva": "0x3eb0"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Invisible",
+            "fileProgram": false,
+            "liveExportRva": "0x3ec0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Invisible",
+            "fileProgram": false,
+            "liveExportRva": "0x3ed0"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/lavadisplace.sha",
+        "bytes": 136,
+        "sha256": "451313aa260dd1697c92b77526a1fbde7d643f967803f252d58cc00b3a242547",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Detail",
+          "Info": "Shader_Desc_Detail",
+          "VPCode": "Shader_VPCode_Detail",
+          "PPCode": "Shader_PPCode_Detail"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Detail",
+            "fileProgram": false,
+            "liveExportRva": "0x2e60"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Detail",
+            "fileProgram": false,
+            "liveExportRva": "0x3280"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Detail",
+            "fileProgram": false,
+            "liveExportRva": "0x2df0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Detail",
+            "fileProgram": false,
+            "liveExportRva": "0x2e00"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/multilayer.sha",
+        "bytes": 152,
+        "sha256": "deee9e356b4b862662ffa29528e5cc9e9b9acd074d0b774cd9749eea21ecb9e5",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_MultiLayer",
+          "Info": "Shader_Desc_MultiLayer",
+          "VPCode": "Shader_VPCode_MultiLayer",
+          "PPCode": "Shader_PPCode_MultiLayer"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_MultiLayer",
+            "fileProgram": false,
+            "liveExportRva": "0x41e0"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_MultiLayer",
+            "fileProgram": false,
+            "liveExportRva": "0x44c0"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_MultiLayer",
+            "fileProgram": false,
+            "liveExportRva": "0x4180"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_MultiLayer",
+            "fileProgram": false,
+            "liveExportRva": "0x4190"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/reflection+specular.sha",
+        "bytes": 196,
+        "sha256": "4c33a80b91e07079970a175183ee46217fa91cb485fd6da90bcb7401f5a3b3d5",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_ReflectionAndSpecular",
+          "Info": "Shader_Desc_ReflectionAndSpecular",
+          "VPCode": "Shader_VPCode_ReflectionAndSpecular",
+          "PPCode": "Shader_PPCode_ReflectionAndSpecular"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_ReflectionAndSpecular",
+            "fileProgram": false,
+            "liveExportRva": "0x4b20"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_ReflectionAndSpecular",
+            "fileProgram": false,
+            "liveExportRva": "0x4a20"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_ReflectionAndSpecular",
+            "fileProgram": false,
+            "liveExportRva": "0x49c0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_ReflectionAndSpecular",
+            "fileProgram": false,
+            "liveExportRva": "0x49d0"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/reflection.sha",
+        "bytes": 152,
+        "sha256": "5e16edeedc07831d6722e318d67fec4f5976cfc743d5f200b4b8464ff1849e0f",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Reflection",
+          "Info": "Shader_Desc_Reflection",
+          "VPCode": "Shader_VPCode_Reflection",
+          "PPCode": "Shader_PPCode_Reflection"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Reflection",
+            "fileProgram": false,
+            "liveExportRva": "0x4630"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Reflection",
+            "fileProgram": false,
+            "liveExportRva": "0x48e0"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Reflection",
+            "fileProgram": false,
+            "liveExportRva": "0x45d0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Reflection",
+            "fileProgram": false,
+            "liveExportRva": "0x45e0"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/reflectionds+speculards.sha",
+        "bytes": 110,
+        "sha256": "429a867e5d5d8fa1e705fa76e72ea541faa02145b75b625d705210a59fbc49fb",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_ReflectionAndSpecularDS",
+          "Info": "Shader_Desc_ReflectionAndSpecularDS"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_ReflectionAndSpecularDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_ReflectionAndSpecularDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/reflectionds.sha",
+        "bytes": 88,
+        "sha256": "28b4fd16ce609304b26f42ea95d25d26811140f82070f661b4535cece649b0d0",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_ReflectionDS",
+          "Info": "Shader_Desc_ReflectionDS"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_ReflectionDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_ReflectionDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/specular.sha",
+        "bytes": 144,
+        "sha256": "3a8c2de125214a5cf99492a6b325e85288bfffc5789475f2ab9001004fe69def",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Specular",
+          "Info": "Shader_Desc_Specular",
+          "VPCode": "Shader_VPCode_Specular",
+          "PPCode": "Shader_PPCode_Specular"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Specular",
+            "fileProgram": false,
+            "liveExportRva": "0x5120"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Specular",
+            "fileProgram": false,
+            "liveExportRva": "0x5040"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Specular",
+            "fileProgram": false,
+            "liveExportRva": "0x4fe0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Specular",
+            "fileProgram": false,
+            "liveExportRva": "0x4ff0"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/speculards.sha",
+        "bytes": 84,
+        "sha256": "1bd7abe3b7315af6873f9293fe5f40684abfbe9775f6475d86b9e2ca4379bafd",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_SpecularDS",
+          "Info": "Shader_Desc_SpecularDS"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_SpecularDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_SpecularDS",
+            "fileProgram": false,
+            "liveExportRva": null
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/toon.sha",
+        "bytes": 128,
+        "sha256": "a4ea712b5f6f04b00c3f45504c465f21a5c6c95e9b54ff72c07a6643460c5402",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Toon",
+          "Info": "Shader_Desc_Toon",
+          "VPCode": "Shader_VPCode_Toon",
+          "PPCode": "Shader_PPCode_Toon"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Toon",
+            "fileProgram": false,
+            "liveExportRva": "0x5560"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Toon",
+            "fileProgram": false,
+            "liveExportRva": "0x57e0"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Toon",
+            "fileProgram": false,
+            "liveExportRva": "0x5500"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Toon",
+            "fileProgram": false,
+            "liveExportRva": "0x5510"
+          }
+        },
+        "runtimePointerInstalled": false
+      },
+      {
+        "path": "shaders/translucent.sha",
+        "bytes": 142,
+        "sha256": "624a9c1063a4bb5b088a859cd415e444587b8677ab75c7a0a7ac936dc0b0819a",
+        "fields": {
+          "Package": "TFNM Bin\\Shaders.dll",
+          "Name": "Shader_Translucent",
+          "Info": "Shader_Desc_Translucent",
+          "VPCode": "Shader_VPCode_Base",
+          "PPCode": "Shader_PPCode_Base"
+        },
+        "joins": {
+          "Name": {
+            "requestedValue": "Shader_Translucent",
+            "fileProgram": false,
+            "liveExportRva": "0x58c0"
+          },
+          "Info": {
+            "requestedValue": "Shader_Desc_Translucent",
+            "fileProgram": false,
+            "liveExportRva": "0x5a40"
+          },
+          "VPCode": {
+            "requestedValue": "Shader_VPCode_Base",
+            "fileProgram": false,
+            "liveExportRva": "0x13c0"
+          },
+          "PPCode": {
+            "requestedValue": "Shader_PPCode_Base",
+            "fileProgram": false,
+            "liveExportRva": "0x13d0"
+          }
+        },
+        "runtimePointerInstalled": false
+      }
+    ],
+    "profilesWithMissingNamedEntry": ["shaders/baseds.sha", "shaders/basetransparentds.sha", "shaders/reflectionds+speculards.sha", "shaders/reflectionds.sha", "shaders/speculards.sha"]
+  },
+  "reader": {
+    "liveEntryRva": "0x8c720",
+    "loadLibraryIatRva": "0x215134",
+    "moduleHandleField": "+0x24",
+    "resolverRegister": "EBP loaded from IAT0x215138",
+    "namedFieldStores": {
+      "Name": "+0x14",
+      "Info": "+0x18",
+      "VPCode": "+0x1c",
+      "PPCode": "+0x20"
+    },
+    "conditionalFileProgramBranch": "descriptor type==1 stores VP/PP strings in +0x38/+0x3c instead of resolving program callbacks",
+    "callbackInstalledCondition": "successful package load, unequal special-module branch, successful named API result, no intervening mutation",
+    "runtimeCallbackSelectionProven": false
+  },
+  "claims": [
+    {
+      "id": "protected-resolver-conditional-api",
+      "status": "proven",
+      "scope": "Engine215138 installs loader117a4; unequal special module forwards unchanged two arguments/result to named GetProcAddress; equal module indexes a private table."
+    },
+    {
+      "id": "loader-import-framing-and-selected-api",
+      "status": "proven",
+      "scope": "Source PC delta selects native import directory18000, nine descriptors and selected kernel32 slot18204 by original serialized name; actual initialized pointers remain preconditions."
+    },
+    {
+      "id": "shader-reader-returned-pointer-stores",
+      "status": "proven",
+      "scope": "Existing entry-aligned reader loads module and preserves its returned handle across selected named requests; callback pointers store in explicit fields; type1 file programs are separate."
+    },
+    {
+      "id": "original-shader-profile-catalog",
+      "status": "proven",
+      "scope": "All22 original .sha descriptors join requested strings to current LIVE exports where present; five DS profiles lack Name/Info exports, and two CG profiles use file program strings."
+    }
+  ],
+  "limits": ["This conditional proof does not rename the protected slot as an unconditional ordinary import.", "Special module value and branch admission are not observed. No universal runtime pointer, successful OS API, shader install or native execution is asserted.", "Import walker API calls, loader relocation/init, OS loading and later pointer/global writers are explicit boundaries.", "Archive fields and LIVE exports do not certify every shader body, failed-load behavior, active backend, callback lifetime, GPU arithmetic or final pixels.", "The historical immutable skinning evidence intentionally retains its earlier unresolved-resolver statement; this new proof narrows that gap conditionally."]
+}

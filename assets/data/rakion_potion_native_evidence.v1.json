@@ -1,0 +1,512 @@
+{
+  "schema": "rakion.potion-native-evidence",
+  "schemaVersion": 1,
+  "generator": "tools/verify_potion_native.py",
+  "build": {
+    "client": 1026,
+    "package": 258
+  },
+  "method": "entitiesmp.dll code section decoded in memory with tools/static_pe_unpack.py (--filter call-jump --filter-marker 0x4A); .rdata read in clear; no code executed",
+  "dll": {
+    "path": "app/Bin/entitiesmp.dll",
+    "sha256": "3235f03638a87779afeec43fd975d0f9bf49825551a32acb48795fa15372d621",
+    "bytes": 1684480
+  },
+  "codeSection": {
+    "rva": "0x1000",
+    "bytes": 2826240,
+    "sha256": "d344a79100cc828d901a3753ef156e496765f36ced623e86e15f762b148bc59e"
+  },
+  "rdataSection": {
+    "rva": "0x2B3000",
+    "bytes": 831488,
+    "sha256": "8d3bd8ca9e04751b30187caf4d3391b2084941d754c7816635e8762659d5eeda",
+    "storedInClear": true
+  },
+  "summary": {
+    "total": 16,
+    "proven": 16,
+    "notReproduced": 0
+  },
+  "claims": [
+    {
+      "id": "potion-event-dispatch",
+      "claim": "CPlayer's event switch maps event code 0x1910025 (EUsePotion) through the jump table at VA 0x35164CF4 (entry 0x10) to the handler at RVA 0x164791",
+      "rva": "0x1637FA",
+      "bytes": "2d1500910183f8160f879dfcffffff2485f44c1635",
+      "bytesRva": "0x1637FA",
+      "immediate": "",
+      "constant": "EVENTCODE_EUsePotion 0x1910025 - 0x1910015 = table index 0x10",
+      "status": "proven",
+      "note": "the constructor of EUsePotion (0x130710) pushes the same event code 0x1910025; every Use*Potion export builds one and calls CEntity::SendEvent (the handler is the only consumer in entitiesmp.dll)",
+      "checks": [
+        {
+          "rva": "0x1637FA",
+          "bytes": "2d1500910183f8160f879dfcffffff2485f44c1635",
+          "asm": "sub eax, 0x1910015; cmp eax, 0x16; ja 0x351634a5; jmp dword ptr [eax*4 + 0x35164cf4]",
+          "ok": true
+        },
+        {
+          "rva": "0x164D34",
+          "bytes": "91471635",
+          "asm": "table[0x10] = VA 0x35164791 (handler RVA 0x164791)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-type-switch",
+      "claim": "The EUsePotion handler switches on the event field +8 (eType 0..7) through the jump table at VA 0x35164D50",
+      "rva": "0x164866",
+      "bytes": "8b470883f8078b1d30332b358b2d28332b350f8772030000ff2485504d1635",
+      "bytesRva": "0x164866",
+      "immediate": "",
+      "constant": "eType 0..7",
+      "status": "proven",
+      "note": "types: 0 HP, 1 Steam, 2 Horro1, 3 Horro2, 4 AP, 5 Scouter, 6 CP, 7 Chaos (claim potion-use-event-types in rakion_cell_native_evidence.v1.json proves the exports that raise them)",
+      "checks": [
+        {
+          "rva": "0x164866",
+          "bytes": "8b470883f8078b1d30332b358b2d28332b350f8772030000ff2485504d1635",
+          "asm": "mov eax, dword ptr [edi + 8]; cmp eax, 7; mov ebx, dword ptr [0x352b3330]; mov ebp, dword ptr [0x352b3328]; ja 0x35164bf0; jmp dword ptr [eax*4 + 0x35164d50]",
+          "ok": true
+        },
+        {
+          "rva": "0x164D50",
+          "bytes": "85481635ca4816351f4a1635754a1635cb4a1635104b16355b4b16359d4b1635",
+          "asm": "table: type0 0x164885, type1 0x1648CA, type2 0x164A1F, type3 0x164A75, type4 0x164ACB, type5 0x164B10, type6 0x164B5B, type7 0x164B9D (VAs 0x3516xxxx)",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-fx-ids",
+      "claim": "Each potion type spawns an ESpawnEffect: HP id 83 (Pelvis), Steam ids 85 (both UpperArm bones) and 86, Fear id 84 (Spine_Middle, variant 1 for type 2 and 2 for type 3), AP id 87, Scouter id 88, CP id 89, Chaos id 90",
+      "rva": "0x1648BA",
+      "bytes": "c784240c01000053000000",
+      "bytesRva": "0x1648BA",
+      "immediate": "",
+      "constant": "ESpawnEffect ids 83, 85/86, 84, 87, 88, 89, 90",
+      "status": "proven",
+      "note": "bones read with CPlayer::GetBonePositionAbs: Pelvis (HP/AP/CP), L_UpperArm/R_UpperArm (Steam), Spine_Middle (Fear/Scouter/Chaos). The mapping of these ids to effect assets (ModelsSV/Effects/hpcharge, fear, steam, chaoscharge) is NOT proven",
+      "checks": [
+        {
+          "rva": "0x1648BA",
+          "bytes": "c784240c01000053000000",
+          "asm": "mov dword ptr [esp + 0x10c], 0x53   ; HP",
+          "ok": true
+        },
+        {
+          "rva": "0x164936",
+          "bytes": "c784241401000055000000",
+          "asm": "mov dword ptr [esp + 0x114], 0x55   ; Steam, second arm",
+          "ok": true
+        },
+        {
+          "rva": "0x1649BF",
+          "bytes": "c784247c01000056000000",
+          "asm": "mov dword ptr [esp + 0x17c], 0x56   ; Steam",
+          "ok": true
+        },
+        {
+          "rva": "0x164A5A",
+          "bytes": "c784240c01000054000000",
+          "asm": "mov dword ptr [esp + 0x10c], 0x54   ; Fear (type 2)",
+          "ok": true
+        },
+        {
+          "rva": "0x164A65",
+          "bytes": "c7842440010000010000",
+          "asm": "mov dword ptr [esp + 0x140], 1   ; variant 1",
+          "ok": true
+        },
+        {
+          "rva": "0x164AB0",
+          "bytes": "c784240c01000054000000",
+          "asm": "mov dword ptr [esp + 0x10c], 0x54   ; Fear (type 3)",
+          "ok": true
+        },
+        {
+          "rva": "0x164ABB",
+          "bytes": "c7842440010000020000",
+          "asm": "mov dword ptr [esp + 0x140], 2   ; variant 2",
+          "ok": true
+        },
+        {
+          "rva": "0x164B00",
+          "bytes": "c784240c01000057000000",
+          "asm": "mov dword ptr [esp + 0x10c], 0x57   ; AP",
+          "ok": true
+        },
+        {
+          "rva": "0x164B4B",
+          "bytes": "c784240c01000058000000",
+          "asm": "mov dword ptr [esp + 0x10c], 0x58   ; Scouter",
+          "ok": true
+        },
+        {
+          "rva": "0x164B90",
+          "bytes": "c784240c01000059000000",
+          "asm": "mov dword ptr [esp + 0x10c], 0x59   ; CP",
+          "ok": true
+        },
+        {
+          "rva": "0x164BD8",
+          "bytes": "c78424100100005a000000",
+          "asm": "mov dword ptr [esp + 0x110], 0x5a   ; Chaos",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-chaos-increase",
+      "claim": "EUsePotion type 7 calls CPlayer::IncreaseChaosPoint(long) with the event argument at +0xC (UseChaosPotion(2) stores 2)",
+      "rva": "0x164BCE",
+      "bytes": "8b470c508bce89542448",
+      "bytesRva": "0x164BCE",
+      "immediate": "",
+      "constant": "IncreaseChaosPoint(2)",
+      "status": "proven",
+      "note": "the Lua comment says 1 is half a chaos slot and 2 is one slot",
+      "checks": [
+        {
+          "rva": "0x164BCE",
+          "bytes": "8b470c508bce89542448",
+          "asm": "mov eax, dword ptr [edi + 0xc]; push eax; mov ecx, esi; mov dword ptr [esp + 0x48], edx",
+          "ok": true
+        },
+        {
+          "rva": "0x164BEB",
+          "bytes": "e8a0e6fdff",
+          "asm": "call 0x35143290   ; CPlayer::IncreaseChaosPoint(long)",
+          "ok": true
+        },
+        {
+          "rva": "0x135445",
+          "bytes": "c744241407000000c744241802000000",
+          "asm": "UseChaosPotion: mov dword ptr [esp + 0x14], 7; mov dword ptr [esp + 0x18], 2",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-steam-state",
+      "claim": "EUsePotion type 1 writes the Steam flag (this+0x2C40 property) = 1 and the start time into the property at this+0x2C4C",
+      "rva": "0x1649E8",
+      "bytes": "8d442410508d8e402c0000c744241401000000e8a04af5ffff1580422b358d4c2410518d8e4c2c000089442414e8d64cebff",
+      "bytesRva": "0x1649E8",
+      "immediate": "",
+      "constant": "flag +0x2C40, start time +0x2C4C",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x1649E8",
+          "bytes": "8d442410508d8e402c0000c744241401000000e8a04af5ffff1580422b358d4c2410518d8e4c2c000089442414e8d64cebff",
+          "asm": "lea eax, [esp + 0x10]; push eax; lea ecx, [esi + 0x2c40]; mov dword ptr [esp + 0x14], 1; call 0x350b94a0; call dword ptr [0x352b4280]; lea ecx, [esp + 0x10]; push ecx; lea ecx, [esi + 0x2c4c]; mov dword ptr [esp + 0x14], eax; call 0x350196f0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-steam-duration",
+      "claim": "The player main loop clears the Steam flag once (now - start) exceeds 0x7530 ms (30 seconds)",
+      "rva": "0x1651D3",
+      "bytes": "ff1580422b358d964c2c000089442410528d44241450e8705d000083c4083d30750000761b8b96442c0000",
+      "bytesRva": "0x1651B5",
+      "immediate": "0x7530",
+      "constant": "0x7530 = 30000 ms",
+      "status": "proven",
+      "note": "matches the item text \"boost up 30% attack power in 30 seconds\"; the +30 % attack code path itself is not read from any CPlayer field in entitiesmp.dll",
+      "checks": [
+        {
+          "rva": "0x1651B5",
+          "bytes": "ff1580422b358d964c2c000089442410528d44241450e8705d000083c4083d30750000761b8b96442c0000",
+          "asm": "call dword ptr [0x352b4280]; lea edx, [esi + 0x2c4c]; mov dword ptr [esp + 0x10], eax; push edx; lea eax, [esp + 0x14]; push eax; call 0x3516af40; add esp, 8; cmp eax, 0x7530; jbe 0x351651f5; mov edx, dword ptr [esi + 0x2c44]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-scouter-duration",
+      "claim": "The player main loop clears the Scouter flag once (now - start) exceeds 0xEA60 ms (60 seconds)",
+      "rva": "0x165230",
+      "bytes": "396c24247440ff1580422b358d96642c000089442410528d44241450e8135d000083c4083d60ea0000761b8b96",
+      "bytesRva": "0x16520C",
+      "immediate": "0xEA60",
+      "constant": "0xEA60 = 60000 ms",
+      "status": "proven",
+      "note": "matches the item text \"search enemy Energy for 1minute\"",
+      "checks": [
+        {
+          "rva": "0x16520C",
+          "bytes": "396c24247440ff1580422b358d96642c000089442410528d44241450e8135d000083c4083d60ea0000761b8b96",
+          "asm": "cmp dword ptr [esp + 0x24], ebp; je 0x35165252; call dword ptr [0x352b4280]; lea edx, [esi + 0x2c64]; mov dword ptr [esp + 0x10], eax; push edx; lea eax, [esp + 0x14]; push eax; call 0x3516af40; add esp, 8; cmp eax, 0xea60; jbe 0x35165252",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-startround-reset",
+      "claim": "CPlayer::StartRound writes 0 to the Steam (+0x2C44) and Scouter (+0x2C5C) flag properties",
+      "rva": "0x14A948",
+      "bytes": "8b85442c00008b35d8322b356a018d5424145250897c241cffd68bc8e807eaecff8b95",
+      "bytesRva": "0x14A948",
+      "immediate": "",
+      "constant": "edi = 0 stored to both flag properties",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x14A948",
+          "bytes": "8b85442c00008b35d8322b356a018d5424145250897c241cffd68bc8e807eaecff8b95",
+          "asm": "mov eax, dword ptr [ebp + 0x2c44]; mov esi, dword ptr [0x352b32d8]; push 1; lea edx, [esp + 0x14]; push edx; push eax; mov dword ptr [esp + 0x1c], edi; call esi; mov ecx, eax; call 0x35019370",
+          "ok": true
+        },
+        {
+          "rva": "0x14A969",
+          "bytes": "8b955c2c00006a018d4c24145152897c241cffd68bc8e8ece9ecff",
+          "asm": "mov edx, dword ptr [ebp + 0x2c5c]; push 1; lea ecx, [esp + 0x14]; push ecx; push edx; mov dword ptr [esp + 0x1c], edi; call esi; mov ecx, eax; call 0x35019370",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-hp-ap-add",
+      "claim": "AddHP(x) = SetHP(GetHP() + x), ReduceHP(x) = SetHP(GetHP() - x), AddAP(x) = SetAP(GetAP() + x) (virtual calls +0x158/+0x15C for HP, +0x170/+0x16C for AP)",
+      "rva": "0x130923",
+      "bytes": "578b3eff9758010000d844240c518bced91c24ff975c0100005f5ec2",
+      "bytesRva": "0x130923",
+      "immediate": "",
+      "constant": "Set(Get +/- amount), float32",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x130923",
+          "bytes": "578b3eff9758010000d844240c518bced91c24ff975c0100005f5ec2",
+          "asm": "push edi; mov edi, [esi]; call [edi + 0x158]; fadd dword ptr [esp + 0xc]; push ecx; mov ecx, esi; fstp dword ptr [esp]; call [edi + 0x15c]; pop edi; pop esi; ret",
+          "ok": true
+        },
+        {
+          "rva": "0x130953",
+          "bytes": "578b3eff9758010000d864240c518bced91c24ff975c0100005f5ec2",
+          "asm": "push edi; mov edi, [esi]; call [edi + 0x158]; fsub dword ptr [esp + 0xc]; ... call [edi + 0x15c]",
+          "ok": true
+        },
+        {
+          "rva": "0x130983",
+          "bytes": "578b3eff9770010000d844240c518bced91c24ff976c0100005f5ec2",
+          "asm": "push edi; mov edi, [esi]; call [edi + 0x170]; fadd dword ptr [esp + 0xc]; ... call [edi + 0x16c]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-sethp-clamp",
+      "claim": "SetHP stores its argument clamped to [0.0, GetMaxHP()] as a float32",
+      "rva": "0x140EED",
+      "bytes": "d9442408d81d78442b35dfe0f6c4017515d9442408d8d9dfe0f6c4417a10ddd8d9442408eb08ddd8d90578442b358b8e6c02",
+      "bytesRva": "0x140EED",
+      "immediate": "",
+      "constant": "clamp [0, max]",
+      "status": "proven",
+      "note": "the lower bound is the float at VA 0x352B4478",
+      "checks": [
+        {
+          "rva": "0x140EED",
+          "bytes": "d9442408d81d78442b35dfe0f6c4017515d9442408d8d9dfe0f6c4417a10ddd8d9442408eb08ddd8d90578442b358b8e6c02",
+          "asm": "fld dword ptr [esp + 8]; fcomp dword ptr [0x352b4478]; fnstsw ax; test ah, 1; jne 0x35140f13; fld dword ptr [esp + 8]; fcomp st(1); fnstsw ax; test ah, 0x41; jp 0x35140f1b; fstp st(0); fld dword ptr [esp + 8]; jmp 0x35140f1b; fstp st(0); fld dword ptr [0x352b4478]; ...",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352B4478",
+          "type": "f32",
+          "expectedBits": "0x00000000",
+          "foundBits": "0x00000000",
+          "found": 0.0,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-setcp-clamp",
+      "claim": "SetCP clamps CP to [0.0, GetMaxCP()]; AddCP(x) = SetCP(GetCP() + x); GetMaxCP reads this+0xB8C",
+      "rva": "0x135760",
+      "bytes": "8b442404898114270000e881b3ffffd9442404d81d78442b35dfe0f6c4017515d9442404d8d9dfe0f6c4417a10ddd8d9442404eb08ddd8d90578442b35d99114270000e848b3ffffd9c9ded9dfe0f6c401750be838b3ffffd99914270000c2",
+      "bytesRva": "0x135760",
+      "immediate": "",
+      "constant": "clamp [0, MaxCP]",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x135760",
+          "bytes": "8b442404898114270000e881b3ffffd9442404d81d78442b35dfe0f6c4017515d9442404d8d9dfe0f6c4417a10ddd8d9442404eb08ddd8d90578442b35d99114270000e848b3ffffd9c9ded9dfe0f6c401750be838b3ffffd99914270000c2",
+          "asm": "SetCP: this+0x2714 = clamp(x, 0, GetMaxCP()); the final fcompp keeps the smaller of CP and MaxCP",
+          "ok": true
+        },
+        {
+          "rva": "0x1357D0",
+          "bytes": "e88bb3ffffd844240451d91c24e87effffffc2",
+          "asm": "AddCP: call GetCP; fadd dword ptr [esp + 4]; push ecx; fstp dword ptr [esp]; call SetCP",
+          "ok": true
+        },
+        {
+          "rva": "0x130AF0",
+          "bytes": "d9818c0b0000c3",
+          "asm": "GetMaxCP: fld dword ptr [ecx + 0xb8c]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-ischarge-chaos",
+      "claim": "IsChargeChaosPoint returns 1 only when the chaos-mode flag (this+0x2AD8) is clear and the gauge (this+0x2AF0) is below the gauge maximum byte (this+0x2960)",
+      "rva": "0x143210",
+      "bytes": "83ec1456578b3dd8322b358bf18b8ed82a00006a018d4424105051ffd78bc8e88c54ecff8b44240c85c075448b86f02a00006a018d5424105250ffd78bc8e86d54ecff8b96602900006a018d4c240c5152ffd78bc8e85654ecff0fb64424083944240c730b5fb8010000005e83c414c3",
+      "bytesRva": "0x143210",
+      "immediate": "",
+      "constant": "!chaosActive && gauge < max",
+      "status": "proven",
+      "note": "the Lua potion 12060 returns exactly this predicate",
+      "checks": [
+        {
+          "rva": "0x143210",
+          "bytes": "83ec1456578b3dd8322b358bf18b8ed82a00006a018d4424105051ffd78bc8e88c54ecff8b44240c85c075448b86f02a00006a018d5424105250ffd78bc8e86d54ecff8b96602900006a018d4c240c5152ffd78bc8e85654ecff0fb64424083944240c730b5fb8010000005e83c414c3",
+          "asm": "chaos flag = read(this+0x2ad8); if nonzero return 0; gauge = read(this+0x2af0); max = read(this+0x2960) as byte; if gauge >= max return 0; return 1",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-increase-chaos-long",
+      "claim": "IncreaseChaosPoint(long): refused while chaos mode is active or when the argument is 0, the argument is clamped to +-12, the gauge is capped at its maximum, and a full gauge raises EChaosGuageFull and plays SoundsSV\\UI\\Message_chaos_ready.wav",
+      "rva": "0x1432EF",
+      "bytes": "83f80c7e07b80c000000eb0a83f8f47d05b8f4ffffff558d542440",
+      "bytesRva": "0x1432EF",
+      "immediate": "",
+      "constant": "clamp +-12; full gauge -> event + sound",
+      "status": "proven",
+      "note": "the web port counts whole points (ChaosState, 5 = full): a potion adds one point; the chaos-ready sound is not played by the port",
+      "checks": [
+        {
+          "rva": "0x1432AB",
+          "bytes": "ff15b4352b3585c00f849f0100008b8ed82a0000578b3dd8322b356a018d4424205051ffd78bc8e8e953ecff8b44241c85c00f85740100008b44",
+          "asm": "call [0x352b35b4]; test eax, eax; je ...; mov ecx, [esi + 0x2ad8]; ...; read chaos flag; test eax, eax; jne 0x35143457 (refused while chaos is active)",
+          "ok": true
+        },
+        {
+          "rva": "0x1432EF",
+          "bytes": "83f80c7e07b80c000000eb0a83f8f47d05b8f4ffffff558d542440",
+          "asm": "cmp eax, 0xc; jle ...; mov eax, 0xc; jmp ...; cmp eax, -0xc; jge ...; mov eax, 0xfffffff4",
+          "ok": true
+        },
+        {
+          "rva": "0x1433E8",
+          "bytes": "8d4c2410e87fcffeff6a018d4c2414518bcec744243c00000000c644242001ff15a0302b356818d22d358d4c240cff15bc342b356a078d54240c528d8640090000508bcec644244001e88ad9feff8d4c",
+          "asm": "EChaosGuageFull ctor; SendEvent; push 0x352dd218 (\"SoundsSV\\UI\\Message_chaos_ready.wav\"); CPlayer::PlaySoundA(...)",
+          "ok": true
+        }
+      ],
+      "constants": [
+        {
+          "va": "0x352DD218",
+          "type": "cstr",
+          "expected": "SoundsSV\\UI\\Message_chaos_ready.wav",
+          "found": "SoundsSV\\UI\\Message_chaos_ready.wav",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-ishold",
+      "claim": "IsHoldAttack returns 1 when this+0x248 is set, or when the animator is missing, or when animator+0x140 is set; the Lua Fear scripts allow the potion only when it returns 0",
+      "rva": "0x138700",
+      "bytes": "e8bbcfffff8b914802000085d2751185c0740d8b884001000085c9750333c0c3b801000000c3",
+      "bytesRva": "0x138700",
+      "immediate": "",
+      "constant": "held (+0x248) or holding (animator+0x140)",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x138700",
+          "bytes": "e8bbcfffff8b914802000085d2751185c0740d8b884001000085c9750333c0c3b801000000c3",
+          "asm": "call GetPlayerAnimator; mov edx, [ecx + 0x248]; test edx, edx; jne ret1; test eax, eax; je ret1; mov ecx, [eax + 0x140]; test ecx, ecx; jne ret1; xor eax, eax; ret; ret1: mov eax, 1; ret",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-scouter-statusbar",
+      "claim": "CPlayer::RenderStatusBar reads the local player's Scouter flag (+0x2C5C): when it is set the 'is enemy' decision is overwritten with 0, so enemy energy bars are drawn",
+      "rva": "0x154C7B",
+      "bytes": "8bcbe80ec0fdff8b905c2c000005582c00006a018d8c24cc0100005152ffd68bc8e81f3aebff39bc24c8010000740789bc248c000000393d54da38350f843a3b00008b0d80da38356a01",
+      "bytesRva": "0x154C7B",
+      "immediate": "",
+      "constant": "Scouter flag shows enemy status bars",
+      "status": "proven",
+      "note": "the stage NPCs of the web port already always show their energy bar, so Scouter has no visible effect offline",
+      "checks": [
+        {
+          "rva": "0x154C7B",
+          "bytes": "8bcbe80ec0fdff8b905c2c000005582c00006a018d8c24cc0100005152ffd68bc8e81f3aebff39bc24c8010000740789bc248c000000393d54da38350f843a3b00008b0d80da38356a01",
+          "asm": "mov ecx, ebx; call GetLocalPlayer; mov edx, [eax + 0x2c5c]; ...; read flag; cmp [esp + 0x1c8], edi; je skip; mov [esp + 0x8c], edi   ; 'is enemy' = 0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "potion-control-variables",
+      "claim": "The player entity declares the control variables ctl_bPotionSlot1..6 (the six quick-slot buttons, bound to the keyboard keys 1..6 by app/ControlsSV/Controls.ctl)",
+      "rva": "0x2DCDD4",
+      "bytes": "7573657220494e4445582063746c5f62506f74696f6e536c6f74313b00",
+      "bytesRva": "0x2DCDD4",
+      "immediate": "",
+      "constant": "ctl_bPotionSlot1..6",
+      "status": "proven",
+      "note": "",
+      "checks": [
+        {
+          "rva": "0x2DCDD4",
+          "bytes": "7573657220494e4445582063746c5f62506f74696f6e536c6f74313b00",
+          "asm": "cstr \"user INDEX ctl_bPotionSlot1;\"",
+          "ok": true
+        },
+        {
+          "rva": "0x2DCDB4",
+          "bytes": "7573657220494e4445582063746c5f62506f74696f6e536c6f74323b00",
+          "asm": "cstr \"user INDEX ctl_bPotionSlot2;\"",
+          "ok": true
+        },
+        {
+          "rva": "0x2DCD94",
+          "bytes": "7573657220494e4445582063746c5f62506f74696f6e536c6f74333b00",
+          "asm": "cstr \"user INDEX ctl_bPotionSlot3;\"",
+          "ok": true
+        },
+        {
+          "rva": "0x2DCD74",
+          "bytes": "7573657220494e4445582063746c5f62506f74696f6e536c6f74343b00",
+          "asm": "cstr \"user INDEX ctl_bPotionSlot4;\"",
+          "ok": true
+        },
+        {
+          "rva": "0x2DCD54",
+          "bytes": "7573657220494e4445582063746c5f62506f74696f6e536c6f74353b00",
+          "asm": "cstr \"user INDEX ctl_bPotionSlot5;\"",
+          "ok": true
+        },
+        {
+          "rva": "0x2DCD34",
+          "bytes": "7573657220494e4445582063746c5f62506f74696f6e536c6f74363b00",
+          "asm": "cstr \"user INDEX ctl_bPotionSlot6;\"",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}
